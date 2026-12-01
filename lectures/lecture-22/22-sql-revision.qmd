@@ -1364,7 +1364,7 @@ duckdb.sql("""
 ## Appendix 05: The three joins side by side {#sec-appendix-05}
 
 :::{style="margin-top: 20px; text-align: center;"}
-[![](figures/sql-joins.png){width="88%"}](#){data-modal-type="image" data-modal-url="figures/sql-joins.png"}
+[![](figures/sql-joins.png){width="74%"}](#){data-modal-type="image" data-modal-url="figures/sql-joins.png"}
 :::
 
 :::{style="text-align: center; margin-top: 10px;"}

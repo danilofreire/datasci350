@@ -6,20 +6,24 @@ The last class before Quiz 05. We revise the four lectures the quiz covers, writ
 
 ## What we cover
 
-- Scaling and performance (Lecture 21): `map` and embarrassingly parallel work, `joblib` against `concurrent.futures`, Big O, Amdahl's law with the arithmetic on the slide, the GIL, Dask and lazy evaluation, and the 200-million-row benchmark
+- Scaling and performance (Lecture 21): `map` and embarrassingly parallel work, `joblib` against `concurrent.futures`, Big O, Amdahl's law with the arithmetic on the slide, Dask and lazy evaluation, and the 200-million-row benchmark
 - SQL revision (Lecture 22): the evaluation-order ladder, `WHERE` against `HAVING`, `COUNT(*)` against `COUNT(value)`, and the three joins
-- SQL practice: two exercises on `lectures/lecture-19/data/wdi_panel.parquet`, about twelve minutes of class time
-- Containers (Lecture 23): why working code breaks, `venv` and `pip` against conda against `uv`, and images, containers and registries
-- Docker (Lecture 25): the project Dockerfile block by block, layer caching, `-v` and `-p`, and the checklist the marker's machine works from
+- SQL practice: five short queries on `lectures/lecture-19/data/wdi_panel.parquet`. You guess each output, then we run it
+- Containers (Lecture 23): Python environments with `venv` and `pip`, conda and `uv`, and images, containers and registries
+- Docker (Lecture 25): the project Dockerfile block by block, `RUN`, `ENV` and `WORKDIR`, layer caching, `-v` and `-p`, the project checklist, and working in a mixed macOS and Windows group
 - Quiz 05 preparation: the kind of question each lecture brings, and a revision plan
 - Project Q&A: the three failures I expect, and where the answers live
 
 ## The exercises
 
-| Exercise | What it practises | Solution |
+| Exercise | What it practises | Answer |
 | --- | --- | --- |
-| 01 | `WHERE`, an alias, `ORDER BY DESC`, `LIMIT` | Appendix 01 |
-| 02 | `GROUP BY` with `HAVING`, and the two `COUNT`s | Appendix 02 |
+| Question 1 | `WHERE`, `ORDER BY DESC`, `LIMIT` | Appendix 01 |
+| Question 2 | Single and double quotes | Appendix 02 |
+| Question 3 | An aggregate in `WHERE`, fixed with `HAVING` | Appendix 03 |
+| Question 4 | `COUNT(*)` against `COUNT(value)` | Appendix 04 |
+| Question 5 | `INNER`, `LEFT` and `FULL OUTER` joins | Appendix 05 |
+| Practice exercise (at home) | `GROUP BY` with `HAVING`, and the two `COUNT`s | Appendix 10 |
 
 Every solution runs when the deck is rendered, so the tables in the appendices are real output from the panel.
 
@@ -35,7 +39,7 @@ The deck needs `duckdb`, and it reads `../lecture-19/data/wdi_panel.parquet`. No
 
 Quiz 05 is on Thursday 3 December and covers Lectures 21, 22, 23 and 25.
 
-The final project is due on Tuesday 8 December at 11:59pm, on Canvas, and it must render inside a container. Test yours from a fresh clone before then. Appendix 03 lists the commands I run on your repository.
+The final project is due on Tuesday 8 December at 11:59pm, on Canvas, and it must render inside a container. Test yours from a fresh clone before then. Appendix 06 lists the commands I run on your repository.
 
 ## Verification
 

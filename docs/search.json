@@ -6409,14 +6409,14 @@
     "href": "lectures/lecture-26/26-revision.html#where-we-are",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Where we are",
-    "text": "Where we are\nThe last class before the quiz and the project\n\n\n\n\nThe eight modules so far:\n\nIntroduction: how a computer stores and runs your code\nCommand line and version control: Bash, Git, GitHub\nReproducible research: Quarto and project structure\nAI-assisted programming: local models, APIs, RAG\nCloud computing: EC2, S3, and a bill you control\nGetting data from the web: APIs, JSON, a saved snapshot\nScaling and performance: joblib, Dask, DuckDB\nContainers: environments and Docker\n\n\n\n\nToday we revise the last two modules\nQuiz 05 covers Lectures 21, 22, 23 and 25\nThe final project is due on the last day of class, and it must render inside a container\n\n\n\n\nSource: The Turing Way Community (2025)"
+    "text": "Where we are\n\n\n\n\nEight modules\n\nIntroduction: how a computer stores and runs your code\nCommand line and version control: Bash, Git, GitHub\nReproducible research: Quarto and project structure\nAI-assisted programming: local models, APIs, RAG\nCloud computing: EC2 and S3\nGetting data from the web: APIs, JSON, a saved snapshot\nScaling and performance: joblib, Dask, DuckDB\nContainers: environments and Docker\n\n\n\n\nToday we revise the last two modules\nQuiz 05 covers Lectures 21, 22, 23 and 25\nThe final project is due on the last day of class\n\n\n\n\nSource: The Turing Way Community (2025)"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#lecture-overview",
     "href": "lectures/lecture-26/26-revision.html#lecture-overview",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Lecture overview",
-    "text": "Lecture overview\nWhat we will cover today\n\n\n\n1. Scaling and performance\n\nParallel tools, Big O and Amdahl, the GIL, Dask\n\n2. SQL revision\n\nThe query order, WHERE and HAVING, COUNT, joins\n\n3. SQL practice\n\nTwo exercises, about ten minutes\n\n\n4. Containers\n\nPinning an environment\nThe project Dockerfile, and running it\nThe project checklist\n\n5. Quiz 05 preparation\n\nWhat each lecture brings, and five Dockerfile questions"
+    "text": "Lecture overview\nWhat we will cover today\n\n\n\n1. Scaling and performance\n\nParallel tools, Big O, Amdahl’s law, Dask\n\n2. SQL revision\n\nQuery order, WHERE and HAVING, COUNT, joins\n\n3. SQL practice\n\nFive queries: guess the output, then run them\n\n\n4. Containers\n\nPinning an environment\nThe project Dockerfile and docker run\nThe project checklist and mixed groups\n\n5. Quiz 05 preparation\n\nLikely questions from each lecture\nFive Dockerfile questions to practise"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#serial-and-parallel-work",
@@ -6486,14 +6486,14 @@
     "href": "lectures/lecture-26/26-revision.html#count-and-countvalue",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "COUNT(*) and COUNT(value)",
-    "text": "COUNT(*) and COUNT(value)\nCounting rows and counting values\n\n\n\n\nCOUNT(*) counts rows. COUNT(value) counts rows with a value\nThe difference is the number of missing values\nAVG, SUM, MIN and MAX skip missing values without warning\nGDP in 2020: 217 rows, but only 208 numbers\nprimary_enrolment_net in 2020: 217 rows and no numbers, so AVG is NULL\n\n\n\nSELECT year,\n       COUNT(*) AS n_rows,\n       COUNT(value) AS with_value,\n       COUNT(*) - COUNT(value) AS missing\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year IN (1990, 2000, 2020)\nGROUP BY year\nORDER BY year\n\n\nMissing: 9 in 1990, 21 in 2000, 33 in 2020. Coverage gets worse\n26 countries with a 1990 figure have none for 2020, from Bermuda and Guam to Syria and Yemen"
+    "text": "COUNT(*) and COUNT(value)\n\n\n\n\nCOUNT(*) counts rows, and COUNT(value) counts rows with a value\nCOUNT(*) - COUNT(value) gives the number of missing values\nAVG, SUM, MIN and MAX skip missing values without warning\nIf every value in a group is NULL, AVG returns NULL\nvalue = NULL never matches. Test with IS NULL or IS NOT NULL\n\n\n\nSELECT year,\n       COUNT(*) AS n_rows,\n       COUNT(value) AS with_value,\n       COUNT(*) - COUNT(value) AS missing\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year IN (1990, 2000, 2020)\nGROUP BY year\nORDER BY year\n\n\nn_rows stays the same each year, because the panel has a row for every country\nwith_value falls when countries stop reporting, so missing rises"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#the-three-joins",
     "href": "lectures/lecture-26/26-revision.html#the-three-joins",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The three joins",
-    "text": "The three joins\nWhich rows survive\n\n\n\n\n\n\n\n\nINNER JOIN keeps rows that match on both sides. It filters silently\nLEFT JOIN keeps the left table whole, with NULL where there is no partner\nFULL OUTER JOIN keeps everything from both sides\nLecture 22’s tables gave 5, 6 and 8 rows\nTo choose, ask which table must survive whole"
+    "text": "The three joins\n\n\n\n\n\n\n\n\nINNER JOIN keeps only rows that match on both sides, and drops the rest without warning\nLEFT JOIN keeps every row of the left table, with NULL where there is no match\nFULL OUTER JOIN keeps every row from both tables\nON names the column that links the two tables\nCheck the row count after every join\nTo choose, ask which table must survive whole"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sqlite3-in-one-slide",
@@ -6520,15 +6520,15 @@
     "objectID": "lectures/lecture-26/26-revision.html#sec-exercise-01",
     "href": "lectures/lecture-26/26-revision.html#sec-exercise-01",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Try it yourself! 🧠",
-    "text": "Try it yourself! 🧠\nFive minutes\n\n\n\nWhich countries emitted the most CO2 per person in 2020?\n\nRun the setup cell so the wdi view exists\nKeep only the rows for co2_per_capita\nKeep only the year 2020\nReturn country and value, rounded to one decimal\nRename the rounded column co2_pc\nSort from highest to lowest\nReturn the top five rows\n\n\nWhat to look for:\n\nTwo conditions join with AND inside one WHERE\nText goes in single quotes\n\nDouble quotes mean a column name, and DuckDB will say the column does not exist\n\nSorting needs DESC, because ASC is the default\nThe winner is a Pacific island with fewer than 20,000 people\nFour of the five are oil or gas economies\n\nSolution and the full output: Appendix 01"
+    "section": "Appendix 09: Practice exercise 01",
+    "text": "Appendix 09: Practice exercise 01\n\n\n\nWhich countries emitted the most CO2 per person in 2020?\n\nRun the setup cell so the wdi view exists\nKeep only the rows for co2_per_capita\nKeep only the year 2020\nReturn country and value, rounded to one decimal\nRename the rounded column co2_pc\nSort from highest to lowest\nReturn the top five rows\n\n\nWhat to look for:\n\nTwo conditions join with AND inside one WHERE\nText goes in single quotes\n\nDouble quotes mean a column name, and DuckDB will say the column does not exist\n\nSorting needs DESC, because ASC is the default\nThe winner is a Pacific island with fewer than 20,000 people\nFour of the five are oil or gas economies\n\nSolution and the full output: Appendix 10"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-exercise-02",
     "href": "lectures/lecture-26/26-revision.html#sec-exercise-02",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Try it yourself! 🧠",
-    "text": "Try it yourself! 🧠\nFive minutes\n\n\n\nWhich countries have been the most connected since 2015?\n\nKeep only the rows for internet_users_pct\nKeep only the years from 2015 onwards\nReport one row per country\nCount how many years have a number in value, and call it n_years\nCompute the mean of value, rounded to one decimal, as mean_internet\nKeep the countries with at least 5 years of data and a mean above 95\nSort by the mean, highest first, and return five rows\n\n\nWhat to look for:\n\nThe filter on year and the two filters on the group go in different clauses\nCOUNT(value) and COUNT(*) disagree here, and only one of them counts years with data\nFive countries come back, every one of them above 97%\nThe list mixes Nordic countries with Gulf states, and one country is neither\nAn error about an aggregate in WHERE means the evaluation ladder is worth another look\n\nSolution and the full output: Appendix 02"
+    "section": "Appendix 09: Practice exercise",
+    "text": "Appendix 09: Practice exercise\n\n\n\nWhich countries have been the most connected since 2015?\n\nRun the setup cell so the wdi view exists\nKeep only the rows for internet_users_pct\nKeep only the years from 2015 onwards\nReport one row per country\nCount how many years have a number in value, and call it n_years\nCompute the mean of value, rounded to one decimal, as mean_internet\nKeep the countries with at least 5 years of data and a mean above 95\nSort by the mean, highest first, and return five rows\n\n\nHints:\n\nThe filter on year and the two filters on the group go in different clauses\nCOUNT(*) would pass every country, so use COUNT(value) for the five years\nFive countries come back, all above 97%\n\nSolution: Appendix 10"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-exercise-03",
@@ -6577,7 +6577,7 @@
     "href": "lectures/lecture-26/26-revision.html#the-project-dockerfile",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The project Dockerfile",
-    "text": "The project Dockerfile\nWhat each block does\n\n\n\n\n# 1. Base image\nFROM ubuntu:24.04\n\n# 2. Build-time settings\nENV DEBIAN_FRONTEND=noninteractive\nSHELL [\"/bin/bash\", \"-c\"]\n\n# 3. System packages\nRUN apt-get update && apt-get install -y [...]\n\n# 4. Quarto\nRUN ARCH=$(dpkg --print-architecture) && [...]\n\n# 5. Python environment\nRUN python3 -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\nCOPY requirements.txt /project/requirements.txt\nRUN pip install --no-cache-dir -r /project/requirements.txt\n\n# 6. Project files\nWORKDIR /project\nCOPY . /project\n\n# 7. Default command\nENV QUARTO_PYTHON=/opt/venv/bin/python\nCMD [\"bash\", \"-c\", \"quarto render report.qmd && [...]\"]\n\n\n\nFROM pins the base image. latest moves, which breaks reproducibility\nDEBIAN_FRONTEND=noninteractive stops apt asking questions\nQuarto 1.10.18 comes as a .deb. dpkg --print-architecture picks arm64 or amd64\nUbuntu protects its own Python, so packages go in a venv at /opt/venv, first on the PATH\nCOPY requirements.txt comes before COPY . /project, so editing the report keeps pip install cached\n13 instructions, 8 build steps: [1/8] to [8/8]"
+    "text": "The project Dockerfile\n\n\n\n\n# 1. Base image\nFROM ubuntu:24.04\n\n# 2. Build-time settings\nENV DEBIAN_FRONTEND=noninteractive\nSHELL [\"/bin/bash\", \"-c\"]\n\n# 3. System packages\nRUN apt-get update && apt-get install -y [...]\n\n# 4. Quarto\nRUN ARCH=$(dpkg --print-architecture) && [...]\n\n# 5. Python environment\nRUN python3 -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\nCOPY requirements.txt /project/requirements.txt\nRUN pip install --no-cache-dir -r /project/requirements.txt\n\n# 6. Project files\nWORKDIR /project\nCOPY . /project\n\n# 7. Default command\nENV QUARTO_PYTHON=/opt/venv/bin/python\nCMD [\"bash\", \"-c\", \"quarto render report.qmd && [...]\"]\n\n\n\nFROM pins the base image\nDEBIAN_FRONTEND=noninteractive stops apt asking questions\ndpkg --print-architecture picks the arm64 or amd64 Quarto .deb\nPackages go in a venv at /opt/venv, because Ubuntu protects its own Python\nCOPY requirements.txt comes first, so editing the report keeps pip install cached\nRUN runs a command while the image builds\nENV sets a variable that later steps and the container keep\nWORKDIR sets the folder where later commands run, and creates it if needed"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#build-run-and-the-flags-that-matter",
@@ -6591,7 +6591,7 @@
     "href": "lectures/lecture-26/26-revision.html#the-project-checklist",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The project checklist",
-    "text": "The project checklist\nAnd the problems I expect to hear about\n\n\n\n\nCommit data/raw/, and check with git ls-files data/raw\nPin every package with ==, to a version that exists on PyPI\nTest from a fresh clone, in an empty folder\nRun ls output after the container exits, and check the file’s timestamp\nThe five commands in Appendix 03 are 30% of the project grade\nMy machine has Docker and nothing else: no Python, no Quarto, no packages\n\n\n\nData not committed: the build works, and the run fails with IOException: No files found\nA pin that does not exist: pip stops the build\nNo -v: the report disappears with the container\nWhere to find help:\n\nInstallation errors: Lecture 23, Appendix 02\nBuild and run errors: Lecture 25, Appendix 02"
+    "text": "The project checklist\n\n\n\n\nCommit data/raw/, and check with git ls-files data/raw\nPin every package with ==, to a version on PyPI\nTest from a fresh clone in an empty folder\nAfter the run, ls output should show a fresh report\nMy machine has only Docker: no Python, Quarto or packages\n\n\n\nCommon errors:\n\nData not committed: the build works, but the run fails with IOException: No files found\nA pin that does not exist: pip stops the build\nNo -v: the report disappears with the container\n\nWhere to find help:\n\nInstallation errors: Lecture 23, Appendix 02\nBuild and run errors: Lecture 25, Appendix 02"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#what-to-expect-on-thursday",
@@ -6626,7 +6626,7 @@
     "href": "lectures/lecture-26/26-revision.html#before-we-finish",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Before we finish",
-    "text": "Before we finish\n\n\n\n\nThank you for a great semester! 🥳🎉\n\nYou have gone from cd and ls to shipping an image someone else can run\n\nWe meet on 8 December for a Q&A session and project work time, with no lecture\nTest your container from a fresh clone, while there is still time to fix it\nEmail me before Thursday if a topic is still unclear, and we can meet in office hours\nPlease fill in the course evaluation\n\nI read every comment, and this course changes every year because of them 😊\n\n\n\n\n\n\nSource: datasci350-project-starter"
+    "text": "Before we finish\n\n\n\n\nThank you for a great semester! 🥳🎉\n\nYou went from cd to building a whole Linux container with Docker\n\nQuiz 05 is on Thursday, 3 December\n8 December: Q&A and project work time, no lecture\nTest your container from a fresh clone now, while you can still fix it\nEmail me if a topic is unclear, and we can meet in office hours\nPlease fill in the course evaluation. I read every comment 😊\n\n\n\n\n\nSource: datasci350-project-starter"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-appendix-01",
@@ -6661,7 +6661,7 @@
     "href": "lectures/lecture-26/26-revision.html#sec-appendix-05",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 05: uv in more detail",
-    "text": "Appendix 05: uv in more detail\nTwo files, four commands\n\n\n\n\nuv init l23-uv-demo --python 3.14\ncd l23-uv-demo\nuv add polars requests\n\nResolved 8 packages in 378ms\nInstalled 7 packages in 10ms\n + polars==1.44.2\n [...]\n + requests==2.34.2\n\nuv sync\nResolved 8 packages in 2ms\n\nuv run python -c \\\n  \"import polars; print(polars.__version__)\"\n1.44.2\n\n\n\nuv is an environment and package manager from Astral, written in Rust\nEight packages (seven, plus the project) resolved in 378 milliseconds in lecture 23\nuv init starts the project, uv add installs a package and records it\nuv sync rebuilds the environment from the lock file\nuv run executes inside that environment, so there is nothing to activate\npyproject.toml holds your direct dependencies, and you read and edit it\nuv.lock holds the exact version and hash of every package, direct or not\nCommit both files, and never edit the lock by hand\nuv export --format requirements-txt --no-hashes &gt; requirements.txt writes the file your Dockerfile reads"
+    "text": "Appendix 05: uv in more detail\nTwo files, four commands\n\n\n\n\nuv init l23-uv-demo --python 3.14\ncd l23-uv-demo\nuv add polars requests\n\nResolved 8 packages in 279ms\nInstalled 7 packages in 8ms\n + polars==2.1.0\n [...]\n + requests==2.34.2\n\nuv sync\nResolved 8 packages in 2ms\n\nuv run python -c \\\n  \"import polars; print(polars.__version__)\"\n2.1.0\n\n\n\nuv is an environment and package manager from Astral, written in Rust\nEight packages (seven, plus the project) resolved in 279 milliseconds in lecture 23\nuv init starts the project, uv add installs a package and records it\nuv sync rebuilds the environment from the lock file\nuv run executes inside that environment, so there is nothing to activate\npyproject.toml holds your direct dependencies, and you read and edit it\nuv.lock holds the exact version and hash of every package, direct or not\nCommit both files, and never edit the lock by hand\nuv export --format requirements-txt --no-hashes &gt; requirements.txt writes the file your Dockerfile reads"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#installing-software-homebrew",
@@ -6843,14 +6843,14 @@
     "href": "lectures/lecture-26/26-revision.html#what-to-expect",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What to expect",
-    "text": "What to expect\n\n\n\n\nLecture 21\n\nName the tool for a task and say why\nDecide whether a small function is embarrassingly parallel\nDo an Amdahl calculation with the numbers given\n\nLecture 22\n\nRead a query and say what comes back\nFix a query that puts an aggregate in WHERE\nSay how many rows a given join returns, and what COUNT does with a NULL\n\n\n\n\nLecture 23\n\nMatch venv, conda and uv to their files\nExplain what pip freeze writes and what == means\nDefine image, container and registry\n\nLecture 25\n\nRead a Dockerfile block and say what it does\nExplain why COPY requirements.txt comes before COPY .\nSay what happens to the report without -v"
+    "text": "What to expect\n\n\n\n\nLecture 21: parallel computing\n\nChoose a tool for a task, and say why\nDecide whether a function is embarrassingly parallel\nApply Amdahl’s law to the numbers given\n\nLecture 22: SQL with DuckDB\n\nSay what a query returns\nFix an aggregate in WHERE\nCount the rows a join returns, and say what COUNT does with NULLs\n\n\n\n\nLecture 23: environments and containers\n\nMatch venv, conda and uv to their files\nExplain what pip freeze writes and what == means\nDefine image, container and registry\n\nLecture 25: Docker\n\nSay what a Dockerfile block does\nExplain why COPY requirements.txt comes before COPY .\nSay what happens to the report without -v"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#what-to-revise",
     "href": "lectures/lecture-26/26-revision.html#what-to-revise",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What to revise",
-    "text": "What to revise\n\n\n\n\nParallel work: joblib, processes for computing, threads for waiting\nBig O: parallelism divides the time, but the class stays the same\nAmdahl’s law: 90% parallel on 8 cores gives 4.7×\nThe GIL: one thread runs Python at a time\nDask is lazy until .compute(). A DuckDB result runs when you print it or call .df()\n\n\n\nThe query order: FROM, WHERE, GROUP BY, HAVING, then SELECT\nCOUNT(*) counts rows, and COUNT(value) counts values\nJoins: 5, 6 and 8 rows on the same two tables\nrequirements.txt with == pins, whichever tool wrote it\nImage, container, registry, and the -v flag that saves the report"
+    "text": "What to revise\n\n\n\n\nEmbarrassingly parallel: tasks that share nothing and need no result from each other\nBig O: parallelism divides the time, but the class stays the same\nAmdahl’s law: \\(\\text{speedup} = 1/(s + p/N)\\)\npandas for data that fit in RAM, DuckDB for one large file\nDask runs nothing until .compute()\n\n\n\nQuery order: FROM, WHERE, GROUP BY, HAVING, SELECT\nWHERE filters rows, and HAVING filters groups\nCOUNT(*) counts rows, and COUNT(value) skips NULLs\nA LEFT JOIN keeps every row of the left table\nrequirements.txt with == pins, whatever tool wrote it\nImage, container, registry, and -v to keep the report"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#the-setup-for-both-exercises",
@@ -6878,14 +6878,14 @@
     "href": "lectures/lecture-26/26-revision.html#building-and-running-the-image",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Building and running the image",
-    "text": "Building and running the image\nImage, container, registry, and the -v flag\n\n\n\n\nAn image is a read-only template, built from a Dockerfile\nA container is a running image. A registry, like Docker Hub, stores images\nA container carries system libraries, the interpreter and your code, and starts in a second\n\n\ndocker build -t datasci350-project .\n\ndocker run --rm \\\n  -v \"$(pwd)/output:/project/output\" \\\n  datasci350-project\n\n\nEdit the report and rebuild: almost instant. Edit requirements.txt: pip runs again\n\n\n\n--rm deletes the container when it exits\n-v host:container links a folder on your laptop to one in the container\nWithout -v, the report renders, then disappears with the container\n-p host:container does the same for ports. Your project needs only -v\n.dockerignore keeps .git, caches and outputs out of the image\nDocker Desktop is free for personal and educational use. OrbStack, Podman and Colima take the same commands\nFree Docker Hub: 200 pulls every six hours, 100 without logging in"
+    "text": "Building and running the image\n\n\n\n\nAn image is a read-only template, built from a Dockerfile\nA container is a running image\nA registry, like Docker Hub, stores images\n\n\ndocker build -t datasci350-project .\n\ndocker run --rm \\\n  -v \"$(pwd)/output:/project/output\" \\\n  datasci350-project\n\n\nEditing the report rebuilds in seconds, but editing requirements.txt reruns pip\n\n\n\n-t names the image\n--rm deletes the container when it exits\n-v host:container links a laptop folder to a container folder\nWithout -v, the report disappears with the container\n-p host:container maps ports. The project needs only -v\n.dockerignore keeps .git, caches and outputs out of the image\nOrbStack, Podman and Colima accept the same commands"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-dockerfile-questions",
     "href": "lectures/lecture-26/26-revision.html#sec-dockerfile-questions",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Read this Dockerfile",
-    "text": "Read this Dockerfile\nFive questions, answers in the appendix\n\n\n\n\nFROM ubuntu:24.04\n\nENV DEBIAN_FRONTEND=noninteractive\n\nRUN apt-get update && apt-get install -y [...]\n\nRUN python3 -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\n\nCOPY requirements.txt /project/requirements.txt\nRUN pip install --no-cache-dir -r \\\n    /project/requirements.txt\n\nWORKDIR /project\nCOPY . /project\n\nCMD [\"bash\", \"-c\", \"quarto render report.qmd\"]\n\n\n\nWhat does FROM ubuntu:24.04 pin, and why do we avoid latest?\nWhy does COPY requirements.txt come before COPY . /project?\nWhat does ENV PATH=\"/opt/venv/bin:$PATH\" change?\nWhich line reruns if you edit report.qmd, and which if you edit requirements.txt?\nWhat happens to output/report.html if you run the container without -v?\n\nAnswers: Appendix 04"
+    "text": "Read this Dockerfile\n\n\n\n\nFROM ubuntu:24.04\n\nENV DEBIAN_FRONTEND=noninteractive\n\nRUN apt-get update && apt-get install -y [...]\n\nRUN python3 -m venv /opt/venv\nENV PATH=\"/opt/venv/bin:$PATH\"\n\nCOPY requirements.txt /project/requirements.txt\nRUN pip install --no-cache-dir -r \\\n    /project/requirements.txt\n\nWORKDIR /project\nCOPY . /project\n\nCMD [\"bash\", \"-c\", \"quarto render report.qmd\"]\n\n\n\nWhat does FROM ubuntu:24.04 pin, and why do we avoid latest?\nWhat does WORKDIR /project do, and why does CMD need it?\nWhat does ENV PATH=\"/opt/venv/bin:$PATH\" change?\nWhich line reruns if you edit report.qmd, and which if you edit requirements.txt?\nWhat happens to output/report.html if you run the container without -v?\n\nAnswers: Appendix 07"
   },
   {
     "objectID": "lectures/lecture-15/15-rag-finetuning.html#rag.py-part-3-score-and-rank",
@@ -7221,42 +7221,42 @@
     "href": "lectures/lecture-26/26-revision.html#working-in-a-mixed-group",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Working in a mixed group",
-    "text": "Working in a mixed group\nmacOS and Windows (WSL) in the same repository\n\n\n\n\nThe container runs Linux, whatever laptop you use\nMatch the letter case of file names. macOS treats Data.csv and data.csv as the same file, but Linux does not\n\nA path that works on a Mac can fail inside the container\n\nKeep Linux line endings. The starter’s .gitattributes file does this for you, so do not delete it\nOn Windows, clone the repository in your WSL home folder (~/), not under /mnt/c/\n\nTurn on WSL integration in Docker Desktop, and run every command in the WSL terminal\n\n\n\n\nEveryone builds, nobody shares images\n\nEach member runs docker build from the shared repository\nAn image built on an Apple Silicon Mac does not run on most Windows laptops\n\nYou never need to push an image for the project: I build it from your repository\nThe same advice is in the starter’s README.md, under “Working in a mixed group”"
+    "text": "Working in a mixed group\n\n\n\n\nThe container runs Linux, whatever laptop you use\nMatch file name case: by default, macOS treats Data.csv and data.csv as one file, but Linux does not\nKeep Linux line endings: do not delete the starter’s .gitattributes\nOn Windows, clone into your WSL home folder (~/), not /mnt/c/\nTurn on WSL integration in Docker Desktop, and run every command in the WSL terminal\n\n\n\nEach member builds their own image from the shared repository\nAn image built on an Apple Silicon Mac does not run on most Windows laptops\nYou never push an image: I build mine from your repository\nThe same advice is in the starter’s README.md"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#parallel-work-and-its-tools",
     "href": "lectures/lecture-26/26-revision.html#parallel-work-and-its-tools",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Parallel work and its tools",
-    "text": "Parallel work and its tools\nLecture 21: map, joblib and concurrent.futures\n\n\n\n\nSerial: one line after another\nParallel: independent tasks at the same time, on several cores\nEmbarrassingly parallel: the tasks share nothing and need no result from each other\nBefore parallelising, ask: are the tasks independent? Is each one big enough to be worth a worker?\n\n\nfrom joblib import Parallel, delayed\n\ndef bar(x):\n    return x * x\n\nParallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))\n# [0, 1, 4, 9, 16, 25]\n\n\nFour calls in parallel never reach a full 4×: starting workers takes time\n\n\n\n\n\n\nYour task\nTool\n\n\n\n\nNumber crunching\nProcessPoolExecutor\n\n\nDownloading many URLs\nThreadPoolExecutor\n\n\nsklearn, numeric loops\njoblib (n_jobs=-1)\n\n\nBigger than RAM\nDask\n\n\n\n\n\nCPU-bound: the processor is busy, so use processes\nI/O-bound: the program waits for the network or disk, so use threads\nconcurrent.futures ships with Python, so it works where you cannot install anything"
+    "text": "Parallel work and its tools\nLecture 21: map, joblib and concurrent.futures\n\n\n\n\nSerial: one line after another\nParallel: independent tasks at the same time, on several cores\nEmbarrassingly parallel: the tasks share nothing and need no result from each other\nParallelise only independent tasks big enough to justify a worker\n\n\nfrom joblib import Parallel, delayed\n\ndef bar(x):\n    return x * x\n\nParallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))\n# [0, 1, 4, 9, 16, 25]\n\n\nFour workers never give a full 4× speed-up: starting them takes time\n\n\n\n\n\n\nYour task\nTool\n\n\n\n\nNumber crunching\nProcessPoolExecutor\n\n\nDownloading many URLs\nThreadPoolExecutor\n\n\nsklearn, numeric loops\njoblib (n_jobs=-1)\n\n\nBigger than RAM\nDask\n\n\n\n\n\nCPU-bound work keeps the processor busy, so use processes\nI/O-bound work waits for the network or disk, so use threads\nconcurrent.futures ships with Python, so it needs no install"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#big-o-and-amdahls-law",
     "href": "lectures/lecture-26/26-revision.html#big-o-and-amdahls-law",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Big O and Amdahl’s law",
-    "text": "Big O and Amdahl’s law\nWhat parallelism can and cannot fix\n\n\n\n\nBig O: how the runtime grows with the input size n\nO(1), O(n), O(n²): doubling n costs nothing, twice as much, or four times as much\np cores turn O(n) into O(n/p + overhead). The class stays the same\nO(n log n) beats a parallel O(n²) on large inputs\nPoor candidates for parallelism:\n\nSteps that need the result of the step before\nTasks that share a variable, like a running total\nTasks limited by the disk or memory\n\n\n\n\nAmdahl’s law: the serial share \\(s\\) limits the speed-up\n\\(\\text{speedup} = \\dfrac{1}{s + p/N}\\), with \\(p = 1 - s\\) and \\(N\\) cores\n90% parallel on 8 cores:\n\n\n1 / (0.1 + 0.9/8)\n  = 1 / 0.2125\n  = 4.7x\n\n\nThe ceiling is \\(1/s\\): 10× here, and 2× for a program that is 50% serial\nExpect this arithmetic in the quiz"
+    "text": "Big O and Amdahl’s law\n\n\n\n\nBig O: how the runtime grows with the input size n\nWhen n doubles, the runtime stays the same for O(1), doubles for O(n) and quadruples for O(n²)\nN cores turn O(n) into O(n/N + overhead), but the class stays the same\nPoor candidates for parallelism:\n\nSteps that need the result of the step before\nTasks that share a variable, like a running total\nTasks limited by the disk or memory\n\n\n\n\nAmdahl’s law: the serial share \\(s\\) limits the speed-up\n\\(\\text{speedup} = \\dfrac{1}{s + p/N}\\)\n\nspeedup: times faster than on one core\n\\(s\\): share of the runtime that must run serially\n\\(p = 1 - s\\): share that can run in parallel\n\\(N\\): number of cores\n\\(p/N\\): the parallel share, split across the cores\n\n90% parallel on 8 cores: 1 / (0.1 + 0.9/8) = 1 / 0.2125 = 4.7x\nThe maximum speed-up is \\(1/s\\): 10× here, 2× if half the program is serial"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#dask-and-which-tool-when",
     "href": "lectures/lecture-26/26-revision.html#dask-and-which-tool-when",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Dask, and which tool when",
-    "text": "Dask, and which tool when\nLazy evaluation and the 200-million-row benchmark\n\n\n\n\nDask gives lazy versions of NumPy arrays, pandas DataFrames, and your own functions (delayed)\nLazy: nothing runs until .compute(). Until then, Dask builds a task graph\n.persist() keeps a small result in memory\nDask chunks the data, so it can be bigger than your RAM\nThe dashboard at localhost:8787 shows the tasks live\nOn data that fits in memory, Dask can be slower than pandas\nParquet cut our January 2000 data from 182 MB to 86 MB\n\n\n\nMean value by indicator and decade, on 200,681,600 rows, Apple M5 laptop:\n\n\n\n\n\npandas\nDask\nDuckDB\n\n\n\n\n9.65 s\n5.39 s\n0.53 s\n\n\n\n\n\nDuckDB reads only the columns it needs, and uses every core\n\n\n\n\n\nYour situation\nReach for\n\n\n\n\nFits in RAM, exploring, plotting\npandas\n\n\nOne large file on one machine\nDuckDB\n\n\nBigger than the machine, or a cluster\nDask"
+    "text": "Dask, and which tool when\n\n\n\n\nDask has lazy versions of NumPy arrays, pandas DataFrames and your own functions (delayed)\nLazy: Dask builds a task graph and runs nothing until .compute()\n.persist() keeps a small result in memory\nDask chunks the data, so it can be bigger than your RAM\nThe dashboard at localhost:8787 shows the tasks live\nOn data that fits in memory, Dask can be slower than pandas\nParquet cut our January 2000 data from 182 MB to 86 MB\n\n\n\nMean value by indicator and decade, on 200,681,600 rows, Apple M5 laptop:\n\n\n\n\n\npandas\nDask\nDuckDB\n\n\n\n\n9.65 s\n5.39 s\n0.53 s\n\n\n\n\n\nDuckDB reads only the columns it needs, and uses every core\n\n\n\n\n\nYour situation\nReach for\n\n\n\n\nFits in RAM, exploring, plotting\npandas\n\n\nOne large file on one machine\nDuckDB\n\n\nBigger than the machine, or a cluster\nDask"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#how-a-query-runs",
     "href": "lectures/lecture-26/26-revision.html#how-a-query-runs",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "How a query runs",
-    "text": "How a query runs\nAnd why WHERE and HAVING differ\n\n\n\n\n\n\n\nYou write SELECT first, but the engine runs it fifth\nWHERE filters rows before grouping. HAVING filters groups after\nSo no aggregate can go in WHERE: the groups do not exist yet\nEvery SELECT column is in GROUP BY or inside an aggregate\nDuckDB accepts a SELECT alias in WHERE, but PostgreSQL does not\n\n\n\nSELECT country,\n       ROUND(AVG(value), 0) AS mean_gdp\nFROM wdi\nWHERE indicator = 'gdp_per_capita'\n  AND year &gt;= 2010\nGROUP BY country\nHAVING AVG(value) &gt; 60000\nORDER BY mean_gdp DESC\nLIMIT 5\n\n\nWHERE year &gt;= 2010 drops old rows\nHAVING AVG(value) &gt; 60000 drops poorer countries\nMonaco, Liechtenstein and Bermuda top the list, all with fewer than 100,000 people"
+    "text": "How a query runs\n\n\n\n\n\n\n\nYou write SELECT first, but the engine runs it fifth\nWHERE filters rows before grouping, and HAVING filters groups after\nNo aggregate can go in WHERE, because the groups do not exist yet\nEvery SELECT column is in GROUP BY or inside an aggregate\n\n\n\nSELECT country,\n       ROUND(AVG(value), 0) AS mean_gdp\nFROM wdi\nWHERE indicator = 'gdp_per_capita'\n  AND year &gt;= 2010\nGROUP BY country\nHAVING AVG(value) &gt; 60000\nORDER BY mean_gdp DESC\nLIMIT 5\n\n\nWHERE year &gt;= 2010 drops old rows\nHAVING AVG(value) &gt; 60000 drops poorer countries"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#why-code-breaks-and-how-to-pin-it",
     "href": "lectures/lecture-26/26-revision.html#why-code-breaks-and-how-to-pin-it",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Why code breaks, and how to pin it",
-    "text": "Why code breaks, and how to pin it\nLecture 23 in one slide\n\n\n\n\n“It works on my machine”: your code relies on software you never wrote down\nprint \"hello\" was valid Python 2. In Python 3 it is a SyntaxError\nIn a 2016 Nature survey, over 70% of researchers had failed to reproduce someone else’s experiment\nThe ladder: declare your dependencies, manage them with a tool, pin exact versions, then containerise\nYour project is on the last step: my machine has only Docker\n\n\n\n\n\n\n\n\n\n\n\nTool\nFile you commit\nKey commands\n\n\n\n\nvenv + pip\nrequirements.txt\npip freeze, pip install -r\n\n\nconda\nenvironment.yml\nconda env export --from-history\n\n\nuv\npyproject.toml, uv.lock\nuv add, uv sync, uv export\n\n\n\n\n\npip freeze inside conda writes @ file:/// paths that break elsewhere\nuv in more detail: Appendix 05\n\n\nWhichever tool you use, you hand in requirements.txt with == pins, because every Dockerfile reads it"
+    "text": "Why code breaks, and how to pin it\nLecture 23 in one slide\n\n\n\n\n“It works on my machine”: your code relies on software you never wrote down\nprint \"hello\" was valid Python 2. In Python 3 it is a SyntaxError\nIn a 2016 Nature survey, over 70% of researchers had failed to reproduce someone else’s experiment\nThe ladder: declare your dependencies, manage them with a tool, pin exact versions, then containerise\nYour project is on the last step: my machine has only Docker\n\n\n\n\n\n\n\n\n\n\n\nTool\nFile you commit\nKey commands\n\n\n\n\nvenv + pip\nrequirements.txt\npip freeze, pip install -r\n\n\nconda\nenvironment.yml\nconda env export --from-history\n\n\nuv\npyproject.toml, uv.lock\nuv add, uv sync, uv export\n\n\n\n\n\npip freeze inside conda writes @ file:/// paths that break elsewhere\nuv in more detail: Appendix 08\n\n\nWhichever tool you use, you hand in requirements.txt with == pins, because every Dockerfile reads it"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#what-mathematicians-think-about-ai-in-academia",
@@ -8993,5 +8993,138 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Running the container",
     "text": "Running the container\n\n\n\n\ntime docker run --rm \\\n  -v \"$(pwd)/output:/project/output\" \\\n  datasci350-project\n\nStarting python3 kernel...Done\n\nExecuting 'report.quarto_ipynb'\n  Cell 1/1: 'fig-demo'...Done\n[...]\nOutput created: report.html\n\nRendered report is in output/report.html\ndocker run [...]  3.237 total\n\nls -la output\n\n-rw-r--r--  1 dafreir  staff  1314625  report.html\n\n\nIt takes three seconds, because the slow work happened during the build\n\n\n\n\n\n\n\n\n\n\nPart\nWhat it does\n\n\n\n\n--rm\nDeletes the container when it exits\n\n\n-v host:container\nConnects a folder on your machine to one inside the container\n\n\ndatasci350-project\nThe image to start\n\n\n\n\n\n-v (volume): your laptop’s folder goes left of the colon, the container’s on the right\n$(pwd) is your current folder. Use ${PWD} in PowerShell or %cd% in the old Windows terminal\nRecent Docker also accepts -v ./output:...\n--rm deletes the container as soon as it finishes\nOnly the report survives, because it was saved to the mounted folder"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#three-joins",
+    "href": "lectures/lecture-26/26-revision.html#three-joins",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Three joins",
+    "text": "Three joins\n\n\n\n\n\n\n\n\nINNER JOIN keeps only rows that match on both sides, and drops the rest without warning\nLEFT JOIN keeps every row of the left table, with NULL where there is no match\nFULL OUTER JOIN keeps every row from both tables\nON names the column that links the two tables\nCheck the row count after every join\nTo choose, ask which table must survive whole"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#the-setup",
+    "href": "lectures/lecture-26/26-revision.html#the-setup",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The setup",
+    "text": "The setup\nRun this once\n\n\n\n\nDownload the dataset here or use the path ../lecture-19/data/wdi_panel.parquet\n\n\n\nimport duckdb\n\nduckdb.sql(\"\"\"\n    CREATE OR REPLACE VIEW wdi AS\n    SELECT * FROM\n    '../lecture-19/data/wdi_panel.parquet'\n\"\"\")\n\nduckdb.sql(\"SELECT COUNT(*) AS n_rows FROM wdi\")\n\n┌────────┐\n│ n_rows │\n│ int64  │\n├────────┤\n│  59024 │\n└────────┘\n\n\n\n\n\nThe panel from Module 06 has 59,024 rows and five columns: country, iso3, indicator, year, value\nEight indicators, including gdp_per_capita, life_expectancy, co2_per_capita and internet_users_pct\nFive short queries follow. Guess each answer before we run it\nA longer exercise to practise at home: Appendix 09"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-question-01",
+    "href": "lectures/lecture-26/26-revision.html#sec-question-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 1 of 5",
+    "text": "Question 1 of 5\n\n\n\nSELECT country,\n       ROUND(value, 1) AS co2_pc\nFROM wdi\nWHERE indicator = 'co2_per_capita'\n  AND year = 2020\nORDER BY value DESC\nLIMIT 3\n\nHow many rows and columns come back?\nWhat changes without DESC?\nWhat changes without LIMIT 3?\nAnswer: Appendix 01"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-question-02",
+    "href": "lectures/lecture-26/26-revision.html#sec-question-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 2 of 5",
+    "text": "Question 2 of 5\n\n\n\nSELECT country,\n       ROUND(value, 1) AS co2_pc\nFROM wdi\nWHERE indicator = \"co2_per_capita\"\n  AND year = 2020\nORDER BY value DESC\nLIMIT 3\n\nLine 4 changed from Question 1: look at the quotes\nWhat happens when you run it?\nAnswer: Appendix 02"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-question-03",
+    "href": "lectures/lecture-26/26-revision.html#sec-question-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 3 of 5",
+    "text": "Question 3 of 5\n\n\n\nSELECT country,\n       ROUND(AVG(value), 1) AS mean_internet\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year &gt;= 2015\n  AND AVG(value) &gt; 95\nGROUP BY country\n\nDoes this query run?\nIf not, how do you fix it?\nAnswer: Appendix 03"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-question-04",
+    "href": "lectures/lecture-26/26-revision.html#sec-question-04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 4 of 5",
+    "text": "Question 4 of 5\n\n\n\nSELECT COUNT(*) AS n_rows,\n       COUNT(value) AS with_value\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year = 2020\n\nCan with_value ever be bigger than n_rows?\nWhen are the two equal?\nAnswer: Appendix 04"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-question-05",
+    "href": "lectures/lecture-26/26-revision.html#sec-question-05",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 5 of 5",
+    "text": "Question 5 of 5\n\n\n\n\n\ngdp\n\n\n\niso3\ngdp_pc\n\n\n\n\nBRA\n8435\n\n\nIND\n1807\n\n\nJPN\n35363\n\n\n\n\n\nlife\n\n\n\niso3\nlife_exp\n\n\n\n\nBRA\n74.5\n\n\nIND\n70.2\n\n\nUSA\n77.0\n\n\n\n\n\nSELECT g.iso3, gdp_pc, life_exp\nFROM gdp AS g\nINNER JOIN life AS l\n  ON g.iso3 = l.iso3\n\nHow many rows come back?\nAnd with LEFT JOIN? With FULL OUTER JOIN?\nAnswer: Appendix 05"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-answer-01",
+    "href": "lectures/lecture-26/26-revision.html#sec-answer-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 01: Answer to Question 1",
+    "text": "Appendix 01: Answer to Question 1\n\n\n\n\n\nduckdb.sql(\"\"\"\n    SELECT country,\n           ROUND(value, 1) AS co2_pc\n    FROM wdi\n    WHERE indicator = 'co2_per_capita'\n      AND year = 2020\n    ORDER BY value DESC\n    LIMIT 3\n\"\"\")\n\n┌─────────┬────────┐\n│ country │ co2_pc │\n│ varchar │ double │\n├─────────┼────────┤\n│ Palau   │   71.7 │\n│ Qatar   │   41.3 │\n│ Bahrain │   25.0 │\n└─────────┴────────┘\n\n\n\n\n\n3 rows and 2 columns: country and co2_pc\nWithout DESC, the sort is ascending, so the three lowest emitters come back\nWithout LIMIT 3, every country comes back: 217 rows, 14 of them with NULL\nROUND(value, 1) creates a new column, and AS co2_pc names it\n\nBack to Question 1"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-answer-02",
+    "href": "lectures/lecture-26/26-revision.html#sec-answer-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 02: Answer to Question 2",
+    "text": "Appendix 02: Answer to Question 2\n\n\n\n\n\n\nBinder Error: Referenced column \"co2_per_capita\" not found in FROM clause!\nCandidate bindings: \"country\", \"year\", \"indicator\"\n\n\n\n\n\nThe query fails with a Binder Error\nDouble quotes mean a column name, so DuckDB looks for a column called co2_per_capita\nText goes in single quotes: 'co2_per_capita'\n\nBack to Question 2"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-answer-03",
+    "href": "lectures/lecture-26/26-revision.html#sec-answer-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 03: Answer to Question 3",
+    "text": "Appendix 03: Answer to Question 3\n\n\n\n\n\n\nBinder Error: WHERE clause cannot contain aggregates!\n\n\n\nduckdb.sql(\"\"\"\n    SELECT country,\n           ROUND(AVG(value), 1) AS mean_internet\n    FROM wdi\n    WHERE indicator = 'internet_users_pct'\n      AND year &gt;= 2015\n    GROUP BY country\n    HAVING AVG(value) &gt; 95\n    ORDER BY mean_internet DESC\n    LIMIT 3\n\"\"\")\n\n┌─────────┬───────────────┐\n│ country │ mean_internet │\n│ varchar │    double     │\n├─────────┼───────────────┤\n│ Iceland │          98.7 │\n│ Bahrain │          98.4 │\n│ Bermuda │          98.2 │\n└─────────┴───────────────┘\n\n\n\n\n\nIt fails: WHERE runs before GROUP BY, so the averages do not exist yet\nThe condition on the group moves to HAVING\nThe condition on year stays in WHERE, because it tests rows\n13 countries pass. ORDER BY and LIMIT 3 show the top three\n\nBack to Question 3"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-answer-04",
+    "href": "lectures/lecture-26/26-revision.html#sec-answer-04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 04: Answer to Question 4",
+    "text": "Appendix 04: Answer to Question 4\n\n\n\n\n\nduckdb.sql(\"\"\"\n    SELECT COUNT(*) AS n_rows,\n           COUNT(value) AS with_value\n    FROM wdi\n    WHERE indicator = 'internet_users_pct'\n      AND year = 2020\n\"\"\")\n\n┌────────┬────────────┐\n│ n_rows │ with_value │\n│ int64  │   int64    │\n├────────┼────────────┤\n│    217 │        184 │\n└────────┴────────────┘\n\n\n\n\n\nCOUNT(*) counts every row, and COUNT(value) skips NULLs\nSo with_value is never bigger, and it equals n_rows only when there are no NULLs\nHere 33 of the 217 rows have no value\nAVG(value) would use only the 184 values, without a warning\n\nBack to Question 4"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-answer-05",
+    "href": "lectures/lecture-26/26-revision.html#sec-answer-05",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 05: Answer to Question 5",
+    "text": "Appendix 05: Answer to Question 5\n\n\n\n\n\nduckdb.sql(\"\"\"\n    SELECT g.iso3, gdp_pc, life_exp\n    FROM gdp AS g\n    LEFT JOIN life AS l\n      ON g.iso3 = l.iso3\n    ORDER BY g.iso3\n\"\"\")\n\n┌─────────┬─────────┬──────────┐\n│  iso3   │ gdp_pc  │ life_exp │\n│ varchar │ double  │  double  │\n├─────────┼─────────┼──────────┤\n│ BRA     │  8435.0 │     74.5 │\n│ IND     │  1807.0 │     70.2 │\n│ JPN     │ 35363.0 │     NULL │\n└─────────┴─────────┴──────────┘\n\n\n\n\n\nINNER JOIN: 2 rows, because only Brazil and India are in both tables\nLEFT JOIN: 3 rows, every row of gdp, with NULL for Japan’s life_exp\nFULL OUTER JOIN: 4 rows, adding the US with NULL for gdp_pc\nCheck the row count after every join\n\nBack to Question 5"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-appendix-container",
+    "href": "lectures/lecture-26/26-revision.html#sec-appendix-container",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 06: Checking your container",
+    "text": "Appendix 06: Checking your container\n\n\n\ngit clone &lt;your repo url&gt; fresh-test\ncd fresh-test\ndocker build -t datasci350-project .\ndocker run --rm \\\n  -v \"$(pwd)/output:/project/output\" \\\n  datasci350-project\nopen output/report.html\n\nThe machine has Docker installed and nothing else: no Python, no Quarto, no packages\nThe build has internet, but the run is promised none\n\n\n\nCheck that the snapshot is committed:\n\ngit ls-files data/raw\n\nIt should print your data files, and an empty answer means the render fails inside the container\nInstallation errors: Lecture 23, Appendix 02\nBuild and run errors: Lecture 25, Appendix 02"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-appendix-dockerfile",
+    "href": "lectures/lecture-26/26-revision.html#sec-appendix-dockerfile",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 07: Answers to the Dockerfile questions",
+    "text": "Appendix 07: Answers to the Dockerfile questions\n\n\n\n\nFROM ubuntu:24.04 pins one Ubuntu release\n\nlatest meant 24.04 last year and 26.04 today, so it breaks reproducibility\n\nWORKDIR /project makes /project the folder where later commands run, and creates it if needed\n\nCMD runs quarto render report.qmd from there, so Quarto finds the report\n\nENV PATH=\"/opt/venv/bin:$PATH\" puts /opt/venv/bin first, so python and pip mean the venv’s copies\n\n\n\nEditing report.qmd rebuilds from COPY . /project, so pip stays cached\n\nEditing requirements.txt reruns pip and every step after it\n\nWithout -v, the report renders inside the container\n\n--rm then deletes the container, and the report with it\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-appendix-uv",
+    "href": "lectures/lecture-26/26-revision.html#sec-appendix-uv",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 08: uv in more detail",
+    "text": "Appendix 08: uv in more detail\n\n\n\n\nuv init l23-uv-demo --python 3.14\ncd l23-uv-demo\nuv add polars requests\n\nResolved 8 packages in 279ms\nInstalled 7 packages in 8ms\n + polars==2.1.0\n [...]\n + requests==2.34.2\n\nuv sync\nResolved 8 packages in 2ms\n\nuv run python -c \\\n  \"import polars; print(polars.__version__)\"\n2.1.0\n\n\n\nuv: a fast package manager from Astral\nuv add installs a package and records it\nuv sync rebuilds the environment from the lock file\nuv run runs code with no activate\npyproject.toml: your direct dependencies\nuv.lock: exact versions of every package\nCommit both files\nuv export --format requirements-txt --no-hashes &gt; requirements.txt writes the file the Dockerfile reads\n\nBack to Python environments"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-solution-01",
+    "href": "lectures/lecture-26/26-revision.html#sec-solution-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 10: Solution to practice exercise 01",
+    "text": "Appendix 10: Solution to practice exercise 01\n\n\n\n\n\nduckdb.sql(\"\"\"\n    SELECT country,\n           ROUND(value, 1) AS co2_pc\n    FROM wdi\n    WHERE indicator = 'co2_per_capita'\n      AND year = 2020\n    ORDER BY value DESC\n    LIMIT 5\n\"\"\")\n\n┌─────────────────────┬────────┐\n│       country       │ co2_pc │\n│       varchar       │ double │\n├─────────────────────┼────────┤\n│ Palau               │   71.7 │\n│ Qatar               │   41.3 │\n│ Bahrain             │   25.0 │\n│ Brunei Darussalam   │   22.6 │\n│ Trinidad and Tobago │   21.8 │\n└─────────────────────┴────────┘\n\n\n\n\n\nWHERE drops every other indicator and every other year\nROUND(value, 1) computes a new column, and AS co2_pc names it\nORDER BY value DESC sorts on the original column, which works just as well as sorting on the alias\nPalau reports 71.7 tonnes per person, almost twice Qatar’s 41.3, with fewer than 20,000 residents and a large tourist economy\nQatar, Bahrain, Brunei and Trinidad and Tobago follow, all of them oil or gas producers\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-solution-02",
+    "href": "lectures/lecture-26/26-revision.html#sec-solution-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 10: Solution to the practice exercise",
+    "text": "Appendix 10: Solution to the practice exercise\n\n\n\n\n\nduckdb.sql(\"\"\"\n    SELECT country,\n           COUNT(value) AS n_years,\n           ROUND(AVG(value), 1) AS mean_internet\n    FROM wdi\n    WHERE indicator = 'internet_users_pct'\n      AND year &gt;= 2015\n    GROUP BY country\n    HAVING COUNT(value) &gt;= 5\n       AND AVG(value) &gt; 95\n    ORDER BY mean_internet DESC\n    LIMIT 5\n\"\"\")\n\n┌────────────┬─────────┬───────────────┐\n│  country   │ n_years │ mean_internet │\n│  varchar   │  int64  │    double     │\n├────────────┼─────────┼───────────────┤\n│ Iceland    │       9 │          98.7 │\n│ Bahrain    │       9 │          98.4 │\n│ Luxembourg │       9 │          97.9 │\n│ Qatar      │       9 │          97.8 │\n│ Denmark    │       9 │          97.5 │\n└────────────┴─────────┴───────────────┘\n\n\n\n\n\nWHERE filters rows, and both HAVING conditions test the group\nCOUNT(value) is 9 for these countries: every year from 2015 to 2023\nCOUNT(*) would be 9 for every country, even those with no values\nORDER BY can use mean_internet, the alias from SELECT\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#python-environments",
+    "href": "lectures/lecture-26/26-revision.html#python-environments",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Python environments",
+    "text": "Python environments\n\n\n\n\n# Create and activate (macOS, Linux)\npython3 -m venv .venv\nsource .venv/bin/activate\n\n# Install, then record exact versions\npip install pandas duckdb\npip freeze &gt; requirements.txt\n\n# Rebuild on another machine\npip install -r requirements.txt\n\n\nAn environment is a folder with its own Python and packages, separate from the system\npip freeze lists every package with an == pin, dependencies included\n== pins one exact version, and &gt;= accepts any newer one\n\n\n\n\n\n\n\n\n\n\n\nTool\nFile you commit\nKey commands\n\n\n\n\nvenv + pip\nrequirements.txt\npip freeze, pip install -r\n\n\nconda\nenvironment.yml\nconda env export --from-history\n\n\nuv\npyproject.toml, uv.lock\nuv add, uv sync, uv export\n\n\n\n\n\npip freeze inside conda writes @ file:/// paths that break on other machines\nMore on uv: Appendix 08\n\n\nWhatever tool you use, submit requirements.txt with == pins, because the Dockerfile reads it"
+  },
+  {
+    "objectID": "lectures/lecture-26/26-revision.html#sec-environments",
+    "href": "lectures/lecture-26/26-revision.html#sec-environments",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Python environments",
+    "text": "Python environments\n\n\n\n\n# Create and activate (macOS, Linux)\npython3 -m venv .venv\nsource .venv/bin/activate\n\n# Install, then record exact versions\npip install pandas duckdb\npip freeze &gt; requirements.txt\n\n# Rebuild on another machine\npip install -r requirements.txt\n\n\nAn environment is a folder with its own Python and packages, separate from the system\npip freeze lists every package with an == pin, dependencies included\n== pins one exact version, and &gt;= accepts any newer one\n\n\n\n\n\n\n\n\n\n\n\nTool\nFile you commit\nKey commands\n\n\n\n\nvenv + pip\nrequirements.txt\npip freeze, pip install -r\n\n\nconda\nenvironment.yml\nconda env export --from-history\n\n\nuv\npyproject.toml, uv.lock\nuv add, uv sync, uv export\n\n\n\n\n\npip freeze inside conda writes @ file:/// paths that break on other machines\nMore on uv: Appendix 08\n\n\nWhatever tool you use, submit requirements.txt with == pins, because the Dockerfile reads it"
   }
 ]

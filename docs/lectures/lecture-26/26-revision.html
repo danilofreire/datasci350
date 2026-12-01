@@ -223,18 +223,17 @@ Danilo Freire
 </section>
 <section id="where-we-are" class="slide level2">
 <h2>Where we are</h2>
-<h3 id="the-last-class-before-the-quiz-and-the-project">The last class before the quiz and the project</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:52%;">
 <ul>
-<li>The eight modules so far:
+<li>Eight modules
 <ul>
 <li><span class="alert">Introduction</span>: how a computer stores and runs your code</li>
 <li><span class="alert">Command line and version control</span>: Bash, Git, GitHub</li>
 <li><span class="alert">Reproducible research</span>: Quarto and project structure</li>
 <li><span class="alert">AI-assisted programming</span>: local models, APIs, RAG</li>
-<li><span class="alert">Cloud computing</span>: EC2, S3, and a bill you control</li>
+<li><span class="alert">Cloud computing</span>: EC2 and S3</li>
 <li><span class="alert">Getting data from the web</span>: APIs, JSON, a saved snapshot</li>
 <li><span class="alert">Scaling and performance</span>: joblib, Dask, DuckDB</li>
 <li><span class="alert">Containers</span>: environments and Docker</li>
@@ -244,7 +243,7 @@ Danilo Freire
 <ul>
 <li>Today we revise the last two modules</li>
 <li><span class="alert">Quiz 05</span> covers Lectures 21, 22, 23 and 25</li>
-<li>The <span class="alert">final project</span> is due on the last day of class, and it must render inside a container</li>
+<li>The <span class="alert">final project</span> is due on the last day of class</li>
 </ul>
 <div style="text-align: center; margin-top: 10px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/table-reproducibility.jpg"><img data-src="figures/table-reproducibility.jpg" style="width:66.0%"></a></p>
@@ -263,26 +262,27 @@ Danilo Freire
 <div class="column" style="width:50%;">
 <p><span class="alert">1. Scaling and performance</span></p>
 <ul>
-<li>Parallel tools, Big O and Amdahl, the GIL, Dask</li>
+<li>Parallel tools, Big O, Amdahl’s law, Dask</li>
 </ul>
 <p><span class="alert">2. SQL revision</span></p>
 <ul>
-<li>The query order, <code>WHERE</code> and <code>HAVING</code>, <code>COUNT</code>, joins</li>
+<li>Query order, <code>WHERE</code> and <code>HAVING</code>, <code>COUNT</code>, joins</li>
 </ul>
 <p><span class="alert">3. SQL practice</span></p>
 <ul>
-<li>Two exercises, about ten minutes</li>
+<li>Five queries: guess the output, then run them</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <p><span class="alert">4. Containers</span></p>
 <ul>
 <li>Pinning an environment</li>
-<li>The project Dockerfile, and running it</li>
-<li>The project checklist</li>
+<li>The project Dockerfile and <code>docker run</code></li>
+<li>The project checklist and mixed groups</li>
 </ul>
 <p><span class="alert">5. Quiz 05 preparation</span></p>
 <ul>
-<li>What each lecture brings, and five Dockerfile questions</li>
+<li>Likely questions from each lecture</li>
+<li>Five Dockerfile questions to practise</li>
 </ul>
 </div></div>
 </div>
@@ -302,7 +302,7 @@ Danilo Freire
 <li><span class="alert">Serial</span>: one line after another</li>
 <li><span class="alert">Parallel</span>: independent tasks at the same time, on several cores</li>
 <li><span class="alert">Embarrassingly parallel</span>: the tasks share nothing and need no result from each other</li>
-<li>Before parallelising, ask: are the tasks independent? Is each one big enough to be worth a worker?</li>
+<li>Parallelise only independent tasks big enough to justify a worker</li>
 </ul>
 <div style="font-size: 20px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a></a><span class="im">from</span> joblib <span class="im">import</span> Parallel, delayed</span>
@@ -314,7 +314,7 @@ Danilo Freire
 <span id="cb1-7"><a></a><span class="co"># [0, 1, 4, 9, 16, 25]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>Four calls in parallel never reach a full 4×: starting workers takes time</li>
+<li>Four workers never give a full 4× speed-up: starting them takes time</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <div style="text-align: center; font-size: 20px; margin-top: 10px; margin-bottom: 25px;">
@@ -346,24 +346,22 @@ Danilo Freire
 </table>
 </div>
 <ul>
-<li><span class="alert">CPU-bound</span>: the processor is busy, so use processes</li>
-<li><span class="alert">I/O-bound</span>: the program waits for the network or disk, so use threads</li>
-<li><code>concurrent.futures</code> ships with Python, so it works where you cannot install anything</li>
+<li><span class="alert">CPU-bound</span> work keeps the processor busy, so use processes</li>
+<li><span class="alert">I/O-bound</span> work waits for the network or disk, so use threads</li>
+<li><code>concurrent.futures</code> ships with Python, so it needs no install</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="big-o-and-amdahls-law" class="slide level2">
 <h2>Big O and Amdahl’s law</h2>
-<h3 id="what-parallelism-can-and-cannot-fix">What parallelism can and cannot fix</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
 <li><span class="alert">Big O</span>: how the runtime grows with the input size <code>n</code></li>
-<li><span class="alert">O(1)</span>, <span class="alert">O(n)</span>, <span class="alert">O(n²)</span>: doubling <code>n</code> costs nothing, twice as much, or four times as much</li>
-<li><code>p</code> cores turn O(n) into O(n/p + overhead). The class stays the same</li>
-<li>O(n log n) beats a parallel O(n²) on large inputs</li>
+<li>When <code>n</code> doubles, the runtime stays the same for <span class="alert">O(1)</span>, doubles for <span class="alert">O(n)</span> and quadruples for <span class="alert">O(n²)</span></li>
+<li><code>N</code> cores turn O(n) into O(n/N + overhead), but the class stays the same</li>
 <li>Poor candidates for parallelism:
 <ul>
 <li>Steps that need the result of the step before</li>
@@ -373,64 +371,29 @@ Danilo Freire
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Amdahl’s law</span>: the serial share <span class="math inline">\(s\)</span> limits the speed-up</li>
-<li><span class="math inline">\(\text{speedup} = \dfrac{1}{s + p/N}\)</span>, with <span class="math inline">\(p = 1 - s\)</span> and <span class="math inline">\(N\)</span> cores</li>
-<li>90% parallel on 8 cores:</li>
-</ul>
-<div style="font-size: 22px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a></a>1 / (0.1 + 0.9/8)</span>
-<span id="cb2-2"><a></a>  = 1 / 0.2125</span>
-<span id="cb2-3"><a></a>  = 4.7x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<li><p><span class="alert">Amdahl’s law</span>: the serial share <span class="math inline">\(s\)</span> limits the speed-up</p></li>
+<li><p><span class="math inline">\(\text{speedup} = \dfrac{1}{s + p/N}\)</span></p>
 <ul>
-<li>The ceiling is <span class="math inline">\(1/s\)</span>: 10× here, and 2× for a program that is 50% serial</li>
-<li>Expect this arithmetic in the quiz</li>
-</ul>
-</div></div>
-</div>
-</section>
-<section id="the-gil" class="slide level2">
-<h2>The GIL</h2>
-<h3 id="why-one-thread-runs-python-at-a-time">Why one thread runs Python at a time</h3>
-<div style="margin-top: 30px; font-size: 22px;">
-<div class="columns">
-<div class="column" style="width:52%;">
-<ul>
-<li>CPython has a <span class="alert">Global Interpreter Lock</span>: one thread runs Python at a time</li>
-<li>Threads help when code <span class="alert">waits</span>: the lock is released during downloads</li>
-<li>Threads do not help when code <span class="alert">computes</span></li>
-<li>For computing, use <span class="alert">processes</span>, each with its own lock</li>
-<li>NumPy and DuckDB <span class="alert">release the GIL</span> in their C and C++ code</li>
-<li>Python 3.14 has an official <span class="alert">free-threaded build</span>, but not by default</li>
-</ul>
-</div><div class="column" style="width:48%;">
-<div style="font-size: 20px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a><span class="co"># CPU-bound: threads share one lock,</span></span>
-<span id="cb3-2"><a></a><span class="co"># so the time barely changes</span></span>
-<span id="cb3-3"><a></a><span class="cf">with</span> ThreadPoolExecutor(<span class="dv">4</span>) <span class="im">as</span> ex:</span>
-<span id="cb3-4"><a></a>    <span class="bu">list</span>(ex.<span class="bu">map</span>(calculation, chunks))</span>
-<span id="cb3-5"><a></a></span>
-<span id="cb3-6"><a></a><span class="co"># Processes: four interpreters,</span></span>
-<span id="cb3-7"><a></a><span class="co"># four locks, four cores</span></span>
-<span id="cb3-8"><a></a><span class="cf">with</span> ProcessPoolExecutor(<span class="dv">4</span>) <span class="im">as</span> ex:</span>
-<span id="cb3-9"><a></a>    <span class="bu">list</span>(ex.<span class="bu">map</span>(calculation, chunks))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>Swap <code>calculation</code> for a download, and the threads win</li>
-<li>Expect a question on which pool fits which task</li>
+<li>speedup: times faster than on one core</li>
+<li><span class="math inline">\(s\)</span>: share of the runtime that must run serially</li>
+<li><span class="math inline">\(p = 1 - s\)</span>: share that can run in parallel</li>
+<li><span class="math inline">\(N\)</span>: number of cores</li>
+<li><span class="math inline">\(p/N\)</span>: the parallel share, split across the cores</li>
+</ul></li>
+<li><p>90% parallel on 8 cores: <code>1 / (0.1 + 0.9/8) = 1 / 0.2125 = 4.7x</code></p></li>
+<li><p>The maximum speed-up is <span class="math inline">\(1/s\)</span>: 10× here, 2× if half the program is serial</p></li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="dask-and-which-tool-when" class="slide level2">
 <h2>Dask, and which tool when</h2>
-<h3 id="lazy-evaluation-and-the-200-million-row-benchmark">Lazy evaluation and the 200-million-row benchmark</h3>
-<div style="margin-top: 30px; font-size: 21px;">
+<div style="margin-top: 40px; font-size: 21px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Dask</span> gives lazy versions of NumPy arrays, pandas DataFrames, and your own functions (<code>delayed</code>)</li>
-<li><span class="alert">Lazy</span>: nothing runs until <code>.compute()</code>. Until then, Dask builds a task graph</li>
+<li><span class="alert">Dask</span> has lazy versions of NumPy arrays, pandas DataFrames and your own functions (<code>delayed</code>)</li>
+<li><span class="alert">Lazy</span>: Dask builds a task graph and runs nothing until <code>.compute()</code></li>
 <li><code>.persist()</code> keeps a small result in memory</li>
 <li>Dask <span class="alert">chunks the data</span>, so it can be bigger than your RAM</li>
 <li>The <span class="alert">dashboard</span> at <code>localhost:8787</code> shows the tasks live</li>
@@ -496,8 +459,7 @@ Danilo Freire
 </section>
 <section id="how-a-query-runs" class="slide level2">
 <h2>How a query runs</h2>
-<h3 id="and-why-where-and-having-differ">And why <code>WHERE</code> and <code>HAVING</code> differ</h3>
-<div style="margin-top: 30px; font-size: 20px;">
+<div style="margin-top: 40px; font-size: 20px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <div style="text-align: center;">
@@ -505,67 +467,63 @@ Danilo Freire
 </div>
 <ul>
 <li>You write <code>SELECT</code> first, but the engine runs it fifth</li>
-<li><span class="alert"><code>WHERE</code></span> filters rows before grouping. <span class="alert"><code>HAVING</code></span> filters groups after</li>
-<li>So no aggregate can go in <code>WHERE</code>: the groups do not exist yet</li>
+<li><span class="alert"><code>WHERE</code></span> filters rows before grouping, and <span class="alert"><code>HAVING</code></span> filters groups after</li>
+<li>No aggregate can go in <code>WHERE</code>, because the groups do not exist yet</li>
 <li>Every <code>SELECT</code> column is in <code>GROUP BY</code> or inside an aggregate</li>
-<li>DuckDB accepts a <code>SELECT</code> alias in <code>WHERE</code>, but PostgreSQL does not</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="font-size: 22px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a></a><span class="kw">SELECT</span> country,</span>
-<span id="cb4-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">AVG</span>(<span class="fu">value</span>), <span class="dv">0</span>) <span class="kw">AS</span> mean_gdp</span>
-<span id="cb4-3"><a></a><span class="kw">FROM</span> wdi</span>
-<span id="cb4-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'gdp_per_capita'</span></span>
-<span id="cb4-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">&gt;=</span> <span class="dv">2010</span></span>
-<span id="cb4-6"><a></a><span class="kw">GROUP</span> <span class="kw">BY</span> country</span>
-<span id="cb4-7"><a></a><span class="kw">HAVING</span> <span class="fu">AVG</span>(<span class="fu">value</span>) <span class="op">&gt;</span> <span class="dv">60000</span></span>
-<span id="cb4-8"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> mean_gdp <span class="kw">DESC</span></span>
-<span id="cb4-9"><a></a><span class="kw">LIMIT</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a></a><span class="kw">SELECT</span> country,</span>
+<span id="cb2-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">AVG</span>(<span class="fu">value</span>), <span class="dv">0</span>) <span class="kw">AS</span> mean_gdp</span>
+<span id="cb2-3"><a></a><span class="kw">FROM</span> wdi</span>
+<span id="cb2-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'gdp_per_capita'</span></span>
+<span id="cb2-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">&gt;=</span> <span class="dv">2010</span></span>
+<span id="cb2-6"><a></a><span class="kw">GROUP</span> <span class="kw">BY</span> country</span>
+<span id="cb2-7"><a></a><span class="kw">HAVING</span> <span class="fu">AVG</span>(<span class="fu">value</span>) <span class="op">&gt;</span> <span class="dv">60000</span></span>
+<span id="cb2-8"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> mean_gdp <span class="kw">DESC</span></span>
+<span id="cb2-9"><a></a><span class="kw">LIMIT</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>WHERE year &gt;= 2010</code> drops old rows</li>
 <li><code>HAVING AVG(value) &gt; 60000</code> drops poorer countries</li>
-<li>Monaco, Liechtenstein and Bermuda top the list, all with fewer than 100,000 people</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="count-and-countvalue" class="slide level2">
 <h2>COUNT(*) and COUNT(value)</h2>
-<h3 id="counting-rows-and-counting-values">Counting rows and counting values</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><span class="alert"><code>COUNT(*)</code></span> counts rows. <span class="alert"><code>COUNT(value)</code></span> counts rows with a value</li>
-<li>The difference is the number of missing values</li>
+<li><span class="alert"><code>COUNT(*)</code></span> counts rows, and <span class="alert"><code>COUNT(value)</code></span> counts rows with a value</li>
+<li><code>COUNT(*) - COUNT(value)</code> gives the number of missing values</li>
 <li><code>AVG</code>, <code>SUM</code>, <code>MIN</code> and <code>MAX</code> skip missing values without warning</li>
-<li>GDP in 2020: 217 rows, but only 208 numbers</li>
-<li><code>primary_enrolment_net</code> in 2020: 217 rows and no numbers, so <code>AVG</code> is NULL</li>
+<li>If every value in a group is NULL, <code>AVG</code> returns NULL</li>
+<li><code>value = NULL</code> never matches. Test with <span class="alert"><code>IS NULL</code></span> or <code>IS NOT NULL</code></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="font-size: 22px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a></a><span class="kw">SELECT</span> <span class="dt">year</span>,</span>
-<span id="cb5-2"><a></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_rows,</span>
-<span id="cb5-3"><a></a>       <span class="fu">COUNT</span>(<span class="fu">value</span>) <span class="kw">AS</span> with_value,</span>
-<span id="cb5-4"><a></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">-</span> <span class="fu">COUNT</span>(<span class="fu">value</span>) <span class="kw">AS</span> missing</span>
-<span id="cb5-5"><a></a><span class="kw">FROM</span> wdi</span>
-<span id="cb5-6"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'internet_users_pct'</span></span>
-<span id="cb5-7"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="kw">IN</span> (<span class="dv">1990</span>, <span class="dv">2000</span>, <span class="dv">2020</span>)</span>
-<span id="cb5-8"><a></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="dt">year</span></span>
-<span id="cb5-9"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="dt">year</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a></a><span class="kw">SELECT</span> <span class="dt">year</span>,</span>
+<span id="cb3-2"><a></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_rows,</span>
+<span id="cb3-3"><a></a>       <span class="fu">COUNT</span>(<span class="fu">value</span>) <span class="kw">AS</span> with_value,</span>
+<span id="cb3-4"><a></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">-</span> <span class="fu">COUNT</span>(<span class="fu">value</span>) <span class="kw">AS</span> missing</span>
+<span id="cb3-5"><a></a><span class="kw">FROM</span> wdi</span>
+<span id="cb3-6"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'internet_users_pct'</span></span>
+<span id="cb3-7"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="kw">IN</span> (<span class="dv">1990</span>, <span class="dv">2000</span>, <span class="dv">2020</span>)</span>
+<span id="cb3-8"><a></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="dt">year</span></span>
+<span id="cb3-9"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="dt">year</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>Missing: 9 in 1990, 21 in 2000, 33 in 2020. Coverage gets <span class="alert">worse</span></li>
-<li>26 countries with a 1990 figure have none for 2020, from Bermuda and Guam to Syria and Yemen</li>
+<li><code>n_rows</code> stays the same each year, because the panel has a row for every country</li>
+<li><code>with_value</code> falls when countries stop reporting, so <code>missing</code> rises</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="the-three-joins" class="slide level2">
-<h2>The three joins</h2>
-<h3 id="which-rows-survive">Which rows survive</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="three-joins" class="slide level2">
+<h2>Three joins</h2>
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:58%;">
 <div style="text-align: center;">
@@ -573,10 +531,11 @@ Danilo Freire
 </div>
 </div><div class="column" style="width:42%;">
 <ul>
-<li><span class="alert"><code>INNER JOIN</code></span> keeps rows that match on both sides. It filters silently</li>
-<li><span class="alert"><code>LEFT JOIN</code></span> keeps the left table whole, with NULL where there is no partner</li>
-<li><span class="alert"><code>FULL OUTER JOIN</code></span> keeps everything from both sides</li>
-<li>Lecture 22’s tables gave 5, 6 and 8 rows</li>
+<li><span class="alert"><code>INNER JOIN</code></span> keeps only rows that match on both sides, and drops the rest without warning</li>
+<li><span class="alert"><code>LEFT JOIN</code></span> keeps every row of the left table, with NULL where there is no match</li>
+<li><span class="alert"><code>FULL OUTER JOIN</code></span> keeps every row from both tables</li>
+<li><code>ON</code> names the column that links the two tables</li>
+<li>Check the row count after every join</li>
 <li>To choose, ask which table must survive whole</li>
 </ul>
 </div></div>
@@ -584,29 +543,29 @@ Danilo Freire
 </section></section>
 <section>
 <section id="sql-practice" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>SQL practice 🧠</h1>
+<h1>SQL practice</h1>
 
 </section>
-<section id="the-setup-for-both-exercises" class="slide level2">
-<h2>The setup for both exercises</h2>
+<section id="the-setup" class="slide level2">
+<h2>The setup</h2>
 <h3 id="run-this-once">Run this once</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
 <li><a href="https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-19/data/wdi_panel.parquet">Download the dataset here</a> or use the path <code>../lecture-19/data/wdi_panel.parquet</code></li>
 </ul>
 <div style="font-size: 22px;">
-<div id="c231742b" class="cell" data-cache="true" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a><span class="im">import</span> duckdb</span>
-<span id="cb6-2"><a></a></span>
-<span id="cb6-3"><a></a>duckdb.sql(<span class="st">"""</span></span>
-<span id="cb6-4"><a></a><span class="st">    CREATE OR REPLACE VIEW wdi AS</span></span>
-<span id="cb6-5"><a></a><span class="st">    SELECT * FROM</span></span>
-<span id="cb6-6"><a></a><span class="st">    '../lecture-19/data/wdi_panel.parquet'</span></span>
-<span id="cb6-7"><a></a><span class="st">"""</span>)</span>
-<span id="cb6-8"><a></a></span>
-<span id="cb6-9"><a></a>duckdb.sql(<span class="st">"SELECT COUNT(*) AS n_rows FROM wdi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="07849b21" class="cell" data-cache="true" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a></a><span class="im">import</span> duckdb</span>
+<span id="cb4-2"><a></a></span>
+<span id="cb4-3"><a></a>duckdb.sql(<span class="st">"""</span></span>
+<span id="cb4-4"><a></a><span class="st">    CREATE OR REPLACE VIEW wdi AS</span></span>
+<span id="cb4-5"><a></a><span class="st">    SELECT * FROM</span></span>
+<span id="cb4-6"><a></a><span class="st">    '../lecture-19/data/wdi_panel.parquet'</span></span>
+<span id="cb4-7"><a></a><span class="st">"""</span>)</span>
+<span id="cb4-8"><a></a></span>
+<span id="cb4-9"><a></a>duckdb.sql(<span class="st">"SELECT COUNT(*) AS n_rows FROM wdi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>┌────────┐
 │ n_rows │
@@ -619,72 +578,154 @@ Danilo Freire
 </div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>The panel from Module 06: 59,024 rows of <code>country</code>, <code>iso3</code>, <code>indicator</code>, <code>year</code> and <code>value</code></li>
+<li>The panel from Module 06 has 59,024 rows and five columns: <code>country</code>, <code>iso3</code>, <code>indicator</code>, <code>year</code>, <code>value</code></li>
 <li>Eight indicators, including <code>gdp_per_capita</code>, <code>life_expectancy</code>, <code>co2_per_capita</code> and <code>internet_users_pct</code></li>
-<li>The second exercise is harder than the first</li>
-<li>Work in pairs if you like. We look at the solutions together</li>
+<li>Five short queries follow. Guess each answer before we run it</li>
+<li>A longer exercise to practise at home: <a href="#/sec-exercise-02"><span class="button">Appendix 09</span></a></li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="sec-exercise-01" class="slide level2 scrollable">
-<h2>Try it yourself! 🧠</h2>
-<h3 id="five-minutes">Five minutes</h3>
-<div style="margin-top: 40px; font-size: 21px;">
+<section id="sec-question-01" class="slide level2">
+<h2>Question 1 of 5</h2>
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
-<div class="column" style="width:52%;">
-<p>Which countries emitted the most CO2 per person in 2020?</p>
-<ol type="1">
-<li>Run the setup cell so the <code>wdi</code> view exists</li>
-<li>Keep only the rows for <code>co2_per_capita</code></li>
-<li>Keep only the year 2020</li>
-<li>Return <code>country</code> and <code>value</code>, rounded to one decimal</li>
-<li>Rename the rounded column <code>co2_pc</code></li>
-<li>Sort from highest to lowest</li>
-<li>Return the top five rows</li>
-</ol>
-</div><div class="column" style="width:48%;">
-<p>What to look for:</p>
-<ul>
-<li>Two conditions join with <code>AND</code> inside one <code>WHERE</code></li>
-<li>Text goes in <span class="alert">single quotes</span>
-<ul>
-<li>Double quotes mean a column name, and DuckDB will say the column does not exist</li>
-</ul></li>
-<li>Sorting needs <code>DESC</code>, because <code>ASC</code> is the default</li>
-<li>The winner is a Pacific island with fewer than 20,000 people</li>
-<li>Four of the five are oil or gas economies</li>
-</ul>
-<p>Solution and the full output: <a href="#/sec-appendix-01"><span class="button">Appendix 01</span></a></p>
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a></a><span class="kw">SELECT</span> country,</span>
+<span id="cb6-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">value</span>, <span class="dv">1</span>) <span class="kw">AS</span> co2_pc</span>
+<span id="cb6-3"><a></a><span class="kw">FROM</span> wdi</span>
+<span id="cb6-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'co2_per_capita'</span></span>
+<span id="cb6-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2020</span></span>
+<span id="cb6-6"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">value</span> <span class="kw">DESC</span></span>
+<span id="cb6-7"><a></a><span class="kw">LIMIT</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:45%;">
+<p>How many rows and columns come back?</p>
+<p>What changes without <code>DESC</code>?</p>
+<p>What changes without <code>LIMIT 3</code>?</p>
+<p>Answer: <a href="#/sec-answer-01"><span class="button">Appendix 01</span></a></p>
 </div></div>
 </div>
 </section>
-<section id="sec-exercise-02" class="slide level2 scrollable">
-<h2>Try it yourself! 🧠</h2>
-<h3 id="five-minutes-1">Five minutes</h3>
-<div style="margin-top: 40px; font-size: 21px;">
+<section id="sec-question-02" class="slide level2">
+<h2>Question 2 of 5</h2>
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
-<div class="column" style="width:52%;">
-<p>Which countries have been the most connected since 2015?</p>
-<ol type="1">
-<li>Keep only the rows for <code>internet_users_pct</code></li>
-<li>Keep only the years from 2015 onwards</li>
-<li>Report one row per country</li>
-<li>Count how many years have a number in <code>value</code>, and call it <code>n_years</code></li>
-<li>Compute the mean of <code>value</code>, rounded to one decimal, as <code>mean_internet</code></li>
-<li>Keep the countries with at least 5 years of data and a mean above 95</li>
-<li>Sort by the mean, highest first, and return five rows</li>
-</ol>
-</div><div class="column" style="width:48%;">
-<p>What to look for:</p>
-<ul>
-<li>The filter on <code>year</code> and the two filters on the group go in <span class="alert">different clauses</span></li>
-<li><code>COUNT(value)</code> and <code>COUNT(*)</code> disagree here, and only one of them counts years with data</li>
-<li>Five countries come back, every one of them above 97%</li>
-<li>The list mixes Nordic countries with Gulf states, and one country is neither</li>
-<li>An error about an aggregate in <code>WHERE</code> means the evaluation ladder is worth another look</li>
-</ul>
-<p>Solution and the full output: <a href="#/sec-appendix-02"><span class="button">Appendix 02</span></a></p>
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-code-line-numbers="4"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a></a><span class="kw">SELECT</span> country,</span>
+<span id="cb7-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">value</span>, <span class="dv">1</span>) <span class="kw">AS</span> co2_pc</span>
+<span id="cb7-3"><a></a><span class="kw">FROM</span> wdi</span>
+<span id="cb7-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="ot">"co2_per_capita"</span></span>
+<span id="cb7-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2020</span></span>
+<span id="cb7-6"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">value</span> <span class="kw">DESC</span></span>
+<span id="cb7-7"><a></a><span class="kw">LIMIT</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:45%;">
+<p>Line 4 changed from Question 1: look at the quotes</p>
+<p>What happens when you run it?</p>
+<p>Answer: <a href="#/sec-answer-02"><span class="button">Appendix 02</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-question-03" class="slide level2">
+<h2>Question 3 of 5</h2>
+<div style="margin-top: 40px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a></a><span class="kw">SELECT</span> country,</span>
+<span id="cb8-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">AVG</span>(<span class="fu">value</span>), <span class="dv">1</span>) <span class="kw">AS</span> mean_internet</span>
+<span id="cb8-3"><a></a><span class="kw">FROM</span> wdi</span>
+<span id="cb8-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'internet_users_pct'</span></span>
+<span id="cb8-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">&gt;=</span> <span class="dv">2015</span></span>
+<span id="cb8-6"><a></a>  <span class="kw">AND</span> <span class="fu">AVG</span>(<span class="fu">value</span>) <span class="op">&gt;</span> <span class="dv">95</span></span>
+<span id="cb8-7"><a></a><span class="kw">GROUP</span> <span class="kw">BY</span> country</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:45%;">
+<p>Does this query run?</p>
+<p>If not, how do you fix it?</p>
+<p>Answer: <a href="#/sec-answer-03"><span class="button">Appendix 03</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-question-04" class="slide level2">
+<h2>Question 4 of 5</h2>
+<div style="margin-top: 40px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_rows,</span>
+<span id="cb9-2"><a></a>       <span class="fu">COUNT</span>(<span class="fu">value</span>) <span class="kw">AS</span> with_value</span>
+<span id="cb9-3"><a></a><span class="kw">FROM</span> wdi</span>
+<span id="cb9-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'internet_users_pct'</span></span>
+<span id="cb9-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2020</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:45%;">
+<p>Can <code>with_value</code> ever be bigger than <code>n_rows</code>?</p>
+<p>When are the two equal?</p>
+<p>Answer: <a href="#/sec-answer-04"><span class="button">Appendix 04</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-question-05" class="slide level2">
+<h2>Question 5 of 5</h2>
+<div style="margin-top: 40px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="display: flex; gap: 40px; justify-content: center; font-size: 24px; margin-bottom: 25px;">
+<div>
+<p><code>gdp</code></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>iso3</th>
+<th>gdp_pc</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BRA</td>
+<td>8435</td>
+</tr>
+<tr class="even">
+<td>IND</td>
+<td>1807</td>
+</tr>
+<tr class="odd">
+<td>JPN</td>
+<td>35363</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div>
+<p><code>life</code></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>iso3</th>
+<th>life_exp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BRA</td>
+<td>74.5</td>
+</tr>
+<tr class="even">
+<td>IND</td>
+<td>70.2</td>
+</tr>
+<tr class="odd">
+<td>USA</td>
+<td>77.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb10-1"><a></a><span class="kw">SELECT</span> g.iso3, gdp_pc, life_exp</span>
+<span id="cb10-2"><a></a><span class="kw">FROM</span> gdp <span class="kw">AS</span> g</span>
+<span id="cb10-3"><a></a><span class="kw">INNER</span> <span class="kw">JOIN</span> life <span class="kw">AS</span> l</span>
+<span id="cb10-4"><a></a>  <span class="kw">ON</span> g.iso3 <span class="op">=</span> l.iso3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<p>How many rows come back?</p>
+<p>And with <code>LEFT JOIN</code>? With <code>FULL OUTER JOIN</code>?</p>
+<p>Answer: <a href="#/sec-answer-05"><span class="button">Appendix 05</span></a></p>
 </div></div>
 </div>
 </section></section>
@@ -693,18 +734,27 @@ Danilo Freire
 <h1>Containers and Docker 🐳</h1>
 
 </section>
-<section id="why-code-breaks-and-how-to-pin-it" class="slide level2">
-<h2>Why code breaks, and how to pin it</h2>
-<h3 id="lecture-23-in-one-slide">Lecture 23 in one slide</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="sec-environments" class="slide level2">
+<h2>Python environments</h2>
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:45%;">
+<div style="font-size: 20px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a></a># Create and activate (macOS, Linux)</span>
+<span id="cb11-2"><a></a>python3 -m venv .venv</span>
+<span id="cb11-3"><a></a>source .venv/bin/activate</span>
+<span id="cb11-4"><a></a></span>
+<span id="cb11-5"><a></a># Install, then record exact versions</span>
+<span id="cb11-6"><a></a>pip install pandas duckdb</span>
+<span id="cb11-7"><a></a>pip freeze &gt; requirements.txt</span>
+<span id="cb11-8"><a></a></span>
+<span id="cb11-9"><a></a># Rebuild on another machine</span>
+<span id="cb11-10"><a></a>pip install -r requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>“It works on my machine”: your code relies on software you never wrote down</li>
-<li><code>print "hello"</code> was valid Python 2. In Python 3 it is a <code>SyntaxError</code></li>
-<li>In a 2016 Nature survey, over 70% of researchers had failed to reproduce someone else’s experiment</li>
-<li>The ladder: <span class="alert">declare</span> your dependencies, <span class="alert">manage</span> them with a tool, <span class="alert">pin</span> exact versions, then <span class="alert">containerise</span></li>
-<li>Your project is on the last step: my machine has only Docker</li>
+<li>An <span class="alert">environment</span> is a folder with its own Python and packages, separate from the system</li>
+<li><code>pip freeze</code> lists every package with an <code>==</code> pin, dependencies included</li>
+<li><code>==</code> pins one exact version, and <code>&gt;=</code> accepts any newer one</li>
 </ul>
 </div><div class="column" style="width:55%;">
 <div style="font-size: 20px; margin-bottom: 20px;">
@@ -741,118 +791,119 @@ Danilo Freire
 </table>
 </div>
 <ul>
-<li><code>pip freeze</code> inside conda writes <code>@ file:///</code> paths that break elsewhere</li>
-<li><code>uv</code> in more detail: <a href="#/sec-appendix-05"><span class="button">Appendix 05</span></a></li>
+<li><code>pip freeze</code> inside conda writes <code>@ file:///</code> paths that break on other machines</li>
+<li>More on <code>uv</code>: <a href="#/sec-appendix-uv"><span class="button">Appendix 08</span></a></li>
 </ul>
 <div style="background: rgba(27, 58, 107, 0.08); padding: 12px; border-radius: 10px; font-size: 20px; margin-top: 12px;">
-<p>Whichever tool you use, you hand in <span class="alert"><code>requirements.txt</code></span> with <code>==</code> pins, because every Dockerfile reads it</p>
+<p>Whatever tool you use, submit <span class="alert"><code>requirements.txt</code></span> with <code>==</code> pins, because the Dockerfile reads it</p>
 </div>
 </div></div>
 </div>
 </section>
 <section id="the-project-dockerfile" class="slide level2">
 <h2>The project Dockerfile</h2>
-<h3 id="what-each-block-does">What each block does</h3>
 <div style="margin-top: 30px; font-size: 21px;">
 <div class="columns">
 <div class="column" style="width:56%;">
-<div style="font-size: 20px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource dockerfile number-lines code-with-copy"><code class="sourceCode dockerfile"><span id="cb8-1"><a></a><span class="co"># 1. Base image</span></span>
-<span id="cb8-2"><a></a><span class="kw">FROM</span> ubuntu:24.04</span>
-<span id="cb8-3"><a></a></span>
-<span id="cb8-4"><a></a><span class="co"># 2. Build-time settings</span></span>
-<span id="cb8-5"><a></a><span class="kw">ENV</span> DEBIAN_FRONTEND=noninteractive</span>
-<span id="cb8-6"><a></a><span class="kw">SHELL</span> [<span class="st">"/bin/bash"</span>, <span class="st">"-c"</span>]</span>
-<span id="cb8-7"><a></a></span>
-<span id="cb8-8"><a></a><span class="co"># 3. System packages</span></span>
-<span id="cb8-9"><a></a><span class="kw">RUN</span> <span class="ex">apt-get</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="pp">[</span><span class="ss">...</span><span class="pp">]</span></span>
-<span id="cb8-10"><a></a></span>
-<span id="cb8-11"><a></a><span class="co"># 4. Quarto</span></span>
-<span id="cb8-12"><a></a><span class="kw">RUN</span> <span class="va">ARCH</span><span class="op">=</span><span class="va">$(</span><span class="ex">dpkg</span> <span class="at">--print-architecture</span><span class="va">)</span> <span class="kw">&amp;&amp;</span> <span class="ex">[...]</span></span>
-<span id="cb8-13"><a></a></span>
-<span id="cb8-14"><a></a><span class="co"># 5. Python environment</span></span>
-<span id="cb8-15"><a></a><span class="kw">RUN</span> <span class="ex">python3</span> <span class="at">-m</span> venv /opt/venv</span>
-<span id="cb8-16"><a></a><span class="kw">ENV</span> PATH=<span class="st">"/opt/venv/bin:$PATH"</span></span>
-<span id="cb8-17"><a></a><span class="kw">COPY</span> requirements.txt /project/requirements.txt</span>
-<span id="cb8-18"><a></a><span class="kw">RUN</span> <span class="ex">pip</span> install <span class="at">--no-cache-dir</span> <span class="at">-r</span> /project/requirements.txt</span>
-<span id="cb8-19"><a></a></span>
-<span id="cb8-20"><a></a><span class="co"># 6. Project files</span></span>
-<span id="cb8-21"><a></a><span class="kw">WORKDIR</span> /project</span>
-<span id="cb8-22"><a></a><span class="kw">COPY</span> . /project</span>
-<span id="cb8-23"><a></a></span>
-<span id="cb8-24"><a></a><span class="co"># 7. Default command</span></span>
-<span id="cb8-25"><a></a><span class="kw">ENV</span> QUARTO_PYTHON=/opt/venv/bin/python</span>
-<span id="cb8-26"><a></a><span class="kw">CMD</span> [<span class="st">"bash"</span>, <span class="st">"-c"</span>, <span class="st">"quarto render report.qmd &amp;&amp; [...]"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="font-size: 17px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource dockerfile number-lines code-with-copy"><code class="sourceCode dockerfile"><span id="cb12-1"><a></a><span class="co"># 1. Base image</span></span>
+<span id="cb12-2"><a></a><span class="kw">FROM</span> ubuntu:24.04</span>
+<span id="cb12-3"><a></a></span>
+<span id="cb12-4"><a></a><span class="co"># 2. Build-time settings</span></span>
+<span id="cb12-5"><a></a><span class="kw">ENV</span> DEBIAN_FRONTEND=noninteractive</span>
+<span id="cb12-6"><a></a><span class="kw">SHELL</span> [<span class="st">"/bin/bash"</span>, <span class="st">"-c"</span>]</span>
+<span id="cb12-7"><a></a></span>
+<span id="cb12-8"><a></a><span class="co"># 3. System packages</span></span>
+<span id="cb12-9"><a></a><span class="kw">RUN</span> <span class="ex">apt-get</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="pp">[</span><span class="ss">...</span><span class="pp">]</span></span>
+<span id="cb12-10"><a></a></span>
+<span id="cb12-11"><a></a><span class="co"># 4. Quarto</span></span>
+<span id="cb12-12"><a></a><span class="kw">RUN</span> <span class="va">ARCH</span><span class="op">=</span><span class="va">$(</span><span class="ex">dpkg</span> <span class="at">--print-architecture</span><span class="va">)</span> <span class="kw">&amp;&amp;</span> <span class="ex">[...]</span></span>
+<span id="cb12-13"><a></a></span>
+<span id="cb12-14"><a></a><span class="co"># 5. Python environment</span></span>
+<span id="cb12-15"><a></a><span class="kw">RUN</span> <span class="ex">python3</span> <span class="at">-m</span> venv /opt/venv</span>
+<span id="cb12-16"><a></a><span class="kw">ENV</span> PATH=<span class="st">"/opt/venv/bin:$PATH"</span></span>
+<span id="cb12-17"><a></a><span class="kw">COPY</span> requirements.txt /project/requirements.txt</span>
+<span id="cb12-18"><a></a><span class="kw">RUN</span> <span class="ex">pip</span> install <span class="at">--no-cache-dir</span> <span class="at">-r</span> /project/requirements.txt</span>
+<span id="cb12-19"><a></a></span>
+<span id="cb12-20"><a></a><span class="co"># 6. Project files</span></span>
+<span id="cb12-21"><a></a><span class="kw">WORKDIR</span> /project</span>
+<span id="cb12-22"><a></a><span class="kw">COPY</span> . /project</span>
+<span id="cb12-23"><a></a></span>
+<span id="cb12-24"><a></a><span class="co"># 7. Default command</span></span>
+<span id="cb12-25"><a></a><span class="kw">ENV</span> QUARTO_PYTHON=/opt/venv/bin/python</span>
+<span id="cb12-26"><a></a><span class="kw">CMD</span> [<span class="st">"bash"</span>, <span class="st">"-c"</span>, <span class="st">"quarto render report.qmd &amp;&amp; [...]"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:44%;">
 <ul>
-<li><span class="alert"><code>FROM</code></span> pins the base image. <code>latest</code> moves, which breaks reproducibility</li>
+<li><span class="alert"><code>FROM</code></span> pins the base image</li>
 <li><code>DEBIAN_FRONTEND=noninteractive</code> stops apt asking questions</li>
-<li>Quarto 1.10.18 comes as a <code>.deb</code>. <code>dpkg --print-architecture</code> picks arm64 or amd64</li>
-<li>Ubuntu protects its own Python, so packages go in a venv at <code>/opt/venv</code>, first on the <code>PATH</code></li>
-<li><span class="alert"><code>COPY requirements.txt</code></span> comes before <code>COPY . /project</code>, so editing the report keeps <code>pip install</code> cached</li>
-<li>13 instructions, 8 build steps: <code>[1/8]</code> to <code>[8/8]</code></li>
+<li><code>dpkg --print-architecture</code> picks the arm64 or amd64 Quarto <code>.deb</code></li>
+<li>Packages go in a venv at <code>/opt/venv</code>, because Ubuntu protects its own Python</li>
+<li><span class="alert"><code>COPY requirements.txt</code></span> comes first, so editing the report keeps <code>pip install</code> cached</li>
+<li><span class="alert"><code>RUN</code></span> runs a command while the image builds</li>
+<li><span class="alert"><code>ENV</code></span> sets a variable that later steps and the container keep</li>
+<li><span class="alert"><code>WORKDIR</code></span> sets the folder where later commands run, and creates it if needed</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="building-and-running-the-image" class="slide level2">
 <h2>Building and running the image</h2>
-<h3 id="image-container-registry-and-the--v-flag">Image, container, registry, and the <code>-v</code> flag</h3>
-<div style="margin-top: 30px; font-size: 21px;">
+<div style="margin-top: 40px; font-size: 21px;">
 <div class="columns">
 <div class="column" style="width:52%;">
 <ul>
 <li>An <span class="alert">image</span> is a read-only template, built from a <code>Dockerfile</code></li>
-<li>A <span class="alert">container</span> is a running image. A <span class="alert">registry</span>, like Docker Hub, stores images</li>
-<li>A container carries system libraries, the interpreter and your code, and starts in a second</li>
+<li>A <span class="alert">container</span> is a running image</li>
+<li>A <span class="alert">registry</span>, like Docker Hub, stores images</li>
 </ul>
 <div style="font-size: 22px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a></a>docker build -t datasci350-project .</span>
-<span id="cb9-2"><a></a></span>
-<span id="cb9-3"><a></a>docker run --rm \</span>
-<span id="cb9-4"><a></a>  -v "$(pwd)/output:/project/output" \</span>
-<span id="cb9-5"><a></a>  datasci350-project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a></a>docker build -t datasci350-project .</span>
+<span id="cb13-2"><a></a></span>
+<span id="cb13-3"><a></a>docker run --rm \</span>
+<span id="cb13-4"><a></a>  -v "$(pwd)/output:/project/output" \</span>
+<span id="cb13-5"><a></a>  datasci350-project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>Edit the report and rebuild: almost instant. Edit <code>requirements.txt</code>: pip runs again</li>
+<li>Editing the report rebuilds in seconds, but editing <code>requirements.txt</code> reruns pip</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <ul>
+<li><code>-t</code> names the image</li>
 <li><code>--rm</code> deletes the container when it exits</li>
-<li><span class="alert"><code>-v host:container</code></span> links a folder on your laptop to one in the container</li>
-<li>Without <code>-v</code>, the report renders, then disappears with the container</li>
-<li><code>-p host:container</code> does the same for ports. Your project needs only <code>-v</code></li>
+<li><span class="alert"><code>-v host:container</code></span> links a laptop folder to a container folder</li>
+<li>Without <code>-v</code>, the report disappears with the container</li>
+<li><code>-p host:container</code> maps ports. The project needs only <code>-v</code></li>
 <li><span class="alert"><code>.dockerignore</code></span> keeps <code>.git</code>, caches and outputs out of the image</li>
-<li>Docker Desktop is free for personal and educational use. OrbStack, Podman and Colima take the same commands</li>
-<li>Free Docker Hub: 200 pulls every six hours, 100 without logging in</li>
+<li>OrbStack, Podman and Colima accept the same commands</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="the-project-checklist" class="slide level2">
 <h2>The project checklist</h2>
-<h3 id="and-the-problems-i-expect-to-hear-about">And the problems I expect to hear about</h3>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
 <li><span class="alert">Commit <code>data/raw/</code></span>, and check with <code>git ls-files data/raw</code></li>
-<li><span class="alert">Pin every package</span> with <code>==</code>, to a version that exists on PyPI</li>
-<li><span class="alert">Test from a fresh clone</span>, in an empty folder</li>
-<li>Run <code>ls output</code> after the container exits, and check the file’s timestamp</li>
-<li>The five commands in <a href="#/sec-appendix-03"><span class="button">Appendix 03</span></a> are 30% of the project grade</li>
-<li>My machine has Docker and nothing else: no Python, no Quarto, no packages</li>
+<li><span class="alert">Pin every package</span> with <code>==</code>, to a version on PyPI</li>
+<li><span class="alert">Test from a fresh clone</span> in an empty folder</li>
+<li>After the run, <code>ls output</code> should show a fresh report</li>
+<li>My machine has only Docker: no Python, Quarto or packages</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Data not committed</span>: the build works, and the run fails with <code>IOException: No files found</code></li>
+<li>Common errors:
+<ul>
+<li><span class="alert">Data not committed</span>: the build works, but the run fails with <code>IOException: No files found</code></li>
 <li><span class="alert">A pin that does not exist</span>: pip stops the build</li>
 <li><span class="alert">No <code>-v</code></span>: the report disappears with the container</li>
+</ul></li>
 <li>Where to find help:
 <ul>
-<li>Installation errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02">Lecture 23</a>, Appendix 02</li>
-<li>Build and run errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02">Lecture 25</a>, Appendix 02</li>
+<li>Installation errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02">Lecture 23, Appendix 02</a></li>
+<li>Build and run errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02">Lecture 25, Appendix 02</a></li>
 </ul></li>
 </ul>
 </div></div>
@@ -860,38 +911,29 @@ Danilo Freire
 </section>
 <section id="working-in-a-mixed-group" class="slide level2">
 <h2>Working in a mixed group</h2>
-<h3 id="macos-and-windows-wsl-in-the-same-repository">macOS and Windows (WSL) in the same repository</h3>
 <div style="margin-top: 40px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:55%;">
 <ul>
 <li>The container runs <span class="alert">Linux</span>, whatever laptop you use</li>
-<li><span class="alert">Match the letter case of file names</span>. macOS treats <code>Data.csv</code> and <code>data.csv</code> as the same file, but Linux does not
-<ul>
-<li>A path that works on a Mac can fail inside the container</li>
-</ul></li>
-<li><span class="alert">Keep Linux line endings</span>. The starter’s <code>.gitattributes</code> file does this for you, so do not delete it</li>
-<li>On Windows, clone the repository in your <span class="alert">WSL home folder</span> (<code>~/</code>), not under <code>/mnt/c/</code>
-<ul>
+<li><span class="alert">Match file name case</span>: by default, macOS treats <code>Data.csv</code> and <code>data.csv</code> as one file, but Linux does not</li>
+<li><span class="alert">Keep Linux line endings</span>: do not delete the starter’s <a href="https://github.com/danilofreire/datasci350-project-starter/blob/main/.gitattributes"><code>.gitattributes</code></a></li>
+<li>On Windows, clone into your <span class="alert">WSL home folder</span> (<code>~/</code>), not <code>/mnt/c/</code></li>
 <li>Turn on WSL integration in Docker Desktop, and run every command in the WSL terminal</li>
-</ul></li>
 </ul>
 </div><div class="column" style="width:45%;">
 <ul>
-<li><span class="alert">Everyone builds, nobody shares images</span>
-<ul>
-<li>Each member runs <code>docker build</code> from the shared repository</li>
+<li><span class="alert">Each member builds their own image</span> from the shared repository</li>
 <li>An image built on an Apple Silicon Mac does not run on most Windows laptops</li>
-</ul></li>
-<li>You never need to push an image for the project: I build it from your repository</li>
-<li>The same advice is in the starter’s <code>README.md</code>, under “Working in a mixed group”</li>
+<li>You never push an image: I build mine from your repository</li>
+<li>The same advice is in the starter’s <a href="https://github.com/danilofreire/datasci350-project-starter/blob/main/README.md"><code>README.md</code></a></li>
 </ul>
 </div></div>
 </div>
 </section></section>
 <section>
 <section id="quiz-05-and-the-project" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Quiz 05 and the project 📝</h1>
+<h1>Quiz 05 and the project</h1>
 
 </section>
 <section id="what-to-expect" class="slide level2">
@@ -900,30 +942,30 @@ Danilo Freire
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Lecture 21</span>
+<li><span class="alert">Lecture 21: parallel computing</span>
 <ul>
-<li>Name the tool for a task and say why</li>
-<li>Decide whether a small function is embarrassingly parallel</li>
-<li>Do an Amdahl calculation with the numbers given</li>
+<li>Choose a tool for a task, and say why</li>
+<li>Decide whether a function is embarrassingly parallel</li>
+<li>Apply Amdahl’s law to the numbers given</li>
 </ul></li>
-<li><span class="alert">Lecture 22</span>
+<li><span class="alert">Lecture 22: SQL with DuckDB</span>
 <ul>
-<li>Read a query and say what comes back</li>
-<li>Fix a query that puts an aggregate in <code>WHERE</code></li>
-<li>Say how many rows a given join returns, and what <code>COUNT</code> does with a NULL</li>
+<li>Say what a query returns</li>
+<li>Fix an aggregate in <code>WHERE</code></li>
+<li>Count the rows a join returns, and say what <code>COUNT</code> does with NULLs</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Lecture 23</span>
+<li><span class="alert">Lecture 23: environments and containers</span>
 <ul>
 <li>Match <code>venv</code>, conda and <code>uv</code> to their files</li>
 <li>Explain what <code>pip freeze</code> writes and what <code>==</code> means</li>
 <li>Define image, container and registry</li>
 </ul></li>
-<li><span class="alert">Lecture 25</span>
+<li><span class="alert">Lecture 25: Docker</span>
 <ul>
-<li>Read a <code>Dockerfile</code> block and say what it does</li>
+<li>Say what a <code>Dockerfile</code> block does</li>
 <li>Explain why <code>COPY requirements.txt</code> comes before <code>COPY .</code></li>
 <li>Say what happens to the report without <code>-v</code></li>
 </ul></li>
@@ -933,38 +975,37 @@ Danilo Freire
 </section>
 <section id="sec-dockerfile-questions" class="slide level2 scrollable">
 <h2>Read this Dockerfile</h2>
-<h3 id="five-questions-answers-in-the-appendix">Five questions, answers in the appendix</h3>
 <div style="margin-top: 30px; font-size: 20px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <div style="font-size: 20px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource dockerfile number-lines code-with-copy"><code class="sourceCode dockerfile"><span id="cb10-1"><a></a><span class="kw">FROM</span> ubuntu:24.04</span>
-<span id="cb10-2"><a></a></span>
-<span id="cb10-3"><a></a><span class="kw">ENV</span> DEBIAN_FRONTEND=noninteractive</span>
-<span id="cb10-4"><a></a></span>
-<span id="cb10-5"><a></a><span class="kw">RUN</span> <span class="ex">apt-get</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="pp">[</span><span class="ss">...</span><span class="pp">]</span></span>
-<span id="cb10-6"><a></a></span>
-<span id="cb10-7"><a></a><span class="kw">RUN</span> <span class="ex">python3</span> <span class="at">-m</span> venv /opt/venv</span>
-<span id="cb10-8"><a></a><span class="kw">ENV</span> PATH=<span class="st">"/opt/venv/bin:$PATH"</span></span>
-<span id="cb10-9"><a></a></span>
-<span id="cb10-10"><a></a><span class="kw">COPY</span> requirements.txt /project/requirements.txt</span>
-<span id="cb10-11"><a></a><span class="kw">RUN</span> <span class="ex">pip</span> install <span class="at">--no-cache-dir</span> <span class="at">-r</span> <span class="dt">\</span></span>
-<span id="cb10-12"><a></a>    /project/requirements.txt</span>
-<span id="cb10-13"><a></a></span>
-<span id="cb10-14"><a></a><span class="kw">WORKDIR</span> /project</span>
-<span id="cb10-15"><a></a><span class="kw">COPY</span> . /project</span>
-<span id="cb10-16"><a></a></span>
-<span id="cb10-17"><a></a><span class="kw">CMD</span> [<span class="st">"bash"</span>, <span class="st">"-c"</span>, <span class="st">"quarto render report.qmd"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource dockerfile number-lines code-with-copy"><code class="sourceCode dockerfile"><span id="cb14-1"><a></a><span class="kw">FROM</span> ubuntu:24.04</span>
+<span id="cb14-2"><a></a></span>
+<span id="cb14-3"><a></a><span class="kw">ENV</span> DEBIAN_FRONTEND=noninteractive</span>
+<span id="cb14-4"><a></a></span>
+<span id="cb14-5"><a></a><span class="kw">RUN</span> <span class="ex">apt-get</span> update <span class="kw">&amp;&amp;</span> <span class="ex">apt-get</span> install <span class="at">-y</span> <span class="pp">[</span><span class="ss">...</span><span class="pp">]</span></span>
+<span id="cb14-6"><a></a></span>
+<span id="cb14-7"><a></a><span class="kw">RUN</span> <span class="ex">python3</span> <span class="at">-m</span> venv /opt/venv</span>
+<span id="cb14-8"><a></a><span class="kw">ENV</span> PATH=<span class="st">"/opt/venv/bin:$PATH"</span></span>
+<span id="cb14-9"><a></a></span>
+<span id="cb14-10"><a></a><span class="kw">COPY</span> requirements.txt /project/requirements.txt</span>
+<span id="cb14-11"><a></a><span class="kw">RUN</span> <span class="ex">pip</span> install <span class="at">--no-cache-dir</span> <span class="at">-r</span> <span class="dt">\</span></span>
+<span id="cb14-12"><a></a>    /project/requirements.txt</span>
+<span id="cb14-13"><a></a></span>
+<span id="cb14-14"><a></a><span class="kw">WORKDIR</span> /project</span>
+<span id="cb14-15"><a></a><span class="kw">COPY</span> . /project</span>
+<span id="cb14-16"><a></a></span>
+<span id="cb14-17"><a></a><span class="kw">CMD</span> [<span class="st">"bash"</span>, <span class="st">"-c"</span>, <span class="st">"quarto render report.qmd"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 <ol type="1">
 <li>What does <code>FROM ubuntu:24.04</code> pin, and why do we avoid <code>latest</code>?</li>
-<li>Why does <code>COPY requirements.txt</code> come before <code>COPY . /project</code>?</li>
+<li>What does <code>WORKDIR /project</code> do, and why does <code>CMD</code> need it?</li>
 <li>What does <code>ENV PATH="/opt/venv/bin:$PATH"</code> change?</li>
 <li>Which line reruns if you edit <code>report.qmd</code>, and which if you edit <code>requirements.txt</code>?</li>
 <li>What happens to <code>output/report.html</code> if you run the container without <code>-v</code>?</li>
 </ol>
-<p>Answers: <a href="#/sec-appendix-04"><span class="button">Appendix 04</span></a></p>
+<p>Answers: <a href="#/sec-appendix-dockerfile"><span class="button">Appendix 07</span></a></p>
 </div></div>
 </div>
 </section></section>
@@ -979,19 +1020,20 @@ Danilo Freire
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Parallel</span> work: <code>joblib</code>, processes for computing, threads for waiting</li>
+<li><span class="alert">Embarrassingly parallel</span>: tasks that share nothing and need no result from each other</li>
 <li><span class="alert">Big O</span>: parallelism divides the time, but the class stays the same</li>
-<li><span class="alert">Amdahl’s law</span>: 90% parallel on 8 cores gives 4.7×</li>
-<li><span class="alert">The GIL</span>: one thread runs Python at a time</li>
-<li><span class="alert">Dask</span> is lazy until <code>.compute()</code>. A DuckDB result runs when you print it or call <code>.df()</code></li>
+<li><span class="alert">Amdahl’s law</span>: <span class="math inline">\(\text{speedup} = 1/(s + p/N)\)</span></li>
+<li><span class="alert">pandas</span> for data that fit in RAM, <span class="alert">DuckDB</span> for one large file</li>
+<li><span class="alert">Dask</span> runs nothing until <code>.compute()</code></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>The query order: <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, then <code>SELECT</code></li>
-<li><code>COUNT(*)</code> counts rows, and <code>COUNT(value)</code> counts values</li>
-<li>Joins: 5, 6 and 8 rows on the same two tables</li>
-<li><span class="alert"><code>requirements.txt</code></span> with <code>==</code> pins, whichever tool wrote it</li>
-<li><span class="alert">Image, container, registry</span>, and the <code>-v</code> flag that saves the report</li>
+<li>Query order: <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>SELECT</code></li>
+<li><code>WHERE</code> filters rows, and <code>HAVING</code> filters groups</li>
+<li><code>COUNT(*)</code> counts rows, and <code>COUNT(value)</code> skips NULLs</li>
+<li>A <code>LEFT JOIN</code> keeps every row of the left table</li>
+<li><span class="alert"><code>requirements.txt</code></span> with <code>==</code> pins, whatever tool wrote it</li>
+<li><span class="alert">Image, container, registry</span>, and <code>-v</code> to keep the report</li>
 </ul>
 </div></div>
 </div>
@@ -1004,15 +1046,13 @@ Danilo Freire
 <ul>
 <li><span class="alert">Thank you for a great semester!</span> 🥳🎉
 <ul>
-<li>You have gone from <code>cd</code> and <code>ls</code> to shipping an image someone else can run</li>
+<li>You went from <code>cd</code> to building a whole Linux container with Docker</li>
 </ul></li>
-<li>We meet on 8 December for a Q&amp;A session and project work time, with no lecture</li>
-<li>Test your container from a fresh clone, while there is still time to fix it</li>
-<li>Email me before Thursday if a topic is still unclear, and we can meet in office hours</li>
-<li>Please fill in the <span class="alert">course evaluation</span>
-<ul>
-<li>I read every comment, and this course changes every year because of them 😊</li>
-</ul></li>
+<li>Quiz 05 is on Thursday, 3 December</li>
+<li>8 December: Q&amp;A and project work time, no lecture</li>
+<li>Test your container from a fresh clone now, while you can still fix it</li>
+<li>Email me if a topic is unclear, and we can meet in office hours</li>
+<li>Please fill in the <span class="alert">course evaluation</span>. I read every comment 😊</li>
 </ul>
 </div><div class="column" style="width:45%;">
 <div style="text-align: center;">
@@ -1034,69 +1074,332 @@ Danilo Freire
 <h1>Appendix 📚</h1>
 
 </section>
-<section id="sec-appendix-01" class="slide level2">
-<h2>Appendix 01: Solution to Exercise 01</h2>
-<div style="margin-top: 40px; font-size: 20px;">
+<section id="sec-answer-01" class="slide level2">
+<h2>Appendix 01: Answer to Question 1</h2>
+<div style="margin-top: 40px; font-size: 21px;">
 <div class="columns">
 <div class="column" style="width:52%;">
 <div style="font-size: 20px;">
-<div id="8180869c" class="cell" data-cache="true" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
-<span id="cb11-2"><a></a><span class="st">    SELECT country,</span></span>
-<span id="cb11-3"><a></a><span class="st">           ROUND(value, 1) AS co2_pc</span></span>
-<span id="cb11-4"><a></a><span class="st">    FROM wdi</span></span>
-<span id="cb11-5"><a></a><span class="st">    WHERE indicator = 'co2_per_capita'</span></span>
-<span id="cb11-6"><a></a><span class="st">      AND year = 2020</span></span>
-<span id="cb11-7"><a></a><span class="st">    ORDER BY value DESC</span></span>
-<span id="cb11-8"><a></a><span class="st">    LIMIT 5</span></span>
-<span id="cb11-9"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="2f176cd5" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
+<span id="cb15-2"><a></a><span class="st">    SELECT country,</span></span>
+<span id="cb15-3"><a></a><span class="st">           ROUND(value, 1) AS co2_pc</span></span>
+<span id="cb15-4"><a></a><span class="st">    FROM wdi</span></span>
+<span id="cb15-5"><a></a><span class="st">    WHERE indicator = 'co2_per_capita'</span></span>
+<span id="cb15-6"><a></a><span class="st">      AND year = 2020</span></span>
+<span id="cb15-7"><a></a><span class="st">    ORDER BY value DESC</span></span>
+<span id="cb15-8"><a></a><span class="st">    LIMIT 3</span></span>
+<span id="cb15-9"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
-<pre><code>┌─────────────────────┬────────┐
-│       country       │ co2_pc │
-│       varchar       │ double │
-├─────────────────────┼────────┤
-│ Palau               │   71.7 │
-│ Qatar               │   41.3 │
-│ Bahrain             │   25.0 │
-│ Brunei Darussalam   │   22.6 │
-│ Trinidad and Tobago │   21.8 │
-└─────────────────────┴────────┘</code></pre>
+<pre><code>┌─────────┬────────┐
+│ country │ co2_pc │
+│ varchar │ double │
+├─────────┼────────┤
+│ Palau   │   71.7 │
+│ Qatar   │   41.3 │
+│ Bahrain │   25.0 │
+└─────────┴────────┘</code></pre>
 </div>
 </div>
 </div>
 </div><div class="column" style="width:48%;">
 <ul>
-<li><code>WHERE</code> drops every other indicator and every other year</li>
-<li><code>ROUND(value, 1)</code> computes a new column, and <code>AS co2_pc</code> names it</li>
-<li><code>ORDER BY value DESC</code> sorts on the original column, which works just as well as sorting on the alias</li>
-<li>Palau reports 71.7 tonnes per person, almost twice Qatar’s 41.3, with fewer than 20,000 residents and a large tourist economy</li>
-<li>Qatar, Bahrain, Brunei and Trinidad and Tobago follow, all of them oil or gas producers</li>
+<li>3 rows and 2 columns: <code>country</code> and <code>co2_pc</code></li>
+<li>Without <code>DESC</code>, the sort is ascending, so the three lowest emitters come back</li>
+<li>Without <code>LIMIT 3</code>, every country comes back: 217 rows, 14 of them with NULL</li>
+<li><code>ROUND(value, 1)</code> creates a new column, and <code>AS co2_pc</code> names it</li>
 </ul>
-<p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>
+<p><a href="#/sec-question-01"><span class="button">Back to Question 1</span></a></p>
 </div></div>
 </div>
 </section>
-<section id="sec-appendix-02" class="slide level2">
-<h2>Appendix 02: Solution to Exercise 02</h2>
+<section id="sec-answer-02" class="slide level2">
+<h2>Appendix 02: Answer to Question 2</h2>
+<div style="margin-top: 40px; font-size: 21px;">
+<div class="columns">
+<div class="column" style="width:52%;">
+<div style="font-size: 20px;">
+<div id="e952eb27" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-stdout">
+<pre><code>Binder Error: Referenced column "co2_per_capita" not found in FROM clause!
+Candidate bindings: "country", "year", "indicator"</code></pre>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<ul>
+<li>The query fails with a <code>Binder Error</code></li>
+<li>Double quotes mean a <span class="alert">column name</span>, so DuckDB looks for a column called <code>co2_per_capita</code></li>
+<li>Text goes in <span class="alert">single quotes</span>: <code>'co2_per_capita'</code></li>
+</ul>
+<p><a href="#/sec-question-02"><span class="button">Back to Question 2</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-answer-03" class="slide level2">
+<h2>Appendix 03: Answer to Question 3</h2>
+<div style="margin-top: 40px; font-size: 21px;">
+<div class="columns">
+<div class="column" style="width:52%;">
+<div style="font-size: 20px;">
+<div id="7c42bc9d" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-stdout">
+<pre><code>Binder Error: WHERE clause cannot contain aggregates!</code></pre>
+</div>
+</div>
+<div id="c761e81c" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
+<span id="cb19-2"><a></a><span class="st">    SELECT country,</span></span>
+<span id="cb19-3"><a></a><span class="st">           ROUND(AVG(value), 1) AS mean_internet</span></span>
+<span id="cb19-4"><a></a><span class="st">    FROM wdi</span></span>
+<span id="cb19-5"><a></a><span class="st">    WHERE indicator = 'internet_users_pct'</span></span>
+<span id="cb19-6"><a></a><span class="st">      AND year &gt;= 2015</span></span>
+<span id="cb19-7"><a></a><span class="st">    GROUP BY country</span></span>
+<span id="cb19-8"><a></a><span class="st">    HAVING AVG(value) &gt; 95</span></span>
+<span id="cb19-9"><a></a><span class="st">    ORDER BY mean_internet DESC</span></span>
+<span id="cb19-10"><a></a><span class="st">    LIMIT 3</span></span>
+<span id="cb19-11"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>┌─────────┬───────────────┐
+│ country │ mean_internet │
+│ varchar │    double     │
+├─────────┼───────────────┤
+│ Iceland │          98.7 │
+│ Bahrain │          98.4 │
+│ Bermuda │          98.2 │
+└─────────┴───────────────┘</code></pre>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<ul>
+<li>It fails: <code>WHERE</code> runs before <code>GROUP BY</code>, so the averages do not exist yet</li>
+<li>The condition on the group moves to <span class="alert"><code>HAVING</code></span></li>
+<li>The condition on <code>year</code> stays in <code>WHERE</code>, because it tests rows</li>
+<li>13 countries pass. <code>ORDER BY</code> and <code>LIMIT 3</code> show the top three</li>
+</ul>
+<p><a href="#/sec-question-03"><span class="button">Back to Question 3</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-answer-04" class="slide level2">
+<h2>Appendix 04: Answer to Question 4</h2>
+<div style="margin-top: 40px; font-size: 21px;">
+<div class="columns">
+<div class="column" style="width:52%;">
+<div style="font-size: 20px;">
+<div id="4db1af2c" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
+<span id="cb21-2"><a></a><span class="st">    SELECT COUNT(*) AS n_rows,</span></span>
+<span id="cb21-3"><a></a><span class="st">           COUNT(value) AS with_value</span></span>
+<span id="cb21-4"><a></a><span class="st">    FROM wdi</span></span>
+<span id="cb21-5"><a></a><span class="st">    WHERE indicator = 'internet_users_pct'</span></span>
+<span id="cb21-6"><a></a><span class="st">      AND year = 2020</span></span>
+<span id="cb21-7"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>┌────────┬────────────┐
+│ n_rows │ with_value │
+│ int64  │   int64    │
+├────────┼────────────┤
+│    217 │        184 │
+└────────┴────────────┘</code></pre>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<ul>
+<li><code>COUNT(*)</code> counts every row, and <code>COUNT(value)</code> skips NULLs</li>
+<li>So <code>with_value</code> is never bigger, and it equals <code>n_rows</code> only when there are no NULLs</li>
+<li>Here 33 of the 217 rows have no value</li>
+<li><code>AVG(value)</code> would use only the 184 values, without a warning</li>
+</ul>
+<p><a href="#/sec-question-04"><span class="button">Back to Question 4</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-answer-05" class="slide level2">
+<h2>Appendix 05: Answer to Question 5</h2>
+<div style="margin-top: 40px; font-size: 21px;">
+<div class="columns">
+<div class="column" style="width:52%;">
+<div style="font-size: 20px;">
+<div id="460e9cc0" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
+<span id="cb23-2"><a></a><span class="st">    SELECT g.iso3, gdp_pc, life_exp</span></span>
+<span id="cb23-3"><a></a><span class="st">    FROM gdp AS g</span></span>
+<span id="cb23-4"><a></a><span class="st">    LEFT JOIN life AS l</span></span>
+<span id="cb23-5"><a></a><span class="st">      ON g.iso3 = l.iso3</span></span>
+<span id="cb23-6"><a></a><span class="st">    ORDER BY g.iso3</span></span>
+<span id="cb23-7"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>┌─────────┬─────────┬──────────┐
+│  iso3   │ gdp_pc  │ life_exp │
+│ varchar │ double  │  double  │
+├─────────┼─────────┼──────────┤
+│ BRA     │  8435.0 │     74.5 │
+│ IND     │  1807.0 │     70.2 │
+│ JPN     │ 35363.0 │     NULL │
+└─────────┴─────────┴──────────┘</code></pre>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<ul>
+<li><code>INNER JOIN</code>: <span class="alert">2 rows</span>, because only Brazil and India are in both tables</li>
+<li><code>LEFT JOIN</code>: <span class="alert">3 rows</span>, every row of <code>gdp</code>, with NULL for Japan’s <code>life_exp</code></li>
+<li><code>FULL OUTER JOIN</code>: <span class="alert">4 rows</span>, adding the US with NULL for <code>gdp_pc</code></li>
+<li>Check the row count after every join</li>
+</ul>
+<p><a href="#/sec-question-05"><span class="button">Back to Question 5</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-appendix-container" class="slide level2">
+<h2>Appendix 06: Checking your container</h2>
+<div style="margin-top: 40px; font-size: 21px;">
+<div class="columns">
+<div class="column" style="width:54%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb25-1"><a></a>git clone &lt;your repo url&gt; fresh-test</span>
+<span id="cb25-2"><a></a>cd fresh-test</span>
+<span id="cb25-3"><a></a>docker build -t datasci350-project .</span>
+<span id="cb25-4"><a></a>docker run --rm \</span>
+<span id="cb25-5"><a></a>  -v "$(pwd)/output:/project/output" \</span>
+<span id="cb25-6"><a></a>  datasci350-project</span>
+<span id="cb25-7"><a></a>open output/report.html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>The machine has Docker installed and nothing else: no Python, no Quarto, no packages</li>
+<li>The build has internet, but the run is promised none</li>
+</ul>
+</div><div class="column" style="width:46%;">
+<ul>
+<li>Check that the snapshot is committed:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb26-1"><a></a>git ls-files data/raw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>It should print your data files, and an empty answer means the render fails inside the container</li>
+<li>Installation errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02">Lecture 23, Appendix 02</a></li>
+<li>Build and run errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02">Lecture 25, Appendix 02</a></li>
+</ul>
+</div></div>
+</div>
+</section>
+<section id="sec-appendix-dockerfile" class="slide level2 scrollable">
+<h2>Appendix 07: Answers to the Dockerfile questions</h2>
+<div style="margin-top: 30px; font-size: 20px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ol type="1">
+<li><code>FROM ubuntu:24.04</code> pins one Ubuntu release
+<ul>
+<li><code>latest</code> meant 24.04 last year and 26.04 today, so it breaks reproducibility</li>
+</ul></li>
+<li><code>WORKDIR /project</code> makes <code>/project</code> the folder where later commands run, and creates it if needed
+<ul>
+<li><code>CMD</code> runs <code>quarto render report.qmd</code> from there, so Quarto finds the report</li>
+</ul></li>
+<li><code>ENV PATH="/opt/venv/bin:$PATH"</code> puts <code>/opt/venv/bin</code> first, so <code>python</code> and <code>pip</code> mean the venv’s copies</li>
+</ol>
+</div><div class="column" style="width:50%;">
+<ol start="4" type="1">
+<li>Editing <code>report.qmd</code> rebuilds from <code>COPY . /project</code>, so pip stays cached
+<ul>
+<li>Editing <code>requirements.txt</code> reruns pip and every step after it</li>
+</ul></li>
+<li>Without <code>-v</code>, the report renders inside the container
+<ul>
+<li><code>--rm</code> then deletes the container, and the report with it</li>
+</ul></li>
+</ol>
+<p><a href="#/sec-dockerfile-questions"><span class="button">Back to the questions</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-appendix-uv" class="slide level2">
+<h2>Appendix 08: <code>uv</code> in more detail</h2>
+<div style="margin-top: 30px; font-size: 20px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="font-size: 20px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a></a>uv init l23-uv-demo --python 3.14</span>
+<span id="cb27-2"><a></a>cd l23-uv-demo</span>
+<span id="cb27-3"><a></a>uv add polars requests</span>
+<span id="cb27-4"><a></a></span>
+<span id="cb27-5"><a></a>Resolved 8 packages in 279ms</span>
+<span id="cb27-6"><a></a>Installed 7 packages in 8ms</span>
+<span id="cb27-7"><a></a> + polars==2.1.0</span>
+<span id="cb27-8"><a></a> [...]</span>
+<span id="cb27-9"><a></a> + requests==2.34.2</span>
+<span id="cb27-10"><a></a></span>
+<span id="cb27-11"><a></a>uv sync</span>
+<span id="cb27-12"><a></a>Resolved 8 packages in 2ms</span>
+<span id="cb27-13"><a></a></span>
+<span id="cb27-14"><a></a>uv run python -c \</span>
+<span id="cb27-15"><a></a>  "import polars; print(polars.__version__)"</span>
+<span id="cb27-16"><a></a>2.1.0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><span class="alert"><code>uv</code></span>: a fast package manager from Astral</li>
+<li><code>uv add</code> installs a package and records it</li>
+<li><code>uv sync</code> rebuilds the environment from the lock file</li>
+<li><code>uv run</code> runs code with no <code>activate</code></li>
+<li><span class="alert"><code>pyproject.toml</code></span>: your direct dependencies</li>
+<li><span class="alert"><code>uv.lock</code></span>: exact versions of every package</li>
+<li>Commit both files</li>
+<li><code>uv export --format requirements-txt --no-hashes &gt; requirements.txt</code> writes the file the Dockerfile reads</li>
+</ul>
+<p><a href="#/sec-environments"><span class="button">Back to Python environments</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-exercise-02" class="slide level2 scrollable">
+<h2>Appendix 09: Practice exercise</h2>
+<div style="margin-top: 40px; font-size: 21px;">
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>Which countries have been the most connected since 2015?</p>
+<ol type="1">
+<li>Run the setup cell so the <code>wdi</code> view exists</li>
+<li>Keep only the rows for <code>internet_users_pct</code></li>
+<li>Keep only the years from 2015 onwards</li>
+<li>Report one row per country</li>
+<li>Count how many years have a number in <code>value</code>, and call it <code>n_years</code></li>
+<li>Compute the mean of <code>value</code>, rounded to one decimal, as <code>mean_internet</code></li>
+<li>Keep the countries with at least 5 years of data and a mean above 95</li>
+<li>Sort by the mean, highest first, and return five rows</li>
+</ol>
+</div><div class="column" style="width:48%;">
+<p>Hints:</p>
+<ul>
+<li>The filter on <code>year</code> and the two filters on the group go in <span class="alert">different clauses</span></li>
+<li><code>COUNT(*)</code> would pass every country, so use <code>COUNT(value)</code> for the five years</li>
+<li>Five countries come back, all above 97%</li>
+</ul>
+<p>Solution: <a href="#/sec-solution-02"><span class="button">Appendix 10</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-solution-02" class="slide level2">
+<h2>Appendix 10: Solution to the practice exercise</h2>
 <div style="margin-top: 40px; font-size: 20px;">
 <div class="columns">
 <div class="column" style="width:52%;">
 <div style="font-size: 20px;">
-<div id="203f66e1" class="cell" data-cache="true" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
-<span id="cb13-2"><a></a><span class="st">    SELECT country,</span></span>
-<span id="cb13-3"><a></a><span class="st">           COUNT(value) AS n_years,</span></span>
-<span id="cb13-4"><a></a><span class="st">           ROUND(AVG(value), 1) AS mean_internet</span></span>
-<span id="cb13-5"><a></a><span class="st">    FROM wdi</span></span>
-<span id="cb13-6"><a></a><span class="st">    WHERE indicator = 'internet_users_pct'</span></span>
-<span id="cb13-7"><a></a><span class="st">      AND year &gt;= 2015</span></span>
-<span id="cb13-8"><a></a><span class="st">    GROUP BY country</span></span>
-<span id="cb13-9"><a></a><span class="st">    HAVING COUNT(value) &gt;= 5</span></span>
-<span id="cb13-10"><a></a><span class="st">       AND AVG(value) &gt; 95</span></span>
-<span id="cb13-11"><a></a><span class="st">    ORDER BY mean_internet DESC</span></span>
-<span id="cb13-12"><a></a><span class="st">    LIMIT 5</span></span>
-<span id="cb13-13"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div id="f1e127e0" class="cell" data-cache="true" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a></a>duckdb.sql(<span class="st">"""</span></span>
+<span id="cb28-2"><a></a><span class="st">    SELECT country,</span></span>
+<span id="cb28-3"><a></a><span class="st">           COUNT(value) AS n_years,</span></span>
+<span id="cb28-4"><a></a><span class="st">           ROUND(AVG(value), 1) AS mean_internet</span></span>
+<span id="cb28-5"><a></a><span class="st">    FROM wdi</span></span>
+<span id="cb28-6"><a></a><span class="st">    WHERE indicator = 'internet_users_pct'</span></span>
+<span id="cb28-7"><a></a><span class="st">      AND year &gt;= 2015</span></span>
+<span id="cb28-8"><a></a><span class="st">    GROUP BY country</span></span>
+<span id="cb28-9"><a></a><span class="st">    HAVING COUNT(value) &gt;= 5</span></span>
+<span id="cb28-10"><a></a><span class="st">       AND AVG(value) &gt; 95</span></span>
+<span id="cb28-11"><a></a><span class="st">    ORDER BY mean_internet DESC</span></span>
+<span id="cb28-12"><a></a><span class="st">    LIMIT 5</span></span>
+<span id="cb28-13"><a></a><span class="st">"""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>┌────────────┬─────────┬───────────────┐
 │  country   │ n_years │ mean_internet │
 │  varchar   │  int64  │    double     │
@@ -1112,118 +1415,12 @@ Danilo Freire
 </div>
 </div><div class="column" style="width:48%;">
 <ul>
-<li><code>WHERE</code> keeps rows, and both <code>HAVING</code> conditions test the group</li>
-<li><code>COUNT(value)</code> returns 9 for each of these countries, so the panel holds 2015 to 2023</li>
-<li><code>COUNT(*)</code> would return 9 for every country in the world, including the ones with no numbers at all</li>
-<li>Iceland leads at 98.7%, with Bahrain, Luxembourg, Qatar and Denmark behind it</li>
-<li><code>ORDER BY</code> names <code>mean_internet</code>, the alias created in <code>SELECT</code></li>
+<li><code>WHERE</code> filters rows, and both <code>HAVING</code> conditions test the group</li>
+<li><code>COUNT(value)</code> is 9 for these countries: every year from 2015 to 2023</li>
+<li><code>COUNT(*)</code> would be 9 for every country, even those with no values</li>
+<li><code>ORDER BY</code> can use <code>mean_internet</code>, the alias from <code>SELECT</code></li>
 </ul>
 <p><a href="#/sec-exercise-02"><span class="button">Back to the exercise</span></a></p>
-</div></div>
-</div>
-</section>
-<section id="sec-appendix-03" class="slide level2">
-<h2>Appendix 03: Checking your container</h2>
-<h3 id="the-commands-i-run-on-your-repository">The commands I run on your repository</h3>
-<div style="margin-top: 40px; font-size: 21px;">
-<div class="columns">
-<div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a></a>git clone &lt;your repo url&gt; fresh-test</span>
-<span id="cb15-2"><a></a>cd fresh-test</span>
-<span id="cb15-3"><a></a>docker build -t datasci350-project .</span>
-<span id="cb15-4"><a></a>docker run --rm \</span>
-<span id="cb15-5"><a></a>  -v "$(pwd)/output:/project/output" \</span>
-<span id="cb15-6"><a></a>  datasci350-project</span>
-<span id="cb15-7"><a></a>open output/report.html</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>The machine has Docker installed and nothing else: no Python, no Quarto, no packages</li>
-<li>The build has internet, but the run is promised none</li>
-</ul>
-</div><div class="column" style="width:46%;">
-<ul>
-<li>Check that the snapshot is committed:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a></a>git ls-files data/raw</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>It should print your data files, and an empty answer means the render fails inside the container</li>
-<li>Installation errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02">Lecture 23, Appendix 02</a></li>
-<li>Build and run errors: <a href="https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02">Lecture 25, Appendix 02</a></li>
-</ul>
-</div></div>
-</div>
-</section>
-<section id="sec-appendix-04" class="slide level2 scrollable">
-<h2>Appendix 04: Answers to the Dockerfile questions</h2>
-<div style="margin-top: 30px; font-size: 20px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ol type="1">
-<li><code>FROM ubuntu:24.04</code> pins the base operating system to one Ubuntu release
-<ul>
-<li><code>latest</code> moves: it resolved to 24.04 last year and to 26.04 today</li>
-<li>A base image that moves breaks reproducibility</li>
-</ul></li>
-<li><code>COPY requirements.txt</code> on its own line gives pip a layer of its own
-<ul>
-<li>Editing your report leaves that slow <code>pip install</code> cached</li>
-</ul></li>
-<li><code>ENV PATH="/opt/venv/bin:$PATH"</code> puts the virtual environment first on the <code>PATH</code>
-<ul>
-<li><code>python</code> and <code>pip</code> then mean the ones in <code>/opt/venv</code>, and Ubuntu’s own Python stays untouched</li>
-</ul></li>
-</ol>
-</div><div class="column" style="width:50%;">
-<ol start="4" type="1">
-<li>Editing <code>report.qmd</code> misses the cache at <code>COPY . /project</code>, so only that step rebuilds
-<ul>
-<li>Editing <code>requirements.txt</code> misses at <code>COPY requirements.txt</code>, so pip and everything below it runs again</li>
-</ul></li>
-<li>Without <code>-v</code> the render succeeds inside the container
-<ul>
-<li><code>--rm</code> then deletes the container, and the file goes with it</li>
-<li><code>ls output</code> on your laptop says there is no such directory</li>
-</ul></li>
-</ol>
-<p><a href="#/sec-dockerfile-questions"><span class="button">Back to the questions</span></a></p>
-</div></div>
-</div>
-</section>
-<section id="sec-appendix-05" class="slide level2">
-<h2>Appendix 05: <code>uv</code> in more detail</h2>
-<h3 id="two-files-four-commands">Two files, four commands</h3>
-<div style="margin-top: 30px; font-size: 20px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<div style="font-size: 20px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb17-1"><a></a>uv init l23-uv-demo --python 3.14</span>
-<span id="cb17-2"><a></a>cd l23-uv-demo</span>
-<span id="cb17-3"><a></a>uv add polars requests</span>
-<span id="cb17-4"><a></a></span>
-<span id="cb17-5"><a></a>Resolved 8 packages in 378ms</span>
-<span id="cb17-6"><a></a>Installed 7 packages in 10ms</span>
-<span id="cb17-7"><a></a> + polars==1.44.2</span>
-<span id="cb17-8"><a></a> [...]</span>
-<span id="cb17-9"><a></a> + requests==2.34.2</span>
-<span id="cb17-10"><a></a></span>
-<span id="cb17-11"><a></a>uv sync</span>
-<span id="cb17-12"><a></a>Resolved 8 packages in 2ms</span>
-<span id="cb17-13"><a></a></span>
-<span id="cb17-14"><a></a>uv run python -c \</span>
-<span id="cb17-15"><a></a>  "import polars; print(polars.__version__)"</span>
-<span id="cb17-16"><a></a>1.44.2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div><div class="column" style="width:50%;">
-<ul>
-<li><span class="alert"><code>uv</code></span> is an environment and package manager from Astral, written in Rust</li>
-<li>Eight packages (seven, plus the project) resolved in <span class="alert">378 milliseconds</span> in lecture 23</li>
-<li><code>uv init</code> starts the project, <code>uv add</code> installs a package and records it</li>
-<li><code>uv sync</code> rebuilds the environment from the lock file</li>
-<li><code>uv run</code> executes inside that environment, so there is nothing to activate</li>
-<li><span class="alert"><code>pyproject.toml</code></span> holds your direct dependencies, and you read and edit it</li>
-<li><span class="alert"><code>uv.lock</code></span> holds the exact version and hash of every package, direct or not</li>
-<li>Commit both files, and never edit the lock by hand</li>
-<li><code>uv export --format requirements-txt --no-hashes &gt; requirements.txt</code> writes the file your Dockerfile reads</li>
-</ul>
 </div></div>
 </div>
 

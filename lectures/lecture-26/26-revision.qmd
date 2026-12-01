@@ -28,17 +28,16 @@ editor:
 # Hello, everyone! 😊 {background-color="#1B3A6B"}
 
 ## Where we are
-### The last class before the quiz and the project
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="52%"}
-- The eight modules so far:
+- Eight modules
   - [Introduction]{.alert}: how a computer stores and runs your code
   - [Command line and version control]{.alert}: Bash, Git, GitHub
   - [Reproducible research]{.alert}: Quarto and project structure
   - [AI-assisted programming]{.alert}: local models, APIs, RAG
-  - [Cloud computing]{.alert}: EC2, S3, and a bill you control
+  - [Cloud computing]{.alert}: EC2 and S3
   - [Getting data from the web]{.alert}: APIs, JSON, a saved snapshot
   - [Scaling and performance]{.alert}: joblib, Dask, DuckDB
   - [Containers]{.alert}: environments and Docker
@@ -47,7 +46,7 @@ editor:
 :::{.column width="48%"}
 - Today we revise the last two modules
 - [Quiz 05]{.alert} covers Lectures 21, 22, 23 and 25
-- The [final project]{.alert} is due on the last day of class, and it must render inside a container
+- The [final project]{.alert} is due on the last day of class
 
 :::{style="text-align: center; margin-top: 10px;"}
 [![](figures/table-reproducibility.jpg){width="66%"}](#){data-modal-type="image" data-modal-url="figures/table-reproducibility.jpg"}
@@ -68,27 +67,28 @@ Source: [The Turing Way Community (2025)](https://book.the-turing-way.org/reprod
 ::::{.column width="50%"}
 [1. Scaling and performance]{.alert}
 
-- Parallel tools, Big O and Amdahl, the GIL, Dask
+- Parallel tools, Big O, Amdahl's law, Dask
 
 [2. SQL revision]{.alert}
 
-- The query order, `WHERE` and `HAVING`, `COUNT`, joins
+- Query order, `WHERE` and `HAVING`, `COUNT`, joins
 
 [3. SQL practice]{.alert}
 
-- Two exercises, about ten minutes
+- Five queries: guess the output, then run them
 ::::
 
 ::::{.column width="50%"}
 [4. Containers]{.alert}
 
 - Pinning an environment
-- The project Dockerfile, and running it
-- The project checklist
+- The project Dockerfile and `docker run`
+- The project checklist and mixed groups
 
 [5. Quiz 05 preparation]{.alert}
 
-- What each lecture brings, and five Dockerfile questions
+- Likely questions from each lecture
+- Five Dockerfile questions to practise
 ::::
 :::
 :::
@@ -104,7 +104,7 @@ Source: [The Turing Way Community (2025)](https://book.the-turing-way.org/reprod
 - [Serial]{.alert}: one line after another
 - [Parallel]{.alert}: independent tasks at the same time, on several cores
 - [Embarrassingly parallel]{.alert}: the tasks share nothing and need no result from each other
-- Before parallelising, ask: are the tasks independent? Is each one big enough to be worth a worker?
+- Parallelise only independent tasks big enough to justify a worker
 
 :::{style="font-size: 20px;"}
 ```python
@@ -118,7 +118,7 @@ Parallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))
 ```
 :::
 
-- Four calls in parallel never reach a full 4×: starting workers takes time
+- Four workers never give a full 4× speed-up: starting them takes time
 :::
 
 :::{.column width="48%"}
@@ -131,23 +131,21 @@ Parallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))
 | Bigger than RAM | Dask |
 :::
 
-- [CPU-bound]{.alert}: the processor is busy, so use processes
-- [I/O-bound]{.alert}: the program waits for the network or disk, so use threads
-- `concurrent.futures` ships with Python, so it works where you cannot install anything
+- [CPU-bound]{.alert} work keeps the processor busy, so use processes
+- [I/O-bound]{.alert} work waits for the network or disk, so use threads
+- `concurrent.futures` ships with Python, so it needs no install
 :::
 :::
 :::
 
 ## Big O and Amdahl's law
-### What parallelism can and cannot fix
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
 - [Big O]{.alert}: how the runtime grows with the input size `n`
-- [O(1)]{.alert}, [O(n)]{.alert}, [O(n²)]{.alert}: doubling `n` costs nothing, twice as much, or four times as much
-- `p` cores turn O(n) into O(n/p + overhead). The class stays the same
-- O(n log n) beats a parallel O(n²) on large inputs
+- When `n` doubles, the runtime stays the same for [O(1)]{.alert}, doubles for [O(n)]{.alert} and quadruples for [O(n²)]{.alert}
+- `N` cores turn O(n) into O(n/N + overhead), but the class stays the same
 - Poor candidates for parallelism:
   - Steps that need the result of the step before
   - Tasks that share a variable, like a running total
@@ -156,66 +154,26 @@ Parallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))
 
 :::{.column width="50%"}
 - [Amdahl's law]{.alert}: the serial share $s$ limits the speed-up
-- $\text{speedup} = \dfrac{1}{s + p/N}$, with $p = 1 - s$ and $N$ cores
-- 90% parallel on 8 cores:
+- $\text{speedup} = \dfrac{1}{s + p/N}$
+  - speedup: times faster than on one core
+  - $s$: share of the runtime that must run serially
+  - $p = 1 - s$: share that can run in parallel
+  - $N$: number of cores
+  - $p/N$: the parallel share, split across the cores
+- 90% parallel on 8 cores: `1 / (0.1 + 0.9/8) = 1 / 0.2125 = 4.7x`
 
-:::{style="font-size: 22px;"}
-```text
-1 / (0.1 + 0.9/8)
-  = 1 / 0.2125
-  = 4.7x
-```
-:::
-
-- The ceiling is $1/s$: 10× here, and 2× for a program that is 50% serial
-- Expect this arithmetic in the quiz
-:::
-:::
-:::
-
-## The GIL
-### Why one thread runs Python at a time
-
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="52%"}
-- CPython has a [Global Interpreter Lock]{.alert}: one thread runs Python at a time
-- Threads help when code [waits]{.alert}: the lock is released during downloads
-- Threads do not help when code [computes]{.alert}
-- For computing, use [processes]{.alert}, each with its own lock
-- NumPy and DuckDB [release the GIL]{.alert} in their C and C++ code
-- Python 3.14 has an official [free-threaded build]{.alert}, but not by default
-:::
-
-:::{.column width="48%"}
-:::{style="font-size: 20px;"}
-```python
-# CPU-bound: threads share one lock,
-# so the time barely changes
-with ThreadPoolExecutor(4) as ex:
-    list(ex.map(calculation, chunks))
-
-# Processes: four interpreters,
-# four locks, four cores
-with ProcessPoolExecutor(4) as ex:
-    list(ex.map(calculation, chunks))
-```
-:::
-
-- Swap `calculation` for a download, and the threads win
-- Expect a question on which pool fits which task
+- The maximum speed-up is $1/s$: 10× here, 2× if half the program is serial
 :::
 :::
 :::
 
 ## Dask, and which tool when
-### Lazy evaluation and the 200-million-row benchmark
 
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
 :::{.column width="50%"}
-- [Dask]{.alert} gives lazy versions of NumPy arrays, pandas DataFrames, and your own functions (`delayed`)
-- [Lazy]{.alert}: nothing runs until `.compute()`. Until then, Dask builds a task graph
+- [Dask]{.alert} has lazy versions of NumPy arrays, pandas DataFrames and your own functions (`delayed`)
+- [Lazy]{.alert}: Dask builds a task graph and runs nothing until `.compute()`
 - `.persist()` keeps a small result in memory
 - Dask [chunks the data]{.alert}, so it can be bigger than your RAM
 - The [dashboard]{.alert} at `localhost:8787` shows the tasks live
@@ -248,9 +206,8 @@ with ProcessPoolExecutor(4) as ex:
 # SQL revision 🦆 {background-color="#1B3A6B"}
 
 ## How a query runs
-### And why `WHERE` and `HAVING` differ
 
-:::{style="margin-top: 30px; font-size: 20px;"}
+:::{style="margin-top: 40px; font-size: 20px;"}
 :::{.columns}
 :::{.column width="50%"}
 :::{style="text-align: center;"}
@@ -258,10 +215,9 @@ with ProcessPoolExecutor(4) as ex:
 :::
 
 - You write `SELECT` first, but the engine runs it fifth
-- [`WHERE`]{.alert} filters rows before grouping. [`HAVING`]{.alert} filters groups after
-- So no aggregate can go in `WHERE`: the groups do not exist yet
+- [`WHERE`]{.alert} filters rows before grouping, and [`HAVING`]{.alert} filters groups after
+- No aggregate can go in `WHERE`, because the groups do not exist yet
 - Every `SELECT` column is in `GROUP BY` or inside an aggregate
-- DuckDB accepts a `SELECT` alias in `WHERE`, but PostgreSQL does not
 :::
 
 :::{.column width="50%"}
@@ -281,22 +237,20 @@ LIMIT 5
 
 - `WHERE year >= 2010` drops old rows
 - `HAVING AVG(value) > 60000` drops poorer countries
-- Monaco, Liechtenstein and Bermuda top the list, all with fewer than 100,000 people
 :::
 :::
 :::
 
 ## COUNT(\*) and COUNT(value)
-### Counting rows and counting values
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-- [`COUNT(*)`]{.alert} counts rows. [`COUNT(value)`]{.alert} counts rows with a value
-- The difference is the number of missing values
+- [`COUNT(*)`]{.alert} counts rows, and [`COUNT(value)`]{.alert} counts rows with a value
+- `COUNT(*) - COUNT(value)` gives the number of missing values
 - `AVG`, `SUM`, `MIN` and `MAX` skip missing values without warning
-- GDP in 2020: 217 rows, but only 208 numbers
-- `primary_enrolment_net` in 2020: 217 rows and no numbers, so `AVG` is NULL
+- If every value in a group is NULL, `AVG` returns NULL
+- `value = NULL` never matches. Test with [`IS NULL`]{.alert} or `IS NOT NULL`
 :::
 
 :::{.column width="50%"}
@@ -314,16 +268,15 @@ ORDER BY year
 ```
 :::
 
-- Missing: 9 in 1990, 21 in 2000, 33 in 2020. Coverage gets [worse]{.alert}
-- 26 countries with a 1990 figure have none for 2020, from Bermuda and Guam to Syria and Yemen
+- `n_rows` stays the same each year, because the panel has a row for every country
+- `with_value` falls when countries stop reporting, so `missing` rises
 :::
 :::
 :::
 
-## The three joins
-### Which rows survive
+## Three joins
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="58%"}
 :::{style="text-align: center;"}
@@ -332,21 +285,22 @@ ORDER BY year
 :::
 
 :::{.column width="42%"}
-- [`INNER JOIN`]{.alert} keeps rows that match on both sides. It filters silently
-- [`LEFT JOIN`]{.alert} keeps the left table whole, with NULL where there is no partner
-- [`FULL OUTER JOIN`]{.alert} keeps everything from both sides
-- Lecture 22's tables gave 5, 6 and 8 rows
+- [`INNER JOIN`]{.alert} keeps only rows that match on both sides, and drops the rest without warning
+- [`LEFT JOIN`]{.alert} keeps every row of the left table, with NULL where there is no match
+- [`FULL OUTER JOIN`]{.alert} keeps every row from both tables
+- `ON` names the column that links the two tables
+- Check the row count after every join
 - To choose, ask which table must survive whole
 :::
 :::
 :::
 
-# SQL practice 🧠 {background-color="#1B3A6B"}
+# SQL practice {background-color="#1B3A6B"}
 
-## The setup for both exercises
+## The setup
 ### Run this once
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
 - [Download the dataset here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-19/data/wdi_panel.parquet) or use the path `../lecture-19/data/wdi_panel.parquet`
@@ -370,90 +324,188 @@ duckdb.sql("SELECT COUNT(*) AS n_rows FROM wdi")
 :::
 
 :::{.column width="50%"}
-- The panel from Module 06: 59,024 rows of `country`, `iso3`, `indicator`, `year` and `value`
+- The panel from Module 06 has 59,024 rows and five columns: `country`, `iso3`, `indicator`, `year`, `value`
 - Eight indicators, including `gdp_per_capita`, `life_expectancy`, `co2_per_capita` and `internet_users_pct`
-- The second exercise is harder than the first
-- Work in pairs if you like. We look at the solutions together
+- Five short queries follow. Guess each answer before we run it
+- A longer exercise to practise at home: [[Appendix 09]{.button}](#sec-exercise-02)
 :::
 :::
 :::
 
-## Try it yourself! 🧠 {#sec-exercise-01}
-### Five minutes
+## Question 1 of 5 {#sec-question-01}
 
-:::{style="margin-top: 40px; font-size: 21px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
-:::{.column width="52%"}
-Which countries emitted the most CO2 per person in 2020?
-
-1. Run the setup cell so the `wdi` view exists
-2. Keep only the rows for `co2_per_capita`
-3. Keep only the year 2020
-4. Return `country` and `value`, rounded to one decimal
-5. Rename the rounded column `co2_pc`
-6. Sort from highest to lowest
-7. Return the top five rows
+:::{.column width="55%"}
+```sql
+SELECT country,
+       ROUND(value, 1) AS co2_pc
+FROM wdi
+WHERE indicator = 'co2_per_capita'
+  AND year = 2020
+ORDER BY value DESC
+LIMIT 3
+```
 :::
 
-:::{.column width="48%"}
-What to look for:
+:::{.column width="45%"}
+How many rows and columns come back?
 
-- Two conditions join with `AND` inside one `WHERE`
-- Text goes in [single quotes]{.alert}
-  - Double quotes mean a column name, and DuckDB will say the column does not exist
-- Sorting needs `DESC`, because `ASC` is the default
-- The winner is a Pacific island with fewer than 20,000 people
-- Four of the five are oil or gas economies
+What changes without `DESC`?
 
-Solution and the full output: [[Appendix 01]{.button}](#sec-appendix-01)
+What changes without `LIMIT 3`?
+
+Answer: [[Appendix 01]{.button}](#sec-answer-01)
 :::
 :::
 :::
 
-## Try it yourself! 🧠 {#sec-exercise-02}
-### Five minutes
+## Question 2 of 5 {#sec-question-02}
 
-:::{style="margin-top: 40px; font-size: 21px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
-:::{.column width="52%"}
-Which countries have been the most connected since 2015?
-
-1. Keep only the rows for `internet_users_pct`
-2. Keep only the years from 2015 onwards
-3. Report one row per country
-4. Count how many years have a number in `value`, and call it `n_years`
-5. Compute the mean of `value`, rounded to one decimal, as `mean_internet`
-6. Keep the countries with at least 5 years of data and a mean above 95
-7. Sort by the mean, highest first, and return five rows
+:::{.column width="55%"}
+```{.sql code-line-numbers="4"}
+SELECT country,
+       ROUND(value, 1) AS co2_pc
+FROM wdi
+WHERE indicator = "co2_per_capita"
+  AND year = 2020
+ORDER BY value DESC
+LIMIT 3
+```
 :::
 
-:::{.column width="48%"}
-What to look for:
+:::{.column width="45%"}
+Line 4 changed from Question 1: look at the quotes
 
-- The filter on `year` and the two filters on the group go in [different clauses]{.alert}
-- `COUNT(value)` and `COUNT(*)` disagree here, and only one of them counts years with data
-- Five countries come back, every one of them above 97%
-- The list mixes Nordic countries with Gulf states, and one country is neither
-- An error about an aggregate in `WHERE` means the evaluation ladder is worth another look
+What happens when you run it?
 
-Solution and the full output: [[Appendix 02]{.button}](#sec-appendix-02)
+Answer: [[Appendix 02]{.button}](#sec-answer-02)
+:::
+:::
+:::
+
+## Question 3 of 5 {#sec-question-03}
+
+:::{style="margin-top: 40px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="55%"}
+```sql
+SELECT country,
+       ROUND(AVG(value), 1) AS mean_internet
+FROM wdi
+WHERE indicator = 'internet_users_pct'
+  AND year >= 2015
+  AND AVG(value) > 95
+GROUP BY country
+```
+:::
+
+:::{.column width="45%"}
+Does this query run?
+
+If not, how do you fix it?
+
+Answer: [[Appendix 03]{.button}](#sec-answer-03)
+:::
+:::
+:::
+
+## Question 4 of 5 {#sec-question-04}
+
+:::{style="margin-top: 40px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="55%"}
+```sql
+SELECT COUNT(*) AS n_rows,
+       COUNT(value) AS with_value
+FROM wdi
+WHERE indicator = 'internet_users_pct'
+  AND year = 2020
+```
+:::
+
+:::{.column width="45%"}
+Can `with_value` ever be bigger than `n_rows`?
+
+When are the two equal?
+
+Answer: [[Appendix 04]{.button}](#sec-answer-04)
+:::
+:::
+:::
+
+## Question 5 of 5 {#sec-question-05}
+
+:::{style="margin-top: 40px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+:::{style="display: flex; gap: 40px; justify-content: center; font-size: 24px; margin-bottom: 25px;"}
+:::{}
+`gdp`
+
+| iso3 | gdp_pc |
+|---|---|
+| BRA | 8435 |
+| IND | 1807 |
+| JPN | 35363 |
+:::
+
+:::{}
+`life`
+
+| iso3 | life_exp |
+|---|---|
+| BRA | 74.5 |
+| IND | 70.2 |
+| USA | 77.0 |
+:::
+:::
+
+```sql
+SELECT g.iso3, gdp_pc, life_exp
+FROM gdp AS g
+INNER JOIN life AS l
+  ON g.iso3 = l.iso3
+```
+:::
+
+:::{.column width="50%"}
+How many rows come back?
+
+And with `LEFT JOIN`? With `FULL OUTER JOIN`?
+
+Answer: [[Appendix 05]{.button}](#sec-answer-05)
 :::
 :::
 :::
 
 # Containers and Docker 🐳 {background-color="#1B3A6B"}
 
-## Why code breaks, and how to pin it
-### Lecture 23 in one slide
+## Python environments {#sec-environments}
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="45%"}
-- "It works on my machine": your code relies on software you never wrote down
-- `print "hello"` was valid Python 2. In Python 3 it is a `SyntaxError`
-- In a 2016 Nature survey, over 70% of researchers had failed to reproduce someone else's experiment
-- The ladder: [declare]{.alert} your dependencies, [manage]{.alert} them with a tool, [pin]{.alert} exact versions, then [containerise]{.alert}
-- Your project is on the last step: my machine has only Docker
+:::{style="font-size: 20px;"}
+```text
+# Create and activate (macOS, Linux)
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install, then record exact versions
+pip install pandas duckdb
+pip freeze > requirements.txt
+
+# Rebuild on another machine
+pip install -r requirements.txt
+```
+:::
+
+- An [environment]{.alert} is a folder with its own Python and packages, separate from the system
+- `pip freeze` lists every package with an `==` pin, dependencies included
+- `==` pins one exact version, and `>=` accepts any newer one
 :::
 
 :::{.column width="55%"}
@@ -465,23 +517,22 @@ Solution and the full output: [[Appendix 02]{.button}](#sec-appendix-02)
 | `uv` | `pyproject.toml`, `uv.lock` | `uv add`, `uv sync`, `uv export` |
 :::
 
-- `pip freeze` inside conda writes `@ file:///` paths that break elsewhere
-- `uv` in more detail: [[Appendix 05]{.button}](#sec-appendix-05)
+- `pip freeze` inside conda writes `@ file:///` paths that break on other machines
+- More on `uv`: [[Appendix 08]{.button}](#sec-appendix-uv)
 
 :::{style="background: rgba(27, 58, 107, 0.08); padding: 12px; border-radius: 10px; font-size: 20px; margin-top: 12px;"}
-Whichever tool you use, you hand in [`requirements.txt`]{.alert} with `==` pins, because every Dockerfile reads it
+Whatever tool you use, submit [`requirements.txt`]{.alert} with `==` pins, because the Dockerfile reads it
 :::
 :::
 :::
 :::
 
 ## The project Dockerfile
-### What each block does
 
 :::{style="margin-top: 30px; font-size: 21px;"}
 :::{.columns}
 :::{.column width="56%"}
-:::{style="font-size: 20px;"}
+:::{style="font-size: 17px;"}
 ```dockerfile
 # 1. Base image
 FROM ubuntu:24.04
@@ -514,25 +565,26 @@ CMD ["bash", "-c", "quarto render report.qmd && [...]"]
 :::
 
 :::{.column width="44%"}
-- [`FROM`]{.alert} pins the base image. `latest` moves, which breaks reproducibility
+- [`FROM`]{.alert} pins the base image
 - `DEBIAN_FRONTEND=noninteractive` stops apt asking questions
-- Quarto 1.10.18 comes as a `.deb`. `dpkg --print-architecture` picks arm64 or amd64
-- Ubuntu protects its own Python, so packages go in a venv at `/opt/venv`, first on the `PATH`
-- [`COPY requirements.txt`]{.alert} comes before `COPY . /project`, so editing the report keeps `pip install` cached
-- 13 instructions, 8 build steps: `[1/8]` to `[8/8]`
+- `dpkg --print-architecture` picks the arm64 or amd64 Quarto `.deb`
+- Packages go in a venv at `/opt/venv`, because Ubuntu protects its own Python
+- [`COPY requirements.txt`]{.alert} comes first, so editing the report keeps `pip install` cached
+- [`RUN`]{.alert} runs a command while the image builds
+- [`ENV`]{.alert} sets a variable that later steps and the container keep
+- [`WORKDIR`]{.alert} sets the folder where later commands run, and creates it if needed
 :::
 :::
 :::
 
 ## Building and running the image
-### Image, container, registry, and the `-v` flag
 
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
 :::{.column width="52%"}
 - An [image]{.alert} is a read-only template, built from a `Dockerfile`
-- A [container]{.alert} is a running image. A [registry]{.alert}, like Docker Hub, stores images
-- A container carries system libraries, the interpreter and your code, and starts in a second
+- A [container]{.alert} is a running image
+- A [registry]{.alert}, like Docker Hub, stores images
 
 :::{style="font-size: 22px;"}
 ```text
@@ -544,94 +596,90 @@ docker run --rm \
 ```
 :::
 
-- Edit the report and rebuild: almost instant. Edit `requirements.txt`: pip runs again
+- Editing the report rebuilds in seconds, but editing `requirements.txt` reruns pip
 :::
 
 :::{.column width="48%"}
+- `-t` names the image
 - `--rm` deletes the container when it exits
-- [`-v host:container`]{.alert} links a folder on your laptop to one in the container
-- Without `-v`, the report renders, then disappears with the container
-- `-p host:container` does the same for ports. Your project needs only `-v`
+- [`-v host:container`]{.alert} links a laptop folder to a container folder
+- Without `-v`, the report disappears with the container
+- `-p host:container` maps ports. The project needs only `-v`
 - [`.dockerignore`]{.alert} keeps `.git`, caches and outputs out of the image
-- Docker Desktop is free for personal and educational use. OrbStack, Podman and Colima take the same commands
-- Free Docker Hub: 200 pulls every six hours, 100 without logging in
+- OrbStack, Podman and Colima accept the same commands
 :::
 :::
 :::
 
 ## The project checklist
-### And the problems I expect to hear about
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
 - [Commit `data/raw/`]{.alert}, and check with `git ls-files data/raw`
-- [Pin every package]{.alert} with `==`, to a version that exists on PyPI
-- [Test from a fresh clone]{.alert}, in an empty folder
-- Run `ls output` after the container exits, and check the file's timestamp
-- The five commands in [[Appendix 03]{.button}](#sec-appendix-03) are 30% of the project grade
-- My machine has Docker and nothing else: no Python, no Quarto, no packages
+- [Pin every package]{.alert} with `==`, to a version on PyPI
+- [Test from a fresh clone]{.alert} in an empty folder
+- After the run, `ls output` should show a fresh report
+- My machine has only Docker: no Python, Quarto or packages
 :::
 
 :::{.column width="50%"}
-- [Data not committed]{.alert}: the build works, and the run fails with `IOException: No files found`
-- [A pin that does not exist]{.alert}: pip stops the build
-- [No `-v`]{.alert}: the report disappears with the container
+- Common errors:
+  - [Data not committed]{.alert}: the build works, but the run fails with `IOException: No files found`
+  - [A pin that does not exist]{.alert}: pip stops the build
+  - [No `-v`]{.alert}: the report disappears with the container
 - Where to find help:
-  - Installation errors: [Lecture 23](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02), Appendix 02
-  - Build and run errors: [Lecture 25](https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02), Appendix 02
+  - Installation errors: [Lecture 23, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02)
+  - Build and run errors: [Lecture 25, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02)
 :::
 :::
 :::
 
 ## Working in a mixed group
-### macOS and Windows (WSL) in the same repository
 
 :::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="55%"}
 - The container runs [Linux]{.alert}, whatever laptop you use
-- [Match the letter case of file names]{.alert}. macOS treats `Data.csv` and `data.csv` as the same file, but Linux does not
-  - A path that works on a Mac can fail inside the container
-- [Keep Linux line endings]{.alert}. The starter's `.gitattributes` file does this for you, so do not delete it
-- On Windows, clone the repository in your [WSL home folder]{.alert} (`~/`), not under `/mnt/c/`
-  - Turn on WSL integration in Docker Desktop, and run every command in the WSL terminal
+- [Match file name case]{.alert}: by default, macOS treats `Data.csv` and `data.csv` as one file, but Linux does not
+- [Keep Linux line endings]{.alert}: do not delete the starter's [`.gitattributes`](https://github.com/danilofreire/datasci350-project-starter/blob/main/.gitattributes)
+- On Windows, clone into your [WSL home folder]{.alert} (`~/`), not `/mnt/c/`
+- Turn on WSL integration in Docker Desktop, and run every command in the WSL terminal
 :::
 
 :::{.column width="45%"}
-- [Everyone builds, nobody shares images]{.alert}
-  - Each member runs `docker build` from the shared repository
-  - An image built on an Apple Silicon Mac does not run on most Windows laptops
-- You never need to push an image for the project: I build it from your repository
-- The same advice is in the starter's `README.md`, under "Working in a mixed group"
+- [Each member builds their own image]{.alert} from the shared repository
+- An image built on an Apple Silicon Mac does not run on most Windows laptops
+- You never push an image: I build mine from your repository
+- The same advice is in the starter's [`README.md`](https://github.com/danilofreire/datasci350-project-starter/blob/main/README.md)
 :::
 :::
 :::
 
-# Quiz 05 and the project 📝 {background-color="#1B3A6B"}
+# Quiz 05 and the project {background-color="#1B3A6B"}
 
 ## What to expect
 
 :::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-- [Lecture 21]{.alert}
-  - Name the tool for a task and say why
-  - Decide whether a small function is embarrassingly parallel
-  - Do an Amdahl calculation with the numbers given
-- [Lecture 22]{.alert}
-  - Read a query and say what comes back
-  - Fix a query that puts an aggregate in `WHERE`
-  - Say how many rows a given join returns, and what `COUNT` does with a NULL
+- [Lecture 21: parallel computing]{.alert}
+  - Choose a tool for a task, and say why
+  - Decide whether a function is embarrassingly parallel
+  - Apply Amdahl's law to the numbers given
+- [Lecture 22: SQL with DuckDB]{.alert}
+  - Say what a query returns
+  - Fix an aggregate in `WHERE`
+  - Count the rows a join returns, and say what `COUNT` does with NULLs
 :::
 
 :::{.column width="50%"}
-- [Lecture 23]{.alert}
+- [Lecture 23: environments and containers]{.alert}
   - Match `venv`, conda and `uv` to their files
   - Explain what `pip freeze` writes and what `==` means
   - Define image, container and registry
-- [Lecture 25]{.alert}
-  - Read a `Dockerfile` block and say what it does
+- [Lecture 25: Docker]{.alert}
+  - Say what a `Dockerfile` block does
   - Explain why `COPY requirements.txt` comes before `COPY .`
   - Say what happens to the report without `-v`
 :::
@@ -639,7 +687,6 @@ docker run --rm \
 :::
 
 ## Read this Dockerfile {#sec-dockerfile-questions}
-### Five questions, answers in the appendix
 
 :::{style="margin-top: 30px; font-size: 20px;"}
 :::{.columns}
@@ -669,12 +716,12 @@ CMD ["bash", "-c", "quarto render report.qmd"]
 
 :::{.column width="50%"}
 1. What does `FROM ubuntu:24.04` pin, and why do we avoid `latest`?
-2. Why does `COPY requirements.txt` come before `COPY . /project`?
+2. What does `WORKDIR /project` do, and why does `CMD` need it?
 3. What does `ENV PATH="/opt/venv/bin:$PATH"` change?
 4. Which line reruns if you edit `report.qmd`, and which if you edit `requirements.txt`?
 5. What happens to `output/report.html` if you run the container without `-v`?
 
-Answers: [[Appendix 04]{.button}](#sec-appendix-04)
+Answers: [[Appendix 07]{.button}](#sec-appendix-dockerfile)
 :::
 :::
 :::
@@ -686,19 +733,20 @@ Answers: [[Appendix 04]{.button}](#sec-appendix-04)
 :::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-- [Parallel]{.alert} work: `joblib`, processes for computing, threads for waiting
+- [Embarrassingly parallel]{.alert}: tasks that share nothing and need no result from each other
 - [Big O]{.alert}: parallelism divides the time, but the class stays the same
-- [Amdahl's law]{.alert}: 90% parallel on 8 cores gives 4.7×
-- [The GIL]{.alert}: one thread runs Python at a time
-- [Dask]{.alert} is lazy until `.compute()`. A DuckDB result runs when you print it or call `.df()`
+- [Amdahl's law]{.alert}: $\text{speedup} = 1/(s + p/N)$
+- [pandas]{.alert} for data that fit in RAM, [DuckDB]{.alert} for one large file
+- [Dask]{.alert} runs nothing until `.compute()`
 :::
 
 :::{.column width="50%"}
-- The query order: `FROM`, `WHERE`, `GROUP BY`, `HAVING`, then `SELECT`
-- `COUNT(*)` counts rows, and `COUNT(value)` counts values
-- Joins: 5, 6 and 8 rows on the same two tables
-- [`requirements.txt`]{.alert} with `==` pins, whichever tool wrote it
-- [Image, container, registry]{.alert}, and the `-v` flag that saves the report
+- Query order: `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`
+- `WHERE` filters rows, and `HAVING` filters groups
+- `COUNT(*)` counts rows, and `COUNT(value)` skips NULLs
+- A `LEFT JOIN` keeps every row of the left table
+- [`requirements.txt`]{.alert} with `==` pins, whatever tool wrote it
+- [Image, container, registry]{.alert}, and `-v` to keep the report
 :::
 :::
 :::
@@ -709,12 +757,12 @@ Answers: [[Appendix 04]{.button}](#sec-appendix-04)
 :::{.columns}
 :::{.column width="55%"}
 - [Thank you for a great semester!]{.alert} 🥳🎉
-  - You have gone from `cd` and `ls` to shipping an image someone else can run
-- We meet on 8 December for a Q&A session and project work time, with no lecture
-- Test your container from a fresh clone, while there is still time to fix it
-- Email me before Thursday if a topic is still unclear, and we can meet in office hours
-- Please fill in the [course evaluation]{.alert}
-  - I read every comment, and this course changes every year because of them 😊
+  - You went from `cd` to building a whole Linux container with Docker
+- Quiz 05 is on Thursday, 3 December
+- 8 December: Q&A and project work time, no lecture
+- Test your container from a fresh clone now, while you can still fix it
+- Email me if a topic is unclear, and we can meet in office hours
+- Please fill in the [course evaluation]{.alert}. I read every comment 😊
 :::
 
 :::{.column width="45%"}
@@ -733,16 +781,15 @@ Source: [datasci350-project-starter](https://github.com/danilofreire/datasci350-
 
 # Appendix 📚 {background-color="#1B3A6B"}
 
-## Appendix 01: Solution to Exercise 01 {#sec-appendix-01}
+## Appendix 01: Answer to Question 1 {#sec-answer-01}
 
-:::{style="margin-top: 40px; font-size: 20px;"}
+:::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
 :::{.column width="52%"}
 :::{style="font-size: 20px;"}
 ```{python}
 #| echo: true
 #| eval: true
-#| cache: true
 duckdb.sql("""
     SELECT country,
            ROUND(value, 1) AS co2_pc
@@ -750,65 +797,188 @@ duckdb.sql("""
     WHERE indicator = 'co2_per_capita'
       AND year = 2020
     ORDER BY value DESC
-    LIMIT 5
+    LIMIT 3
 """)
 ```
 :::
 :::
 
 :::{.column width="48%"}
-- `WHERE` drops every other indicator and every other year
-- `ROUND(value, 1)` computes a new column, and `AS co2_pc` names it
-- `ORDER BY value DESC` sorts on the original column, which works just as well as sorting on the alias
-- Palau reports 71.7 tonnes per person, almost twice Qatar's 41.3, with fewer than 20,000 residents and a large tourist economy
-- Qatar, Bahrain, Brunei and Trinidad and Tobago follow, all of them oil or gas producers
+- 3 rows and 2 columns: `country` and `co2_pc`
+- Without `DESC`, the sort is ascending, so the three lowest emitters come back
+- Without `LIMIT 3`, every country comes back: 217 rows, 14 of them with NULL
+- `ROUND(value, 1)` creates a new column, and `AS co2_pc` names it
 
-[[Back to the exercise]{.button}](#sec-exercise-01)
+[[Back to Question 1]{.button}](#sec-question-01)
 :::
 :::
 :::
 
-## Appendix 02: Solution to Exercise 02 {#sec-appendix-02}
+## Appendix 02: Answer to Question 2 {#sec-answer-02}
 
-:::{style="margin-top: 40px; font-size: 20px;"}
+:::{style="margin-top: 40px; font-size: 21px;"}
+:::{.columns}
+:::{.column width="52%"}
+:::{style="font-size: 20px;"}
+```{python}
+#| echo: false
+#| eval: true
+try:
+    duckdb.sql("""
+        SELECT country, ROUND(value, 1) AS co2_pc
+        FROM wdi
+        WHERE indicator = "co2_per_capita"
+          AND year = 2020
+        ORDER BY value DESC
+        LIMIT 3
+    """)
+except duckdb.Error as e:
+    print(e)
+```
+:::
+:::
+
+:::{.column width="48%"}
+- The query fails with a `Binder Error`
+- Double quotes mean a [column name]{.alert}, so DuckDB looks for a column called `co2_per_capita`
+- Text goes in [single quotes]{.alert}: `'co2_per_capita'`
+
+[[Back to Question 2]{.button}](#sec-question-02)
+:::
+:::
+:::
+
+## Appendix 03: Answer to Question 3 {#sec-answer-03}
+
+:::{style="margin-top: 40px; font-size: 21px;"}
+:::{.columns}
+:::{.column width="52%"}
+:::{style="font-size: 20px;"}
+```{python}
+#| echo: false
+#| eval: true
+try:
+    duckdb.sql("""
+        SELECT country, ROUND(AVG(value), 1) AS mean_internet
+        FROM wdi
+        WHERE indicator = 'internet_users_pct'
+          AND year >= 2015
+          AND AVG(value) > 95
+        GROUP BY country
+    """)
+except duckdb.Error as e:
+    print(e)
+```
+
+```{python}
+#| echo: true
+#| eval: true
+duckdb.sql("""
+    SELECT country,
+           ROUND(AVG(value), 1) AS mean_internet
+    FROM wdi
+    WHERE indicator = 'internet_users_pct'
+      AND year >= 2015
+    GROUP BY country
+    HAVING AVG(value) > 95
+    ORDER BY mean_internet DESC
+    LIMIT 3
+""")
+```
+:::
+:::
+
+:::{.column width="48%"}
+- It fails: `WHERE` runs before `GROUP BY`, so the averages do not exist yet
+- The condition on the group moves to [`HAVING`]{.alert}
+- The condition on `year` stays in `WHERE`, because it tests rows
+- 13 countries pass. `ORDER BY` and `LIMIT 3` show the top three
+
+[[Back to Question 3]{.button}](#sec-question-03)
+:::
+:::
+:::
+
+## Appendix 04: Answer to Question 4 {#sec-answer-04}
+
+:::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
 :::{.column width="52%"}
 :::{style="font-size: 20px;"}
 ```{python}
 #| echo: true
 #| eval: true
-#| cache: true
 duckdb.sql("""
-    SELECT country,
-           COUNT(value) AS n_years,
-           ROUND(AVG(value), 1) AS mean_internet
+    SELECT COUNT(*) AS n_rows,
+           COUNT(value) AS with_value
     FROM wdi
     WHERE indicator = 'internet_users_pct'
-      AND year >= 2015
-    GROUP BY country
-    HAVING COUNT(value) >= 5
-       AND AVG(value) > 95
-    ORDER BY mean_internet DESC
-    LIMIT 5
+      AND year = 2020
 """)
 ```
 :::
 :::
 
 :::{.column width="48%"}
-- `WHERE` keeps rows, and both `HAVING` conditions test the group
-- `COUNT(value)` returns 9 for each of these countries, so the panel holds 2015 to 2023
-- `COUNT(*)` would return 9 for every country in the world, including the ones with no numbers at all
-- Iceland leads at 98.7%, with Bahrain, Luxembourg, Qatar and Denmark behind it
-- `ORDER BY` names `mean_internet`, the alias created in `SELECT`
+- `COUNT(*)` counts every row, and `COUNT(value)` skips NULLs
+- So `with_value` is never bigger, and it equals `n_rows` only when there are no NULLs
+- Here 33 of the 217 rows have no value
+- `AVG(value)` would use only the 184 values, without a warning
 
-[[Back to the exercise]{.button}](#sec-exercise-02)
+[[Back to Question 4]{.button}](#sec-question-04)
 :::
 :::
 :::
 
-## Appendix 03: Checking your container {#sec-appendix-03}
-### The commands I run on your repository
+## Appendix 05: Answer to Question 5 {#sec-answer-05}
+
+:::{style="margin-top: 40px; font-size: 21px;"}
+:::{.columns}
+:::{.column width="52%"}
+:::{style="font-size: 20px;"}
+```{python}
+#| echo: false
+#| eval: true
+duckdb.sql("""
+    CREATE OR REPLACE TABLE gdp AS
+    SELECT iso3, ROUND(value, 0) AS gdp_pc FROM wdi
+    WHERE indicator = 'gdp_per_capita' AND year = 2020
+      AND iso3 IN ('BRA', 'IND', 'JPN')
+""")
+duckdb.sql("""
+    CREATE OR REPLACE TABLE life AS
+    SELECT iso3, ROUND(value, 1) AS life_exp FROM wdi
+    WHERE indicator = 'life_expectancy' AND year = 2020
+      AND iso3 IN ('BRA', 'IND', 'USA')
+""")
+```
+
+```{python}
+#| echo: true
+#| eval: true
+duckdb.sql("""
+    SELECT g.iso3, gdp_pc, life_exp
+    FROM gdp AS g
+    LEFT JOIN life AS l
+      ON g.iso3 = l.iso3
+    ORDER BY g.iso3
+""")
+```
+:::
+:::
+
+:::{.column width="48%"}
+- `INNER JOIN`: [2 rows]{.alert}, because only Brazil and India are in both tables
+- `LEFT JOIN`: [3 rows]{.alert}, every row of `gdp`, with NULL for Japan's `life_exp`
+- `FULL OUTER JOIN`: [4 rows]{.alert}, adding the US with NULL for `gdp_pc`
+- Check the row count after every join
+
+[[Back to Question 5]{.button}](#sec-question-05)
+:::
+:::
+:::
+
+## Appendix 06: Checking your container {#sec-appendix-container}
 
 :::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
@@ -841,34 +1011,30 @@ git ls-files data/raw
 :::
 :::
 
-## Appendix 04: Answers to the Dockerfile questions {#sec-appendix-04}
+## Appendix 07: Answers to the Dockerfile questions {#sec-appendix-dockerfile}
 
 :::{style="margin-top: 30px; font-size: 20px;"}
 :::{.columns}
 :::{.column width="50%"}
-1. `FROM ubuntu:24.04` pins the base operating system to one Ubuntu release
-   - `latest` moves: it resolved to 24.04 last year and to 26.04 today
-   - A base image that moves breaks reproducibility
-2. `COPY requirements.txt` on its own line gives pip a layer of its own
-   - Editing your report leaves that slow `pip install` cached
-3. `ENV PATH="/opt/venv/bin:$PATH"` puts the virtual environment first on the `PATH`
-   - `python` and `pip` then mean the ones in `/opt/venv`, and Ubuntu's own Python stays untouched
+1. `FROM ubuntu:24.04` pins one Ubuntu release
+   - `latest` meant 24.04 last year and 26.04 today, so it breaks reproducibility
+2. `WORKDIR /project` makes `/project` the folder where later commands run, and creates it if needed
+   - `CMD` runs `quarto render report.qmd` from there, so Quarto finds the report
+3. `ENV PATH="/opt/venv/bin:$PATH"` puts `/opt/venv/bin` first, so `python` and `pip` mean the venv's copies
 :::
 
 :::{.column width="50%"}
-4. Editing `report.qmd` misses the cache at `COPY . /project`, so only that step rebuilds
-   - Editing `requirements.txt` misses at `COPY requirements.txt`, so pip and everything below it runs again
-5. Without `-v` the render succeeds inside the container
-   - `--rm` then deletes the container, and the file goes with it
-   - `ls output` on your laptop says there is no such directory
+4. Editing `report.qmd` rebuilds from `COPY . /project`, so pip stays cached
+   - Editing `requirements.txt` reruns pip and every step after it
+5. Without `-v`, the report renders inside the container
+   - `--rm` then deletes the container, and the report with it
 
 [[Back to the questions]{.button}](#sec-dockerfile-questions)
 :::
 :::
 :::
 
-## Appendix 05: `uv` in more detail {#sec-appendix-05}
-### Two files, four commands
+## Appendix 08: `uv` in more detail {#sec-appendix-uv}
 
 :::{style="margin-top: 30px; font-size: 20px;"}
 :::{.columns}
@@ -879,9 +1045,9 @@ uv init l23-uv-demo --python 3.14
 cd l23-uv-demo
 uv add polars requests
 
-Resolved 8 packages in 378ms
-Installed 7 packages in 10ms
- + polars==1.44.2
+Resolved 8 packages in 279ms
+Installed 7 packages in 8ms
+ + polars==2.1.0
  [...]
  + requests==2.34.2
 
@@ -890,22 +1056,89 @@ Resolved 8 packages in 2ms
 
 uv run python -c \
   "import polars; print(polars.__version__)"
-1.44.2
+2.1.0
 ```
 :::
 :::
 
 :::{.column width="50%"}
-- [`uv`]{.alert} is an environment and package manager from Astral, written in Rust
-- Eight packages (seven, plus the project) resolved in [378 milliseconds]{.alert} in lecture 23
-- `uv init` starts the project, `uv add` installs a package and records it
+- [`uv`]{.alert}: a fast package manager from Astral
+- `uv add` installs a package and records it
 - `uv sync` rebuilds the environment from the lock file
-- `uv run` executes inside that environment, so there is nothing to activate
-- [`pyproject.toml`]{.alert} holds your direct dependencies, and you read and edit it
-- [`uv.lock`]{.alert} holds the exact version and hash of every package, direct or not
-- Commit both files, and never edit the lock by hand
-- `uv export --format requirements-txt --no-hashes > requirements.txt` writes the file your Dockerfile reads
+- `uv run` runs code with no `activate`
+- [`pyproject.toml`]{.alert}: your direct dependencies
+- [`uv.lock`]{.alert}: exact versions of every package
+- Commit both files
+- `uv export --format requirements-txt --no-hashes > requirements.txt` writes the file the Dockerfile reads
+
+[[Back to Python environments]{.button}](#sec-environments)
 :::
 :::
 :::
 
+## Appendix 09: Practice exercise {#sec-exercise-02}
+
+:::{style="margin-top: 40px; font-size: 21px;"}
+:::{.columns}
+:::{.column width="52%"}
+Which countries have been the most connected since 2015?
+
+1. Run the setup cell so the `wdi` view exists
+2. Keep only the rows for `internet_users_pct`
+3. Keep only the years from 2015 onwards
+4. Report one row per country
+5. Count how many years have a number in `value`, and call it `n_years`
+6. Compute the mean of `value`, rounded to one decimal, as `mean_internet`
+7. Keep the countries with at least 5 years of data and a mean above 95
+8. Sort by the mean, highest first, and return five rows
+:::
+
+:::{.column width="48%"}
+Hints:
+
+- The filter on `year` and the two filters on the group go in [different clauses]{.alert}
+- `COUNT(*)` would pass every country, so use `COUNT(value)` for the five years
+- Five countries come back, all above 97%
+
+Solution: [[Appendix 10]{.button}](#sec-solution-02)
+:::
+:::
+:::
+
+## Appendix 10: Solution to the practice exercise {#sec-solution-02}
+
+:::{style="margin-top: 40px; font-size: 20px;"}
+:::{.columns}
+:::{.column width="52%"}
+:::{style="font-size: 20px;"}
+```{python}
+#| echo: true
+#| eval: true
+#| cache: true
+duckdb.sql("""
+    SELECT country,
+           COUNT(value) AS n_years,
+           ROUND(AVG(value), 1) AS mean_internet
+    FROM wdi
+    WHERE indicator = 'internet_users_pct'
+      AND year >= 2015
+    GROUP BY country
+    HAVING COUNT(value) >= 5
+       AND AVG(value) > 95
+    ORDER BY mean_internet DESC
+    LIMIT 5
+""")
+```
+:::
+:::
+
+:::{.column width="48%"}
+- `WHERE` filters rows, and both `HAVING` conditions test the group
+- `COUNT(value)` is 9 for these countries: every year from 2015 to 2023
+- `COUNT(*)` would be 9 for every country, even those with no values
+- `ORDER BY` can use `mean_internet`, the alias from `SELECT`
+
+[[Back to the exercise]{.button}](#sec-exercise-02)
+:::
+:::
+:::

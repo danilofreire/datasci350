@@ -1,6 +1,6 @@
 # Lecture 18 - Web APIs and JSON
 
-Last class you rented a machine and typed into it over SSH. This class your own laptop asks other people's servers for data. By the end you will know how a request is built, what the status code tells you, why the reply arrives as JSON, and how to find one value inside it. We do it all in the browser and the terminal, with one short taste of Python at the end. Lecture 19 does the same work in Python.
+Last class you rented a machine and typed into it over SSH. This class your own laptop asks other people's servers for data. By the end you will know how a request is built, what the status code tells you, why the reply arrives as JSON, and how to find one value inside it. We do it all in the browser and the terminal, with one short taste of Python at the end. Lecture 20 does the same work in Python.
 
 [View the slides](https://danilofreire.github.io/datasci350/lectures/lecture-18/18-web-apis.html)
 
@@ -33,13 +33,13 @@ No code executes at render time. Every output on the slides was captured from a 
 1. Install the packages you will need: `pip install requests pandas pyarrow`.
 2. Open the AWS billing console and confirm your total reads zero.
 3. Read the final project instructions.
-4. Form a group of four to five and email me the names by Thursday 5 November.
+4. Form a group of four to five and email me the names by Wednesday 24 March.
 5. Finish Exercise 03 if you did not have time in class.
 
 API claims last verified: 21 August 2026 (the World Bank lists 29,544 indicators).
 
 ## Using AI in this course
 
-You may use AI for the assignments in this course. Cite the tool you used, check everything it gives you, and remember that the fluency of an answer tells you nothing about whether it is correct.
+You may not use AI tools in this course unless a task asks you to. Do not use them to write, complete, explain or debug your work. Any submission may be followed by a short oral check.
 
-Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honour Code and is thus a form of academic misconduct.
+Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honor Code and is thus a form of academic misconduct.

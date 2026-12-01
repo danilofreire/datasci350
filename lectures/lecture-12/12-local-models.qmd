@@ -1286,9 +1286,7 @@ News coverage: [Scientific American](https://www.scientificamerican.com/article/
 :::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-[Next class is Quiz 02]{.alert}, on lectures 10 and 11: Quarto, Markdown, citations, `freeze` and publishing a site. Open notes, slides and web. AI allowed, but say which one you used.
-
-Bring a charged laptop, and check that `quarto render` works.
+[Next class is Quiz 02]{.alert}, on lectures 10, 11 and 12: Quarto, Markdown, citations, `freeze`, publishing a site and local models. On paper, with no notes, devices or AI. You get a one-page reference sheet
 :::
 
 :::{.column width="50%"}

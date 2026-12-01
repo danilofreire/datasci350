@@ -1,6 +1,6 @@
 ---
 title: DATASCI 350 - Data Science Computing
-subtitle: Lecture 23 - Dependency Management, Virtual Environments, and Containers
+subtitle: Lecture 24 - Dependency Management, Virtual Environments, and Containers
 author:
   - name: Danilo Freire
     email: danilo.freire@emory.edu
@@ -9,7 +9,7 @@ format:
   clean-revealjs:
     self-contained: false
     code-overflow: wrap
-    footer: "[Containers](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html)"
+    footer: "[Containers](https://danilofreire.github.io/datasci350/lectures/lecture-24/24-containers.html)"
 transition: slide
 transition-speed: default
 scrollable: true
@@ -826,7 +826,7 @@ A daemon error means the Docker application is not running: [[Appendix 02]{.butt
 - [Docker Hub](https://hub.docker.com/) holds base images for almost anything, so you [rarely start from scratch]{.alert}
 - Its [Data Science category](https://hub.docker.com/categories/data-science) showed 9,400+ packages (August 2026)
 - We build one now from the three files on the right. Your project's has the same shape
-- Demo files: [`lectures/lecture-23/docker/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-23/docker)
+- Demo files: [`lectures/lecture-24/docker/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-24/docker)
 :::
 
 :::{.column width="48%"}
@@ -1117,7 +1117,7 @@ pandas 3.0.5
 ## Try it at home {#sec-exercise-01}
 
 :::{style="margin-top: 40px; font-size: 23px;"}
-1. Copy the [`docker/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-23/docker) folder from the course repository: <https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-23/docker>
+1. Copy the [`docker/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-24/docker) folder from the course repository: <https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-24/docker>
 2. Open a terminal inside that folder
 3. Run `docker build -t datasci350-example .`
 4. Run `docker run --rm datasci350-example`. Three lines appear
@@ -1164,10 +1164,9 @@ Solution: [[Appendix 01]{.button}](#sec-appendix-01)
 :::{style="margin-top: 40px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-- [Quiz 04]{.alert} (19 November): web APIs and JSON, Lectures 18 and 19
-- [Assignment 09]{.alert} is due the same day
-- [Lecture 25]{.alert} (24 November): the project starter's `Dockerfile`, with Python and Quarto
+- [Lecture 25]{.alert} (14 April): the project starter's `Dockerfile`, with Python and Quarto
 - Today's `Dockerfile` is a small version of it
+- [Assignment 09]{.alert} is due the same day
 :::
 
 :::{.column width="50%"}
@@ -1178,7 +1177,7 @@ Solution: [[Appendix 01]{.button}](#sec-appendix-01)
 3. Clone the [project starter](https://github.com/danilofreire/datasci350-project-starter) and run `docker build` once on your own wifi
 
 :::{style="background: rgba(27, 58, 107, 0.08); padding: 15px; border-radius: 10px; font-size: 23px; margin-top: 15px;"}
-[Quiz 05]{.alert} covers Lectures 21, 22, 23 and 25. The [final project]{.alert} is due on the last day of classes
+[Quiz 05]{.alert} covers Lectures 21, 22, 24 and 25. The [final project]{.alert} is due on the last day of classes
 :::
 :::
 :::

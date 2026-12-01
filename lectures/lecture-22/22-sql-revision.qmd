@@ -47,8 +47,8 @@ editor:
 :::{.column width="50%"}
 - Some engines [use all your cores]{.alert} with no setup
 - [DuckDB](https://duckdb.org/) is one, and today we use it to revise [SQL]{.alert}
-- All queries run on the [WDI panel]{.alert} from Lecture 19
-- [Download it here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-19/data/wdi_panel.parquet) or use the path `../lecture-19/data/wdi_panel.parquet`
+- All queries run on the [WDI panel]{.alert} from Lecture 20
+- [Download it here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-20/data/wdi_panel.parquet) or use the path `../lecture-20/data/wdi_panel.parquet`
 
 :::{style="text-align: center; margin-top: -10px;"}
 [![](figures/parallel.png){width="52%"}](#){data-modal-type="image" data-modal-url="figures/parallel.png"}
@@ -194,7 +194,7 @@ No two rows share the same `country`, `indicator` and `year`. Together they iden
 :::{.columns}
 :::{.column width="50%"}
 - The WDI panel is a Parquet file with 59,024 rows
-- [Download it here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-19/data/wdi_panel.parquet) or use `../lecture-19/data/wdi_panel.parquet`
+- [Download it here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-20/data/wdi_panel.parquet) or use `../lecture-20/data/wdi_panel.parquet`
 - `duckdb.sql()` runs a query string and returns a result you can print
 - The path goes in [single quotes]{.alert}: single quotes mean text, double quotes a column name
 - No `read_parquet`, connection or `fetchall()` needed
@@ -211,7 +211,7 @@ import duckdb
 
 duckdb.sql("""
     SELECT *
-    FROM '../lecture-19/data/wdi_panel.parquet'
+    FROM '../lecture-20/data/wdi_panel.parquet'
     LIMIT 5
 """)
 ```
@@ -241,7 +241,7 @@ duckdb.sql("""
 #| cache: true
 duckdb.sql("""
     CREATE OR REPLACE VIEW wdi AS
-    SELECT * FROM '../lecture-19/data/wdi_panel.parquet'
+    SELECT * FROM '../lecture-20/data/wdi_panel.parquet'
 """)
 
 duckdb.sql("""
@@ -1052,7 +1052,7 @@ Answers: [[Appendix 10]{.button}](#sec-appendix-10)
 import pandas as pd
 
 df = pd.read_parquet(
-    "../lecture-19/data/wdi_panel.parquet"
+    "../lecture-20/data/wdi_panel.parquet"
 )
 
 duckdb.sql("SELECT COUNT(*) AS n FROM df")

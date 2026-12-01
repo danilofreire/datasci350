@@ -119,8 +119,8 @@ Tell us your name, your major, one thing you really like, and something we don't
 ## Teaching assistants
 
 :::{style="margin-top: 60px; font-size: 32px;"}
-- The teaching assistants for this course will be announced soon
-- They will be available to help you with assignments, quizzes, and any questions you may have about the course material
+- The teaching assistant for this course is Joe Xia ([joe.xia@emory.edu](mailto:joe.xia@emory.edu))
+- Joe is available to help you with assignments, quizzes, and any questions you may have about the course material
 - [We are all here to help you!]{.alert} So feel free to ask questions during class, office hours, or via email 😃
 :::
 
@@ -313,7 +313,7 @@ And much more...
 - Use the [command line]{.alert} to manage files, directories, and scripts
 - Track changes and collaborate on code with [Git and GitHub]{.alert}
 - Create [reproducible reports and presentations]{.alert} with Quarto
-- Use local and hosted [language models]{.alert} responsibly to help with programming tasks
+- Run local and hosted [language models]{.alert} and call them from your own code
 :::
 
 ::: {.column width="50%"}
@@ -504,9 +504,9 @@ And much more...
 ### Course information
 
 :::{style="margin-top: 60px; font-size: 30px;"}
-- [Schedule]{.alert}: Tuesdays and Thursdays, 5:30 to 6:45 pm, Math & Science Center W301
+- [Schedule]{.alert}: Mondays and Wednesdays, 5:30 to 6:45 pm, Math & Science Center N304
 - [Syllabus]{.alert}: On the [website](https://danilofreire.github.io/datasci350/syllabus.html) and the [repository](https://github.com/danilofreire/datasci350/blob/main/syllabus/syllabus.pdf)
-- [Teaching assistants]{.alert}: To be announced
+- [Teaching assistant]{.alert}: Joe Xia ([joe.xia@emory.edu](mailto:joe.xia@emory.edu))
 - [Office hours]{.alert}: By appointment. Email me and we will find a time 😉
 :::
 
@@ -516,11 +516,11 @@ And much more...
 ::: {style="margin-top: 40px;"}
 :::
 
-- [Problem sets]{.alert}: Ten of them, due on Thursdays at 11:59 pm (50%)
-- [In-class quizzes]{.alert}: Five of them (30%)
+- [Problem sets]{.alert}: Ten of them, due on Wednesdays at 11:59 pm (30%)
+- [In-class quizzes]{.alert}: Five on paper, lowest score dropped (50%)
 - [Final project]{.alert}: Due on the last day of class (20%)
 - [Late policy]{.alert}: 10% off per day late
-- [Collaboration]{.alert}: You can discuss assignments with your classmates, but you must write your own code and submit your own work. AI is allowed
+- [Collaboration]{.alert}: You can discuss assignments with your classmates, but you must write your own code and submit your own work. AI is not allowed
 - [Academic integrity]{.alert}: Please refer to the syllabus for the university's policy on academic integrity
 
 # Set up 💻 🛠️ {background-color="#1B3A6B"}

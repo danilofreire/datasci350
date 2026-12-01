@@ -779,26 +779,6 @@ Read more: <https://github.com/features/actions>
 [![](figures/actions2.png){width="82%"}](#){data-modal-type="image" data-modal-url="figures/actions2.png"}
 :::
 
-## GitHub Copilot 🤖
-
-:::{style="margin-top: 30px; font-size: 27px;"}
-:::{.columns}
-:::{.column width="50%"}
-- Okay, I have the feeling that you are already tired of me talking about GitHub 😂
-- But I'd just like to mention [GitHub Copilot](https://copilot.github.com)
-- You may already know it, but it's been [getting many new features]{.alert}
-- Now it comes with several good models (Claude, Gemini, etc), and you can use it for free with a [student discount](https://education.github.com/students)
-- Like any AI tool, it is not perfect, but it works well and can save you a lot of time
-:::
-
-:::{.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/copilot2.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/copilot2.png"}
-:::
-:::
-:::
-:::
-
 ## Summary
 
 :::{style="margin-top: 40px; font-size: 26px;"}

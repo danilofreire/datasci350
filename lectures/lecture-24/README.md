@@ -1,8 +1,8 @@
-# Lecture 23 - Dependency Management, Virtual Environments, and Containers
+# Lecture 24 - Dependency Management, Virtual Environments, and Containers
 
 Your pipeline works on your laptop, with the packages you happened to install. This lecture is about closing the gap between that and a stranger who runs one command and gets your results back.
 
-[View the slides](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html)
+[View the slides](https://danilofreire.github.io/datasci350/lectures/lecture-24/24-containers.html)
 
 ## What we cover
 
@@ -20,22 +20,20 @@ Your pipeline works on your laptop, with the packages you happened to install. T
 ## Rendering
 
 ```bash
-quarto render 23-containers.qmd
+quarto render 24-containers.qmd
 ```
 
 Nothing on the slides executes; every output is pre-captured.
 
 ## Before the next class
 
-Quiz 04 is on 19 November. It covers web APIs and JSON from Lectures 18 and 19, with no new material.
-
-Lecture 25, on 24 November, builds the project container in class. Before that class:
+Lecture 25, on 14 April, builds the project container in class. Before that class:
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop) or a free alternative, and check that `docker run hello-world` works.
 2. Create a free account on [Docker Hub](https://hub.docker.com/).
 3. Clone the [project starter](https://github.com/danilofreire/datasci350-project-starter) and run `docker build` once. It downloads a lot, so do it on your own wifi.
 
-The final project is due on 8 December. Quiz 05, on 3 December, covers Lectures 21, 22, 23, and 25.
+The final project is due on 26 April. Quiz 05, on 21 April, covers Lectures 21, 22, 24, and 25.
 
 ## Verification
 
@@ -43,6 +41,6 @@ Tool versions and every terminal output verified on 25 August 2026: Python 3.14,
 
 ## Using AI in this course
 
-You may use AI for the assignments in this course. Cite the tool you used, check everything it gives you, and remember that the fluency of an answer tells you nothing about whether it is correct.
+You may not use AI tools in this course unless a task asks you to. Do not use them to write, complete, explain or debug your work. Any submission may be followed by a short oral check.
 
-Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honour Code and is thus a form of academic misconduct.
+Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honor Code and is thus a form of academic misconduct.

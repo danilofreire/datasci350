@@ -47,6 +47,6 @@ Next class we launch an EC2 instance and log into it. Quiz 03 covers the AI modu
 
 ## Using AI in this course
 
-You may use AI for the assignments in this course. Cite the tool you used, check everything it gives you, and remember that the fluency of an answer tells you nothing about whether it is correct.
+You may not use AI tools in this course unless a task asks you to. Do not use them to write, complete, explain or debug your work. Any submission may be followed by a short oral check.
 
-Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honour Code and is thus a form of academic misconduct.
+Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honor Code and is thus a form of academic misconduct.

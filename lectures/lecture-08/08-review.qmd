@@ -48,12 +48,10 @@ editor:
 :::{.column width="48%"}
 [What the quiz looks like]{.alert}
 
-- Quiz 01 is [next class]{.alert}, in this room, and it is worth 6%
-- You fork a repository that I give you, then clone your own copy
-- You work through a numbered list of shell and Git tasks
-- You record [every command you run]{.alert} in a file called `commands.txt`
-- You push your work, then submit the link to your repository on Canvas
-- Open notes, open slides, open web, AI allowed (but not encouraged). Say which AI you used, and how it helped you
+- Quiz 01 is [next class]{.alert}, in this room, and it is worth 12.5%
+- It is [on paper]{.alert} and takes the whole class period
+- No notes, devices or AI. You get a one-page [reference sheet]{.alert} with the commands
+- Your lowest quiz score is dropped
 - [Some students will be selected at random to explain your solutions.]{.alert} If you cannot explain your own work, you will lose points
 :::
 :::

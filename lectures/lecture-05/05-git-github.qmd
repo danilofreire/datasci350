@@ -360,7 +360,7 @@ my-project/
 :::{.column width="50%"}
 - [Please create an educational account](https://github.com/education/students) to get free access to GitHub Pro. Use your Emory email address
 - You will receive a [GitHub Student Developer Pack](https://education.github.com/pack) with many freebies, including [GitHub Copilot](https://copilot.github.com/), which is an AI tool that helps you write code
-- We will meet Copilot and other AI coding tools in future lectures, but you can start using it now
+- We will meet Copilot and other AI coding tools in future lectures
 
 :::{style="text-align: center;"}
 [![](figures/professorcat.png){width="40%"}](#){data-modal-type="image" data-modal-url="figures/professorcat.png"}

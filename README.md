@@ -21,8 +21,9 @@ with dependency management, virtual environments, and containers with
 ## Contact Information
 
 - Instructor: [Danilo Freire](https://danilofreire.github.io/)
-  - Email: [`danilofreire@gmail.com`](mailto:danilofreire@gmail.com)
+  - Email: [`danilo.freire@emory.edu`](mailto:danilo.freire@emory.edu)
   - Office hours: By appointment at any time (online or in person)
+- Teaching assistant: Joe Xia ([`joe.xia@emory.edu`](mailto:joe.xia@emory.edu))
 
 ## Learning Outcomes
 
@@ -31,7 +32,7 @@ By the end of this course, students will be able to:
 - Use the command line to manage files, directories, and scripts
 - Track changes and collaborate on code with Git and GitHub
 - Create reproducible reports and presentations with Quarto
-- Use local and hosted language models responsibly to help with programming tasks
+- Run local and hosted language models and call them from your own code
 - Run code on cloud servers with Amazon Web Services
 - Collect data from web APIs and query it with SQL in DuckDB
 - Speed up data processing with parallel computing

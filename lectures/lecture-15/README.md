@@ -31,7 +31,7 @@ If `ollama pull embeddinggemma` fails, your Ollama is too old. Update the applic
 
 ## The demo folder
 
-`demo/rag.py` is the whole pipeline in one file, in four steps, and `demo/corpus/` holds eight of this course's own READMEs, which split into 132 paragraphs. Run it from inside `demo/` and type your question when asked:
+`demo/rag.py` is the whole pipeline in one file, in four steps, and `demo/corpus/` holds eight of this course's own READMEs, which split into 80 paragraphs. Run it from inside `demo/` and type your question when asked:
 
 ```bash
 python rag.py
@@ -41,10 +41,10 @@ It prints the number of chunks stored, the files the three closest paragraphs ca
 
 ## What the evaluation found
 
-Of seven test questions, five retrieved the right file in the top three. The two misses are both gaps in the corpus:
+Of seven test questions, six retrieved the right file in the top three. Two of them still show gaps in the corpus:
 
-- "How much is the final project worth?" fails because no file gives the project's weight. The best match (0.38) is a quiz that is "worth 6%".
-- "When is Quiz 02?" misses the quiz's own file, and no paragraph gives a date anyway. Its top match scored 0.58, almost as high as the best successful question (0.59), so a confidence threshold would have passed it straight to the model.
+- "How much is the final project worth?" fails because no file gives the project's weight. The best match (0.43) is a quiz that is "worth 12.5%".
+- "When is Quiz 02?" finds the quiz's own file first (0.62), but no paragraph gives a date. A confidence threshold would have passed it straight to the model.
 
 A high similarity means the topic matched, not that the answer is present. Retrieval also repeats and generation does not: run the script several times and the similarities stay the same, while the written answer can change.
 
@@ -63,6 +63,6 @@ Next class starts the cloud module. Every computer in this course has been yours
 
 ## Using AI in this course
 
-You may use AI for the assignments in this course. Cite the tool you used, check everything it gives you, and remember that the fluency of an answer tells you nothing about whether it is correct.
+You may not use AI tools in this course unless a task asks you to. Do not use them to write, complete, explain or debug your work. Any submission may be followed by a short oral check.
 
-Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honour Code and is thus a form of academic misconduct.
+Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honor Code and is thus a form of academic misconduct.

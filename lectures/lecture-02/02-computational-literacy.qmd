@@ -45,13 +45,13 @@ editor:
 ::: {.column width="50%"}
 ::: {style="font-size: 25px;"}
 - [Grading]{.alert}:
-  - 50% assignments (10)
-  - 30% in-class quizzes (5)
+  - 30% assignments (10)
+  - 50% in-class paper quizzes (5, lowest dropped)
   - 20% final project
 
 :::{style="margin-top:10px;"}
 :::
-- [AI is allowed]{.alert} in all assignments and quizzes
+- [AI is not allowed]{.alert}, unless a task asks you to use it
 - Discuss with classmates, but [submit your own work]{.alert}
 - [Late submissions]{.alert}: 10% off per day
 - More details on the [course repository](https://github.com/danilofreire/datasci350)
@@ -885,7 +885,7 @@ print("Hello, World!")
 :::{style="margin-top:30px;"}
 :::
 
-- [Assignment 01](https://github.com/danilofreire/datasci350/blob/main/assignments/01-assignment.ipynb) is already online. Please check it out! It is due next Thursday 😉
+- [Assignment 01](https://github.com/danilofreire/datasci350/blob/main/assignments/01-assignment.ipynb) comes out next class. It is due on Wednesday 27 January 😉
 :::  
 ::::
 

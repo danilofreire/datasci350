@@ -12,20 +12,10 @@ Everything you type goes into one throwaway folder, `~/ds350-review`, which we d
 
 ## Quiz 01
 
-Next class, worth 6%. You fork a repository, clone your own copy, work through a list of shell and Git tasks, record every command in `commands.txt`, push your work, and submit the link to your fork on Canvas.
+Next class, worth 12.5%. It is on paper, in class, and covers the shell and Git tasks from Lectures 02 to 07.
 
-Open notes, open slides, open web, AI allowed. Say which AI you used.
+No notes, devices or AI. You get a one-page reference sheet with the commands, and your lowest quiz score is dropped.
 
 ## Do this before the quiz
 
-1. Run `git config --list`. It should show your name and email.
-2. Push something small to GitHub from the laptop you will bring. If that push works today, it will work in the quiz.
-3. Charge your laptop and pack the charger.
-
-The GitHub CLI is worth having but not required. `gh auth login` handles sign-in in one step.
-
-## The mistakes that actually cost marks
-
-None of these is about knowing Git: cloning instead of forking, committing but never pushing, leaving `commands.txt` empty, submitting a link to my repository, or working for an hour in the wrong directory.
-
-Running `git status` and `pwd` often prevents nearly all of them.
+Revise the shell and Git commands from Lectures 02 to 07, and read every question carefully. Bring a pen.

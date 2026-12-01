@@ -29,7 +29,7 @@ Nothing on the slides executes; every output is pre-captured.
 
 ## Before the next class
 
-No class on 26 November. Lecture 26, on 1 December, is revision: bring your repository and your questions. Quiz 05, on 3 December, covers Lectures 21, 22, 23, and 25, and Assignment 10 is due the same day. The final project is due on 8 December.
+Lecture 26, on 19 April, is revision: bring your repository and your questions. Quiz 05, on 21 April, covers Lectures 21, 22, 24, and 25, and Assignment 10 is due the same day. The final project is due on 26 April.
 
 1. Clone your own repository into a new, empty folder and run the five commands from the marking slide.
 2. Run `git ls-files data/raw`. It should print two file names.
@@ -41,6 +41,6 @@ Built and captured with Docker 29.4.0 (through OrbStack), Docker Compose v5.1.2,
 
 ## Using AI in this course
 
-You may use AI for the assignments in this course. Cite the tool you used, check everything it gives you, and remember that the fluency of an answer tells you nothing about whether it is correct.
+You may not use AI tools in this course unless a task asks you to. Do not use them to write, complete, explain or debug your work. Any submission may be followed by a short oral check.
 
-Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honour Code and is thus a form of academic misconduct.
+Using AI tools in a manner prohibited in this course syllabus constitutes Cheating under the Emory Honor Code and is thus a form of academic misconduct.

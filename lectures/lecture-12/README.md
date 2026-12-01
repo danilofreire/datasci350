@@ -44,8 +44,8 @@ The second exercise asks you to build Hobbes, a relentlessly cheerful butler: wr
 
 1. Install Ollama and pull `llama3.2:1b`.
 2. Complete both exercises.
-3. Check that `quarto render` and `git push` both work on the laptop you will bring.
+3. Revise lectures 10, 11 and 12 for Quiz 02.
 
 If `ollama` is not found, open a new terminal. If answers arrive one word at a time, the model does not fit in RAM: close your browser, or try `gemma3:1b`.
 
-Next class is Quiz 02: Literate Programming, worth 6%, covering lectures 10 and 11. After the quiz, lecture 14 keeps the model and changes the interface: Ollama has been running a web server on `localhost:11434` all along, and Python can talk to it. Keep Ollama installed.
+Next class is Quiz 02: Reproducible Research, Quarto and Local Language Models, worth 12.5%, covering lectures 10, 11 and 12. It is on paper, with no notes, devices or AI. After the quiz, lecture 14 keeps the model and changes the interface: Ollama has been running a web server on `localhost:11434` all along, and Python can talk to it. Keep Ollama installed.

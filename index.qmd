@@ -1,13 +1,13 @@
 ---
 title: "DATASCI 350 - Data Science Computing"
-subtitle: "Emory University, Fall 2026"
+subtitle: "Emory University, Spring 2027"
 title-block-banner: "#1B3A6B"
 title-block-banner-color: "white"
 ---
 
 Welcome to [DATASCI 350](https://github.com/danilofreire/datasci350)! This course introduces key tools in modern data science, focusing on three essential aspects: reliability, reproducibility, and robustness. We will cover the [command-line interface](https://en.wikipedia.org/wiki/Command-line_interface), version control with [Git](https://git-scm.com/) and [GitHub](https://github.com/), and reproducible reports using [Quarto](https://quarto.org/) and [Jupyter Notebooks](https://jupyter.org/). You will then work with language models, first running one on your own laptop with [Ollama](https://ollama.com/), then calling hosted models from Python, and finally building a small retrieval system over your own documents. We will rent machines in the cloud with [Amazon Web Services](https://aws.amazon.com/), collect data from web APIs with [requests](https://requests.readthedocs.io/), and query and process it at scale with [DuckDB](https://duckdb.org/) and [Dask](https://www.dask.org/). We finish with [Docker](https://www.docker.com/) and containerisation.
 
-We will meet every Tuesday and Thursday from 5:30pm to 6:45pm in [Math & Science Center, Room W301](https://maps.app.goo.gl/JAnhzo63ZcT4GgE87). Classes run from August 27 to December 8, 2026.
+We will meet every Monday and Wednesday from 5:30pm to 6:45pm in [Math & Science Center, Room N304](http://emap.fmd.emory.edu/website/campus/index.htm#?queryzoom=Yes&Query=%28bldg=%271131%27%29). Classes run from January 11 to April 26, 2027.
 
 ## Contact Information
 
@@ -17,6 +17,11 @@ We will meet every Tuesday and Thursday from 5:30pm to 6:45pm in [Math & Science
 - **Email**: [`danilo.freire@emory.edu`](mailto:danilo.freire@emory.edu)
 - **Office Hours**: By appointment at your convenience, please email me to schedule a meeting
 
+### Teaching Assistant
+
+- **Name**: Joe Xia
+- **Email**: [`joe.xia@emory.edu`](mailto:joe.xia@emory.edu)
+
 ## Learning Outcomes
 
 By the end of this course, students will be able to:
@@ -24,7 +29,7 @@ By the end of this course, students will be able to:
 - Use the command line interface to manage files and directories.
 - Work with version control systems to track changes in code and collaborate with others.
 - Create reproducible reports and presentations.
-- Use language models and coding agents responsibly to assist with programming tasks.
+- Run local and hosted language models and call them from your own code.
 - Collect data from web APIs and web pages, and process it at scale.
 - Understand the basics of containerisation and parallel computing.
 

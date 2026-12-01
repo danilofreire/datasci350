@@ -72,7 +72,7 @@ docker build -t datasci350-example .
 :::
 :::
 
-## The Dockerfile from Lecture 23
+## The Dockerfile from Lecture 24
 
 :::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
@@ -442,7 +442,7 @@ CMD ["bash", "-c", "quarto render report.qmd && [...]"]
 - The build log numbers eight of them, `[1/8]` to `[8/8]`
 - `ENV`, `SHELL` and `CMD` only record settings, so they get no number
 - The real file has a comment above every line. Read them before you change anything
-- Lecture 23's file ran one script. This one installs Ubuntu packages, Quarto and a Python environment
+- Lecture 24's file ran one script. This one installs Ubuntu packages, Quarto and a Python environment
 
 :::{style="text-align: center; margin-top: 12px;"}
 [[Full listing]{.button}](#sec-appendix-03)
@@ -599,7 +599,7 @@ RUN pip install --no-cache-dir -r /project/requirements.txt
 ```
 :::
 
-- [`ENV PATH`]{.alert} replaces Lecture 23's `source .venv/bin/activate`
+- [`ENV PATH`]{.alert} replaces Lecture 24's `source .venv/bin/activate`
 - Ubuntu blocks a system-wide `pip install` with [`externally-managed-environment`]{.alert}, so we use a virtual environment: [[Appendix 02]{.button}](#sec-appendix-02)
 :::
 
@@ -1322,13 +1322,11 @@ If `git clone`, `docker build` and `docker run -v` work from a fresh folder and 
 :::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
 :::{.column width="50%"}
-No class on [Thursday 26 November]{.alert} (Thanksgiving)
+[Lecture 26]{.alert} (19 April) is revision. Bring your repository and questions, and we will build containers together
 
-[Lecture 26]{.alert} (1 December) is revision. Bring your repository and questions, and we will build containers together
+[Quiz 05]{.alert} (21 April) covers Lectures 21, 22, 24 and 25. [Assignment 10]{.alert} is due the same day
 
-[Quiz 05]{.alert} (3 December) covers Lectures 21, 22, 23 and 25. [Assignment 10]{.alert} is due the same day
-
-The final project is due on [8 December]{.alert}
+The final project is due on [26 April]{.alert}
 :::
 
 :::{.column width="50%"}

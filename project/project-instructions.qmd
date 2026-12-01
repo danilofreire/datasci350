@@ -44,9 +44,11 @@ DuckDB should do the main work when the analysis is SQL-shaped: joins, group-bys
 
 # Timeline
 
-The project is released on Tuesday 27 October 2026. Please email me the names of your group members by Thursday 5 November 2026, and I will keep the list myself, so there is nothing to register on Canvas. If I have not heard from you by then, I will assign you to a group at random. If you are taking Track B, please mention the API you have in mind in the same email.
+The project is released on Wednesday 17 March 2027. Please email me the names of your group members by Wednesday 24 March 2027, and I will keep the list myself, so there is nothing to register on Canvas. If I have not heard from you by then, I will assign you to a group at random. If you are taking Track B, please mention the API you have in mind in the same email.
 
-The project is due on Tuesday 8 December 2026 at 11:59pm. That is the last day of class. The deadline is firm.
+The project is due on Monday 26 April 2027 at 11:59pm. That is the last day of class. The deadline is firm.
+
+Each group will then meet with me online for 15 minutes during the exam period (27 April to 7 May), at a time we agree. I will ask every member questions about the project, and your grade depends on how well you can explain your group's work.
 
 # Two tracks
 
@@ -101,7 +103,7 @@ The first step is the pull. A script in your repository calls the API once and s
 
 The second step is the report. Your Quarto file reads only the saved copy in `data/raw/`. It never calls the API while rendering.
 
-The reason is that an API is not under your control. It may change its format, rename an indicator, or simply be down on the day I mark your project in December. A report that calls the API while rendering breaks when any of that happens, and a report that does not render scores nothing for reproducibility. With the snapshot committed, the container produces the same report on any machine, in any month, with no internet connection at all.
+The reason is that an API is not under your control. It may change its format, rename an indicator, or simply be down on the day I grade your project in April. A report that calls the API while rendering breaks when any of that happens, and a report that does not render scores nothing for reproducibility. With the snapshot committed, the container produces the same report on any machine, in any month, with no internet connection at all.
 
 So pull once, commit the snapshot, and leave it alone. Do not add `data/raw/` to your `.gitignore`.
 
@@ -115,7 +117,7 @@ Test your container long before you submit. Clone your own repository into a fre
 2. Make the repository public, or add me as a collaborator.
 3. Confirm that the Dockerfile, the Quarto source, and all code are in the repository.
 4. Confirm that the report renders from a clean `docker run`.
-5. Post the repository link on Canvas before 11:59pm on Tuesday 8 December 2026.
+5. Post the repository link on Canvas before 11:59pm on Monday 26 April 2027.
 
 One member posts the link on behalf of the group.
 
@@ -151,9 +153,7 @@ Every member must contribute to the shared repository. A member with no meaningf
 
 # Use of AI
 
-The course AI policy applies to this project without change. You may use AI tools, and you must attribute them.
-
-Add a short note at the end of your report saying how you used AI. Name the tools. Say which parts of the work they touched.
+The course AI policy applies to this project without change. You may not use AI tools to write, explain or debug any part of the project.
 
 Every group member must be able to explain any part of the submission. If you cannot explain a block of code in your own repository, do not submit it.
 

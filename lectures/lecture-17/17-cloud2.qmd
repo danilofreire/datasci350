@@ -65,7 +65,7 @@ Cartoon by [Forrest Brazeal](https://forrestbrazeal.com/)
 - Ship it in a [Docker container]{.alert}, with the [code on GitHub]{.alert}
 - [Track A]{.alert} (default): the [World Bank Indicators API](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information), no key needed
 - [Track B]{.alert}: a free, well-documented public API without OAuth, cleared with me first
-- Groups of [four to five]{.alert}. Email me the names by [Thursday 5 November]{.alert}, or I assign you at random
+- Groups of [four to five]{.alert}. Email me the names by [Wednesday 24 March]{.alert}, or I assign you at random
 ::::
 
 ::::{.column width="48%"}
@@ -78,7 +78,7 @@ The starter repository: <https://github.com/danilofreire/datasci350-project-star
 :::
 
 :::{style="margin-top: 15px; font-size: 21px;"}
-- Due [Tuesday 8 December]{.alert}. Send the repository link on Canvas
+- Due [Monday 26 April]{.alert}. Send the repository link on Canvas
 - Full instructions: [project-instructions.pdf](https://github.com/danilofreire/datasci350/blob/main/project/project-instructions.pdf)
 :::
 ::::
@@ -982,7 +982,7 @@ Before then:
 3. Read the [final project instructions](https://github.com/danilofreire/datasci350/blob/main/project/project-instructions.pdf)
 
 :::{style="background: rgba(27, 58, 107, 0.08); padding: 15px; border-radius: 10px; font-size: 19px; margin-top: 15px;"}
-The final project is out: groups of four to five, due 8 December 2026. Pull data from a web API (the World Bank by default, or one you clear with me) and submit it as a Docker container. Start from the [starter repository](https://github.com/danilofreire/datasci350-project-starter)
+The final project is out: groups of four to five, due 26 April 2027. Pull data from a web API (the World Bank by default, or one you clear with me) and submit it as a Docker container. Start from the [starter repository](https://github.com/danilofreire/datasci350-project-starter)
 :::
 :::
 :::

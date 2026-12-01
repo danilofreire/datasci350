@@ -1,6 +1,6 @@
 ---
 title: DATASCI 350 - Data Science Computing
-subtitle: Lecture 19 - Working with APIs in Practice
+subtitle: Lecture 20 - Working with APIs in Practice
 author:
   - name: Danilo Freire
     email: danilo.freire@emory.edu
@@ -9,7 +9,7 @@ format:
   clean-revealjs:
     self-contained: false
     code-overflow: wrap
-    footer: "[APIs in Practice](https://danilofreire.github.io/datasci350/lectures/lecture-19/19-apis-in-practice.html)"
+    footer: "[APIs in Practice](https://danilofreire.github.io/datasci350/lectures/lecture-20/20-apis-in-practice.html)"
 transition: slide
 transition-speed: default
 scrollable: true
@@ -25,7 +25,7 @@ editor:
 
 # Brief recap {background-color="#1B3A6B"}
 
-## Last class
+## Lecture 18
 
 :::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
@@ -153,7 +153,7 @@ print(len(wb))
 :::
 
 :::{style="font-size: 20px;"}
-No file from last class? Save [`wb_gdp_bra.json`](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-19/data/wb_gdp_bra.json) in a `data/` folder next to your notebook, or run this there:
+No file from Lecture 18? Save [`wb_gdp_bra.json`](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-20/data/wb_gdp_bra.json) in a `data/` folder next to your notebook, or run this there:
 
 :::{style="font-size: 26px;"}
 ```bash
@@ -174,7 +174,7 @@ curl --create-dirs -o data/wb_gdp_bra.json \
 - Python then [closes the file]{.alert}, even if there is an error
 - We use `with` because an open file [may not save everything you write]{.alert}
 - `json.load(f)` turns the JSON text into Python objects
-- The reply is a list of two items, as we saw last class
+- The reply is a list of two items, as we saw in Lecture 18
 ::::
 :::
 :::
@@ -341,7 +341,7 @@ dict_keys(['indicator', 'country',
 :::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 ::::{.column width="55%"}
-1. Use your Uruguay file from last class, or download [`wb_pop_ury.json`](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-19/data/wb_pop_ury.json) into a `data/` folder
+1. Use your Uruguay file from Lecture 18, or download [`wb_pop_ury.json`](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-20/data/wb_pop_ury.json) into a `data/` folder
 
 Or replace `???` with Uruguay's country code (what is it? 😉) and `SP.POP.TOTL`, then run this:
 
@@ -575,7 +575,7 @@ Saved 12 records
 ::::
 
 ::::{.column width="45%"}
-- This is the Python version of last class's `curl -o`
+- This is the Python version of Lecture 18's `curl -o`
 - `open(..., "w")` opens the file for [writing]{.alert}. It creates the file, or replaces it
 - `json.dump` does the reverse of `json.load`, writing Python objects as JSON text
 - `indent=2` makes the file readable, like `json.tool`
@@ -1169,7 +1169,7 @@ The starter repository: [github.com/danilofreire/datasci350-project-starter](htt
 :::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 ::::{.column width="55%"}
-- I built [`wdi_panel.parquet`](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-19/data/wdi_panel.parquet) with the same steps
+- I built [`wdi_panel.parquet`](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-20/data/wdi_panel.parquet) with the same steps
 - It has eight World Bank indicators for 217 countries, 1990 to 2023
 - It has 59,024 rows, one per country, indicator and year
 - [Parquet]{.alert} is a compact format, covered in Lecture 21
@@ -1220,7 +1220,7 @@ The full list and the script are in the appendix
 :::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 ::::{.column width="55%"}
-- [Quiz 03]{.alert} is next class, covering Lectures 12, 14, 15, 16 and 17
+- [Quiz 04]{.alert} is on Wednesday 7 April, covering Lectures 18 and 20
 - Revise the exercises from those lectures and you will be well prepared
 - [Lecture 21]{.alert} starts parallel computing
 - What if the data is on a web page, with no API?
@@ -1231,10 +1231,9 @@ The full list and the script are in the appendix
 :::{style="margin-top: -15px;"}
 [Before then]{.alert}
 
-1. Email me your group's names, or I assign you a group at random
-2. Clone the starter repository and run `python scripts/pull_data.py` once
-3. Finish Exercise 03 if you did not have time in class
-4. Revise Lectures 12 and 14 to 17 for the quiz
+1. Clone the starter repository and run `python scripts/pull_data.py` once
+2. Finish Exercise 03 if you did not have time in class
+3. Revise Lectures 18 and 20 for the quiz
 :::
 ::::
 :::
@@ -1280,7 +1279,7 @@ Uruguay
 - `.keys()` shows the names you can use at each level
 - `wb[0]` is the metadata, and `total` is one of its keys
 - Records run newest first, so 2020 is at position `5` (2025 is at `0`)
-- Last class's path `1` → `5` → `value` becomes `wb[1][5]["value"]`
+- Lecture 18's path `1` → `5` → `value` becomes `wb[1][5]["value"]`
 - Every record holds the country, so `wb[1][0]` works as well as any other
 
 :::{style="margin-top: 25px; background: rgba(27, 58, 107, 0.08); padding: 15px; border-radius: 10px; font-size: 20px;"}
@@ -1505,7 +1504,7 @@ page 3 of 3
 - `records.extend(...)` adds a whole page to the list
 - `time.sleep(0.5)` waits half a second, to be polite to the server
 - A `429` status means you are asking too fast. Wait and try again
-- The saved pages are in [`data/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-19/data) (`wb_gdppc_2023_page1.json` to `page3`)
+- The saved pages are in [`data/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-20/data) (`wb_gdppc_2023_page1.json` to `page3`)
 
 :::{style="margin-top: 10px; background: rgba(27, 58, 107, 0.08); padding: 10px; border-radius: 10px; font-size: 20px;"}
 [[Back to the slide]{.button}](#sec:keys-pages)
@@ -1542,7 +1541,7 @@ page 3 of 3
 | `fertility_rate` | `SP.DYN.TFRT.IN` |
 | `primary_enrolment_net` | `SE.PRM.NENR` |
 
-The script is [`data/build_wdi_panel.py`](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-19/data/build_wdi_panel.py). It saves the raw replies in `data/raw/`, so a second run makes no network requests
+The script is [`data/build_wdi_panel.py`](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-20/data/build_wdi_panel.py). It saves the raw replies in `data/raw/`, so a second run makes no network requests
 
 [[Back to the panel slide]{.button}](#sec:panel)
 ::::

@@ -1,4 +1,4 @@
-# Lecture 23 demo container
+# Lecture 24 demo container
 
 Three files: a `Dockerfile`, a pinned `requirements.txt`, and a `hello.py` that prints the NumPy and pandas versions from inside the image.
 

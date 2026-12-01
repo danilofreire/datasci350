@@ -489,7 +489,7 @@ If you leak a key, [revoke it immediately]{.alert} and make a new one
 :::
 
 :::{style="font-size: 20px; margin-top: 15px;"}
-More secrets later: an AWS key pair in lecture 17, a data API key in lecture 19
+More secrets later: an AWS key pair in lecture 17, a data API key in lecture 20
 :::
 :::
 :::

@@ -138,11 +138,11 @@ Real scores for "What does Quiz 02 cover?":
 
 | Best passage from | Score |
 |---|---|
-| Lecture 12 README | 0.62 |
-| Quiz 02 README | 0.44 |
+| Quiz 02 README | 0.65 |
+| Lecture 12 README | 0.54 |
 | Anything, for "capital of Nepal?" | 0.20 |
 
-The top match is a Lecture 12 paragraph [about]{.alert} Quiz 02. The quiz's own file is second
+The top match is the quiz's own README. The second is a Lecture 12 paragraph [about]{.alert} Quiz 02
 :::
 :::
 :::
@@ -396,7 +396,7 @@ for path in Path("corpus").glob("*.md"):
 - The `if` drops pieces of 80 characters or fewer, such as headings
 - `paragraphs` holds the text, and `files` the [source file]{.alert} of each one
 - `{"file": path.name}` is a dictionary, Chroma's format for extra information
-- We get [132 paragraphs from 8 files]{.alert}
+- We get [80 paragraphs from 8 files]{.alert}
 
 :::{style="background: rgba(230, 57, 70, 0.1); padding: 12px; border-radius: 10px; font-size: 19px; margin-top: 10px;"}
 Run the script from inside `demo/`, so Python finds `corpus/`
@@ -444,9 +444,9 @@ print("Chunks stored:", collection.count())
 - A [collection]{.alert} works like a table of paragraphs and vectors
 - Chroma needs a [unique ID]{.alert} for each paragraph
 - `hnsw` is the [index]{.alert} Chroma searches with ([HNSW](https://arxiv.org/abs/1603.09320)), and `"cosine"` makes it compare vectors with cosine similarity
-- One `ollama.embed` call turns all 132 paragraphs into vectors of [768 numbers]{.alert}
+- One `ollama.embed` call turns all 80 paragraphs into vectors of [768 numbers]{.alert}
 - `add` stores each paragraph with its vector, ID and file name
-- `count()` confirms that 132 chunks are stored
+- `count()` confirms that 80 chunks are stored
 
 :::{style="background: rgba(230, 57, 70, 0.1); padding: 12px; border-radius: 10px; font-size: 19px; margin-top: 10px;"}
 `pip install chromadb` downloads about 300 MB
@@ -479,7 +479,7 @@ for distance in results["distances"][0]:
 :::{.column width="50%"}
 - `input` pauses the script until you type a question and press Enter
 - The question needs the [same model]{.alert} as the paragraphs, or the similarities mean nothing
-- `query` compares the question's vector with all 132 stored vectors
+- `query` compares the question's vector with all 80 stored vectors
 - `n_results=3` keeps the [three closest]{.alert}
 :::
 
@@ -530,13 +530,13 @@ print(output["response"])
 :::{.wrap-output style="margin-top: 30px; margin-bottom: 30px; font-size: 23px;"}
 ```text
 $ python rag.py
-Chunks stored: 132
+Chunks stored: 80
 Your question: What does Quiz 02 cover?
-Sources: [{'file': 'lecture-12-readme.md'}, {'file': 'quiz-02-readme.md'}, {'file': 'quiz-01-readme.md'}]
-Similarity: 0.62
-Similarity: 0.44
-Similarity: 0.44
-According to the data, Quiz 02 covers lectures 10 and 11: Quarto, Markdown, citations, `freeze`, and building a site.
+Sources: [{'file': 'quiz-02-readme.md'}, {'file': 'lecture-12-readme.md'}, {'file': 'lecture-12-readme.md'}]
+Similarity: 0.65
+Similarity: 0.54
+Similarity: 0.49
+Based on the provided data, Quiz 02 covers Reproducible Research, Quarto and Local Language Models, which are all mentioned as topics worth 12.5% of the class, covering lectures 10, 11 and 12.
 ```
 :::
 
@@ -544,9 +544,10 @@ According to the data, Quiz 02 covers lectures 10 and 11: Quarto, Markdown, cita
 :::{.column width="50%"}
 :::{style="font-size: 20px; margin-top: 10px;"}
 - Check the sources and similarities first, to see whether a mistake came from [retrieval or generation]{.alert}
-- The best match (similarity 0.62) is a Lecture 12 paragraph about Quiz 02
-- The other two are the same bonus-task paragraph from two quiz files, and neither helps
-- You will often get [one useful chunk and some noise]{.alert}
+- The best match (0.65) is the opening line of the Quiz 02 README, which only names the quiz
+- The useful facts come from two Lecture 12 paragraphs (0.54 and 0.49)
+- A second run said the quiz also covers lecture 14, which no source says
+- The [top match]{.alert} is not always the most useful chunk
 :::
 :::
 
@@ -571,18 +572,18 @@ Ask questions with a [known source file]{.alert}, and check `Sources`:
 :::{style="text-align: center; margin-top: 15px; margin-bottom: 15px; font-size: 20px;"}
 | Question | Expected file | Rank |
 |------------------------------|--------------------|------|
-| What does Quiz 01 cover? | quiz-01-readme.md | 2 |
+| What does Quiz 01 cover? | quiz-01-readme.md | 1 |
 | Which tutorials does the course have? | tutorials-readme.md | 1 |
 | What is Lecture 12 about? | lecture-12-readme.md | 1 |
-| When is Quiz 02? | quiz-02-readme.md | [miss]{.alert} |
+| When is Quiz 02? | quiz-02-readme.md | 1 |
 | What does Lecture 10 cover? | lecture-10-readme.md | 1 |
 | What does Lecture 11 cover? | lecture-11-readme.md | 1 |
 | How much is the final project worth? | course-readme.md | [miss]{.alert} |
 :::
 
 :::{style="font-size: 19px;"}
-- [No file gives the project's weight]{.alert}. The best match (0.38) is a quiz "worth 6%"
-- "When is Quiz 02?" misses its file, and no chunk gives a date
+- [No file gives the project's weight]{.alert}. The best match (0.43) is a quiz "worth 12.5%"
+- "When is Quiz 02?" finds its file first, but no chunk gives a date
 - Three top hits are bare "View the slides" links
 :::
 :::
@@ -591,7 +592,7 @@ Ask questions with a [known source file]{.alert}, and check `Sources`:
 :::{style="background: rgba(27, 58, 107, 0.08); padding: 15px; border-radius: 10px; font-size: 19px; margin-top: 20px;"}
 [Write the answer key first]{.alert}, as with Lecture 14's `human_label`
 
-Hit rate: [5 of 7]{.alert}
+Hit rate: [6 of 7]{.alert}
 :::
 
 :::{style="background: rgba(230, 57, 70, 0.1); padding: 14px; border-radius: 10px; font-size: 19px; margin-top: 20px;"}
@@ -628,7 +629,7 @@ No Ollama? Use OpenRouter instead: [[Appendix 03]{.button}](#sec-appendix-03)
 :::{.column width="50%"}
 When the corpus grows:
 
-- Checking [every vector]{.alert} is instant for 132 chunks and slow for millions
+- Checking [every vector]{.alert} is instant for 80 chunks and slow for millions
 - A [vector database]{.alert} uses an index, like [Postgres](https://www.postgresql.org/), to find an [approximate]{.alert} top 3 in milliseconds
 - Other options: [FAISS](https://github.com/facebookresearch/FAISS) and [pgvector](https://github.com/pgvector/pgvector)
 - `chromadb.PersistentClient(path="db")` keeps the vectors between runs
@@ -641,7 +642,7 @@ When the corpus grows:
 :::{.column width="50%"}
 When the embedding misses:
 
-- "What does Quiz 01 cover?" returns a Quiz 02 paragraph first
+- "How much is the final project worth?" returns a quiz worth 12.5% first
 - [Keyword search]{.alert} ([BM25](https://en.wikipedia.org/wiki/Okapi_BM25)) finds "Quiz 01" but misses synonyms
 - [Hybrid search](https://www.pinecone.io/learn/hybrid-search-intro/) combines both rankings
 - A [reranker](https://www.sbert.net/examples/applications/cross-encoder/README.html) rereads the top 20 [with the question]{.alert}: slower, but more accurate
@@ -961,7 +962,7 @@ After (run 1): It is Sydney.                       ❌
 
 :::{.column width="50%"}
 - Check the sources and similarities before trusting an answer
-- Retrieval found the right file for [5 of 7]{.alert} test questions
+- Retrieval found the right file for [6 of 7]{.alert} test questions
 - Fine-tuning changes [the weights]{.alert}: use it for behaviour, and RAG for facts
 - LoRA makes fine-tuning cheaper
 - Distillation trains a small model on a big one's answers
@@ -986,7 +987,7 @@ We will rent a computer from AWS and control it from the terminal
 Before then:
 
 1. Finish the RAG exercise
-2. Keep Ollama and your models for Quiz 03
+2. Keep Ollama and your models for Assignments 06 and 07
 3. Keep your OpenRouter key in `.env`
 
 :::{style="background: rgba(27, 58, 107, 0.08); padding: 15px; border-radius: 10px; font-size: 21px; margin-top: 15px;"}
@@ -1176,7 +1177,7 @@ You ran the script from the wrong folder, so it found no notes to embed. `cd dem
 
 [The first run takes ages]{.alert}
 
-The embedding model is loading into memory. Every run re-embeds all 132 chunks, because the script keeps nothing between runs
+The embedding model is loading into memory. Every run re-embeds all 80 chunks, because the script keeps nothing between runs
 :::
 
 :::{.column width="50%"}

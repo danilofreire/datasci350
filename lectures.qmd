@@ -6,7 +6,7 @@ The course covers the following topics, with corresponding lecture materials ava
 
 ## Module 01: Introduction
 
-### August 27, 2026:
+### January 11, 2027:
 
 - Syllabus and course repository: <https://github.com/danilofreire/datasci350>.
 - Lecture 01: [Welcome to DATASCI 350 - Introduction](https://danilofreire.github.io/datasci350/lectures/lecture-01/01-introduction.html).
@@ -19,7 +19,7 @@ Suggested references:
 - Breiman, L. (2001). [Statistical Modeling: The Two Cultures (with Comments and a Rejoinder by the Author)](https://projecteuclid.org/journals/statistical-science/volume-16/issue-3/Statistical-Modeling--The-Two-Cultures-with-comments-and-a/10.1214/ss/1009213726.full). Statistical Science, 16(3), 199-231.
 - Brady, H. E. (2019). [The Challenge of Big Data and Data Science](https://www.annualreviews.org/content/journals/10.1146/annurev-polisci-090216-023229). Annual Review of Political Science, 22(1), 297-323.
 
-### September 1, 2026:
+### January 13, 2027:
 
 - Lecture 02: [Computational Literacy](https://danilofreire.github.io/datasci350/lectures/lecture-02/02-computational-literacy.html).
 
@@ -30,9 +30,11 @@ Suggested references:
 - Wing, J. M. (2006). [Computational Thinking](https://www.cs.cmu.edu/~15110-s13/Wing06-ct.pdf). Communications of the ACM, 49(3), 33-35.
 - Videos: [David J. Malan - Abstraction](https://www.youtube.com/watch?v=6V1sr0XV_Ng), [Khan Academy - Hexadecimal Number System](https://www.youtube.com/watch?v=4EJay-6Bioo), [Matthias Wandel - Marble Adding Machine](https://youtu.be/GcDshWmhF4A), [Crash Course - Early Computing](https://www.youtube.com/watch?v=O5nskjZ_GoI) and [Electronic Computing](https://www.youtube.com/watch?v=LN0ucKNX0hc) (the last two are quite entertaining!).
 
+### January 18, 2027: Martin Luther King Jr. Day (No Classes)
+
 ## Module 02: Introduction to the Command-Line Interface and Version Control
 
-### September 3, 2026:
+### January 20, 2027:
 
 - Lecture 03: [The Command-Line Interface (CLI), Shell Basics, and File Management](https://danilofreire.github.io/datasci350/lectures/lecture-03/03-command-line.html).
 - [**Assignment 01**](https://github.com/danilofreire/datasci350/blob/main/assignments/01-assignment.ipynb).
@@ -45,7 +47,7 @@ Suggested references:
 - Shotts, W. (2019). [The Linux Command Line: A Complete Introduction](https://linuxcommand.org/tlcl.php). No Starch Press.
 - Healy, K. (2019). [The Plain Person's Guide to Plain Text Social Science](https://plain-text.co/). Chapters 1-5.
 
-### September 8, 2026:
+### January 25, 2027:
 
 - Lecture 04: [More Command Line Tools, Text Files and Scripting](https://danilofreire.github.io/datasci350/lectures/lecture-04/04-more-command-line.html).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=9a77f4a0-f1ea-498a-b85f-1a8993922f82&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
@@ -57,10 +59,10 @@ Suggested references:
 - Dennis, J. [Your problem with Vim is that you don't grok vi.](https://stackoverflow.com/questions/1218390/what-is-your-most-productive-shortcut-with-vim/1220118#1220118) (Stack Overflow).
 - Videos: [freeCodeCamp - Command line crash course](https://www.youtube.com/watch?v=yz7nYlnXLfE&pp=ygUXaG93IHRvIHVzZSBjb21tYW5kIGxpbmU%3D), [Percy Grunwald - Absolute beginner guide to the macOS terminal](https://www.youtube.com/watch?v=aKRYQsKR46I&pp=ygUcdGVybWluYWwgZm9yIGJlZ2lubmVycyBtYWNvcw%3D%3D), [NetworkChuck - 50 macOS tips and tricks using terminal](https://www.youtube.com/watch?v=qOrlYzqXPa8&pp=ygUcdGVybWluYWwgZm9yIGJlZ2lubmVycyBtYWNvcw%3D%3D)
 
-### September 10, 2026:
+### January 27, 2027:
 
 - Lecture 05: [Version control with Git and GitHub](https://danilofreire.github.io/datasci350/lectures/lecture-05/05-git-github.html).
-- **Assignment 01 due (5%).**
+- **Assignment 01 due (3%).**
 - [**Assignment 02**](https://github.com/danilofreire/datasci350/blob/main/assignments/02-assignment.ipynb).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=f3930dce-298d-4610-a365-406fa3088a87&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
@@ -70,7 +72,7 @@ Suggested references:
 - GitHub tutorials: [GitHub skills](https://skills.github.com/) (recommended), [Git guides](https://github.com/git-guides), [Best practices for repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories).
 - [Dangit, Git!?!](https://dangitgit.com/). Note: the fix for the commit you did not mean to make, in plain language.
 
-### September 15, 2026:
+### February 1, 2027:
 
 - Lecture 06: [More Git and GitHub: pull requests, issues, pages, and collaboration features](https://danilofreire.github.io/datasci350/lectures/lecture-06/06-more-git-github.html).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=eec92538-78d8-4974-ba7b-8f83b5f3b215&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
@@ -81,24 +83,24 @@ Suggested references:
 - Beckman, M. D., Çetinkaya-Rundel, M., Horton, N. J., Rundel, C. W., Sullivan, A. J., & Tackett, M. (2021). [Implementing version control with git and GitHub as a learning objective in statistics and data science courses](https://www.tandfonline.com/doi/pdf/10.1080/10691898.2020.1848485). Journal of Statistics and Data Science Education, 29(sup1), S132-S144.
 - Escamilla, E., Klein, M., Cooper, T., Rampin, V., Weigle, M. C., & Nelson, M. L. (2022). [The Rise of GitHub in Scholarly Publications](https://arxiv.org/abs/2208.04895). arXiv preprint arXiv:2208.04895.
 
-### September 17, 2026:
+### February 3, 2027:
 
 - Lecture 07: [More Git Commands, CLI and Git Practice](https://danilofreire.github.io/datasci350/lectures/lecture-07/07-practice.html).
-- **Assignment 02 due (5%).**
+- **Assignment 02 due (3%).**
 - [**Assignment 03**](https://github.com/danilofreire/datasci350/blob/main/assignments/03-assignment.ipynb).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=0c41d485-25b6-44a6-a825-70854f1953cb&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
-### September 22, 2026:
+### February 8, 2027:
 
-- Lecture 08: [Review session for Quiz 01](https://danilofreire.github.io/datasci350/lectures/lecture-08/08-review.html). This session revises everything covered so far and prepares students for Quiz 01 on September 24, which is examinable on Lectures 02-07.
+- Lecture 08: [Review session for Quiz 01](https://danilofreire.github.io/datasci350/lectures/lecture-08/08-review.html). This session revises everything covered so far and prepares students for Quiz 01 on February 10, which is examinable on Lectures 02-07.
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=102f38b6-9834-4aaf-ad12-15a91fa160de&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
 ## Module 03: Reproducible Research with Quarto
 
-### September 24, 2026:
+### February 10, 2027:
 
-- Lecture 09: [Quiz 01: The Command Line, Git and GitHub (6%)](https://github.com/danilofreire/datasci350-quiz01/). Covers Lectures 02-07.
-- **Assignment 03 due (5%).**
+- Lecture 09: Quiz 01: The Command Line, Git and GitHub (12.5%). Covers Lectures 02-07.
+- **Assignment 03 due (3%).**
 - [**Assignment 04**](https://github.com/danilofreire/datasci350/blob/main/assignments/04-assignment.ipynb).
 
 Suggested references:
@@ -107,7 +109,7 @@ Suggested references:
 - [Jupyter Notebooks Documentation](https://jupyter.org/).
 - [Course tutorial: Jupyter and Markdown](https://danilofreire.github.io/datasci350/tutorials/02-jupyter-markdown-tutorial.html)
 
-### September 29, 2026:
+### February 15, 2027:
 
 - Lecture 10: [Reproducible Research and Literate Programming](https://danilofreire.github.io/datasci350/lectures/lecture-10/10-quarto.html).
 
@@ -118,10 +120,10 @@ Suggested references:
 - [Quarto: Get Started](https://quarto.org/docs/get-started/).
 - Çetinkaya-Rundel, M. & Lowndes, J. S. (2022) [Keynote talk: Hello Quarto: Share • Collaborate • Teach • Reimagine](https://www.youtube.com/watch?v=p7Hxu4coDl8). [Slides](https://mine.quarto.pub/hello-quarto/#/hello-quarto-title) and [source code](https://github.com/mine-cetinkaya-rundel/hello-quarto). This is one of the nicest Quarto presentations I have seen.
 
-### October 1, 2026:
+### February 17, 2027:
 
 - Lecture 11: [Quarto in Practice](https://danilofreire.github.io/datasci350/lectures/lecture-11/11-more-quarto.html).
-- **Assignment 04 due (5%).**
+- **Assignment 04 due (3%).**
 - [**Assignment 05**](https://github.com/danilofreire/datasci350/blob/main/assignments/05-assignment.ipynb).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=b3cb9962-bfcd-4b44-a3f4-4357b1442eda&hostId=05eb977d-4f8a-440e-9e45-95212b29d103)
 
@@ -134,7 +136,7 @@ Suggested references:
 
 ## Module 04: AI-Assisted Programming
 
-### October 6, 2026:
+### February 22, 2027:
 
 - Lecture 12: [Local Language Models](https://danilofreire.github.io/datasci350/lectures/lecture-12/12-local-models.html).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=ecf9f3d1-7d0d-4ca1-a3a5-a26c5e72427b&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
@@ -146,14 +148,12 @@ Suggested references:
 - Wolfram, S. (2023). [What Is ChatGPT Doing, and Why Does It Work?](https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/).
 - Google (2025). [Gemini Prompting Guide](https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf). Note: the source of the PTCF framework we use to write system prompts.
 
-### October 8, 2026:
+### February 24, 2027:
 
-- Lecture 13: [Quiz 02: Reproducible Research and Quarto (6%)](https://github.com/danilofreire/datasci350-quiz02/). Covers Lectures 10 and 11.
-- **Assignment 05 due (5%).**
+- Lecture 13: Quiz 02: Reproducible Research, Quarto and Local Language Models (12.5%). Covers Lectures 10, 11 and 12.
+- **Assignment 05 due (3%).**
 
-### October 13, 2026: Fall Break (No Classes)
-
-### October 15, 2026:
+### March 1, 2027:
 
 - Lecture 14: [Calling Models from Your Own Code](https://danilofreire.github.io/datasci350/lectures/lecture-14/14-ai.html).
 - [**Assignment 06**](https://github.com/danilofreire/datasci350/blob/main/assignments/06-assignment.ipynb).
@@ -167,7 +167,7 @@ Suggested references:
 - [OpenAI Python library](https://github.com/openai/openai-python). Note: despite the name, it is a client for a protocol that Ollama and OpenRouter both speak.
 - Willison, S. (2025). [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/).
 
-### October 20, 2026:
+### March 3, 2027:
 
 - Lecture 15: [Retrieval-Augmented Generation and Fine-Tuning](https://danilofreire.github.io/datasci350/lectures/lecture-15/15-rag-finetuning.html).
 
@@ -182,13 +182,13 @@ Suggested references:
 - [Sentence Transformers Documentation](https://sbert.net/). Note: the clearest explanation of what a sentence embedding is and how similarity search uses it.
 - [Unsloth Documentation](https://docs.unsloth.ai/). Note: the tool behind the fine-tuning demonstration. You are not expected to run it yourself.
 
+### March 8-12, 2027: Spring Break (No Classes)
+
 ## Module 05: Cloud Computing
 
-### October 22, 2026:
+### March 15, 2027:
 
 - Lecture 16: [Introduction to Cloud Computing](https://danilofreire.github.io/datasci350/lectures/lecture-16/16-cloud.html).
-- **Assignment 06 due (5%).**
-- [**Assignment 07**](https://github.com/danilofreire/datasci350/blob/main/assignments/07-assignment.ipynb).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=4a61c268-0eee-4fbb-b643-5bccfceca935&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
 Suggested references:
@@ -197,9 +197,11 @@ Suggested references:
 - [AWS Free Tier](https://aws.amazon.com/free/). Note: read this before opening an account, and set a zero-spend budget.
 - [AWS Cloud Practitioner Tutorial](https://www.w3schools.com/aws/).
 
-### October 27, 2026:
+### March 17, 2027:
 
 - Lecture 17: [Cloud Computing II: Running Your Own Server on AWS](https://danilofreire.github.io/datasci350/lectures/lecture-17/17-cloud2.html).
+- **Assignment 06 due (3%).**
+- [**Assignment 07**](https://github.com/danilofreire/datasci350/blob/main/assignments/07-assignment.ipynb).
 - Start reading the final project instructions.
 - [Instructions for the Final Project](https://github.com/danilofreire/datasci350/tree/main/project).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=9a098f1f-ebd6-40cd-aa4e-b8f096683a37&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
@@ -212,10 +214,9 @@ Suggested references:
 
 ## Module 06: Getting Data from the Web
 
-### October 29, 2026:
+### March 22, 2027:
 
 - Lecture 18: [Web APIs and JSON](https://danilofreire.github.io/datasci350/lectures/lecture-18/18-web-apis.html).
-- **Assignment 07 due (5%).**
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=1ee46eb8-e667-4132-9895-4dd72ef3c561&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
 Suggested references:
@@ -225,9 +226,16 @@ Suggested references:
 - [World Bank API Documentation](https://datahelpdesk.worldbank.org/knowledgebase/topics/125589). Note: the API behind the final project.
 - [Working with JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON).
 
-### November 3, 2026:
+### March 24, 2027:
 
-- Lecture 19: [Working with APIs in Practice](https://danilofreire.github.io/datasci350/lectures/lecture-19/19-apis-in-practice.html).
+- Lecture 19: Quiz 03: AI-Assisted Programming and Cloud Computing (12.5%). Covers Lectures 14, 15, 16, and 17.
+- **Assignment 07 due (3%).**
+- Final project group names due.
+
+### March 29, 2027:
+
+- Lecture 20: [Working with APIs in Practice](https://danilofreire.github.io/datasci350/lectures/lecture-20/20-apis-in-practice.html).
+- [**Assignment 08**](https://github.com/danilofreire/datasci350/blob/main/assignments/08-assignment.ipynb).
 - Optional: [Web scraping tutorial](https://danilofreire.github.io/datasci350/tutorials/05-web-scraping-tutorial.html). Self-study, not examinable.
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=db7a545c-6626-4209-a64c-b663fb2e7376&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
@@ -238,14 +246,9 @@ Suggested references:
 - [Apache Parquet Documentation](https://parquet.apache.org/docs/). Note: the format we save results in, and the one Lectures 21 and 22 read back.
 - [wbgapi](https://github.com/tgherzog/wbgapi). Note: a Python client for the World Bank API, useful for the final project.
 
-### November 5, 2026:
-
-- Lecture 20: [Quiz 03: AI-Assisted Programming and Cloud Computing (6%)](https://github.com/danilofreire/datasci350-quiz03/). Covers Lectures 12, 14, 15, 16, and 17.
-- [**Assignment 08**](https://github.com/danilofreire/datasci350/blob/main/assignments/08-assignment.ipynb).
-
 ## Module 07: Scaling and Performance
 
-### November 10, 2026:
+### March 31, 2027:
 
 - Lecture 21: [Parallel Computing Fundamentals](https://danilofreire.github.io/datasci350/lectures/lecture-21/21-parallel-computing.html).
 
@@ -256,11 +259,9 @@ Suggested references:
 - [joblib Documentation](https://joblib.readthedocs.io/en/stable/).
 - [Dask Documentation](https://docs.dask.org/en/latest/).
 
-### November 12, 2026:
+### April 5, 2027:
 
 - Lecture 22: [SQL Revision with DuckDB](https://danilofreire.github.io/datasci350/lectures/lecture-22/22-sql-revision.html).
-- **Assignment 08 due (5%).**
-- [**Assignment 09**](https://github.com/danilofreire/datasci350/blob/main/assignments/09-assignment.ipynb).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=51007691-c01b-4fb9-9e91-953044c3c880&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
 Suggested references:
@@ -270,11 +271,17 @@ Suggested references:
 - [Python sqlite3 Documentation](https://docs.python.org/3/library/sqlite3.html).
 - [SQL Essentials with DuckDB](https://danilofreire.github.io/datasci350/tutorials/04-duckdb-sql-tutorial.html). Note: the course tutorial, with every clause from the lecture in more depth.
 
+### April 7, 2027:
+
+- Lecture 23: Quiz 04: Web APIs and JSON (12.5%). Covers Lectures 18 and 20.
+- **Assignment 08 due (3%).**
+- [**Assignment 09**](https://github.com/danilofreire/datasci350/blob/main/assignments/09-assignment.ipynb).
+
 ## Module 08: Containers and Reproducibility
 
-### November 17, 2026:
+### April 12, 2027:
 
-- Lecture 23: [Dependency Management, Virtual Environments, and Containers](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html).
+- Lecture 24: [Dependency Management, Virtual Environments, and Containers](https://danilofreire.github.io/datasci350/lectures/lecture-24/24-containers.html).
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=62c2a444-6470-4d64-a0ee-0d2e75e53595&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
 Suggested references:
@@ -283,15 +290,11 @@ Suggested references:
 - [uv Documentation](https://docs.astral.sh/uv/). Note: the tool we use in class to create environments and lock dependencies.
 - [Docker: Get Started](https://docs.docker.com/get-started/).
 
-### November 19, 2026:
-
-- Lecture 24: [Quiz 04: Web APIs and JSON (6%)](https://github.com/danilofreire/datasci350-quiz04/). Covers Lectures 18 and 19.
-- **Assignment 09 due (5%).**
-- [**Assignment 10**](https://github.com/danilofreire/datasci350/blob/main/assignments/10-assignment.ipynb).
-
-### November 24, 2026:
+### April 14, 2027:
 
 - Lecture 25: [Docker for Data Science](https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html).
+- **Assignment 09 due (3%).**
+- [**Assignment 10**](https://github.com/danilofreire/datasci350/blob/main/assignments/10-assignment.ipynb).
 
 Suggested references:
 
@@ -299,19 +302,17 @@ Suggested references:
 - [Docker Compose Documentation](https://docs.docker.com/compose/).
 - [Jupyter Docker Stacks](https://jupyter-docker-stacks.readthedocs.io/en/latest/). Note: ready-made images for data science work.
 
-### November 26, 2026: Thanksgiving Recess (No Classes)
+### April 19, 2027:
 
-### December 1, 2026:
-
-- Lecture 26: [Revision: Scaling, SQL and Containers](https://danilofreire.github.io/datasci350/lectures/lecture-26/26-revision.html). Covers Lectures 21, 22, 23, and 25, with SQL practice exercises and project Q&A.
+- Lecture 26: [Revision: Scaling, SQL and Containers](https://danilofreire.github.io/datasci350/lectures/lecture-26/26-revision.html). Covers Lectures 21, 22, 24, and 25, with SQL practice exercises and project Q&A.
 - [Kahoot Quiz](https://play.kahoot.it/v2/?quizId=3a23cad0-0139-49b7-95ac-f557dbb3b08c&hostId=05eb977d-4f8a-440e-9e45-95212b29d103).
 
-### December 3, 2026:
+### April 21, 2027:
 
-- Lecture 27: [Quiz 05: Scaling, SQL, Docker and Containers (6%)](https://github.com/danilofreire/datasci350-quiz05/). Covers Lectures 21, 22, 23, and 25.
-- **Assignment 10 due (5%).**
+- Lecture 27: Quiz 05: Scaling, SQL, Docker and Containers (12.5%). Covers Lectures 21, 22, 24, and 25.
+- **Assignment 10 due (3%).**
 
-### December 8, 2026:
+### April 26, 2027:
 
 - No lectures.
 - Q&A session and final project work time.

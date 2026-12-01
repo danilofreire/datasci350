@@ -79,8 +79,8 @@ Billing and Cost Management Home
 ### A quick reminder
 
 :::{style="margin-top: 30px; font-size: 26px;"}
-- Groups of [four to five]{.alert}. Email me the names by [Thursday 5 November]{.alert}, or I assign you at random 😉
-- Due [Tuesday 8 December]{.alert}. Send the repository link on Canvas
+- Groups of [four to five]{.alert}. Email me the names by [Wednesday 24 March]{.alert}, or I assign you at random 😉
+- Due [Monday 26 April]{.alert}. Send the repository link on Canvas
 - Today's lecture covers the first step: pulling data from a [web API]{.alert}
 - [Instructions](https://github.com/danilofreire/datasci350/blob/main/project/project-instructions.pdf) and [starter repository](https://github.com/danilofreire/datasci350-project-starter)
 :::
@@ -152,7 +152,7 @@ print(response.choices[0].message.content)
 
 [5. A first taste of Python]{.alert}
 
-- A few lines that do what `curl` did. Lecture 19 takes them apart
+- A few lines that do what `curl` did. Lecture 20 takes them apart
 ::::
 :::
 :::
@@ -673,7 +673,7 @@ More about the World Bank API reply, and its [official documentation](https://da
 import json
 
 text = """
-{"term": "Fall 2026",
+{"term": "Spring 2027",
  "courses": [
    {"code": "DATASCI 350", "enrolled": 40,
     "instructor": {"name": "Danilo Freire"}},
@@ -683,7 +683,7 @@ text = """
 """
 reply = json.loads(text)
 
-print(reply["term"])   # Fall 2026
+print(reply["term"])   # Spring 2027
 ```
 :::
 ::::
@@ -812,7 +812,7 @@ python3 -m json.tool wb_gdp_bra.json | head -n 12   # first 12 lines
 - Your analysis then runs offline and gives the same numbers every time
 - The files in this lecture's [`data/`](https://github.com/danilofreire/datasci350/tree/main/lectures/lecture-18/data) folder were made this way
 - Your project does the same: save a snapshot in `data/raw/`, and read only that file
-- In Lecture 19 we do it in Python
+- In Lecture 20 we do it in Python
 :::
 
 ## Try it yourself! 🤓 {#sec:exercise03}
@@ -924,7 +924,8 @@ print(data["current"]["temperature_2m"])  # the path, one [] per step
 :::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 ::::{.column width="55%"}
-- Next class we do all of this in Python
+- Next class is Quiz 03 (Lectures 14 to 17)
+- On Monday 29 March, Lecture 20 does all of this in Python
 - Reading JSON from a reply and from a file
 - Building requests with `params`, and checking them for errors
 - From the World Bank reply to a pandas DataFrame
@@ -935,7 +936,7 @@ print(data["current"]["temperature_2m"])  # the path, one [] per step
 :::{style="text-align: center; margin-top: -20px;"}
 [Before then]{.alert}
 
-1. Install the packages you will need next class (see below)
+1. Install the packages you will need for Lecture 20 (see below)
 2. Check that your AWS bill reads zero
 3. Read the project instructions and form a group of four to five
 4. Finish Exercise 03 if you did not have time in class
@@ -949,7 +950,7 @@ A list of keyless APIs to explore is in [Appendix 06](#sec:appendix06)
 :::
 
 :::{style="margin-top: 15px; font-size: 20px;"}
-Group names are due by [Thursday 5 November]{.alert}
+Group names are due by [Wednesday 24 March]{.alert}
 :::
 :::
 ::::

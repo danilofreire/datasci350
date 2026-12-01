@@ -45,7 +45,7 @@ editor:
 
 :::{.column width="48%"}
 - Today we revise the last two modules
-- [Quiz 05]{.alert} covers Lectures 21, 22, 23 and 25
+- [Quiz 05]{.alert} covers Lectures 21, 22, 24 and 25
 - The [final project]{.alert} is due on the last day of class
 
 :::{style="text-align: center; margin-top: 10px;"}
@@ -302,7 +302,7 @@ ORDER BY year
 :::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-- [Download the dataset here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-19/data/wdi_panel.parquet) or use the path `../lecture-19/data/wdi_panel.parquet`
+- [Download the dataset here](https://github.com/danilofreire/datasci350/raw/refs/heads/main/lectures/lecture-20/data/wdi_panel.parquet) or use the path `../lecture-20/data/wdi_panel.parquet`
 
 :::{style="font-size: 22px;"}
 ```{python}
@@ -314,7 +314,7 @@ import duckdb
 duckdb.sql("""
     CREATE OR REPLACE VIEW wdi AS
     SELECT * FROM
-    '../lecture-19/data/wdi_panel.parquet'
+    '../lecture-20/data/wdi_panel.parquet'
 """)
 
 duckdb.sql("SELECT COUNT(*) AS n_rows FROM wdi")
@@ -636,7 +636,7 @@ docker run --rm \
   - [A pin that does not exist]{.alert}: pip stops the build
   - [No `-v`]{.alert}: the report disappears with the container
 - Where to find help:
-  - Installation errors: [Lecture 23, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02)
+  - Installation errors: [Lecture 24, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-24/24-containers.html#sec-appendix-02)
   - Build and run errors: [Lecture 25, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02)
 :::
 :::
@@ -681,7 +681,7 @@ docker run --rm \
 :::
 
 :::{.column width="50%"}
-- [Lecture 23: environments and containers]{.alert}
+- [Lecture 24: environments and containers]{.alert}
   - Match `venv`, conda and `uv` to their files
   - Explain what `pip freeze` writes and what `==` means
   - Define image, container and registry
@@ -765,8 +765,8 @@ Answers: [[Appendix 07]{.button}](#sec-appendix-dockerfile)
 :::{.column width="55%"}
 - [Thank you for a great semester!]{.alert} 🥳🎉
   - You went from `cd` to building a whole Linux container with Docker
-- Quiz 05 is on Thursday, 3 December
-- 8 December: Q&A and project work time, no lecture
+- Quiz 05 is on Wednesday, 21 April
+- 26 April: Q&A and project work time, no lecture
 - Test your container from a fresh clone now, while you can still fix it
 - Email me if a topic is unclear, and we can meet in office hours
 - Please fill in the [course evaluation]{.alert}. I read every comment 😊
@@ -1012,7 +1012,7 @@ git ls-files data/raw
 ```
 
 * It should print your data files, and an empty answer means the render fails inside the container
-* Installation errors: [Lecture 23, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-23/23-containers.html#sec-appendix-02)
+* Installation errors: [Lecture 24, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-24/24-containers.html#sec-appendix-02)
 * Build and run errors: [Lecture 25, Appendix 02](https://danilofreire.github.io/datasci350/lectures/lecture-25/25-docker.html#sec-appendix-02)
 :::
 :::

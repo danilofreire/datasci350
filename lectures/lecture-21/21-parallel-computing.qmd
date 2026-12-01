@@ -29,7 +29,7 @@ editor:
 # Brief recap 📚 {background-color="#1B3A6B"}
 
 ## Module 06: getting data from the web
-### Lectures 18 and 19
+### Lectures 18 and 20
 
 :::{style="margin-top: 50px; font-size: 24px;"}
 :::{.columns}
@@ -49,7 +49,7 @@ editor:
   - A [faster engine]{.alert}, like DuckDB (next lecture)
 
 :::{style="background: rgba(27, 58, 107, 0.08); padding: 15px; border-radius: 10px; font-size: 20px; margin-top: 20px;"}
-Lecture 19's `wdi_panel.parquet` uses the parquet format we meet today
+Lecture 20's `wdi_panel.parquet` uses the parquet format we meet today
 :::
 :::
 :::
@@ -313,7 +313,7 @@ with ThreadPoolExecutor(max_workers=3) as executor:
 ```
 :::
 
-- All three requests wait at once (Lecture 19 sent one at a time)
+- All three requests wait at once (Lecture 20 sent one at a time)
 :::
 :::
 :::

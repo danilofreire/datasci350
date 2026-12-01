@@ -1,6 +1,6 @@
 """Generate the large synthetic panel used in the Lecture 22 benchmark.
 
-The teaching panel from Lecture 19 (lectures/lecture-19/data/wdi_panel.parquet)
+The teaching panel from Lecture 20 (lectures/lecture-20/data/wdi_panel.parquet)
 holds about 59,000 rows, which every tool on your laptop handles instantly. That
 is useless for a benchmark. This script inflates it to roughly 200 million rows
 by cloning each country into many synthetic entities and jittering the values.
@@ -29,7 +29,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).parent
-SOURCE = HERE.parent.parent / "lecture-19" / "data" / "wdi_panel.parquet"
+SOURCE = HERE.parent.parent / "lecture-20" / "data" / "wdi_panel.parquet"
 OUTPUT = HERE / "wdi_big.parquet"
 
 # One replica of the source panel is ~59,000 rows, so 3,400 replicas is ~200M.
@@ -87,7 +87,7 @@ def main():
     if not SOURCE.exists():
         raise SystemExit(
             f"Cannot find {SOURCE}.\n"
-            "Build the teaching panel first: run build_wdi_panel.py in lectures/lecture-19/data/"
+            "Build the teaching panel first: run build_wdi_panel.py in lectures/lecture-20/data/"
         )
 
     base = pd.read_parquet(SOURCE)

@@ -19,7 +19,7 @@ Back in Lecture 02 you voted for a SQL revision instead of a Polars class, so th
 
 ## The data
 
-The slides read the small WDI panel from `lectures/lecture-19/data/wdi_panel.parquet`. The 200 million row benchmark reads `data/wdi_big.parquet`, which is about 1.4 GB and is not committed. Rebuild it with:
+The slides read the small WDI panel from `lectures/lecture-20/data/wdi_panel.parquet`. The 200 million row benchmark reads `data/wdi_big.parquet`, which is about 1.4 GB and is not committed. Rebuild it with:
 
 ```bash
 cd lectures/lecture-22/data
@@ -39,7 +39,7 @@ QUARTO_PYTHON=~/miniconda3/envs/datasci/bin/python quarto render 22-sql-revision
 
 ## Before the next class
 
-Try the join exercise in the appendix. Work through Tutorial 04, the DuckDB SQL tutorial on the course website. Check that `import duckdb` works in your environment. Lecture 23 moves from making your analysis fast to making it run anywhere, with containers and dependency management.
+Try the join exercise in the appendix. Work through Tutorial 04, the DuckDB SQL tutorial on the course website. Check that `import duckdb` works in your environment. Lecture 24 moves from making your analysis fast to making it run anywhere, with containers and dependency management.
 
 The previous deck, `22-scaling-in-practice.qmd`, is archived in `lectures/archive/`. Polars now lives in Tutorial 07 on the course website.
 

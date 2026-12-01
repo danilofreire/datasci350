@@ -316,7 +316,7 @@ Danilo Freire
 <li>Four workers never give a full 4× speed-up: starting them takes time</li>
 </ul>
 </div><div class="column" style="width:48%;">
-<div style="text-align: center; font-size: 20px; margin-top: 10px; margin-bottom: 25px;">
+<div style="text-align: center; font-size: 25px; margin-top: 10px; margin-bottom: 25px;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -397,7 +397,7 @@ Danilo Freire
 <li>Dask <span class="alert">chunks the data</span>, so it can be bigger than your RAM</li>
 <li>The <span class="alert">dashboard</span> at <code>localhost:8787</code> shows the tasks live</li>
 <li>On data that fits in memory, Dask can be slower than pandas</li>
-<li>Parquet cut our January 2000 data from 182 MB to 86 MB</li>
+<li>Parquet files are much smaller than the same data in CSV</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <ul>
@@ -465,13 +465,12 @@ Danilo Freire
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/sql-evaluation-order.png"><img data-src="figures/sql-evaluation-order.png" style="width:100.0%"></a></p>
 </div>
 <ul>
-<li>You write <code>SELECT</code> first, but the engine runs it fifth</li>
 <li><span class="alert"><code>WHERE</code></span> filters rows before grouping, and <span class="alert"><code>HAVING</code></span> filters groups after</li>
 <li>No aggregate can go in <code>WHERE</code>, because the groups do not exist yet</li>
 <li>Every <code>SELECT</code> column is in <code>GROUP BY</code> or inside an aggregate</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div style="font-size: 22px;">
+<div style="font-size: 22px; margin-top: 72px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a></a><span class="kw">SELECT</span> country,</span>
 <span id="cb2-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">AVG</span>(<span class="fu">value</span>), <span class="dv">0</span>) <span class="kw">AS</span> mean_gdp</span>
 <span id="cb2-3"><a></a><span class="kw">FROM</span> wdi</span>
@@ -522,17 +521,19 @@ Danilo Freire
 </section>
 <section id="three-joins" class="slide level2">
 <h2>Three joins</h2>
-<div style="margin-top: 40px; font-size: 22px;">
-<div class="columns">
-<div class="column" style="width:58%;">
+<div style="margin-top: 30px; font-size: 21px;">
 <div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/sql-joins.png"><img data-src="figures/sql-joins.png" style="width:100.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/sql-joins.png"><img data-src="figures/sql-joins.png" style="width:83.0%"></a></p>
 </div>
-</div><div class="column" style="width:42%;">
+<div class="columns">
+<div class="column" style="width:50%;">
 <ul>
-<li><span class="alert"><code>INNER JOIN</code></span> keeps only rows that match on both sides, and drops the rest without warning</li>
-<li><span class="alert"><code>LEFT JOIN</code></span> keeps every row of the left table, with NULL where there is no match</li>
-<li><span class="alert"><code>FULL OUTER JOIN</code></span> keeps every row from both tables</li>
+<li><span class="alert"><code>INNER JOIN</code></span> drops unmatched rows without warning</li>
+<li><span class="alert"><code>LEFT JOIN</code></span> keeps every row of the left table</li>
+<li><span class="alert"><code>FULL OUTER JOIN</code></span> keeps every row of both tables</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
 <li><code>ON</code> names the column that links the two tables</li>
 <li>Check the row count after every join</li>
 <li>To choose, ask which table must survive whole</li>
@@ -590,6 +591,7 @@ Danilo Freire
 <div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:55%;">
+<div style="margin-top: 26px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a></a><span class="kw">SELECT</span> country,</span>
 <span id="cb6-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">value</span>, <span class="dv">1</span>) <span class="kw">AS</span> co2_pc</span>
 <span id="cb6-3"><a></a><span class="kw">FROM</span> wdi</span>
@@ -597,6 +599,7 @@ Danilo Freire
 <span id="cb6-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2020</span></span>
 <span id="cb6-6"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">value</span> <span class="kw">DESC</span></span>
 <span id="cb6-7"><a></a><span class="kw">LIMIT</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:45%;">
 <p>How many rows and columns come back?</p>
 <p>What changes without <code>DESC</code>?</p>
@@ -610,6 +613,7 @@ Danilo Freire
 <div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:55%;">
+<div style="margin-top: 26px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-code-line-numbers="4"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a></a><span class="kw">SELECT</span> country,</span>
 <span id="cb7-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">value</span>, <span class="dv">1</span>) <span class="kw">AS</span> co2_pc</span>
 <span id="cb7-3"><a></a><span class="kw">FROM</span> wdi</span>
@@ -617,6 +621,7 @@ Danilo Freire
 <span id="cb7-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2020</span></span>
 <span id="cb7-6"><a></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="fu">value</span> <span class="kw">DESC</span></span>
 <span id="cb7-7"><a></a><span class="kw">LIMIT</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:45%;">
 <p>Line 4 changed from Question 1: look at the quotes</p>
 <p>What happens when you run it?</p>
@@ -629,6 +634,7 @@ Danilo Freire
 <div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:55%;">
+<div style="margin-top: 26px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a></a><span class="kw">SELECT</span> country,</span>
 <span id="cb8-2"><a></a>       <span class="fu">ROUND</span>(<span class="fu">AVG</span>(<span class="fu">value</span>), <span class="dv">1</span>) <span class="kw">AS</span> mean_internet</span>
 <span id="cb8-3"><a></a><span class="kw">FROM</span> wdi</span>
@@ -636,6 +642,7 @@ Danilo Freire
 <span id="cb8-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">&gt;=</span> <span class="dv">2015</span></span>
 <span id="cb8-6"><a></a>  <span class="kw">AND</span> <span class="fu">AVG</span>(<span class="fu">value</span>) <span class="op">&gt;</span> <span class="dv">95</span></span>
 <span id="cb8-7"><a></a><span class="kw">GROUP</span> <span class="kw">BY</span> country</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:45%;">
 <p>Does this query run?</p>
 <p>If not, how do you fix it?</p>
@@ -648,11 +655,13 @@ Danilo Freire
 <div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:55%;">
+<div style="margin-top: 26px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_rows,</span>
 <span id="cb9-2"><a></a>       <span class="fu">COUNT</span>(<span class="fu">value</span>) <span class="kw">AS</span> with_value</span>
 <span id="cb9-3"><a></a><span class="kw">FROM</span> wdi</span>
 <span id="cb9-4"><a></a><span class="kw">WHERE</span> <span class="kw">indicator</span> <span class="op">=</span> <span class="st">'internet_users_pct'</span></span>
 <span id="cb9-5"><a></a>  <span class="kw">AND</span> <span class="dt">year</span> <span class="op">=</span> <span class="dv">2020</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:45%;">
 <p>Can <code>with_value</code> ever be bigger than <code>n_rows</code>?</p>
 <p>When are the two equal?</p>

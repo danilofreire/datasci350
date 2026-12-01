@@ -7242,14 +7242,14 @@
     "href": "lectures/lecture-26/26-revision.html#dask-and-which-tool-when",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Dask, and which tool when",
-    "text": "Dask, and which tool when\n\n\n\n\nDask has lazy versions of NumPy arrays, pandas DataFrames and your own functions (delayed)\nLazy: Dask builds a task graph and runs nothing until .compute()\n.persist() keeps a small result in memory\nDask chunks the data, so it can be bigger than your RAM\nThe dashboard at localhost:8787 shows the tasks live\nOn data that fits in memory, Dask can be slower than pandas\nParquet cut our January 2000 data from 182 MB to 86 MB\n\n\n\nMean value by indicator and decade, on 200,681,600 rows, Apple M5 laptop:\n\n\n\n\n\npandas\nDask\nDuckDB\n\n\n\n\n9.65 s\n5.39 s\n0.53 s\n\n\n\n\n\nDuckDB reads only the columns it needs, and uses every core\n\n\n\n\n\nYour situation\nReach for\n\n\n\n\nFits in RAM, exploring, plotting\npandas\n\n\nOne large file on one machine\nDuckDB\n\n\nBigger than the machine, or a cluster\nDask"
+    "text": "Dask, and which tool when\n\n\n\n\nDask has lazy versions of NumPy arrays, pandas DataFrames and your own functions (delayed)\nLazy: Dask builds a task graph and runs nothing until .compute()\n.persist() keeps a small result in memory\nDask chunks the data, so it can be bigger than your RAM\nThe dashboard at localhost:8787 shows the tasks live\nOn data that fits in memory, Dask can be slower than pandas\nParquet files are much smaller than the same data in CSV\n\n\n\nMean value by indicator and decade, on 200,681,600 rows, Apple M5 laptop:\n\n\n\n\n\npandas\nDask\nDuckDB\n\n\n\n\n9.65 s\n5.39 s\n0.53 s\n\n\n\n\n\nDuckDB reads only the columns it needs, and uses every core\n\n\n\n\n\nYour situation\nReach for\n\n\n\n\nFits in RAM, exploring, plotting\npandas\n\n\nOne large file on one machine\nDuckDB\n\n\nBigger than the machine, or a cluster\nDask"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#how-a-query-runs",
     "href": "lectures/lecture-26/26-revision.html#how-a-query-runs",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "How a query runs",
-    "text": "How a query runs\n\n\n\n\n\n\n\nYou write SELECT first, but the engine runs it fifth\nWHERE filters rows before grouping, and HAVING filters groups after\nNo aggregate can go in WHERE, because the groups do not exist yet\nEvery SELECT column is in GROUP BY or inside an aggregate\n\n\n\nSELECT country,\n       ROUND(AVG(value), 0) AS mean_gdp\nFROM wdi\nWHERE indicator = 'gdp_per_capita'\n  AND year &gt;= 2010\nGROUP BY country\nHAVING AVG(value) &gt; 60000\nORDER BY mean_gdp DESC\nLIMIT 5\n\n\nWHERE year &gt;= 2010 drops old rows\nHAVING AVG(value) &gt; 60000 drops poorer countries"
+    "text": "How a query runs\n\n\n\n\n\n\n\nWHERE filters rows before grouping, and HAVING filters groups after\nNo aggregate can go in WHERE, because the groups do not exist yet\nEvery SELECT column is in GROUP BY or inside an aggregate\n\n\n\nSELECT country,\n       ROUND(AVG(value), 0) AS mean_gdp\nFROM wdi\nWHERE indicator = 'gdp_per_capita'\n  AND year &gt;= 2010\nGROUP BY country\nHAVING AVG(value) &gt; 60000\nORDER BY mean_gdp DESC\nLIMIT 5\n\n\nWHERE year &gt;= 2010 drops old rows\nHAVING AVG(value) &gt; 60000 drops poorer countries"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#why-code-breaks-and-how-to-pin-it",
@@ -8999,7 +8999,7 @@
     "href": "lectures/lecture-26/26-revision.html#three-joins",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Three joins",
-    "text": "Three joins\n\n\n\n\n\n\n\n\nINNER JOIN keeps only rows that match on both sides, and drops the rest without warning\nLEFT JOIN keeps every row of the left table, with NULL where there is no match\nFULL OUTER JOIN keeps every row from both tables\nON names the column that links the two tables\nCheck the row count after every join\nTo choose, ask which table must survive whole"
+    "text": "Three joins\n\n\n\n\n\n\n\nINNER JOIN drops unmatched rows without warning\nLEFT JOIN keeps every row of the left table\nFULL OUTER JOIN keeps every row of both tables\n\n\n\nON names the column that links the two tables\nCheck the row count after every join\nTo choose, ask which table must survive whole"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#the-setup",
@@ -9013,28 +9013,28 @@
     "href": "lectures/lecture-26/26-revision.html#sec-question-01",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Question 1 of 5",
-    "text": "Question 1 of 5\n\n\n\nSELECT country,\n       ROUND(value, 1) AS co2_pc\nFROM wdi\nWHERE indicator = 'co2_per_capita'\n  AND year = 2020\nORDER BY value DESC\nLIMIT 3\n\nHow many rows and columns come back?\nWhat changes without DESC?\nWhat changes without LIMIT 3?\nAnswer: Appendix 01"
+    "text": "Question 1 of 5\n\n\n\n\nSELECT country,\n       ROUND(value, 1) AS co2_pc\nFROM wdi\nWHERE indicator = 'co2_per_capita'\n  AND year = 2020\nORDER BY value DESC\nLIMIT 3\n\n\nHow many rows and columns come back?\nWhat changes without DESC?\nWhat changes without LIMIT 3?\nAnswer: Appendix 01"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-question-02",
     "href": "lectures/lecture-26/26-revision.html#sec-question-02",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Question 2 of 5",
-    "text": "Question 2 of 5\n\n\n\nSELECT country,\n       ROUND(value, 1) AS co2_pc\nFROM wdi\nWHERE indicator = \"co2_per_capita\"\n  AND year = 2020\nORDER BY value DESC\nLIMIT 3\n\nLine 4 changed from Question 1: look at the quotes\nWhat happens when you run it?\nAnswer: Appendix 02"
+    "text": "Question 2 of 5\n\n\n\n\nSELECT country,\n       ROUND(value, 1) AS co2_pc\nFROM wdi\nWHERE indicator = \"co2_per_capita\"\n  AND year = 2020\nORDER BY value DESC\nLIMIT 3\n\n\nLine 4 changed from Question 1: look at the quotes\nWhat happens when you run it?\nAnswer: Appendix 02"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-question-03",
     "href": "lectures/lecture-26/26-revision.html#sec-question-03",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Question 3 of 5",
-    "text": "Question 3 of 5\n\n\n\nSELECT country,\n       ROUND(AVG(value), 1) AS mean_internet\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year &gt;= 2015\n  AND AVG(value) &gt; 95\nGROUP BY country\n\nDoes this query run?\nIf not, how do you fix it?\nAnswer: Appendix 03"
+    "text": "Question 3 of 5\n\n\n\n\nSELECT country,\n       ROUND(AVG(value), 1) AS mean_internet\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year &gt;= 2015\n  AND AVG(value) &gt; 95\nGROUP BY country\n\n\nDoes this query run?\nIf not, how do you fix it?\nAnswer: Appendix 03"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-question-04",
     "href": "lectures/lecture-26/26-revision.html#sec-question-04",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Question 4 of 5",
-    "text": "Question 4 of 5\n\n\n\nSELECT COUNT(*) AS n_rows,\n       COUNT(value) AS with_value\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year = 2020\n\nCan with_value ever be bigger than n_rows?\nWhen are the two equal?\nAnswer: Appendix 04"
+    "text": "Question 4 of 5\n\n\n\n\nSELECT COUNT(*) AS n_rows,\n       COUNT(value) AS with_value\nFROM wdi\nWHERE indicator = 'internet_users_pct'\n  AND year = 2020\n\n\nCan with_value ever be bigger than n_rows?\nWhen are the two equal?\nAnswer: Appendix 04"
   },
   {
     "objectID": "lectures/lecture-26/26-revision.html#sec-question-05",

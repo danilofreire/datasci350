@@ -121,7 +121,7 @@ Parallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))
 :::
 
 :::{.column width="48%"}
-:::{style="text-align: center; font-size: 20px; margin-top: 10px; margin-bottom: 25px;"}
+:::{style="text-align: center; font-size: 25px; margin-top: 10px; margin-bottom: 25px;"}
 | Your task | Tool |
 |---|---|
 | Number crunching | `ProcessPoolExecutor` |
@@ -177,7 +177,7 @@ Parallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))
 - Dask [chunks the data]{.alert}, so it can be bigger than your RAM
 - The [dashboard]{.alert} at `localhost:8787` shows the tasks live
 - On data that fits in memory, Dask can be slower than pandas
-- Parquet cut our January 2000 data from 182 MB to 86 MB
+- Parquet files are much smaller than the same data in CSV
 :::
 
 :::{.column width="50%"}
@@ -213,14 +213,13 @@ Parallel(n_jobs=-1)(delayed(bar)(x) for x in range(6))
 [![](figures/sql-evaluation-order.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/sql-evaluation-order.png"}
 :::
 
-- You write `SELECT` first, but the engine runs it fifth
 - [`WHERE`]{.alert} filters rows before grouping, and [`HAVING`]{.alert} filters groups after
 - No aggregate can go in `WHERE`, because the groups do not exist yet
 - Every `SELECT` column is in `GROUP BY` or inside an aggregate
 :::
 
 :::{.column width="50%"}
-:::{style="font-size: 22px;"}
+:::{style="font-size: 22px; margin-top: 72px;"}
 ```sql
 SELECT country,
        ROUND(AVG(value), 0) AS mean_gdp
@@ -275,18 +274,19 @@ ORDER BY year
 
 ## Three joins
 
-:::{style="margin-top: 40px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="58%"}
+:::{style="margin-top: 30px; font-size: 21px;"}
 :::{style="text-align: center;"}
-[![](figures/sql-joins.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/sql-joins.png"}
-:::
+[![](figures/sql-joins.png){width="83%"}](#){data-modal-type="image" data-modal-url="figures/sql-joins.png"}
 :::
 
-:::{.column width="42%"}
-- [`INNER JOIN`]{.alert} keeps only rows that match on both sides, and drops the rest without warning
-- [`LEFT JOIN`]{.alert} keeps every row of the left table, with NULL where there is no match
-- [`FULL OUTER JOIN`]{.alert} keeps every row from both tables
+:::{.columns}
+:::{.column width="50%"}
+- [`INNER JOIN`]{.alert} drops unmatched rows without warning
+- [`LEFT JOIN`]{.alert} keeps every row of the left table
+- [`FULL OUTER JOIN`]{.alert} keeps every row of both tables
+:::
+
+:::{.column width="50%"}
 - `ON` names the column that links the two tables
 - Check the row count after every join
 - To choose, ask which table must survive whole
@@ -336,6 +336,7 @@ duckdb.sql("SELECT COUNT(*) AS n_rows FROM wdi")
 :::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="55%"}
+:::{style="margin-top: 26px;"}
 ```sql
 SELECT country,
        ROUND(value, 1) AS co2_pc
@@ -345,6 +346,7 @@ WHERE indicator = 'co2_per_capita'
 ORDER BY value DESC
 LIMIT 3
 ```
+:::
 :::
 
 :::{.column width="45%"}
@@ -364,6 +366,7 @@ Answer: [[Appendix 01]{.button}](#sec-answer-01)
 :::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="55%"}
+:::{style="margin-top: 26px;"}
 ```{.sql code-line-numbers="4"}
 SELECT country,
        ROUND(value, 1) AS co2_pc
@@ -373,6 +376,7 @@ WHERE indicator = "co2_per_capita"
 ORDER BY value DESC
 LIMIT 3
 ```
+:::
 :::
 
 :::{.column width="45%"}
@@ -390,6 +394,7 @@ Answer: [[Appendix 02]{.button}](#sec-answer-02)
 :::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="55%"}
+:::{style="margin-top: 26px;"}
 ```sql
 SELECT country,
        ROUND(AVG(value), 1) AS mean_internet
@@ -399,6 +404,7 @@ WHERE indicator = 'internet_users_pct'
   AND AVG(value) > 95
 GROUP BY country
 ```
+:::
 :::
 
 :::{.column width="45%"}
@@ -416,6 +422,7 @@ Answer: [[Appendix 03]{.button}](#sec-answer-03)
 :::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="55%"}
+:::{style="margin-top: 26px;"}
 ```sql
 SELECT COUNT(*) AS n_rows,
        COUNT(value) AS with_value
@@ -423,6 +430,7 @@ FROM wdi
 WHERE indicator = 'internet_users_pct'
   AND year = 2020
 ```
+:::
 :::
 
 :::{.column width="45%"}

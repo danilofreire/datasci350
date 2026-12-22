@@ -36,22 +36,18 @@ editor:
 ## Course materials
 ### Important links
 
-::: {style="font-size: 25px;"}
+::: {style="margin-top: 50px; font-size: 25px;"}
 {{< fa globe >}} [Course website:]{.alert} <https://danilofreire.github.io/datasci350>
 
 {{< fa brands github >}} [Course repository:]{.alert} <https://github.com/danilofreire/datasci350>
 
 The syllabus, the schedule and all the lecture slides are available [on our website](https://danilofreire.github.io/datasci350)
 
-The assignments, project guidelines and study guides are available [on our GitHub repository](https://github.com/danilofreire/datasci350)
+The assignments, project guidelines and tutorials are available [on our GitHub repository](https://github.com/danilofreire/datasci350)
 
 We will use Canvas for course administration, including submitting assignments, accessing grades, and receiving announcements
 
-Please take some time to get to know all three platforms, and reach out if you have any questions 😉
-
-::: {.callout-note}
-Please remember to check the course repository regularly for updates and announcements!
-:::
+Please have a look at all three, and email me if you have any questions 😉
 :::
 
 # Nice to meet you! 😊 {background-color="#1B3A6B"}
@@ -74,7 +70,7 @@ Please remember to check the course repository regularly for updates and announc
 
 ::: {.column}
 ::: {style="font-size: 28px;"}
-{{< fa chalkboard-user >}} Visiting Assistant Professor in the [Department of Data and Decision Sciences](https://quantitative.emory.edu)
+{{< fa chalkboard-user >}} Visiting Assistant Professor in the [Department of Data and Decision Sciences](https://datascience.emory.edu/index.html)
 
 {{< fa graduation-cap >}} MA from the Graduate Institute Geneva, PhD from King's College London, Postdoc at Brown University, Senior Lecturer at the University of Lincoln, UK
 
@@ -113,7 +109,7 @@ Tell us your name, your major, one thing you really like, and something we don't
 - [Classes where students participate are the best!]{.alert}
 - [Hands-on activities]{.alert} help you learn better
 - [I am always available]{.alert} to help and answer questions. [And I mean it]{.alert}
-- Your feedback helps me improve my teaching. Please let me know what is working and what is not
+- Your feedback helps me improve my teaching. [Please let me know]{.alert} what is working and what is not
 :::
 
 ## Teaching assistants
@@ -121,7 +117,7 @@ Tell us your name, your major, one thing you really like, and something we don't
 :::{style="margin-top: 60px; font-size: 32px;"}
 - The teaching assistant for this course is Joe Xia ([joe.xia@emory.edu](mailto:joe.xia@emory.edu))
 - Joe is available to help you with assignments, quizzes, and any questions you may have about the course material
-- [We are all here to help you!]{.alert} So feel free to ask questions during class, office hours, or via email 😃
+- [We are both here to help you!]{.alert} So feel free to ask questions during class, office hours, or via email 😃
 :::
 
 ## Office hours
@@ -136,9 +132,9 @@ Tell us your name, your major, one thing you really like, and something we don't
   - Boosting your knowledge of data science
 
 :::{.fragment .fade-in}
-- What these sessions are [not]{.alert} meant for: 
+- What they are [not]{.alert} for:
     - Solving the assignments for you
-    - Taking care of developing your coding skills
+    - Learning to code for you
 :::
 
 ## Class etiquette
@@ -148,14 +144,16 @@ Tell us your name, your major, one thing you really like, and something we don't
 
 :::: {.columns}
 ::: {.column width=70%}
-- Coding can be tough and push you out of your comfort zone. If the course pace is too fast, let me know. I expect your commitment, but [I do not want anyone to fail]{.alert}
-- You are all keen on data science, but your backgrounds vary. That is great! Some sessions might be more engaging than others. If you are bored, [help others]{.alert} or explore new data science areas
+- Coding can be hard at first. If the pace is too fast, let me know. I expect you to work hard, but [I do not want anyone to fail]{.alert}
+- You have different backgrounds, and that is great! If you already know a topic, [help your classmates]{.alert}
 - [Always be respectful]{.alert} to each other
 - [Ask questions]{.alert} whenever you need to!
 :::
 
 ::: {.column width=30%}
+:::{style="margin-top: -60px;"}
 [![](figures/stupid-questions.jpg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/stupid-questions.jpg"}
+:::
 :::
 ::::
 
@@ -193,115 +191,125 @@ Tell us your name, your major, one thing you really like, and something we don't
 
 ## Our focus! {transition="none"}
 
-[![](figures/venn-focus.png){height="550px" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/venn-focus.png"}
+[![](figures/venn-focus.png){height="520px" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/venn-focus.png"}
 
-## Rise of the digital information age
+[Source: [Drew Conway (2010)](http://drewconway.com/zia/2013/3/26/the-data-science-venn-diagram)]{style="font-size: 18px; display: block; text-align: center;"}
 
-:::{style="margin-top: 40px; text-align: center;"}
-[![](figures/digital.jpeg){width="55%"}](#){data-modal-type="image" data-modal-url="figures/digital.jpeg"}
+## From raw data to results
+
+:::{style="margin-top: 50px; font-size: 24px;"}
+Most data projects have the same four steps. We will cover the tools for each one:
 :::
 
-## Social media data
+```{=html}
+<div style="display:flex; align-items:stretch; gap:10px; margin-top:45px; font-size:23px; text-align:center;">
+<div style="flex:1; border:2px solid #1B3A6B; border-radius:8px; overflow:hidden;"><div style="background:#1B3A6B; color:#fff; padding:10px;">Collect</div><div style="padding:16px 8px;">Web APIs<br>requests</div></div>
+<div style="align-self:center; color:#1B3A6B; font-size:32px;">&rarr;</div>
+<div style="flex:1; border:2px solid #1B3A6B; border-radius:8px; overflow:hidden;"><div style="background:#1B3A6B; color:#fff; padding:10px;">Store</div><div style="padding:16px 8px;">SQL and DuckDB<br>Parquet files</div></div>
+<div style="align-self:center; color:#1B3A6B; font-size:32px;">&rarr;</div>
+<div style="flex:1; border:2px solid #1B3A6B; border-radius:8px; overflow:hidden;"><div style="background:#1B3A6B; color:#fff; padding:10px;">Analyse</div><div style="padding:16px 8px;">Python and Dask<br>Language models</div></div>
+<div style="align-self:center; color:#1B3A6B; font-size:32px;">&rarr;</div>
+<div style="flex:1; border:2px solid #1B3A6B; border-radius:8px; overflow:hidden;"><div style="background:#1B3A6B; color:#fff; padding:10px;">Share</div><div style="padding:16px 8px;">Quarto<br>GitHub</div></div>
+</div>
+<div style="margin-top:22px; border:2px solid #6E8AB0; border-radius:8px; padding:14px; font-size:23px; text-align:center;">For every step: the command line, Git, cloud servers and Docker</div>
+```
 
-[![](figures/redes.png){width="80%" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/redes.png"}
+## The first image of a black hole
 
-## New data formats
+:::{style="margin-top: 0px; display: flex; justify-content: center; gap: 30px;"}
+[![](figures/black-hole-m87.jpg){height="280px"}](#){data-modal-type="image" data-modal-url="figures/black-hole-m87.jpg"}
 
-:::: {.columns}
-::: {.column width="50%"}
-[![](figures/tweets.png){width="100%" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/tweets.png"}
+[![](figures/katie-bouman.jpg){height="280px"}](#){data-modal-type="image" data-modal-url="figures/katie-bouman.jpg"}
 :::
 
-::: {.column width="50%"}
-[![](figures/imagescnn.png){width="100%" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/imagescnn.png"}
+:::{style="margin-top: -25px; font-size: 18px; text-align: center;"}
+Source: [EHT Collaboration (2019)](https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87.jpg) and [Katie Bouman (2019)](https://www.pbs.org/newshour/science/katie-bouman-hardly-knew-what-a-black-hole-was-her-algorithm-helped-us-see-one)
+:::
 
-[![](figures/audio.png){width="100%" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/audio.png"}
+:::{style="margin-top: 20px; font-size: 24px;"}
+- In 2019, a team of [over 200 researchers](https://www.eso.org/public/news/eso1907/) published the first image of a black hole
+- Telescopes around the world recorded [over 350 terabytes a day]{.alert} ([NumPy case study](https://numpy.org/case-studies/blackhole-image/))
+- There was too much data to send online, so they stored it on hard drives
+- Katie Bouman led one of the four imaging teams. Can you see the [terminal]{.alert} on her laptop? 😉
+:::
+
+## They used the same tools as you
+
+:::{style="margin-top: 50px; font-size: 26px;"}
+| Tool | In the project | In our course |
+|:-----|:---------------|:--------------|
+| [GitHub](https://github.com/) | Their [data](https://github.com/eventhorizontelescope/2019-D01-01) and [code](https://github.com/eventhorizontelescope/2019-D01-02) are public | Lectures 5 and 6 |
+| [Ubuntu](https://ubuntu.com/) | They tested one of their programs on it | Lectures 16 and 17 |
+| [Parallel processing](https://en.wikipedia.org/wiki/Parallel_computing) | They tested [over 49,000 parameter combinations](https://arxiv.org/abs/1906.11241). One program can run several jobs at once | Lecture 21 |
+| [Docker](https://www.docker.com/) | Other researchers used it to [reproduce the image](https://arxiv.org/abs/2205.10267) | Lectures 24 and 25 |
+
+: {tbl-colwidths="[24,52,24]"}
+:::
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+By Lecture 22, you will be able to query [their data](https://github.com/eventhorizontelescope/2019-D01-01) with [SQL]{.alert} 🚀
+:::
+
+## England, 2020: ~16k missing Covid cases
+
+:::{style="margin-top: 50px;"}
+:::
+
+::::: {.columns}
+:::: {.column width="64%"}
+:::{style="font-size: 24px;"}
+- An automated system sent positive Covid tests to the daily figures and to the contact tracing team
+- Between 25 September and 2 October, it [missed 15,841 cases](https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases)
+- [Over 75% of them](https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases) were from the last three days
+
+[What could have gone wrong?]{.alert} 🤔
+
+:::{.fragment}
+- Some of the files were [too big]{.alert}, so the system could not load every case
+- They were saved in [an old Excel format](https://www.bbc.com/news/technology-54423988), according to the BBC
+- We will work with large files in Lectures 21 and 22
+:::
 :::
 ::::
 
-## Survey data
+:::: {.column width="36%"}
+[![](figures/covid-testing-centre.jpg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/covid-testing-centre.jpg"}
 
-[![](figures/survey.png){width="60%" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/survey.png"}
+:::{style="margin-top: -20px; font-size: 18px; text-align: center;"}
+Source: [Jim Osley (2020)](https://commons.wikimedia.org/wiki/File:Holloway_,_COVID-19_testing_centre_-_geograph.org.uk_-_6649315.jpg)
+:::
+::::
+:::::
 
-## Cheap computing power
+## US, 2012: ~$460 million lost in 45 minutes
 
-[![](figures/collab.png){width="80%" style="display: block; margin: auto;"}](#){data-modal-type="image" data-modal-url="figures/collab.png"}
-
-# And what can we do with all these data? 🤔 {background-color="#1B3A6B"}
-
-## Scraping the web for social research
-
-:::{style="margin-top: 40px;"}
+:::{style="margin-top: 50px;"}
 :::
 
-[![](figures/scrap.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/scrap.png"}
+::::: {.columns}
+:::: {.column width="64%"}
+:::{style="font-size: 24px;"}
+- [Knight Capital](https://en.wikipedia.org/wiki/Knight_Capital_Group), a trading company, had to install new code on eight servers
+- When the market opened, it had to fill 212 customer orders, but it [sent over 4 million](https://www.wilmerhale.com/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million)
 
-## Tackling social problems
+[What could have gone wrong?]{.alert} 🤔
 
-:::{style="margin-top: 40px;"}
+:::{.fragment}
+- A technician [forgot one of the servers]{.alert}, which was still running old code ([SEC, 2013](https://www.sec.gov/news/press-release/2013-222))
+- Employees got [97 automated emails](https://www.wilmerhale.com/insights/client-alerts/knight-capital-settles-rule-15c3-5-violations-with-sec-agrees-to-pay-12-million) about the error before the market opened, but nobody acted on them
+- In Lectures 24 and 25, you will learn how to run the same code on any computer
 :::
-
-[![](figures/social.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/social.png"}
-
-## Reducing hate speech
-
-:::{style="margin-top: 40px;"}
-:::
-
-[![](figures/hate.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/hate.png"}
-
-## Monitoring the effects of climate change on health
-
-:::{style="margin-top: 40px;"}
-:::
-
-[![](figures/climate.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/climate.png"}
-
-## Calling bullsh*t when you see it
-
-:::{style="margin-top: 40px;"}
-:::
-
-::::{.columns}
-::: {.column width="30%"}
-:::{style="font-size: 20px;"}
-:::{style="margin-top: 40px;"}
-[Learn not to be fooled by]{.alert}
-
-- big data
-- garbage data
-- garbage models
-- weird samples
-- claims of generality
-- implausibly large effect sizes
-- overfitted models
-
-And much more...
-:::
-:::
-:::
-
-::: {.column width="70%"}
-[![](figures/bullshit.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/bullshit.png"}
 :::
 ::::
 
-## And much more...
+:::: {.column width="36%"}
+[![](figures/nyse-floor.jpg){height="360px" style="display: block; margin: 0 auto 30px auto;"}](#){data-modal-type="image" data-modal-url="figures/nyse-floor.jpg"}
 
-::: {style="font-size: 30px;"}
-::: {style="margin-top: 40px;"}
-::: {.incremental}
-- Abundance of data available for research and for governments to make better decisions
-  - Opportunities for [novel research questions]{.alert}
-  - [New methods]{.alert} to answer longstanding research questions
-
-- New technologies also have [social implications]{.alert} and can raise important policy issues
-  - Ethical concerns
-  - Use of technology by malicious actors
-  - Government use of technology to censor or monitor citizens
+:::{style="margin-top: -20px; font-size: 18px; text-align: center;"}
+Source: [Government of Thailand (2009)](https://commons.wikimedia.org/wiki/File:NYSE_%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%90%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B8%B5_%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B8%E0%B8%A1%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%8A%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%AB%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4_-_Flickr_-_Abhisit_Vejjajiva_%2816%29.jpg)
 :::
-:::
-:::
+::::
+:::::
 
 # Course overview and logistics 📖 📚 💻 {background-color="#1B3A6B"}
 
@@ -327,40 +335,18 @@ And much more...
 
 ## Key focus areas
 
-- This course centres around three key areas of the modern data science workflow: [reliability]{.alert}, [reproducibility]{.alert}, and [robustness]{.alert}
+:::{style="margin-top: 50px; font-size: 30px;"}
+The course has three main themes:
 
-:::{style="margin-top: 40px; font-size: 24px;"}
-:::: {.columns}
-::: {.column width="33%"}
-::: {.fragment .fade-in}
-- [Reliability]{.alert}:
-  - Ensures consistency in results across multiple runs
-  - Minimises errors in data processing and analysis
-  - Supports accurate interpretation of findings
-:::
+- [Reliability]{.alert}: your code gives correct results every time you run it
+- [Reproducibility]{.alert}: other people can get your results with your data and code
+- [Robustness]{.alert}: your code can handle messy data, or it tells you clearly what went wrong
 :::
 
-::: {.column width="33%"}
-::: {.fragment .fade-in}
-- [Reproducibility]{.alert}:
-  - Allows others to verify and build upon your work
-  - Enhances the credibility of research outcomes
-  - Facilitates long-term preservation of scientific knowledge
-:::
-:::
+## The command line
 
-::: {.column width="33%"}
-::: {.fragment .fade-in}
-- [Robustness]{.alert}:
-  - Enables analyses to handle unexpected data variations
-  - Improves the stability of results under different conditions
-  - Supports the scalability of methods to larger datasets
+:::{style="margin-top: 40px;"}
 :::
-:::
-:::
-::::
-
-## Key tools
 
 - [Command-line interfaces](https://en.wikipedia.org/wiki/Command-line_interface) and [bash shell](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) for precise control
 
@@ -376,7 +362,10 @@ And much more...
 :::
 :::
 
-## Key tools
+## Version control
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [Git](https://git-scm.com/) and [GitHub](https://github.com) for version control and collaboration
 
@@ -392,7 +381,10 @@ And much more...
 :::
 ::::
 
-## Key tools
+## Language models
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [Ollama](https://ollama.com/) to run language models on your own laptop, and [OpenRouter](https://openrouter.ai/) to call hosted ones from Python
 
@@ -410,7 +402,10 @@ And much more...
 :::
 ::::
 
-## Key tools
+## Reports and notebooks
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [Quarto](https://quarto.org/) and [Jupyter Notebooks](https://jupyter.org/) for interactive computing
 
@@ -424,7 +419,10 @@ And much more...
 :::
 ::::
 
-## Key tools
+## Data collection
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [requests](https://requests.readthedocs.io/) for collecting data from web APIs
 
@@ -432,7 +430,10 @@ And much more...
 [![](figures/requests.png){width="28%"}](#){data-modal-type="image" data-modal-url="figures/requests.png"}
 :::
 
-## Key tools
+## Cloud computing
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [Amazon Web Services](https://aws.amazon.com/) and [Ubuntu](https://ubuntu.com/) for running your own server in the cloud
 
@@ -450,7 +451,10 @@ And much more...
 :::
 ::::
 
-## Key tools
+## Data analysis
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [pandas](https://pandas.pydata.org/), [SQLite](https://sqlite.org/), [DuckDB](https://duckdb.org/), and [Dask](https://www.dask.org/) for working with data at scale
 
@@ -463,7 +467,7 @@ And much more...
 
 ::: {.column width="50%"}
 :::{style="margin-top: 45px;"}
-[![](figures/sqlite.png){width="65%"}](#){data-modal-type="image" data-modal-url="figures/sqlite.png"}
+[![](figures/sqlite.svg){width="65%"}](#){data-modal-type="image" data-modal-url="figures/sqlite.svg"}
 :::
 :::
 ::::
@@ -482,7 +486,10 @@ And much more...
 :::
 ::::
 
-## Key tools
+## Reproducible environments
+
+:::{style="margin-top: 40px;"}
+:::
 
 - [uv](https://docs.astral.sh/uv/) and [Docker](https://www.docker.com/) for reproducible environments
 
@@ -518,10 +525,11 @@ And much more...
 
 - [Problem sets]{.alert}: Ten of them, due on Wednesdays at 11:59 pm (30%)
 - [In-class quizzes]{.alert}: Five on paper, lowest score dropped (50%)
-- [Final project]{.alert}: Due on the last day of class (20%)
+- [Final project]{.alert}: Groups of four or five, due on 26 April, with a short online Q&A afterwards (20%)
 - [Late policy]{.alert}: 10% off per day late
-- [Collaboration]{.alert}: You can discuss assignments with your classmates, but you must write your own code and submit your own work. AI is not allowed
-- [Academic integrity]{.alert}: Please refer to the syllabus for the university's policy on academic integrity
+- [Collaboration]{.alert}: You can discuss assignments with your classmates, but you must write your own code and submit your own work. AI is not allowed unless a task asks for it
+- [Oral checks]{.alert}: The TA or I may ask you to explain your problem sets
+- [Academic integrity]{.alert}: Please read the university's policy in the syllabus
 
 # Set up 💻 🛠️ {background-color="#1B3A6B"}
 
@@ -549,19 +557,18 @@ And much more...
 :::
 
 ::: {style="font-size: 26px;"}
-- We will install these together during the course. If you want to get ahead, start here:
-- [VS Code]{.alert}: Our main code editor. Download it [here](https://code.visualstudio.com/)
-- [Python]{.alert}: We use the Anaconda distribution. Download it [here](https://www.anaconda.com/download) and follow [our tutorial](https://danilofreire.github.io/datasci350/01-vscode-anaconda-tutorial.html)
-- [Quarto]{.alert}: How we write reports and slides. Download it [here](https://quarto.org/docs/get-started/)
-- [Ollama]{.alert}: Runs language models on your own laptop. Download it [here](https://ollama.com/download)
-- [uv]{.alert}: A faster package manager, used later for reproducible environments. Instructions [here](https://docs.astral.sh/uv/getting-started/installation/)
-- [Docker]{.alert}: Containerisation tool. Download it [here](https://www.docker.com/products/docker-desktop/)
-- [Free accounts]{.alert}: [OpenRouter](https://openrouter.ai/) for Lecture 14, [AWS](https://aws.amazon.com/) for Lectures 16 and 17. Both are free, but AWS asks for a payment card
+We will install these together during the course. If you want to get ahead, start here:
 
-::: {style="margin-top: 15px;"}
-:::
+- [VS Code](https://code.visualstudio.com/), our main code editor
+- [Anaconda](https://www.anaconda.com/download), to install Python. Please follow [our tutorial](https://danilofreire.github.io/datasci350/01-vscode-anaconda-tutorial.html)
+- [Quarto](https://quarto.org/docs/get-started/), for reports and slides
+- [Ollama](https://ollama.com/download), to run language models on your laptop
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), to manage Python packages
+- [Docker](https://www.docker.com/products/docker-desktop/), to run your code the same way on any computer
 
-- Tutorials for these tools are available on our course website: <https://danilofreire.github.io/datasci350/tutorials.html>
+You will also need free accounts on [OpenRouter](https://openrouter.ai/) (Lecture 14) and [AWS](https://aws.amazon.com/) (Lectures 16 and 17). AWS may ask for a payment card
+
+We have [tutorials](https://danilofreire.github.io/datasci350/tutorials.html) for some of these tools on the course website
 :::
 
 ## Next class
@@ -574,7 +581,7 @@ And much more...
 - The early days of computing, from Konrad Zuse to the machines we use today
 - How programming languages evolved, and what compiled and interpreted mean
 - Time for questions about installing the terminal. You will need it next week
-- Please create a [GitHub education account](https://education.github.com/discount_requests/new) if you do not have one 😉
+- Please create a GitHub account and apply for the [student discount](https://education.github.com/discount_requests/new) if you have not done it yet 😉
 
 
 :::{.fragment .fade-in}

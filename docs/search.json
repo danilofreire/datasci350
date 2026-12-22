@@ -1019,7 +1019,7 @@
     "href": "lectures/lecture-01/01-introduction.html#course-materials",
     "title": "Welcome to Data Science Computing!",
     "section": "Course materials",
-    "text": "Course materials\nImportant links\n\n Course website: https://danilofreire.github.io/datasci350\n Course repository: https://github.com/danilofreire/datasci350\nThe syllabus, the schedule and all the lecture slides are available on our website\nThe assignments, project guidelines and study guides are available on our GitHub repository\nWe will use Canvas for course administration, including submitting assignments, accessing grades, and receiving announcements\nPlease take some time to get to know all three platforms, and reach out if you have any questions 😉\n\n\n\n\n\n\nNote\n\n\nPlease remember to check the course repository regularly for updates and announcements!"
+    "text": "Course materials\nImportant links\n\n Course website: https://danilofreire.github.io/datasci350\n Course repository: https://github.com/danilofreire/datasci350\nThe syllabus, the schedule and all the lecture slides are available on our website\nThe assignments, project guidelines and tutorials are available on our GitHub repository\nWe will use Canvas for course administration, including submitting assignments, accessing grades, and receiving announcements\nPlease have a look at all three, and email me if you have any questions 😉"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#instructor",
@@ -1047,21 +1047,21 @@
     "href": "lectures/lecture-01/01-introduction.html#teaching-assistants",
     "title": "Welcome to Data Science Computing!",
     "section": "Teaching assistants",
-    "text": "Teaching assistants\n\n\nThe teaching assistants for this course will be announced soon\nThey will be available to help you with assignments, quizzes, and any questions you may have about the course material\nWe are all here to help you! So feel free to ask questions during class, office hours, or via email 😃"
+    "text": "Teaching assistants\n\n\nThe teaching assistant for this course is Joe Xia (joe.xia@emory.edu)\nJoe is available to help you with assignments, quizzes, and any questions you may have about the course material\nWe are both here to help you! So feel free to ask questions during class, office hours, or via email 😃"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#office-hours",
     "href": "lectures/lecture-01/01-introduction.html#office-hours",
     "title": "Welcome to Data Science Computing!",
     "section": "Office hours",
-    "text": "Office hours\nWhat for and what not for\n\n\n\n\nWhat office hours are meant for:\n\nApplying tools in practice\nDiscussion of issues related to the assignments\nBoosting your knowledge of data science\n\n\n\n\nWhat these sessions are not meant for:\n\nSolving the assignments for you\nTaking care of developing your coding skills"
+    "text": "Office hours\nWhat for and what not for\n\n\n\n\nWhat office hours are meant for:\n\nApplying tools in practice\nDiscussion of issues related to the assignments\nBoosting your knowledge of data science\n\n\n\n\nWhat they are not for:\n\nSolving the assignments for you\nLearning to code for you"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#class-etiquette",
     "href": "lectures/lecture-01/01-introduction.html#class-etiquette",
     "title": "Welcome to Data Science Computing!",
     "section": "Class etiquette",
-    "text": "Class etiquette\n\n\n\n\n\n\nCoding can be tough and push you out of your comfort zone. If the course pace is too fast, let me know. I expect your commitment, but I do not want anyone to fail\nYou are all keen on data science, but your backgrounds vary. That is great! Some sessions might be more engaging than others. If you are bored, help others or explore new data science areas\nAlways be respectful to each other\nAsk questions whenever you need to!"
+    "text": "Class etiquette\n\n\n\n\n\n\nCoding can be hard at first. If the pace is too fast, let me know. I expect you to work hard, but I do not want anyone to fail\nYou have different backgrounds, and that is great! If you already know a topic, help your classmates\nAlways be respectful to each other\nAsk questions whenever you need to!"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#an-old-classic",
@@ -1103,7 +1103,7 @@
     "href": "lectures/lecture-01/01-introduction.html#our-focus",
     "title": "Welcome to Data Science Computing!",
     "section": "Our focus!",
-    "text": "Our focus!"
+    "text": "Our focus!\n\nSource: Drew Conway (2010)"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#rise-of-the-digital-information-age",
@@ -1187,84 +1187,84 @@
     "href": "lectures/lecture-01/01-introduction.html#course-objectives",
     "title": "Welcome to Data Science Computing!",
     "section": "Course objectives",
-    "text": "Course objectives\n\n\n\n\nUse the command line to manage files, directories, and scripts\nTrack changes and collaborate on code with Git and GitHub\nCreate reproducible reports and presentations with Quarto\nUse local and hosted language models responsibly to help with programming tasks\n\n\n\nRun code on cloud servers with Amazon Web Services\nCollect data from web APIs and query it with SQL in DuckDB\nSpeed up data processing with parallel computing\nPackage projects with virtual environments and Docker containers"
+    "text": "Course objectives\n\n\n\n\nUse the command line to manage files, directories, and scripts\nTrack changes and collaborate on code with Git and GitHub\nCreate reproducible reports and presentations with Quarto\nRun local and hosted language models and call them from your own code\n\n\n\nRun code on cloud servers with Amazon Web Services\nCollect data from web APIs and query it with SQL in DuckDB\nSpeed up data processing with parallel computing\nPackage projects with virtual environments and Docker containers"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-focus-areas",
     "href": "lectures/lecture-01/01-introduction.html#key-focus-areas",
     "title": "Welcome to Data Science Computing!",
     "section": "Key focus areas",
-    "text": "Key focus areas\n\nThis course centres around three key areas of the modern data science workflow: reliability, reproducibility, and robustness\n\n\n\n\n\n\nReliability:\n\nEnsures consistency in results across multiple runs\nMinimises errors in data processing and analysis\nSupports accurate interpretation of findings\n\n\n\n\n\n\nReproducibility:\n\nAllows others to verify and build upon your work\nEnhances the credibility of research outcomes\nFacilitates long-term preservation of scientific knowledge\n\n\n\n\n\n\nRobustness:\n\nEnables analyses to handle unexpected data variations\nImproves the stability of results under different conditions\nSupports the scalability of methods to larger datasets"
+    "text": "Key focus areas\n\nThe course has three main themes:\n\nReliability: your code gives correct results every time you run it\nReproducibility: other people can get your results with your data and code\nRobustness: your code can handle messy data, or it tells you clearly what went wrong"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools",
     "href": "lectures/lecture-01/01-introduction.html#key-tools",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nCommand-line interfaces and bash shell for precise control"
+    "text": "Key tools\n\n\n\n\nCommand-line interfaces and bash shell for precise control"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-1",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-1",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nGit and GitHub for version control and collaboration"
+    "text": "Key tools\n\n\n\n\nGit and GitHub for version control and collaboration"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-2",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-2",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nOllama to run language models on your own laptop, and OpenRouter to call hosted ones from Python"
+    "text": "Key tools\n\n\n\n\nOllama to run language models on your own laptop, and OpenRouter to call hosted ones from Python"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-3",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-3",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nQuarto and Jupyter Notebooks for interactive computing"
+    "text": "Key tools\n\n\n\n\nQuarto and Jupyter Notebooks for interactive computing"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-4",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-4",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nrequests for collecting data from web APIs"
+    "text": "Key tools\n\n\n\n\nrequests for collecting data from web APIs"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-5",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-5",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nAmazon Web Services and Ubuntu for running your own server in the cloud"
+    "text": "Key tools\n\n\n\n\nAmazon Web Services and Ubuntu for running your own server in the cloud"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-6",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-6",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\npandas, SQLite, DuckDB, and Dask for working with data at scale"
+    "text": "Key tools\n\n\n\n\npandas, SQLite, DuckDB, and Dask for working with data at scale"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#key-tools-7",
     "href": "lectures/lecture-01/01-introduction.html#key-tools-7",
     "title": "Welcome to Data Science Computing!",
     "section": "Key tools",
-    "text": "Key tools\n\nuv and Docker for reproducible environments"
+    "text": "Key tools\n\n\n\n\nuv and Docker for reproducible environments"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#logistics",
     "href": "lectures/lecture-01/01-introduction.html#logistics",
     "title": "Welcome to Data Science Computing!",
     "section": "Logistics",
-    "text": "Logistics\nCourse information\n\n\nSchedule: Tuesdays and Thursdays, 5:30 to 6:45 pm, Math & Science Center W301\nSyllabus: On the website and the repository\nTeaching assistants: To be announced\nOffice hours: By appointment. Email me and we will find a time 😉"
+    "text": "Logistics\nCourse information\n\n\nSchedule: Mondays and Wednesdays, 5:30 to 6:45 pm, Math & Science Center N304\nSyllabus: On the website and the repository\nTeaching assistant: Joe Xia (joe.xia@emory.edu)\nOffice hours: By appointment. Email me and we will find a time 😉"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#assignments",
     "href": "lectures/lecture-01/01-introduction.html#assignments",
     "title": "Welcome to Data Science Computing!",
     "section": "Assignments",
-    "text": "Assignments\nHow you will be graded\n\n\n\n\nProblem sets: Ten of them, due on Thursdays at 11:59 pm (50%)\nIn-class quizzes: Five of them (30%)\nFinal project: Due on the last day of class (20%)\nLate policy: 10% off per day late\nCollaboration: You can discuss assignments with your classmates, but you must write your own code and submit your own work. AI is allowed\nAcademic integrity: Please refer to the syllabus for the university’s policy on academic integrity"
+    "text": "Assignments\nHow you will be graded\n\n\n\n\nProblem sets: Ten of them, due on Wednesdays at 11:59 pm (30%)\nIn-class quizzes: Five on paper, lowest score dropped (50%)\nFinal project: Groups of four or five, due on 26 April, with a short online Q&A afterwards (20%)\nLate policy: 10% off per day late\nCollaboration: You can discuss assignments with your classmates, but you must write your own code and submit your own work. AI is not allowed unless a task asks for it\nOral checks: The TA or I may ask you to explain your problem sets\nAcademic integrity: Please read the university’s policy in the syllabus"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#software",
@@ -1285,14 +1285,14 @@
     "href": "lectures/lecture-01/01-introduction.html#other-tools",
     "title": "Welcome to Data Science Computing!",
     "section": "Other tools",
-    "text": "Other tools\n\n\n\n\n\nWe will install these together during the course. If you want to get ahead, start here:\nVS Code: Our main code editor. Download it here\nPython: We use the Anaconda distribution. Download it here and follow our tutorial\nQuarto: How we write reports and slides. Download it here\nOllama: Runs language models on your own laptop. Download it here\nuv: A faster package manager, used later for reproducible environments. Instructions here\nDocker: Containerisation tool. Download it here\nFree accounts: OpenRouter for Lecture 14, AWS for Lectures 16 and 17. Both are free, but AWS asks for a payment card\n\n\n\n\n\nTutorials for these tools are available on our course website: https://danilofreire.github.io/datasci350/tutorials.html"
+    "text": "Other tools\n\n\n\n\nWe will install these together during the course. If you want to get ahead, start here:\n\nVS Code, our main code editor\nAnaconda, to install Python. Please follow our tutorial\nQuarto, for reports and slides\nOllama, to run language models on your laptop\nuv, to manage Python packages\nDocker, to run your code the same way on any computer\n\nYou will also need free accounts on OpenRouter (Lecture 14) and AWS (Lectures 16 and 17). AWS may ask for a payment card\nWe have tutorials for some of these tools on the course website"
   },
   {
     "objectID": "lectures/lecture-01/01-introduction.html#next-class",
     "href": "lectures/lecture-01/01-introduction.html#next-class",
     "title": "Welcome to Data Science Computing!",
     "section": "Next class",
-    "text": "Next class\n\n\n\n\n\nComputational literacy: binary and hexadecimal numbers, ASCII and Unicode\nThe early days of computing, from Konrad Zuse to the machines we use today\nHow programming languages evolved, and what compiled and interpreted mean\nTime for questions about installing the terminal. You will need it next week\nPlease create a GitHub education account if you do not have one 😉\n\n\n… and that’s all for today! 🎉"
+    "text": "Next class\n\n\n\n\n\nComputational literacy: binary and hexadecimal numbers, ASCII and Unicode\nThe early days of computing, from Konrad Zuse to the machines we use today\nHow programming languages evolved, and what compiled and interpreted mean\nTime for questions about installing the terminal. You will need it next week\nPlease create a GitHub account and apply for the student discount if you have not done it yet 😉\n\n\n… and that’s all for today! 🎉"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#course-information",
@@ -9126,5 +9126,159 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Python environments",
     "text": "Python environments\n\n\n\n\n# Create and activate (macOS, Linux)\npython3 -m venv .venv\nsource .venv/bin/activate\n\n# Install, then record exact versions\npip install pandas duckdb\npip freeze &gt; requirements.txt\n\n# Rebuild on another machine\npip install -r requirements.txt\n\n\nAn environment is a folder with its own Python and packages, separate from the system\npip freeze lists every package with an == pin, dependencies included\n== pins one exact version, and &gt;= accepts any newer one\n\n\n\n\n\n\n\n\n\n\n\nTool\nFile you commit\nKey commands\n\n\n\n\nvenv + pip\nrequirements.txt\npip freeze, pip install -r\n\n\nconda\nenvironment.yml\nconda env export --from-history\n\n\nuv\npyproject.toml, uv.lock\nuv add, uv sync, uv export\n\n\n\n\n\npip freeze inside conda writes @ file:/// paths that break on other machines\nMore on uv: Appendix 08\n\n\nWhatever tool you use, submit requirements.txt with == pins, because the Dockerfile reads it"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html",
+    "href": "lectures/lecture-01/01-introduction.html",
+    "title": "Welcome to Data Science Computing!",
+    "section": "",
+    "text": "Introduction\nMotivation\nClass logistics\nComputer setup\n\n\n\n\n\n\n\n\n\n\n Course website: https://danilofreire.github.io/datasci350\n Course repository: https://github.com/danilofreire/datasci350\nThe syllabus, the schedule and all the lecture slides are available on our website\nThe assignments, project guidelines and study guides are available on our GitHub repository\nWe will use Canvas for course administration, including submitting assignments, accessing grades, and receiving announcements\nPlease take some time to get to know all three platforms, and reach out if you have any questions 😉\n\n\n\n\n\n\nNote\n\n\n\nPlease remember to check the course repository regularly for updates and announcements!"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#from-raw-data-to-results",
+    "href": "lectures/lecture-01/01-introduction.html#from-raw-data-to-results",
+    "title": "Welcome to Data Science Computing!",
+    "section": "From raw data to results",
+    "text": "From raw data to results\n\nMost data projects have the same four steps. We will cover the tools for each one:\n\n\nCollectWeb APIsrequests\n→\nStoreSQL and DuckDBParquet files\n→\nAnalysePython and DaskLanguage models\n→\nShareQuartoGitHub\n\nFor every step: the command line, Git, cloud servers and Docker"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#the-first-image-of-a-black-hole",
+    "href": "lectures/lecture-01/01-introduction.html#the-first-image-of-a-black-hole",
+    "title": "Welcome to Data Science Computing!",
+    "section": "The first image of a black hole",
+    "text": "The first image of a black hole\n\n\n\n\n\nSource: EHT Collaboration (2019) and Katie Bouman (2019)\n\n\n\nIn 2019, a team of over 200 researchers published the first image of a black hole\nTelescopes around the world recorded over 350 terabytes a day (NumPy case study)\nThere was too much data to send online, so they stored it on hard drives\nKatie Bouman led one of the four imaging teams. Can you see the terminal on her laptop? 😉"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#what-went-wrong",
+    "href": "lectures/lecture-01/01-introduction.html#what-went-wrong",
+    "title": "Welcome to Data Science Computing!",
+    "section": "What went wrong?",
+    "text": "What went wrong?\n\nEngland, 2020\n15,841 positive Covid tests are missing from the official numbers\nUnited States, 2012\nA trading company loses over $460 million in 45 minutes\n\nTake a minute to think about it, then we will discuss it together. What do you think happened? 🤔"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#england-the-file-was-too-big",
+    "href": "lectures/lecture-01/01-introduction.html#england-the-file-was-too-big",
+    "title": "Welcome to Data Science Computing!",
+    "section": "England: the file was too big",
+    "text": "England: the file was too big\n\n\nA file with test results went over its maximum size, and the system left out the extra cases (Public Health England, 2020)\nThe press blamed an old Excel format (The Register, 2020)\nContact tracing for these people started late\nWe work with large files in Lectures 21 and 22"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#united-states-one-server-had-old-code",
+    "href": "lectures/lecture-01/01-introduction.html#united-states-one-server-had-old-code",
+    "title": "Welcome to Data Science Computing!",
+    "section": "United States: one server had old code",
+    "text": "United States: one server had old code\n\n\nKnight Capital installed new trading code on its eight servers\nA technician forgot one of them\nThe system sent 97 warning emails before the market opened, but nobody acted on them\nWhen the market opened, that server ran old code and sent more than 4 million orders by mistake\nThe company lost over $460 million (SEC, 2013)\nIn Lectures 24 and 25, you will learn how to run the same code on every computer"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#england-the-files-were-too-big",
+    "href": "lectures/lecture-01/01-introduction.html#england-the-files-were-too-big",
+    "title": "Welcome to Data Science Computing!",
+    "section": "England: the files were too big",
+    "text": "England: the files were too big\n\n\nSome files with test results were over the maximum size, so the system did not load all the cases (Public Health England, 2020)\nThe press blamed an old Excel format (The Register, 2020)\nContact tracing for these people started late\nWe work with large files in Lectures 21 and 22"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#they-used-the-same-tools-as-you",
+    "href": "lectures/lecture-01/01-introduction.html#they-used-the-same-tools-as-you",
+    "title": "Welcome to Data Science Computing!",
+    "section": "They used the same tools as you",
+    "text": "They used the same tools as you\n\n\n\n\n\n\n\n\n\nTool\nIn the project\nIn our course\n\n\n\n\nGitHub\nTheir data and code are public\nLectures 5 and 6\n\n\nUbuntu\nThey tested one of their programs on it\nLectures 16 and 17\n\n\nParallel processing\nThey tested over 49,000 parameter combinations. One program can run several jobs at once\nLecture 21\n\n\nDocker\nOther researchers used it to reproduce the image\nLectures 24 and 25\n\n\n\n\n\nBy Lecture 22, you will be able to query their data with SQL 🚀"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#missing-covid-cases",
+    "href": "lectures/lecture-01/01-introduction.html#missing-covid-cases",
+    "title": "Welcome to Data Science Computing!",
+    "section": "15,841 missing Covid cases",
+    "text": "15,841 missing Covid cases\nEngland, 2020\n\n\n\n\nEvery day, a computer system loaded files with positive Covid tests from the labs\nThe results went to the official numbers and to the contact tracing team\nIn one week, 15,841 cases were missing. Over 75% of them were from the last few days\n\nWhat could have gone wrong? 🤔\n\n\nSome files were over the maximum size, so the system did not load all the cases (Public Health England, 2020)\nThe press blamed an old Excel format (The Register, 2020)\nWe work with large files in Lectures 21 and 22\n\n\n\n\n\n\nLondon, October 2020. Photo: Jim Osley, CC BY-SA 2.0"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#million-lost-in-45-minutes",
+    "href": "lectures/lecture-01/01-introduction.html#million-lost-in-45-minutes",
+    "title": "Welcome to Data Science Computing!",
+    "section": "$460 million lost in 45 minutes",
+    "text": "$460 million lost in 45 minutes\nUnited States, 2012\n\n\nKnight Capital, a trading company, prepared new code for its eight servers\nWhen the market opened, it had 212 customer orders to fill\nIts system sent over 4 million orders instead\n\nWhat could have gone wrong? 🤔\n\n\nA technician forgot to copy the new code to one server, so that server ran old code (SEC, 2013)\nThe system sent 97 warning emails before the market opened, but nobody acted on them\nIn Lectures 24 and 25, you will learn how to run the same code on every computer"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#over-460-million-lost-in-45-minutes",
+    "href": "lectures/lecture-01/01-introduction.html#over-460-million-lost-in-45-minutes",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Over $460 million lost in 45 minutes",
+    "text": "Over $460 million lost in 45 minutes\nUnited States, 2012\n\n\n\n\nKnight Capital, a trading company, prepared new code for its eight servers\nWhen the market opened, it had 212 customer orders to fill\nIts system sent over 4 million orders instead\n\nWhat could have gone wrong? 🤔\n\n\nA technician forgot to copy the new code to one server, so that server ran old code (SEC, 2013)\nThe system sent 97 warning emails before the market opened, but nobody acted on them\nIn Lectures 24 and 25, you will learn how to run the same code on every computer\n\n\n\n\n\n\nNew York Stock Exchange, 2009. Photo: Government of Thailand, CC BY 2.0"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#england-2020-16k-missing-covid-cases",
+    "href": "lectures/lecture-01/01-introduction.html#england-2020-16k-missing-covid-cases",
+    "title": "Welcome to Data Science Computing!",
+    "section": "England, 2020: ~16k missing Covid cases",
+    "text": "England, 2020: ~16k missing Covid cases\n\n\n\n\n\n\n\nAn automated system sent positive Covid tests to the daily figures and to the contact tracing team\nBetween 25 September and 2 October, it missed 15,841 cases\nOver 75% of them were from the last three days\n\nWhat could have gone wrong? 🤔\n\n\nSome of the files were too big, so the system could not load every case\nThey were saved in an old Excel format, according to the BBC\nWe will work with large files in Lectures 21 and 22\n\n\n\n\n\n\nSource: Jim Osley (2020)"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#united-states-2012-460-million-lost-in-45-minutes",
+    "href": "lectures/lecture-01/01-introduction.html#united-states-2012-460-million-lost-in-45-minutes",
+    "title": "Welcome to Data Science Computing!",
+    "section": "United States, 2012: ~$460 million lost in 45 minutes",
+    "text": "United States, 2012: ~$460 million lost in 45 minutes\n\n\n\n\n\n\n\nKnight Capital, a trading company, had to install new code on eight servers\nWhen the market opened, customers had placed 212 orders\nKnight Capital sent over 4 million\n\nWhat could have gone wrong? 🤔\n\n\nA technician forgot one of the servers, which was still running old code (SEC, 2013)\nEmployees got 97 automated emails about the error before the market opened, but nobody acted on them\nIn Lectures 24 and 25, you will learn how to run the same code on any computer\n\n\n\n\n\n\nNew York Stock Exchange, 2009. Photo: Government of Thailand, CC BY 2.0"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#us-2012-460-million-lost-in-45-minutes",
+    "href": "lectures/lecture-01/01-introduction.html#us-2012-460-million-lost-in-45-minutes",
+    "title": "Welcome to Data Science Computing!",
+    "section": "US, 2012: ~$460 million lost in 45 minutes",
+    "text": "US, 2012: ~$460 million lost in 45 minutes\n\n\n\n\n\n\n\nKnight Capital, a trading company, had to install new code on eight servers\nWhen the market opened, it had to fill 212 customer orders, but it sent over 4 million\n\nWhat could have gone wrong? 🤔\n\n\nA technician forgot one of the servers, which was still running old code (SEC, 2013)\nEmployees got 97 automated emails about the error before the market opened, but nobody acted on them\nIn Lectures 24 and 25, you will learn how to run the same code on any computer\n\n\n\n\n\n\nSource: Government of Thailand (2009)"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#the-command-line",
+    "href": "lectures/lecture-01/01-introduction.html#the-command-line",
+    "title": "Welcome to Data Science Computing!",
+    "section": "The command line",
+    "text": "The command line\n\n\n\n\nCommand-line interfaces and bash shell for precise control"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#version-control",
+    "href": "lectures/lecture-01/01-introduction.html#version-control",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Version control",
+    "text": "Version control\n\n\n\n\nGit and GitHub for version control and collaboration"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#language-models",
+    "href": "lectures/lecture-01/01-introduction.html#language-models",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Language models",
+    "text": "Language models\n\n\n\n\nOllama to run language models on your own laptop, and OpenRouter to call hosted ones from Python"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#reports-and-notebooks",
+    "href": "lectures/lecture-01/01-introduction.html#reports-and-notebooks",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Reports and notebooks",
+    "text": "Reports and notebooks\n\n\n\n\nQuarto and Jupyter Notebooks for interactive computing"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#data-collection",
+    "href": "lectures/lecture-01/01-introduction.html#data-collection",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Data collection",
+    "text": "Data collection\n\n\n\n\nrequests for collecting data from web APIs"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#cloud-computing",
+    "href": "lectures/lecture-01/01-introduction.html#cloud-computing",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Cloud computing",
+    "text": "Cloud computing\n\n\n\n\nAmazon Web Services and Ubuntu for running your own server in the cloud"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#data-analysis",
+    "href": "lectures/lecture-01/01-introduction.html#data-analysis",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Data analysis",
+    "text": "Data analysis\n\n\n\n\npandas, SQLite, DuckDB, and Dask for working with data at scale"
+  },
+  {
+    "objectID": "lectures/lecture-01/01-introduction.html#reproducible-environments",
+    "href": "lectures/lecture-01/01-introduction.html#reproducible-environments",
+    "title": "Welcome to Data Science Computing!",
+    "section": "Reproducible environments",
+    "text": "Reproducible environments\n\n\n\n\nuv and Docker for reproducible environments"
   }
 ]

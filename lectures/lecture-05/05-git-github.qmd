@@ -20,23 +20,22 @@ editor:
 
 # Nice to see you all again! 😊 {background-color="#1B3A6B"}
 
-# Recap and lecture overview 📚 {background-color="#1B3A6B"}
+# Recap and lecture overview {background-color="#1B3A6B"}
 
 ## Recap of our last lecture
-### In our last class, we covered
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-- Essential navigation commands: `ls`, `cd`, `pwd`
-- Useful directory shortcuts: `~` (home), `.` (current), `..` (parent directory)
-- File manipulation commands: `touch`, `mkdir`, `rm`, `rmdir`
-- File content commands: `cat`, `head`, `tail`
-- Wildcards for efficient file matching: `*` (any characters), `?` (any single character)
-- Batch operations with `{}`
-- Chaining commands with `&&` and `||`
-- Text manipulation tools: 
-  - `wc`, `grep`, `sed`
+- Create, delete, copy, and move files: `mkdir`, `touch`, `rm`, `cp`, `mv`
+- Use many files at once: wildcards (`*`, `?`) and braces (`{}`)
+- Combine commands: pipes (`|`), `&&`, and `||`
+- Find files by name, size, or type: `find`
+- Read and count text: `cat`, `head`, `tail`, `wc`
+- Search and replace text: `grep` and `sed`
+- Edit files in the terminal: `nano`
+- Save output to a file: `>` and `>>`
+- Repeat commands with `for` loops, and save them in a shell script
 :::
 
 :::{.column width="50%"}
@@ -47,52 +46,25 @@ editor:
 :::
 :::
 
-## Recap of our last lecture
-### Regular expressions
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="40%"}
-- Regular expressions search for [patterns]{.alert} rather than exact text
-- They work in most languages and tools, and in the shell through `grep -E`
-
-:::{style="text-align: center; margin-top: 40px;"}
-[![](figures/regex.webp){width="100%"}](#){data-modal-type="image" data-modal-url="figures/regex.webp"}
-:::
-:::
-
-:::{.column width="60%"}
-| Symbol | Meaning | Example | Matches |
-| :----: | :------ | :------ | :------ |
-| `.` | Any single character | `d.g` | `dog`, `dig`, `d@g` |
-| `^` | Start of a line | `^Hello` | `Hello world` |
-| `$` | End of a line | `end$` | `This is the end` |
-| `[]` | Any character inside | `[aeiou]` | `a`, `e`, `i`, `o`, `u` |
-| `*` | Zero or more of the previous | `ab*c` | `ac`, `abc`, `abbc` |
-| `+` | One or more of the previous | `ab+c` | `abc`, `abbc` |
-| `?` | Zero or one of the previous | `colou?r` | `color`, `colour` |
-| `\|` | Either one or the other | `cat\|dog` | `cat`, `dog` |
-| `()` | Group, to apply a symbol to all of it | `(ha)+` | `ha`, `haha` |
-:::
-:::
-:::
-
 ## Today's lecture
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-- Thinking in [projects]{.alert}, and how to set one up
-- What [version control]{.alert} is, and why it will save you
-- [Git]{.alert} and [GitHub]{.alert}, and why they are not the same thing
-- Installing Git and introducing yourself to it
-- Repositories, the staging area, and commits
-- `git init`, `add`, `commit`, `log`, and `checkout`
-- Branches, merging, and conflicts come next class
+We will:
+
+- Organise the files of a data science [project]{.alert}
+- Learn what [version control]{.alert} is, and why we use it
+- See the difference between [Git]{.alert} and [GitHub]{.alert}
+- Install Git, and add our name and email
+- Create our first [repository]{.alert}, and save our work with [commits]{.alert}
+- Go back to an old version of our files
+
+In Lecture 06, we will send our repository to GitHub, create branches, and solve conflicts
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center; margin-top: -40px;"}
+:::{style="text-align: center; margin-top: 60px;"}
 [![](figures/git.png){width="50%"}](#){data-modal-type="image" data-modal-url="figures/git.png"}
 [![](figures/github.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/github.png"}
 :::
@@ -107,22 +79,19 @@ editor:
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 ::: {.column width="50%"}
-In the data science workflow, there are [two sorts of surprises and cognitive stress]{.alert}:
+There are [two kinds of surprise]{.alert} in a data science project:
 
 :::{.incremental}
-1. Analytical (often good)
-2. Infrastructural (almost always bad)
-:::
-
-:::{.incremental}
-- [Analytical surprise]{.alert}: you learn something from the data
-- [Infrastructural surprise]{.alert}: you cannot find what you did last month, the code breaks, the report will not compile, or your collaborator cannot run any of it
-- Good project management lets you focus on the [right kind of stress]{.alert}
+- [Analytical surprise]{.alert}: you learn something new from the data. This is often good!
+- [Infrastructural surprise]{.alert}: you cannot find your files, your code stops working, or your collaborator cannot run it. This is almost always bad
+- Good project management helps you avoid the second kind
 :::
 :::
 
 ::: {.column width="50%" layout-valign="center"}
 [![](figures/pippi-langstrumpf.gif){width="80%"}](#){data-modal-type="image" data-modal-url="figures/pippi-langstrumpf.gif"}
+
+Your project should not look like this 😅
 :::
 :::
 :::
@@ -131,11 +100,11 @@ In the data science workflow, there are [two sorts of surprises and cognitive st
 
 :::{style="margin-top: 30px; font-size: 28px;"}
 :::{.incremental}
-- It is tempting to set up a project assuming you will be its only reader
-- [That is almost never true]{.alert}. Coauthors and collaborators happen to the best of us 😅
-- And even alone, there is always [future-you]{.alert}, who has forgotten everything
-- Future-you either enjoys the fruits of your work, or fights through your chaos
-- So [be kind to future-you]{.alert}. Set up a good workflow now 😊
+- When we start a project, we often think that nobody else will read it
+- [This is almost never true]{.alert}. Most of us work with other people at some point 😅
+- And even if you work alone, there is always [future-you]{.alert}, as in *Back to the Future*. It is still you, but you have forgotten everything about the project
+- If your files are organised, future-you can start working immediately
+- So [be kind to future-you]{.alert}, and organise your project now 😊
 
 :::{style="text-align: center;"}
 [![](figures/fox.png){width="40%"}](#){data-modal-type="image" data-modal-url="figures/fox.png"}
@@ -148,15 +117,13 @@ In the data science workflow, there are [two sorts of surprises and cognitive st
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-You should [always]{.alert} think in terms of projects!
-
-A project is a [self-contained unit of data science work]{.alert} that can be
+A project is a folder with [everything you need for one piece of work]{.alert}. If it is well organised, you can:
 
 :::{.incremental}
-- Shared (e.g., with collaborators)
-- Recreated by others (including future-you)
-- Packaged (e.g., as a report)
-- Dumped (exported or archived)
+- Share it with other people
+- Run it again later, and get the same results
+- Use it to write a report
+- Archive it when you finish
 :::
 :::
 
@@ -165,17 +132,17 @@ A project is a [self-contained unit of data science work]{.alert} that can be
 A project contains:
 
 :::{.incremental}
-- [Content]{.alert}, e.g., raw data, processed data, scripts, functions, documents and other output
-
-- [Metadata]{.alert}, e.g., information about tools for running it (required libraries, compilers), version history
+- [Content]{.alert}: data, scripts, documents, and results
+- [Metadata]{.alert}: information about the project, such as its version history and the packages it needs
 :::
 
 :::{style="margin-top: 20px;"}
 :::{.fragment .fade-in}
-For a Python project:
+In a Python project, you will often see:
 
-- The project is a folder
-- The metadata is `.git`, plus files like [`pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) and `uv.lock` that record which packages it needs
+- `.git`, a hidden folder with the version history
+- [`pyproject.toml`](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/), a file with the list of packages
+- `uv.lock`, a file with the exact version of each package
 :::
 :::
 :::
@@ -183,21 +150,20 @@ For a Python project:
 :::
 :::
 
-## Project setup: directories
-### Recommendations
+## Project setup: folders
 
 :::{style="margin-top: 30px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-- One parent folder contains [everything]{.alert} inside it
-- You decide what goes in the project folder. The project dictates the structure
-- Keep [input separate from output]{.alert}. Definitely separate raw from processed data!
-- [Keep every internal path relative]{.alert}. Never write `"/Users/me/data/thing.csv"`, write `"../data/thing.csv"` instead
-- An absolute path works on exactly one machine, and often not on that one either after a few months!
+- Keep [everything]{.alert} inside one main folder
+- The other folders depend on your project. The example on the right is a good start
+- Keep your [input separate from your output]{.alert}. Raw data and processed data should be in different folders
+- Use [relative paths]{.alert}. If you are in `my-project`, write `data/raw/survey.csv`
+- Do not use absolute paths, such as `/Users/danilo/my-project/data/raw/survey.csv`. They only work on your computer, and they stop working if you move the folder
 :::
 
 :::{.column width="50%"}
-A workable starting point:
+An example:
 
 ```{verbatim}
 my-project/
@@ -223,23 +189,37 @@ my-project/
 :::{style="margin-top: 30px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-- Scripts are the [glue]{.alert} that holds your project together
-- They should be [readable]{.alert} and [reproducible]{.alert}
-- Names should [only include letters and numbers]{.alert} with dashes `-` or underscores `_` to separate words
-- Use numbering to indicate the order in which files should be run:
+- Scripts are the files with your code. Other people should be able to [read them]{.alert} and [run them]{.alert}
+- In file names, use [only letters and numbers]{.alert}, with `-` or `_` between words
+- Start with a number to show the order of the files:
   - `00-setup.py`
   - `01-import-data.py`
-  - `02-preprocess-data.py`
-
-- Write short, modular scripts. Every script serves a purpose in your pipeline
-- Put the setup first (e.g., your `import` lines)
-- [Always comment more than you usually do]{.alert}
+  - `02-analysis.py`
+- Write short scripts, and give each one a single task
+- Put your `import` lines at the top
+- [Write more comments than you usually do]{.alert}, as in the example
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/file_management.png){width="65%"}](#){data-modal-type="image" data-modal-url="figures/file_management.png"}
-:::
+An example, `01-import-data.py`:
+
+```{verbatim}
+# Remove missing values from the survey data
+# Input:  data/raw/survey.csv
+# Output: data/processed/survey.csv
+
+import pandas as pd
+
+# Read the raw data
+survey = pd.read_csv("data/raw/survey.csv")
+
+# Remove the rows with missing values
+survey = survey.dropna()
+
+# Save the processed data
+survey.to_csv("data/processed/survey.csv",
+              index=False)
+```
 :::
 :::
 :::
@@ -252,11 +232,12 @@ my-project/
 :::{.columns}
 :::{.column width="50%"}
 :::{.incremental}
-- Version control [tracks every change]{.alert} you make to a set of files
-- It stores them as [snapshots and branches]{.alert} you can move between
-- So you can see how a project grew, and go back to any point in it
-- It gives you a backup, a history, and a way for several people to work at once
-- It scales from a two-file assignment to the Linux kernel
+- Version control saves the [history]{.alert} of your files
+- Each saved version is a [snapshot]{.alert} of the whole project at one moment
+- You can see what changed, when it changed, and who changed it
+- You can go back to any saved version
+- Several people can work on the same project at the same time
+- In the picture, each circle is a snapshot, and each line is a [branch]{.alert}. We will learn about branches in Lecture 06
 :::
 :::
 
@@ -269,7 +250,11 @@ my-project/
 ## Why version control?
 
 :::{style="margin-top: 30px; font-size: 24px; text-align: center;"}
-[![Source: PhD Comics](figures/phd-comics-final-doc.gif){width="40%"}](#){data-modal-type="image" data-modal-url="figures/phd-comics-final-doc.gif"}
+[![](figures/phd-comics-final-doc.gif){width="36%"}](#){data-modal-type="image" data-modal-url="figures/phd-comics-final-doc.gif"}
+
+:::{style="font-size: 18px;"}
+Source: [Cham (2012)](https://phdcomics.com/comics/archive.php?comicid=1531)
+:::
 :::
 
 ## More reasons to use version control
@@ -279,13 +264,13 @@ my-project/
 :::{.column width="50%"}
 **Have you ever...**
 
-- Changed your code, realised it was a mistake and wanted to revert back?
-- Lost code or had a backup that was too old?
-- Wanted to see the difference between different versions of your code?
-- Wanted to submit a change to someone else's code?
-- Wanted to see how much work is being done, when, and by whom?
+- Changed your code, and then wanted the old version back?
+- Lost your code, or had a backup that was too old?
+- Wanted to compare two versions of your code?
+- Wanted to suggest a change to someone else's code?
+- Wanted to know who changed a file, and when?
 
-[Version control can help with all of these!]{.alert}
+[Version control can help with all of these!]{.alert} It is also much better than an audiobook 😄
 :::
 
 :::{.column width="50%"}
@@ -296,74 +281,76 @@ my-project/
 
 # Git and GitHub 🐙 {background-color="#1B3A6B"}
 
-## What is Git?
+## What are Git and GitHub?
 
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-[![](figures/git.png){width="30%"}](#){data-modal-type="image" data-modal-url="figures/git.png"}
+[![](figures/git.png){height="70px"}](#){data-modal-type="image" data-modal-url="figures/git.png"}
 
-- Git is a [distributed version control system]{.alert}
-- Imagine Dropbox and Word's "Track changes" had a baby, except [built for code]{.alert}
-- There is a learning curve. It is worth it
-- Other [version control systems exist](https://en.wikipedia.org/wiki/Comparison_of_version-control_software), but Git won
-- Around 94% of developers used it in [2022](https://survey.stackoverflow.co/2022/). Later surveys stopped asking, because the answer is everyone
-- Data scientists will [assume you know it]{.alert}
+- Git is a [version control system]{.alert} that runs on your computer
+- It is [distributed]{.alert}: each person has a full copy of the project and its history
+- It is similar to "Track changes" in Word, but [made for code]{.alert}
+- There are [other systems](https://en.wikipedia.org/wiki/Comparison_of_version-control_software), but Git is the most popular. Around 94% of developers used it in [2022](https://survey.stackoverflow.co/2022/)
+- It takes some time to learn, but many data science jobs [expect you to know it]{.alert}
 :::
 
 :::{.column width="50%"}
-[![](figures/github.png){width="45%"}](#){data-modal-type="image" data-modal-url="figures/github.png"}
+[![](figures/github.png){height="70px"}](#){data-modal-type="image" data-modal-url="figures/github.png"}
 
 - [Git and GitHub are not the same thing]{.alert}
-- Git is the software that tracks your changes, and it runs on your machine
-- [GitHub hosts your repositories online]{.alert} and adds tools for working with other people
-- You do not *need* GitHub to use Git, just as you do not need VS Code to write Python
-- But it makes life considerably easier
+- GitHub is a website that [stores your Git projects online]{.alert}
+- It also has tools to help you work with other people
+- You can use Git without GitHub, just as you can write Python without VS Code
+- But GitHub makes it much easier to share your work
 :::
 :::
 :::
 
-## Git: some background
+## Where does Git come from?
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 ::: {.column width="50%"}
-**Where does Git come from?**
-
-- Git was created in 2005 by Linux creator [Linus Torvalds](https://en.wikipedia.org/wiki/Linus_Torvalds)
-- The initial motivation was to have a non-proprietary version control system to manage Linux kernel development
-- Check out this (quite opinionated) [talk on Git by Linus Torvalds](https://www.youtube.com/watch?v=4XpnKHJAok8) from 2007, two years after its creation
-- There are many [Git GUIs](https://en.wikipedia.org/wiki/Comparison_of_Git_GUIs), giving you the option to use git without the shell (often with reduced functionality). Popular choices are the [GitHub Desktop](https://desktop.github.com/), and the [integration with VS Code](https://code.visualstudio.com/docs/editor/versioncontrol)
+- [Linus Torvalds](https://en.wikipedia.org/wiki/Linus_Torvalds), who created Linux, also created Git in 2005
+- The Linux developers used a system called [BitKeeper](https://en.wikipedia.org/wiki/BitKeeper). It was not open source, and in 2005 its free version ended
+- So Torvalds wrote his own system, which is [free and open source]{.alert}
+- He explains his reasons in [this talk from 2007](https://www.youtube.com/watch?v=4XpnKHJAok8). He has strong opinions! 😄
+- There are also programs that let you use Git with buttons and menus, such as [GitHub Desktop](https://desktop.github.com/) and [VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview) (in the picture)
+- In this course, we will use Git [in the terminal]{.alert}
 :::
 
 ::: {.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/git-vscode.png){width="50%"}](#){data-modal-type="image" data-modal-url="figures/git-vscode.png"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/git-vscode.png){width="47%"}](#){data-modal-type="image" data-modal-url="figures/git-vscode.png"}
 :::
 :::
 :::
 :::
 
-## GitHub: some background
+## Where does GitHub come from?
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-**Where does GitHub come from?**
+- GitHub started in 2008, and [Microsoft bought it in 2018](https://en.wikipedia.org/wiki/GitHub)
+- You can use it to share code, publish websites, and make lists of tasks
+- You can also follow other people and see their projects, so it is a [social network for developers]{.alert}
+- I am a big fan! [My website](https://danilofreire.github.io/) and [this course](https://danilofreire.github.io/datasci350) are both on GitHub
 
-- Created in 2008, and owned by Microsoft since 2018
-- It does far more than host code: documentation, websites, issue tracking, and automation
-- Think of it as a [social network for developers]{.alert}
-- [I am a big fan]{.alert}. [My website](https://danilofreire.github.io/) and [this course](https://danilofreire.github.io/datasci350) are both hosted on it
+:::{style="text-align: center;"}
+[![](figures/professorcat.png){width="34%"}](#){data-modal-type="image" data-modal-url="figures/professorcat.png"}
+:::
 :::
 
 :::{.column width="50%"}
-- [Please create an educational account](https://github.com/education/students) to get free access to GitHub Pro. Use your Emory email address
-- You will receive a [GitHub Student Developer Pack](https://education.github.com/pack) with many freebies, including [GitHub Copilot](https://copilot.github.com/), which is an AI tool that helps you write code
-- We will meet Copilot and other AI coding tools in future lectures
+:::{style="margin-top: -20px;"}
+[Have you asked for your student benefits?]{.alert}
 
-:::{style="text-align: center;"}
-[![](figures/professorcat.png){width="40%"}](#){data-modal-type="image" data-modal-url="figures/professorcat.png"}
+- If not, please [apply here](https://github.com/education/students) with your Emory email address. It is free
+- You will get [GitHub Pro](https://github.com/education/students), and a [Student Developer Pack](https://education.github.com/pack) with free tools from many companies
+- The pack also includes GitHub Copilot Student, an AI tool that helps you write code
+- Remember that AI tools are [not allowed]{.alert} in this course unless a task asks for them
 :::
 :::
 :::
@@ -372,70 +359,84 @@ my-project/
 ## First step: install Git
 
 :::{style="margin-top: 30px; font-size: 24px;"}
-- Git is separate software. You need it installed to use it from the command line or VS Code
-- It is probably there already. Check where it is and which version you have:
+- You may already have Git on your computer. To check, run:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
-which git
 git --version
 ```
+:::
 
-- To install or update it on a Mac, use [Homebrew](https://brew.sh/), "the missing package manager for macOS (or Linux)":
+- If you see a version number, such as `git version 2.56.1`, you are ready!
+- If you see an error, install Git with [Homebrew](https://brew.sh/), as we did with `tree` in Lecture 04:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 brew install git
 ```
+:::
 
-- On WSL:
+- On WSL, you can also use `apt`:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
-sudo apt-get install git
+sudo apt update
+sudo apt install git
 ```
+:::
 
-- Git for Windows (not WSL): see [happygitwithr.com](https://happygitwithr.com/install-git.html)
+- If you use Windows without WSL, please see [this guide](https://happygitwithr.com/install-git.html)
 :::
 
 ## Second step: introduce yourself to Git
 
 :::{style="margin-top: 30px; font-size: 23px;"}
-- Git labels every commit with your name and email, so others know it came from you. This matters most when you use Git without GitHub
-- Check your current settings (opens a pager, `q` quits):
+- Git adds your name and email to every commit, so other people know who made it
+- Write your name, and the same email address that you use on GitHub:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
-git config --list
+git config --global user.name "Your Name"
+git config --global user.email "your.name@emory.edu"
 ```
+:::
 
-- Set your name and email:
+- Git calls the first branch `master`, but GitHub calls it `main`. We will use `main`, so please run this command too:
 
-```{verbatim}
-git config --global user.name 'danilofreire'
-git config --global user.email 'danilo.freire@emory.edu'
-```
-
-- The name can be your GitHub user name, but does not have to be. The email [should match your GitHub account]{.alert}
-- Name the first branch `main`. Otherwise Git still uses `master`, and later commands in this lecture fail:
-
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 git config --global init.defaultBranch main
 ```
+:::
 
-- More options: [Software Carpentry's setup guide](https://swcarpentry.github.io/git-novice/02-setup.html)
+- Check your settings. If the list is long, press `q` to leave it:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git config --list
+```
+:::
+
+- Everyone can see the email address in your public commits. If you prefer to hide it, GitHub can [give you a private one](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
 :::
 
 # Git from the shell 🐚 {background-color="#1B3A6B"}
 
 ## Repositories
 
-:::{style="margin-top: 30px; font-size: 28px;"}
+:::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
-:::{.column width="50%"}
-- [Repositories]{.alert}, usually called [repos](https://en.wikipedia.org/wiki/Repository_(version_control)), store the [full history and source control of a project]{.alert}
-- They can either be hosted locally, or on a shared server, such as [GitHub](https://github.com/)
-- Most repositories are stored on GitHub, while core contributors make copies of the repository on their machine and update the repository using the `push/pull` system
-- Any repository stored somewhere other than locally is called a [remote repository]{.alert}
+:::{.column width="55%"}
+- A [repository]{.alert}, or [repo](https://en.wikipedia.org/wiki/Repository_(version_control)), is a project folder that Git tracks. It contains your files and their history
+- A folder becomes a repository when you run `git init` inside it
+- Git keeps the history in a hidden folder called `.git`. Please do not delete it!
+- The repository on your computer is the [local repository]{.alert}
+- A copy on a server, such as [GitHub](https://github.com/), is a [remote repository]{.alert}
+- We use `git push` to send our commits to the remote repository, and `git pull` to bring other people's commits to our computer
+- The next slide shows the repository of this course
 :::
 
-:::{.column width="50%"}
+:::{.column width="45%"}
 :::{style="text-align: center;"}
 [![](figures/03-version-control.png){width="60%"}](#){data-modal-type="image" data-modal-url="figures/03-version-control.png"}
 :::
@@ -445,72 +446,60 @@ git config --global init.defaultBranch main
 
 ## {background-image="figures/datasci350-repo.png"}
 
-## Repos vs directories
-
-:::{style="margin-top: 30px; font-size: 28px;"}
-:::{.columns}
-:::{.column width="50%"}
-- A [repository]{.alert} is the [whole timeline]{.alert} of a project, every change ever made
-- A [working directory]{.alert} is the project as it looks [right now]{.alert}
-- A folder on your machine that talks to a repository is itself a repository. We call it a [local repository]{.alert}, to distinguish it from the remote one
-:::
-
-::: {.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/04-version-control.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/04-version-control.png"}
-:::
-:::
-::: 
-:::
-
-## Workflow diagram
+## How Git saves your work
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-Work moves through four places:
+Your work goes through three places:
 
-- The [working directory]{.alert}: your files, as they are now
-- The [staging area]{.alert}: the changes you have picked out to save next
-- The [local repository]{.alert}: the full history, on your machine
-- The [remote repository]{.alert}: the same history, on a server, usually GitHub
+- [Working directory]{.alert}: the files in your folder, as they are now
+- [Staging area]{.alert}: the changes you have chosen for the next commit
+- [Repository]{.alert}: all the commits you have made
 
-A [commit]{.alert} is a snapshot: it takes what is staged and adds it to the timeline
+`git add` puts changes in the staging area, and `git commit` saves them in the repository
+
+You can choose what goes into each commit. For example, if you edit three files but only two are ready, add and commit those two
 :::
 
-::: {.column width="50%"}
+:::{.column width="50%"}
 :::{style="text-align: center;"}
-[![](figures/05-version-control.jpg){width="50%"}](#){data-modal-type="image" data-modal-url="figures/05-version-control.jpg"}
+[![](figures/04-version-control.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/04-version-control.png"}
 :::
 :::
-::: 
+:::
 :::
 
 ## Main Git commands
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-- `git init`: initialises a new Git repository
-- `git clone`: copies an existing repository
-- `git add`: adds changes to the staging area
-- `git commit`: commits (saves) changes
-- `git push`: pushes (uploads) changes
-- `git pull`: pulls (downloads) changes
-- `git status`: shows the status of the working directory
-- `git diff`: shows what changed, line by line
-- `git log`: shows the commit history
-- `git branch`: shows the branches in the repository
-- `git checkout`: switches branches (newer Git also has `git switch`)
-
-[Git documentation](https://git-scm.com/doc)
+| Today | What it does |
+| :---- | :----------- |
+| `git init` | Creates a repository in your folder |
+| `git status` | Shows which files have changed |
+| `git add` | Adds changes to the staging area |
+| `git commit` | Saves the changes in the staging area |
+| `git log` | Shows the list of commits |
+| `git checkout` | Goes to another commit or branch |
 :::
 
 :::{.column width="50%"}
+| Later | What it does |
+| :---- | :----------- |
+| `git clone` | Copies a repository to your computer |
+| `git push` | Sends your commits to GitHub |
+| `git pull` | Brings new commits from GitHub |
+| `git branch` | Shows your branches |
+| `git diff` | Shows what changed, line by line |
+:::
+:::
+
 :::{style="text-align: center;"}
-[![](figures/commands.webp){width="90%"}](#){data-modal-type="image" data-modal-url="figures/commands.webp"}
-:::
-:::
+[![](figures/git-commands.png){width="32%"}](#){data-modal-type="image" data-modal-url="figures/git-commands.png"}
+
+You can find all the commands in the [Git documentation](https://git-scm.com/doc)
 :::
 :::
 
@@ -518,11 +507,11 @@ A [commit]{.alert} is a snapshot: it takes what is staged and adds it to the tim
 
 ## Let's create a repository together
 
-:::{style="margin-top: 30px; font-size: 30px;"}
-- Let's create a new repository on GitHub from scratch!
-- We will create one in our local machine and make some changes
-- Next class, I will show you how to clone it and modify it
-- We will also learn how to create branches, merge them, and resolve conflicts
+:::{style="margin-top: 30px; font-size: 28px;"}
+- [Now it is your turn!]{.alert} Please open your terminal and type the commands with me
+- We will create a repository on our own computer, add some files, and make our first commits
+- We will also see an error, so don't worry when it appears 😉
+- [Please keep the folder after class.]{.alert} In Lecture 06, we will send it to GitHub
 
 :::{.fragment .fade-in}
 :::{style="text-align: center; font-size: 50px;"}
@@ -531,53 +520,65 @@ A [commit]{.alert} is a snapshot: it takes what is staged and adds it to the tim
 :::
 :::
 
-## Creating a new repository
+## Create a new repository
 
-:::{style="margin-top: 30px; font-size: 25px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-1. I will create a new folder/directory in my computer: `my-project` 
-2. Open the `bash/zsh` Terminal and go to the `my-project` directory
-3. I will check where I am with `pwd` 
-4. I will try to add this folder to the `staging area`
+1. Create a folder called `my-project`, and go to it:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 mkdir my-project
 cd my-project
+```
+:::
+
+2. Try to add the folder to the staging area. The `.` means "everything in this folder":
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
 git add .
 ```
-5. [Error!]{.alert} 😟
+:::
 
 :::{.fragment .fade-in}
-6. We need to initialise the repository. [Do not do that in your home directory!]{.alert}
+3. [We get an error!]{.alert} 😟 This folder is not a repository yet, so we need to create one:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 git init
 ```
 :::
+
+[Do not run `git init` in your home directory!]{.alert} Git would try to track all your personal files
+:::
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/terminal.png){width="130%"}](#){data-modal-type="image" data-modal-url="figures/terminal.png"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/terminal.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal.png"}
 :::
-::: 
+:::
 :::
 :::
 
-## Adding and removing files from the repo
+## Add your first file
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-7. Check the `staging area` status
+4. Check the status of your repository. There is nothing to commit yet:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 git status
 ```
+:::
 
-8. Let's add a `01-data-cleaning.py` file to the `staging area`. Then, check its status
+5. Create a file, add it to the staging area, and check the status again:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 touch 01-data-cleaning.py
 git add 01-data-cleaning.py
@@ -585,21 +586,25 @@ git status
 ```
 :::
 
-::: {.column width="50%"}
-:::{style="text-align: center;"}
+The file is now under "Changes to be committed", so it is in the [staging area]{.alert}
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/terminal02.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal02.png"}
 :::
-::: 
+:::
 :::
 :::
 
-## Adding and removing files from the repo
+## Add many files at once
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-9. Now let's create more files and add them to the `staging area`
+6. Create three more files, and add them all at once:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 touch 02-exploratory-data-analysis.py
 touch 03-modelling.py
@@ -609,193 +614,228 @@ git status
 ```
 :::
 
-::: {.column width="50%"}
-:::{style="text-align: center;"}
+`git add .` adds all the new files in the folder. The staging area now has four files, but we have not made a commit yet
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/terminal03.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal03.png"}
 :::
 :::
 :::
 :::
 
-## Adding and removing files from the repo
+## Delete a file
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-10. In the directory, let's delete the `04-visualisation.py` file and check the status:
+7. Delete `04-visualisation.py`, and check the status:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
-rm -f 04-visualisation.py
+rm 04-visualisation.py
 git status
 ```
 :::
 
-::: {.column width="50%"}
-:::{style="text-align: center;"}
+Git now shows the file in two places:
+
+- "Changes to be committed" still has the file, because we added it before
+- "Changes not staged for commit" says that we deleted it, but we have not added this change
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/terminal04.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal04.png"}
 :::
 :::
 :::
-::: 
+:::
 
-## First commit
+## Make your first commit
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-11. Now our "initial commit" :
+8. Save the staging area in a commit. The `-m` option adds a message that says what you did:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 git commit -m "initial commit"
 ```
-
-- We deleted `04-visualisation.py` but never staged the deletion, so the file is still part of this commit
-- That is why it comes back when we travel to this commit later
 :::
 
-::: {.column width="50%"}
-:::{style="text-align: center;"}
+- The commit has [four files]{.alert}, but we deleted `04-visualisation.py`. Why is it there?
+
+:::{.fragment .fade-in}
+- We did not add this change to the staging area, so Git saved the file too. We will see it again soon 😉
+:::
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/terminal05.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal05.png"}
-::: 
+:::
 :::
 :::
 :::
 
-## First commit
+## See your commits
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-12. To check all commits in your `repo`:
+9. Show the list of commits. Press `q` to leave it:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 git log
 ```
-
-- Most important things here are:   
-  - commit id
-  - date/time
-  - branch
-  - commit message
 :::
 
-::: {.column width="50%"}
-:::{style="text-align: center;"}
+For each commit, you can see:
+
+- The [commit hash]{.alert}, a long code that identifies the commit
+- The author and the date
+- The message
+- `HEAD -> main` shows where you are now: the latest commit on the `main` branch
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/terminal06.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal06.png"}
-::: 
+:::
 :::
 :::
 :::
 
-## Git checkout
+## Make more commits
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 30px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-1. First, let's make new commits in our repo:
+10. Let's make three more commits:
 
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
-touch 04-new-visualisation.py # new file
-touch 05-comments.py # new file
-git add . 
-git commit -m "adding files" 
-echo "Hello you" >> 05-comments.py # edit file
-git add . 
-git commit -m "editing 05-comments.py" 
-rm -f 05-comments.py 
-git commit -am "deleting 05-comments.py" 
-git log 
+# Create two files
+touch 04-new-visualisation.py
+touch 05-comments.py
+git add .
+git commit -m "adding files"
+
+# Add text to a file
+echo "Hello you" >> 05-comments.py
+git add .
+git commit -m "editing 05-comments.py"
+
+# Delete a file
+rm 05-comments.py
+git commit -am "deleting 05-comments.py"
+
+# See all the commits
+git log
 ```
 :::
-
-::: {.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/terminal07.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal07.png"}
-:::
-:::
-::: 
 :::
 
-## Hands on! Git checkout
-
-:::{style="margin-top: 30px; font-size: 26px;"}
-:::{.columns}
 :::{.column width="50%"}
-2. We use `checkout` to go back in time to a given commit. Let's go back to the "initial commit":
-
-```{verbatim}
-git checkout 470636f38e409f4f322c48183e19633ebb550625
-```
-
-- [Your hash will be different]{.alert}. Copy yours from `git log`, and the first 5-6 characters are enough
-
-- Git warns you about a [detached HEAD]{.alert}. That is normal here: you are looking at an old commit, not working on a branch
-
-- Check the folder!
-- `04-visualisation.py` is back!
-- [Important]{.alert}: doing this does not delete our commits. We just move back in time!
-::: 
-
-::: {.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/terminal08.png){width="200%"}](#){data-modal-type="image" data-modal-url="figures/terminal08.png"}
-:::
-:::
-::: 
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/terminal07.png){width="88%"}](#){data-modal-type="image" data-modal-url="figures/terminal07.png"}
 :::
 
-## Git checkout
+- You don't need to type the lines that start with `#`. They are comments
+- `git commit -am` adds and commits together, but only for files that Git already tracks. For new files, use `git add` first
+:::
+:::
+:::
+
+## Go back to an old commit
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-3. To "go back to the future", the most recent commit, we just need to go back to the main branch:
+11. Use `git checkout` and the hash to go back to the "initial commit":
 
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git checkout 470636f
+```
+:::
+
+- [Your hash will be different]{.alert}. Copy yours from `git log`. The first seven characters are enough
+- Git says that you are in ["detached HEAD"]{.alert}. This is normal. You are looking at an old commit, and you are not on a branch
+- Run `ls`, and you will see that `04-visualisation.py` is back!
+- Your new commits are safe. Git did not delete them
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/terminal08.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal08.png"}
+:::
+:::
+:::
+:::
+
+## Go back to the present
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+12. To return to the latest commit, go back to the `main` branch:
+
+:::{style="margin: 18px 0px;"}
 ```{verbatim}
 git checkout main
+ls
 git log
 ```
-- Check the `folder/directory` again!
-- `04-visualisation.py` is gone and `04-new-visualisation.py` is back!
-::: 
+:::
 
-::: {.column width="50%"}
+- `04-visualisation.py` is gone, and `04-new-visualisation.py` is back
+- `git log` shows your four commits again
+- If you see an error, your branch may be called `master`. Run `git checkout master`
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/terminal09.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/terminal09.png"}
 :::
 :::
-::: 
+:::
+:::
 
-## Next steps 🙂
+## Summary
+
+:::{style="margin-top: 30px; font-size: 25px;"}
+:::{.columns}
+:::{.column width="50%"}
+- A [project]{.alert} folder keeps your data, scripts, and results together
+- [Version control]{.alert} saves the history of your files, so you can go back to an old version
+- [Git]{.alert} runs on your computer, and [GitHub]{.alert} stores your repositories online
+- `git init` creates a repository, and `git status` shows which files have changed
+- `git add` puts changes in the staging area, and `git commit` saves them
+- `git log` shows your commits, and `git checkout` takes you to one of them
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: 0px;"}
+[![](figures/spy.png){width="90%"}](#){data-modal-type="image" data-modal-url="figures/spy.png"}
+:::
+:::
+:::
+:::
+
+## Next class
 
 :::{style="margin-top: 30px; font-size: 28px;"}
 - [Phew!]{.alert} That was a lot of work! 😅
-- Next class we will see how we can create branches and merge them
-- We will also learn how to resolve conflicts and push our changes to GitHub
-- For now, let's keep our `my-project` folder and we will use it in our next class
-- If you want to run ahead, create a repository on GitHub and try pushing to it. We will cover the details next class 🤓
+- In Lecture 06, we will send `my-project` to GitHub, so please keep the folder
+- We will also create branches, merge them, and solve conflicts
+- If you want to practise at home, edit some files in `my-project` and make a few more commits
+- Please check that you can log in to your GitHub account before class
 - [Questions?]{.alert}
 :::
 
-## Summary 📝
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-Today we learned about:
-
-- The importance of project management
-- The benefits of version control systems
-- What is Git and why use it
-- Why GitHub is a great tool for collaborative projects
-- The main Git commands
-- The difference between repositories and directories
-- How to add, remove, commit, and check changes in a repository
-:::
-
-:::{.column width="50%"}
-[![](figures/spy.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/spy.png"}
-:::
-:::
-:::
-
-# Thank you very much and see you soon! 😊🙏🏻 {background-color="#1B3A6B"}
+# Thank you very much! 😊 {background-color="#1B3A6B"}

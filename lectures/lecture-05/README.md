@@ -23,8 +23,8 @@ The commit hash on the `git checkout` slide is from my machine. Copy yours from 
 
 1. Install Git from [git-scm.com](https://git-scm.com/downloads).
 2. Create a GitHub account with your Emory email address.
-3. Apply for the [Student Developer Pack](https://education.github.com/pack), which gives you GitHub Pro and Copilot for free.
-4. Run `git config --global user.name` and `git config --global user.email` to introduce yourself to Git.
+3. Apply for the [Student Developer Pack](https://education.github.com/pack), which gives you GitHub Pro and other tools for free.
+4. Run `git config --global user.name` and `git config --global user.email` to introduce yourself to Git. Then run `git config --global init.defaultBranch main`, so that your first branch is called `main`.
 
 Next time: branches, merging, resolving conflicts, and pushing your work to GitHub.
 

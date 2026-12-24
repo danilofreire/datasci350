@@ -223,27 +223,24 @@ Danilo Freire
 
 <section>
 <section id="recap-and-lecture-overview" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Recap and lecture overview 📚</h1>
+<h1>Recap and lecture overview</h1>
 
 </section>
 <section id="recap-of-our-last-lecture" class="slide level2">
 <h2>Recap of our last lecture</h2>
-<h3 id="in-our-last-class-we-covered">In our last class, we covered</h3>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>Essential navigation commands: <code>ls</code>, <code>cd</code>, <code>pwd</code></li>
-<li>Useful directory shortcuts: <code>~</code> (home), <code>.</code> (current), <code>..</code> (parent directory)</li>
-<li>File manipulation commands: <code>touch</code>, <code>mkdir</code>, <code>rm</code>, <code>rmdir</code></li>
-<li>File content commands: <code>cat</code>, <code>head</code>, <code>tail</code></li>
-<li>Wildcards for efficient file matching: <code>*</code> (any characters), <code>?</code> (any single character)</li>
-<li>Batch operations with <code>{}</code></li>
-<li>Chaining commands with <code>&amp;&amp;</code> and <code>||</code></li>
-<li>Text manipulation tools:
-<ul>
-<li><code>wc</code>, <code>grep</code>, <code>sed</code></li>
-</ul></li>
+<li>Create, delete, copy, and move files: <code>mkdir</code>, <code>touch</code>, <code>rm</code>, <code>cp</code>, <code>mv</code></li>
+<li>Use many files at once: wildcards (<code>*</code>, <code>?</code>) and braces (<code>{}</code>)</li>
+<li>Combine commands: pipes (<code>|</code>), <code>&amp;&amp;</code>, and <code>||</code></li>
+<li>Find files by name, size, or type: <code>find</code></li>
+<li>Read and count text: <code>cat</code>, <code>head</code>, <code>tail</code>, <code>wc</code></li>
+<li>Search and replace text: <code>grep</code> and <code>sed</code></li>
+<li>Edit files in the terminal: <code>nano</code></li>
+<li>Save output to a file: <code>&gt;</code> and <code>&gt;&gt;</code></li>
+<li>Repeat commands with <code>for</code> loops, and save them in a shell script</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
@@ -252,111 +249,23 @@ Danilo Freire
 </div></div>
 </div>
 </section>
-<section id="recap-of-our-last-lecture-1" class="slide level2">
-<h2>Recap of our last lecture</h2>
-<h3 id="regular-expressions">Regular expressions</h3>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:40%;">
-<ul>
-<li>Regular expressions search for <span class="alert">patterns</span> rather than exact text</li>
-<li>They work in most languages and tools, and in the shell through <code>grep -E</code></li>
-</ul>
-<div style="text-align: center; margin-top: 40px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/regex.webp"><img data-src="figures/regex.webp" style="width:100.0%"></a></p>
-</div>
-</div><div class="column" style="width:60%;">
-<table class="caption-top">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Symbol</th>
-<th style="text-align: left;">Meaning</th>
-<th style="text-align: left;">Example</th>
-<th style="text-align: left;">Matches</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><code>.</code></td>
-<td style="text-align: left;">Any single character</td>
-<td style="text-align: left;"><code>d.g</code></td>
-<td style="text-align: left;"><code>dog</code>, <code>dig</code>, <code>d@g</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><code>^</code></td>
-<td style="text-align: left;">Start of a line</td>
-<td style="text-align: left;"><code>^Hello</code></td>
-<td style="text-align: left;"><code>Hello world</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><code>$</code></td>
-<td style="text-align: left;">End of a line</td>
-<td style="text-align: left;"><code>end$</code></td>
-<td style="text-align: left;"><code>This is the end</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><code>[]</code></td>
-<td style="text-align: left;">Any character inside</td>
-<td style="text-align: left;"><code>[aeiou]</code></td>
-<td style="text-align: left;"><code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><code>*</code></td>
-<td style="text-align: left;">Zero or more of the previous</td>
-<td style="text-align: left;"><code>ab*c</code></td>
-<td style="text-align: left;"><code>ac</code>, <code>abc</code>, <code>abbc</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><code>+</code></td>
-<td style="text-align: left;">One or more of the previous</td>
-<td style="text-align: left;"><code>ab+c</code></td>
-<td style="text-align: left;"><code>abc</code>, <code>abbc</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><code>?</code></td>
-<td style="text-align: left;">Zero or one of the previous</td>
-<td style="text-align: left;"><code>colou?r</code></td>
-<td style="text-align: left;"><code>color</code>, <code>colour</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><code>\|</code></td>
-<td style="text-align: left;">Either one or the other</td>
-<td style="text-align: left;"><code>cat\|dog</code></td>
-<td style="text-align: left;"><code>cat</code>, <code>dog</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><code>()</code></td>
-<td style="text-align: left;">Group, to apply a symbol to all of it</td>
-<td style="text-align: left;"><code>(ha)+</code></td>
-<td style="text-align: left;"><code>ha</code>, <code>haha</code></td>
-</tr>
-</tbody>
-</table>
-</div></div>
-</div>
-</section>
 <section id="todays-lecture" class="slide level2">
 <h2>Today’s lecture</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
+<p>We will:</p>
 <ul>
-<li>Thinking in <span class="alert">projects</span>, and how to set one up</li>
-<li>What <span class="alert">version control</span> is, and why it will save you</li>
-<li><span class="alert">Git</span> and <span class="alert">GitHub</span>, and why they are not the same thing</li>
-<li>Installing Git and introducing yourself to it</li>
-<li>Repositories, the staging area, and commits</li>
-<li><code>git init</code>, <code>add</code>, <code>commit</code>, <code>log</code>, and <code>checkout</code></li>
-<li>Branches, merging, and conflicts come next class</li>
+<li>Organise the files of a data science <span class="alert">project</span></li>
+<li>Learn what <span class="alert">version control</span> is, and why we use it</li>
+<li>See the difference between <span class="alert">Git</span> and <span class="alert">GitHub</span></li>
+<li>Install Git, and add our name and email</li>
+<li>Create our first <span class="alert">repository</span>, and save our work with <span class="alert">commits</span></li>
+<li>Go back to an old version of our files</li>
 </ul>
+<p>In Lecture 06, we will send our repository to GitHub, create branches, and solve conflicts</p>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center; margin-top: -40px;">
+<div style="text-align: center; margin-top: 60px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/git.png"><img data-src="figures/git.png" style="width:50.0%"></a> <a href="#/" data-modal-type="image" data-modal-url="figures/github.png"><img data-src="figures/github.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
@@ -367,23 +276,20 @@ Danilo Freire
 <h1>Project management 📂</h1>
 
 </section>
-<section id="taming-chaos" class="slide level2 scrollable">
+<section id="taming-chaos" class="slide level2">
 <h2>Taming chaos</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>In the data science workflow, there are <span class="alert">two sorts of surprises and cognitive stress</span>:</p>
-<ol type="1">
-<li class="fragment">Analytical (often good)</li>
-<li class="fragment">Infrastructural (almost always bad)</li>
-</ol>
+<p>There are <span class="alert">two kinds of surprise</span> in a data science project:</p>
 <ul>
-<li class="fragment"><span class="alert">Analytical surprise</span>: you learn something from the data</li>
-<li class="fragment"><span class="alert">Infrastructural surprise</span>: you cannot find what you did last month, the code breaks, the report will not compile, or your collaborator cannot run any of it</li>
-<li class="fragment">Good project management lets you focus on the <span class="alert">right kind of stress</span></li>
+<li class="fragment"><span class="alert">Analytical surprise</span>: you learn something new from the data. This is often good!</li>
+<li class="fragment"><span class="alert">Infrastructural surprise</span>: you cannot find your files, your code stops working, or your collaborator cannot run it. This is almost always bad</li>
+<li class="fragment">Good project management helps you avoid the second kind</li>
 </ul>
 </div><div class="column" data-layout-valign="center" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/pippi-langstrumpf.gif"><img data-src="figures/pippi-langstrumpf.gif" style="width:80.0%"></a></p>
+<p>Your project should not look like this 😅</p>
 </div></div>
 </div>
 </section>
@@ -391,11 +297,11 @@ Danilo Freire
 <h2>Keeping future-you happy</h2>
 <div style="margin-top: 30px; font-size: 28px;">
 <ul>
-<li class="fragment">It is tempting to set up a project assuming you will be its only reader</li>
-<li class="fragment"><span class="alert">That is almost never true</span>. Coauthors and collaborators happen to the best of us 😅</li>
-<li class="fragment">And even alone, there is always <span class="alert">future-you</span>, who has forgotten everything</li>
-<li class="fragment">Future-you either enjoys the fruits of your work, or fights through your chaos</li>
-<li class="fragment">So <span class="alert">be kind to future-you</span>. Set up a good workflow now 😊</li>
+<li class="fragment">When we start a project, we often think that nobody else will read it</li>
+<li class="fragment"><span class="alert">This is almost never true</span>. Most of us work with other people at some point 😅</li>
+<li class="fragment">And even if you work alone, there is always <span class="alert">future-you</span>, as in <em>Back to the Future</em>. It is still you, but you have forgotten everything about the project</li>
+<li class="fragment">If your files are organised, future-you can start working immediately</li>
+<li class="fragment">So <span class="alert">be kind to future-you</span>, and organise your project now 😊</li>
 </ul>
 <div style="text-align: center;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/fox.png"><img data-src="figures/fox.png" style="width:40.0%"></a></p>
@@ -407,27 +313,27 @@ Danilo Freire
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>You should <span class="alert">always</span> think in terms of projects!</p>
-<p>A project is a <span class="alert">self-contained unit of data science work</span> that can be</p>
+<p>A project is a folder with <span class="alert">everything you need for one piece of work</span>. If it is well organised, you can:</p>
 <ul>
-<li class="fragment">Shared (e.g., with collaborators)</li>
-<li class="fragment">Recreated by others (including future-you)</li>
-<li class="fragment">Packaged (e.g., as a report)</li>
-<li class="fragment">Dumped (exported or archived)</li>
+<li class="fragment">Share it with other people</li>
+<li class="fragment">Run it again later, and get the same results</li>
+<li class="fragment">Use it to write a report</li>
+<li class="fragment">Archive it when you finish</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div class="fragment fade-in">
 <p>A project contains:</p>
 <ul>
-<li class="fragment"><p><span class="alert">Content</span>, e.g., raw data, processed data, scripts, functions, documents and other output</p></li>
-<li class="fragment"><p><span class="alert">Metadata</span>, e.g., information about tools for running it (required libraries, compilers), version history</p></li>
+<li class="fragment"><span class="alert">Content</span>: data, scripts, documents, and results</li>
+<li class="fragment"><span class="alert">Metadata</span>: information about the project, such as its version history and the packages it needs</li>
 </ul>
 <div style="margin-top: 20px;">
 <div class="fragment fade-in">
-<p>For a Python project:</p>
+<p>In a Python project, you will often see:</p>
 <ul>
-<li>The project is a folder</li>
-<li>The metadata is <code>.git</code>, plus files like <a href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"><code>pyproject.toml</code></a> and <code>uv.lock</code> that record which packages it needs</li>
+<li><code>.git</code>, a hidden folder with the version history</li>
+<li><a href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/"><code>pyproject.toml</code></a>, a file with the list of packages</li>
+<li><code>uv.lock</code>, a file with the exact version of each package</li>
 </ul>
 </div>
 </div>
@@ -435,21 +341,20 @@ Danilo Freire
 </div></div>
 </div>
 </section>
-<section id="project-setup-directories" class="slide level2">
-<h2>Project setup: directories</h2>
-<h3 id="recommendations">Recommendations</h3>
+<section id="project-setup-folders" class="slide level2">
+<h2>Project setup: folders</h2>
 <div style="margin-top: 30px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>One parent folder contains <span class="alert">everything</span> inside it</li>
-<li>You decide what goes in the project folder. The project dictates the structure</li>
-<li>Keep <span class="alert">input separate from output</span>. Definitely separate raw from processed data!</li>
-<li><span class="alert">Keep every internal path relative</span>. Never write <code>"/Users/me/data/thing.csv"</code>, write <code>"../data/thing.csv"</code> instead</li>
-<li>An absolute path works on exactly one machine, and often not on that one either after a few months!</li>
+<li>Keep <span class="alert">everything</span> inside one main folder</li>
+<li>The other folders depend on your project. The example on the right is a good start</li>
+<li>Keep your <span class="alert">input separate from your output</span>. Raw data and processed data should be in different folders</li>
+<li>Use <span class="alert">relative paths</span>. If you are in <code>my-project</code>, write <code>data/raw/survey.csv</code></li>
+<li>Do not use absolute paths, such as <code>/Users/danilo/my-project/data/raw/survey.csv</code>. They only work on your computer, and they stop working if you move the folder</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p>A workable starting point:</p>
+<p>An example:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a></a>my-project/</span>
 <span id="cb1-2"><a></a>├── data/</span>
 <span id="cb1-3"><a></a>│   ├── raw/</span>
@@ -472,23 +377,35 @@ Danilo Freire
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>Scripts are the <span class="alert">glue</span> that holds your project together</li>
-<li>They should be <span class="alert">readable</span> and <span class="alert">reproducible</span></li>
-<li>Names should <span class="alert">only include letters and numbers</span> with dashes <code>-</code> or underscores <code>_</code> to separate words</li>
-<li>Use numbering to indicate the order in which files should be run:
+<li>Scripts are the files with your code. Other people should be able to <span class="alert">read them</span> and <span class="alert">run them</span></li>
+<li>In file names, use <span class="alert">only letters and numbers</span>, with <code>-</code> or <code>_</code> between words</li>
+<li>Start with a number to show the order of the files:
 <ul>
 <li><code>00-setup.py</code></li>
 <li><code>01-import-data.py</code></li>
-<li><code>02-preprocess-data.py</code></li>
+<li><code>02-analysis.py</code></li>
 </ul></li>
-<li>Write short, modular scripts. Every script serves a purpose in your pipeline</li>
-<li>Put the setup first (e.g., your <code>import</code> lines)</li>
-<li><span class="alert">Always comment more than you usually do</span></li>
+<li>Write short scripts, and give each one a single task</li>
+<li>Put your <code>import</code> lines at the top</li>
+<li><span class="alert">Write more comments than you usually do</span>, as in the example</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/file_management.png"><img data-src="figures/file_management.png" style="width:65.0%"></a></p>
-</div>
+<p>An example, <code>01-import-data.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a></a># Remove missing values from the survey data</span>
+<span id="cb2-2"><a></a># Input:  data/raw/survey.csv</span>
+<span id="cb2-3"><a></a># Output: data/processed/survey.csv</span>
+<span id="cb2-4"><a></a></span>
+<span id="cb2-5"><a></a>import pandas as pd</span>
+<span id="cb2-6"><a></a></span>
+<span id="cb2-7"><a></a># Read the raw data</span>
+<span id="cb2-8"><a></a>survey = pd.read_csv("data/raw/survey.csv")</span>
+<span id="cb2-9"><a></a></span>
+<span id="cb2-10"><a></a># Remove the rows with missing values</span>
+<span id="cb2-11"><a></a>survey = survey.dropna()</span>
+<span id="cb2-12"><a></a></span>
+<span id="cb2-13"><a></a># Save the processed data</span>
+<span id="cb2-14"><a></a>survey.to_csv("data/processed/survey.csv",</span>
+<span id="cb2-15"><a></a>              index=False)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </div>
 </section></section>
@@ -503,11 +420,12 @@ Danilo Freire
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li class="fragment">Version control <span class="alert">tracks every change</span> you make to a set of files</li>
-<li class="fragment">It stores them as <span class="alert">snapshots and branches</span> you can move between</li>
-<li class="fragment">So you can see how a project grew, and go back to any point in it</li>
-<li class="fragment">It gives you a backup, a history, and a way for several people to work at once</li>
-<li class="fragment">It scales from a two-file assignment to the Linux kernel</li>
+<li class="fragment">Version control saves the <span class="alert">history</span> of your files</li>
+<li class="fragment">Each saved version is a <span class="alert">snapshot</span> of the whole project at one moment</li>
+<li class="fragment">You can see what changed, when it changed, and who changed it</li>
+<li class="fragment">You can go back to any saved version</li>
+<li class="fragment">Several people can work on the same project at the same time</li>
+<li class="fragment">In the picture, each circle is a snapshot, and each line is a <span class="alert">branch</span>. We will learn about branches in Lecture 06</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/01-version-control.png"><img data-src="figures/01-version-control.png" style="width:70.0%"></a></p>
@@ -517,11 +435,9 @@ Danilo Freire
 <section id="why-version-control" class="slide level2">
 <h2>Why version control?</h2>
 <div style="margin-top: 30px; font-size: 24px; text-align: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/phd-comics-final-doc.gif"><img data-src="figures/phd-comics-final-doc.gif" style="width:40.0%"></a></p>
-<figcaption>Source: PhD Comics</figcaption>
-</figure>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/phd-comics-final-doc.gif"><img data-src="figures/phd-comics-final-doc.gif" style="width:36.0%"></a></p>
+<div style="font-size: 18px;">
+<p>Source: <a href="https://phdcomics.com/comics/archive.php?comicid=1531">Cham (2012)</a></p>
 </div>
 </div>
 </section>
@@ -532,13 +448,13 @@ Danilo Freire
 <div class="column" style="width:50%;">
 <p><strong>Have you ever…</strong></p>
 <ul>
-<li>Changed your code, realised it was a mistake and wanted to revert back?</li>
-<li>Lost code or had a backup that was too old?</li>
-<li>Wanted to see the difference between different versions of your code?</li>
-<li>Wanted to submit a change to someone else’s code?</li>
-<li>Wanted to see how much work is being done, when, and by whom?</li>
+<li>Changed your code, and then wanted the old version back?</li>
+<li>Lost your code, or had a backup that was too old?</li>
+<li>Wanted to compare two versions of your code?</li>
+<li>Wanted to suggest a change to someone else’s code?</li>
+<li>Wanted to know who changed a file, and when?</li>
 </ul>
-<p><span class="alert">Version control can help with all of these!</span></p>
+<p><span class="alert">Version control can help with all of these!</span> It is also much better than an audiobook 😄</p>
 </div><div class="column" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/version-control-joke-2.jpeg"><img data-src="figures/version-control-joke-2.jpeg" style="width:70.0%"></a></p>
 </div></div>
@@ -549,71 +465,74 @@ Danilo Freire
 <h1>Git and GitHub 🐙</h1>
 
 </section>
-<section id="what-is-git" class="slide level2">
-<h2>What is Git?</h2>
-<div style="margin-top: 30px; font-size: 21px;">
+<section id="what-are-git-and-github" class="slide level2">
+<h2>What are Git and GitHub?</h2>
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/git.png"><img data-src="figures/git.png" style="width:30.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/git.png"><img data-src="figures/git.png" height="70"></a></p>
 <ul>
-<li>Git is a <span class="alert">distributed version control system</span></li>
-<li>Imagine Dropbox and Word’s “Track changes” had a baby, except <span class="alert">built for code</span></li>
-<li>There is a learning curve. It is worth it</li>
-<li>Other <a href="https://en.wikipedia.org/wiki/Comparison_of_version-control_software">version control systems exist</a>, but Git won</li>
-<li>Around 94% of developers used it in <a href="https://survey.stackoverflow.co/2022/">2022</a>. Later surveys stopped asking, because the answer is everyone</li>
-<li>Data scientists will <span class="alert">assume you know it</span></li>
+<li>Git is a <span class="alert">version control system</span> that runs on your computer</li>
+<li>It is <span class="alert">distributed</span>: each person has a full copy of the project and its history</li>
+<li>It is similar to “Track changes” in Word, but <span class="alert">made for code</span></li>
+<li>There are <a href="https://en.wikipedia.org/wiki/Comparison_of_version-control_software">other systems</a>, but Git is the most popular. Around 94% of developers used it in <a href="https://survey.stackoverflow.co/2022/">2022</a></li>
+<li>It takes some time to learn, but many data science jobs <span class="alert">expect you to know it</span></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/github.png"><img data-src="figures/github.png" style="width:45.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/github.png"><img data-src="figures/github.png" height="70"></a></p>
 <ul>
 <li><span class="alert">Git and GitHub are not the same thing</span></li>
-<li>Git is the software that tracks your changes, and it runs on your machine</li>
-<li><span class="alert">GitHub hosts your repositories online</span> and adds tools for working with other people</li>
-<li>You do not <em>need</em> GitHub to use Git, just as you do not need VS Code to write Python</li>
-<li>But it makes life considerably easier</li>
+<li>GitHub is a website that <span class="alert">stores your Git projects online</span></li>
+<li>It also has tools to help you work with other people</li>
+<li>You can use Git without GitHub, just as you can write Python without VS Code</li>
+<li>But GitHub makes it much easier to share your work</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="git-some-background" class="slide level2">
-<h2>Git: some background</h2>
+<section id="where-does-git-come-from" class="slide level2">
+<h2>Where does Git come from?</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>Where does Git come from?</strong></p>
 <ul>
-<li>Git was created in 2005 by Linux creator <a href="https://en.wikipedia.org/wiki/Linus_Torvalds">Linus Torvalds</a></li>
-<li>The initial motivation was to have a non-proprietary version control system to manage Linux kernel development</li>
-<li>Check out this (quite opinionated) <a href="https://www.youtube.com/watch?v=4XpnKHJAok8">talk on Git by Linus Torvalds</a> from 2007, two years after its creation</li>
-<li>There are many <a href="https://en.wikipedia.org/wiki/Comparison_of_Git_GUIs">Git GUIs</a>, giving you the option to use git without the shell (often with reduced functionality). Popular choices are the <a href="https://desktop.github.com/">GitHub Desktop</a>, and the <a href="https://code.visualstudio.com/docs/editor/versioncontrol">integration with VS Code</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Linus_Torvalds">Linus Torvalds</a>, who created Linux, also created Git in 2005</li>
+<li>The Linux developers used a system called <a href="https://en.wikipedia.org/wiki/BitKeeper">BitKeeper</a>. It was not open source, and in 2005 its free version ended</li>
+<li>So Torvalds wrote his own system, which is <span class="alert">free and open source</span></li>
+<li>He explains his reasons in <a href="https://www.youtube.com/watch?v=4XpnKHJAok8">this talk from 2007</a>. He has strong opinions! 😄</li>
+<li>There are also programs that let you use Git with buttons and menus, such as <a href="https://desktop.github.com/">GitHub Desktop</a> and <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">VS Code</a> (in the picture)</li>
+<li>In this course, we will use Git <span class="alert">in the terminal</span></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/git-vscode.png"><img data-src="figures/git-vscode.png" style="width:50.0%"></a></p>
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/git-vscode.png"><img data-src="figures/git-vscode.png" style="width:47.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="github-some-background" class="slide level2">
-<h2>GitHub: some background</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="where-does-github-come-from" class="slide level2">
+<h2>Where does GitHub come from?</h2>
+<div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>Where does GitHub come from?</strong></p>
 <ul>
-<li>Created in 2008, and owned by Microsoft since 2018</li>
-<li>It does far more than host code: documentation, websites, issue tracking, and automation</li>
-<li>Think of it as a <span class="alert">social network for developers</span></li>
-<li><span class="alert">I am a big fan</span>. <a href="https://danilofreire.github.io/">My website</a> and <a href="https://danilofreire.github.io/datasci350">this course</a> are both hosted on it</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<ul>
-<li><a href="https://github.com/education/students">Please create an educational account</a> to get free access to GitHub Pro. Use your Emory email address</li>
-<li>You will receive a <a href="https://education.github.com/pack">GitHub Student Developer Pack</a> with many freebies, including <a href="https://copilot.github.com/">GitHub Copilot</a>, which is an AI tool that helps you write code</li>
-<li>We will meet Copilot and other AI coding tools in future lectures, but you can start using it now</li>
+<li>GitHub started in 2008, and <a href="https://en.wikipedia.org/wiki/GitHub">Microsoft bought it in 2018</a></li>
+<li>You can use it to share code, publish websites, and make lists of tasks</li>
+<li>You can also follow other people and see their projects, so it is a <span class="alert">social network for developers</span></li>
+<li>I am a big fan! <a href="https://danilofreire.github.io/">My website</a> and <a href="https://danilofreire.github.io/datasci350">this course</a> are both on GitHub</li>
 </ul>
 <div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/professorcat.png"><img data-src="figures/professorcat.png" style="width:40.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/professorcat.png"><img data-src="figures/professorcat.png" style="width:34.0%"></a></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div style="margin-top: -20px;">
+<p><span class="alert">Have you asked for your student benefits?</span></p>
+<ul>
+<li>If not, please <a href="https://github.com/education/students">apply here</a> with your Emory email address. It is free</li>
+<li>You will get <a href="https://github.com/education/students">GitHub Pro</a>, and a <a href="https://education.github.com/pack">Student Developer Pack</a> with free tools from many companies</li>
+<li>The pack also includes GitHub Copilot Student, an AI tool that helps you write code</li>
+<li>Remember that AI tools are <span class="alert">not allowed</span> in this course unless a task asks for them</li>
+</ul>
 </div>
 </div></div>
 </div>
@@ -622,21 +541,27 @@ Danilo Freire
 <h2>First step: install Git</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <ul>
-<li>Git is separate software. You need it installed to use it from the command line or VS Code</li>
-<li>It is probably there already. Check where it is and which version you have:</li>
+<li>You may already have Git on your computer. To check, run:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a></a>which git</span>
-<span id="cb2-2"><a></a>git --version</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a></a>git --version</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>To install or update it on a Mac, use <a href="https://brew.sh/">Homebrew</a>, “the missing package manager for macOS (or Linux)”:</li>
+<li>If you see a version number, such as <code>git version 2.56.1</code>, you are ready!</li>
+<li>If you see an error, install Git with <a href="https://brew.sh/">Homebrew</a>, as we did with <code>tree</code> in Lecture 04:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a></a>brew install git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a></a>brew install git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>On WSL:</li>
+<li>On WSL, you can also use <code>apt</code>:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a></a>sudo apt-get install git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a></a>sudo apt update</span>
+<span id="cb5-2"><a></a>sudo apt install git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>Git for Windows (not WSL): see <a href="https://happygitwithr.com/install-git.html">happygitwithr.com</a></li>
+<li>If you use Windows without WSL, please see <a href="https://happygitwithr.com/install-git.html">this guide</a></li>
 </ul>
 </div>
 </section>
@@ -644,22 +569,27 @@ Danilo Freire
 <h2>Second step: introduce yourself to Git</h2>
 <div style="margin-top: 30px; font-size: 23px;">
 <ul>
-<li>Git labels every commit with your name and email, so others know it came from you. This matters most when you use Git without GitHub</li>
-<li>Check your current settings (opens a pager, <code>q</code> quits):</li>
+<li>Git adds your name and email to every commit, so other people know who made it</li>
+<li>Write your name, and the same email address that you use on GitHub:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a></a>git config --list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a></a>git config --global user.name "Your Name"</span>
+<span id="cb6-2"><a></a>git config --global user.email "your.name@emory.edu"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>Set your name and email:</li>
+<li>Git calls the first branch <code>master</code>, but GitHub calls it <code>main</code>. We will use <code>main</code>, so please run this command too:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a></a>git config --global user.name 'danilofreire'</span>
-<span id="cb6-2"><a></a>git config --global user.email 'danilo.freire@emory.edu'</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>The name can be your GitHub user name, but does not have to be. The email <span class="alert">should match your GitHub account</span></li>
-<li>Name the first branch <code>main</code>. Otherwise Git still uses <code>master</code>, and later commands in this lecture fail:</li>
-</ul>
+<div style="margin: 18px 0px;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a></a>git config --global init.defaultBranch main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>More options: <a href="https://swcarpentry.github.io/git-novice/02-setup.html">Software Carpentry’s setup guide</a></li>
+<li>Check your settings. If the list is long, press <code>q</code> to leave it:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a></a>git config --list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Everyone can see the email address in your public commits. If you prefer to hide it, GitHub can <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address">give you a private one</a></li>
 </ul>
 </div>
 </section></section>
@@ -670,16 +600,19 @@ Danilo Freire
 </section>
 <section id="repositories" class="slide level2">
 <h2>Repositories</h2>
-<div style="margin-top: 30px; font-size: 28px;">
+<div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:55%;">
 <ul>
-<li><span class="alert">Repositories</span>, usually called <a href="https://en.wikipedia.org/wiki/Repository_(version_control)">repos</a>, store the <span class="alert">full history and source control of a project</span></li>
-<li>They can either be hosted locally, or on a shared server, such as <a href="https://github.com/">GitHub</a></li>
-<li>Most repositories are stored on GitHub, while core contributors make copies of the repository on their machine and update the repository using the <code>push/pull</code> system</li>
-<li>Any repository stored somewhere other than locally is called a <span class="alert">remote repository</span></li>
+<li>A <span class="alert">repository</span>, or <a href="https://en.wikipedia.org/wiki/Repository_(version_control)">repo</a>, is a project folder that Git tracks. It contains your files and their history</li>
+<li>A folder becomes a repository when you run <code>git init</code> inside it</li>
+<li>Git keeps the history in a hidden folder called <code>.git</code>. Please do not delete it!</li>
+<li>The repository on your computer is the <span class="alert">local repository</span></li>
+<li>A copy on a server, such as <a href="https://github.com/">GitHub</a>, is a <span class="alert">remote repository</span></li>
+<li>We use <code>git push</code> to send our commits to the remote repository, and <code>git pull</code> to bring other people’s commits to our computer</li>
+<li>The next slide shows the repository of this course</li>
 </ul>
-</div><div class="column" style="width:50%;">
+</div><div class="column" style="width:45%;">
 <div style="text-align: center;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/03-version-control.png"><img data-src="figures/03-version-control.png" style="width:60.0%"></a></p>
 </div>
@@ -689,16 +622,19 @@ Danilo Freire
 <section id="section" class="slide level2" data-background-image="figures/datasci350-repo.png">
 <h2></h2>
 </section>
-<section id="repos-vs-directories" class="slide level2">
-<h2>Repos vs directories</h2>
-<div style="margin-top: 30px; font-size: 28px;">
+<section id="how-git-saves-your-work" class="slide level2">
+<h2>How Git saves your work</h2>
+<div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
+<p>Your work goes through three places:</p>
 <ul>
-<li>A <span class="alert">repository</span> is the <span class="alert">whole timeline</span> of a project, every change ever made</li>
-<li>A <span class="alert">working directory</span> is the project as it looks <span class="alert">right now</span></li>
-<li>A folder on your machine that talks to a repository is itself a repository. We call it a <span class="alert">local repository</span>, to distinguish it from the remote one</li>
+<li><span class="alert">Working directory</span>: the files in your folder, as they are now</li>
+<li><span class="alert">Staging area</span>: the changes you have chosen for the next commit</li>
+<li><span class="alert">Repository</span>: all the commits you have made</li>
 </ul>
+<p><code>git add</code> puts changes in the staging area, and <code>git commit</code> saves them in the repository</p>
+<p>You can choose what goes into each commit. For example, if you edit three files but only two are ready, add and commit those two</p>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/04-version-control.png"><img data-src="figures/04-version-control.png" style="width:100.0%"></a></p>
@@ -706,50 +642,81 @@ Danilo Freire
 </div></div>
 </div>
 </section>
-<section id="workflow-diagram" class="slide level2">
-<h2>Workflow diagram</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>Work moves through four places:</p>
-<ul>
-<li>The <span class="alert">working directory</span>: your files, as they are now</li>
-<li>The <span class="alert">staging area</span>: the changes you have picked out to save next</li>
-<li>The <span class="alert">local repository</span>: the full history, on your machine</li>
-<li>The <span class="alert">remote repository</span>: the same history, on a server, usually GitHub</li>
-</ul>
-<p>A <span class="alert">commit</span> is a snapshot: it takes what is staged and adds it to the timeline</p>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/05-version-control.jpg"><img data-src="figures/05-version-control.jpg" style="width:50.0%"></a></p>
-</div>
-</div></div>
-</div>
-</section>
 <section id="main-git-commands" class="slide level2">
 <h2>Main Git commands</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ul>
-<li><code>git init</code>: initialises a new Git repository</li>
-<li><code>git clone</code>: copies an existing repository</li>
-<li><code>git add</code>: adds changes to the staging area</li>
-<li><code>git commit</code>: commits (saves) changes</li>
-<li><code>git push</code>: pushes (uploads) changes</li>
-<li><code>git pull</code>: pulls (downloads) changes</li>
-<li><code>git status</code>: shows the status of the working directory</li>
-<li><code>git diff</code>: shows what changed, line by line</li>
-<li><code>git log</code>: shows the commit history</li>
-<li><code>git branch</code>: shows the branches in the repository</li>
-<li><code>git checkout</code>: switches branches (newer Git also has <code>git switch</code>)</li>
-</ul>
-<p><a href="https://git-scm.com/doc">Git documentation</a></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Today</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>git init</code></td>
+<td style="text-align: left;">Creates a repository in your folder</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git status</code></td>
+<td style="text-align: left;">Shows which files have changed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git add</code></td>
+<td style="text-align: left;">Adds changes to the staging area</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git commit</code></td>
+<td style="text-align: left;">Saves the changes in the staging area</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git log</code></td>
+<td style="text-align: left;">Shows the list of commits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git checkout</code></td>
+<td style="text-align: left;">Goes to another commit or branch</td>
+</tr>
+</tbody>
+</table>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/commands.webp"><img data-src="figures/commands.webp" style="width:90.0%"></a></p>
-</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Later</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>git clone</code></td>
+<td style="text-align: left;">Copies a repository to your computer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git push</code></td>
+<td style="text-align: left;">Sends your commits to GitHub</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git pull</code></td>
+<td style="text-align: left;">Brings new commits from GitHub</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git branch</code></td>
+<td style="text-align: left;">Shows your branches</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git diff</code></td>
+<td style="text-align: left;">Shows what changed, line by line</td>
+</tr>
+</tbody>
+</table>
 </div></div>
+<div style="text-align: center;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/git-commands.png"><img data-src="figures/git-commands.png" style="width:32.0%"></a></p>
+<p>You can find all the commands in the <a href="https://git-scm.com/doc">Git documentation</a></p>
+</div>
 </div>
 </section></section>
 <section>
@@ -759,12 +726,12 @@ Danilo Freire
 </section>
 <section id="lets-create-a-repository-together" class="slide level2">
 <h2>Let’s create a repository together</h2>
-<div style="margin-top: 30px; font-size: 30px;">
+<div style="margin-top: 30px; font-size: 28px;">
 <ul>
-<li>Let’s create a new repository on GitHub from scratch!</li>
-<li>We will create one in our local machine and make some changes</li>
-<li>Next class, I will show you how to clone it and modify it</li>
-<li>We will also learn how to create branches, merge them, and resolve conflicts</li>
+<li><span class="alert">Now it is your turn!</span> Please open your terminal and type the commands with me</li>
+<li>We will create a repository on our own computer, add some files, and make our first commits</li>
+<li>We will also see an error, so don’t worry when it appears 😉</li>
+<li><span class="alert">Please keep the folder after class.</span> In Lecture 06, we will send it to GitHub</li>
 </ul>
 <div class="fragment fade-in">
 <div style="text-align: center; font-size: 50px;">
@@ -773,242 +740,287 @@ Danilo Freire
 </div>
 </div>
 </section>
-<section id="creating-a-new-repository" class="slide level2 scrollable">
-<h2>Creating a new repository</h2>
-<div style="margin-top: 30px; font-size: 25px;">
+<section id="create-a-new-repository" class="slide level2 scrollable">
+<h2>Create a new repository</h2>
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ol type="1">
-<li>I will create a new folder/directory in my computer: <code>my-project</code></li>
-<li>Open the <code>bash/zsh</code> Terminal and go to the <code>my-project</code> directory</li>
-<li>I will check where I am with <code>pwd</code></li>
-<li>I will try to add this folder to the <code>staging area</code></li>
+<li>Create a folder called <code>my-project</code>, and go to it:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a></a>mkdir my-project</span>
-<span id="cb8-2"><a></a>cd my-project</span>
-<span id="cb8-3"><a></a>git add .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="5" type="1">
-<li><span class="alert">Error!</span> 😟</li>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a></a>mkdir my-project</span>
+<span id="cb9-2"><a></a>cd my-project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="2" type="1">
+<li>Try to add the folder to the staging area. The <code>.</code> means “everything in this folder”:</li>
 </ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a></a>git add .</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="fragment fade-in">
-<ol start="6" type="1">
-<li>We need to initialise the repository. <span class="alert">Do not do that in your home directory!</span></li>
+<ol start="3" type="1">
+<li><span class="alert">We get an error!</span> 😟 This folder is not a repository yet, so we need to create one:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a></a>git init</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a></a>git init</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><span class="alert">Do not run <code>git init</code> in your home directory!</span> Git would try to track all your personal files</p>
 </div>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal.png"><img data-src="figures/terminal.png" style="width:130.0%"></a></p>
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal.png"><img data-src="figures/terminal.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="adding-and-removing-files-from-the-repo" class="slide level2 scrollable">
-<h2>Adding and removing files from the repo</h2>
+<section id="add-your-first-file" class="slide level2 scrollable">
+<h2>Add your first file</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol start="7" type="1">
-<li>Check the <code>staging area</code> status</li>
+<ol start="4" type="1">
+<li>Check the status of your repository. There is nothing to commit yet:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="8" type="1">
-<li>Let’s add a <code>01-data-cleaning.py</code> file to the <code>staging area</code>. Then, check its status</li>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="5" type="1">
+<li>Create a file, add it to the staging area, and check the status again:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a></a>touch 01-data-cleaning.py</span>
-<span id="cb11-2"><a></a>git add 01-data-cleaning.py</span>
-<span id="cb11-3"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a></a>touch 01-data-cleaning.py</span>
+<span id="cb13-2"><a></a>git add 01-data-cleaning.py</span>
+<span id="cb13-3"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The file is now under “Changes to be committed”, so it is in the <span class="alert">staging area</span></p>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
+<div style="text-align: center; margin-top: -25px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal02.png"><img data-src="figures/terminal02.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="adding-and-removing-files-from-the-repo-1" class="slide level2 scrollable">
-<h2>Adding and removing files from the repo</h2>
+<section id="add-many-files-at-once" class="slide level2 scrollable">
+<h2>Add many files at once</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol start="9" type="1">
-<li>Now let’s create more files and add them to the <code>staging area</code></li>
+<ol start="6" type="1">
+<li>Create three more files, and add them all at once:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a></a>touch 02-exploratory-data-analysis.py</span>
-<span id="cb12-2"><a></a>touch 03-modelling.py</span>
-<span id="cb12-3"><a></a>touch 04-visualisation.py</span>
-<span id="cb12-4"><a></a>git add .</span>
-<span id="cb12-5"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a></a>touch 02-exploratory-data-analysis.py</span>
+<span id="cb14-2"><a></a>touch 03-modelling.py</span>
+<span id="cb14-3"><a></a>touch 04-visualisation.py</span>
+<span id="cb14-4"><a></a>git add .</span>
+<span id="cb14-5"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>git add .</code> adds all the new files in the folder. The staging area now has four files, but we have not made a commit yet</p>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
+<div style="text-align: center; margin-top: -25px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal03.png"><img data-src="figures/terminal03.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="adding-and-removing-files-from-the-repo-2" class="slide level2 scrollable">
-<h2>Adding and removing files from the repo</h2>
+<section id="delete-a-file" class="slide level2 scrollable">
+<h2>Delete a file</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol start="10" type="1">
-<li>In the directory, let’s delete the <code>04-visualisation.py</code> file and check the status:</li>
+<ol start="7" type="1">
+<li>Delete <code>04-visualisation.py</code>, and check the status:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a></a>rm -f 04-visualisation.py</span>
-<span id="cb13-2"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a></a>rm 04-visualisation.py</span>
+<span id="cb15-2"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Git now shows the file in two places:</p>
+<ul>
+<li>“Changes to be committed” still has the file, because we added it before</li>
+<li>“Changes not staged for commit” says that we deleted it, but we have not added this change</li>
+</ul>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
+<div style="text-align: center; margin-top: -25px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal04.png"><img data-src="figures/terminal04.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="first-commit" class="slide level2 scrollable">
-<h2>First commit</h2>
+<section id="make-your-first-commit" class="slide level2 scrollable">
+<h2>Make your first commit</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol start="11" type="1">
-<li>Now our “initial commit” :</li>
+<ol start="8" type="1">
+<li>Save the staging area in a commit. The <code>-m</code> option adds a message that says what you did:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a></a>git commit -m "initial commit"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a></a>git commit -m "initial commit"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>We deleted <code>04-visualisation.py</code> but never staged the deletion, so the file is still part of this commit</li>
-<li>That is why it comes back when we travel to this commit later</li>
+<li>The commit has <span class="alert">four files</span>, but we deleted <code>04-visualisation.py</code>. Why is it there?</li>
 </ul>
+<div class="fragment fade-in">
+<ul>
+<li>We did not add this change to the staging area, so Git saved the file too. We will see it again soon 😉</li>
+</ul>
+</div>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
+<div style="text-align: center; margin-top: -25px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal05.png"><img data-src="figures/terminal05.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="first-commit-1" class="slide level2 scrollable">
-<h2>First commit</h2>
+<section id="see-your-commits" class="slide level2 scrollable">
+<h2>See your commits</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol start="12" type="1">
-<li>To check all commits in your <code>repo</code>:</li>
+<ol start="9" type="1">
+<li>Show the list of commits. Press <code>q</code> to leave it:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a></a>git log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb17-1"><a></a>git log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For each commit, you can see:</p>
 <ul>
-<li>Most important things here are:
-<ul>
-<li>commit id</li>
-<li>date/time</li>
-<li>branch</li>
-<li>commit message</li>
-</ul></li>
+<li>The <span class="alert">commit hash</span>, a long code that identifies the commit</li>
+<li>The author and the date</li>
+<li>The message</li>
+<li><code>HEAD -&gt; main</code> shows where you are now: the latest commit on the <code>main</code> branch</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
+<div style="text-align: center; margin-top: -25px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal06.png"><img data-src="figures/terminal06.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="git-checkout" class="slide level2 scrollable">
-<h2>Git checkout</h2>
-<div style="margin-top: 30px; font-size: 23px;">
+<section id="make-more-commits" class="slide level2 scrollable">
+<h2>Make more commits</h2>
+<div style="margin-top: 30px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol type="1">
-<li>First, let’s make new commits in our repo:</li>
+<ol start="10" type="1">
+<li>Let’s make three more commits:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a></a>touch 04-new-visualisation.py # new file</span>
-<span id="cb16-2"><a></a>touch 05-comments.py # new file</span>
-<span id="cb16-3"><a></a>git add . </span>
-<span id="cb16-4"><a></a>git commit -m "adding files" </span>
-<span id="cb16-5"><a></a>echo "Hello you" &gt;&gt; 05-comments.py # edit file</span>
-<span id="cb16-6"><a></a>git add . </span>
-<span id="cb16-7"><a></a>git commit -m "editing 05-comments.py" </span>
-<span id="cb16-8"><a></a>rm -f 05-comments.py </span>
-<span id="cb16-9"><a></a>git commit -am "deleting 05-comments.py" </span>
-<span id="cb16-10"><a></a>git log </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a></a># Create two files</span>
+<span id="cb18-2"><a></a>touch 04-new-visualisation.py</span>
+<span id="cb18-3"><a></a>touch 05-comments.py</span>
+<span id="cb18-4"><a></a>git add .</span>
+<span id="cb18-5"><a></a>git commit -m "adding files"</span>
+<span id="cb18-6"><a></a></span>
+<span id="cb18-7"><a></a># Add text to a file</span>
+<span id="cb18-8"><a></a>echo "Hello you" &gt;&gt; 05-comments.py</span>
+<span id="cb18-9"><a></a>git add .</span>
+<span id="cb18-10"><a></a>git commit -m "editing 05-comments.py"</span>
+<span id="cb18-11"><a></a></span>
+<span id="cb18-12"><a></a># Delete a file</span>
+<span id="cb18-13"><a></a>rm 05-comments.py</span>
+<span id="cb18-14"><a></a>git commit -am "deleting 05-comments.py"</span>
+<span id="cb18-15"><a></a></span>
+<span id="cb18-16"><a></a># See all the commits</span>
+<span id="cb18-17"><a></a>git log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal07.png"><img data-src="figures/terminal07.png" style="width:100.0%"></a></p>
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal07.png"><img data-src="figures/terminal07.png" style="width:88.0%"></a></p>
 </div>
-</div></div>
-</div>
-</section>
-<section id="hands-on-git-checkout" class="slide level2 scrollable">
-<h2>Hands on! Git checkout</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ol start="2" type="1">
-<li>We use <code>checkout</code> to go back in time to a given commit. Let’s go back to the “initial commit”:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb17-1"><a></a>git checkout 470636f38e409f4f322c48183e19633ebb550625</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><p><span class="alert">Your hash will be different</span>. Copy yours from <code>git log</code>, and the first 5-6 characters are enough</p></li>
-<li><p>Git warns you about a <span class="alert">detached HEAD</span>. That is normal here: you are looking at an old commit, not working on a branch</p></li>
-<li><p>Check the folder!</p></li>
-<li><p><code>04-visualisation.py</code> is back!</p></li>
-<li><p><span class="alert">Important</span>: doing this does not delete our commits. We just move back in time!</p></li>
+<li>You don’t need to type the lines that start with <code>#</code>. They are comments</li>
+<li><code>git commit -am</code> adds and commits together, but only for files that Git already tracks. For new files, use <code>git add</code> first</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal08.png"><img data-src="figures/terminal08.png" style="width:200.0%"></a></p>
-</div>
 </div></div>
 </div>
 </section>
-<section id="git-checkout-1" class="slide level2 scrollable">
-<h2>Git checkout</h2>
+<section id="go-back-to-an-old-commit" class="slide level2 scrollable">
+<h2>Go back to an old commit</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ol start="3" type="1">
-<li>To “go back to the future”, the most recent commit, we just need to go back to the main branch:</li>
+<ol start="11" type="1">
+<li>Use <code>git checkout</code> and the hash to go back to the “initial commit”:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a></a>git checkout main</span>
-<span id="cb18-2"><a></a>git log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a></a>git checkout 470636f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>Check the <code>folder/directory</code> again!</li>
-<li><code>04-visualisation.py</code> is gone and <code>04-new-visualisation.py</code> is back!</li>
+<li><span class="alert">Your hash will be different</span>. Copy yours from <code>git log</code>. The first seven characters are enough</li>
+<li>Git says that you are in <span class="alert">“detached HEAD”</span>. This is normal. You are looking at an old commit, and you are not on a branch</li>
+<li>Run <code>ls</code>, and you will see that <code>04-visualisation.py</code> is back!</li>
+<li>Your new commits are safe. Git did not delete them</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal09.png"><img data-src="figures/terminal09.png" style="width:100.0%"></a></p>
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal08.png"><img data-src="figures/terminal08.png" style="width:100.0%"></a></p>
+</div>
 </div></div>
 </div>
 </section>
-<section id="next-steps" class="slide level2">
-<h2>Next steps 🙂</h2>
-<div style="margin-top: 30px; font-size: 28px;">
+<section id="go-back-to-the-present" class="slide level2 scrollable">
+<h2>Go back to the present</h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ol start="12" type="1">
+<li>To return to the latest commit, go back to the <code>main</code> branch:</li>
+</ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a></a>git checkout main</span>
+<span id="cb20-2"><a></a>ls</span>
+<span id="cb20-3"><a></a>git log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li><span class="alert">Phew!</span> That was a lot of work! 😅</li>
-<li>Next class we will see how we can create branches and merge them</li>
-<li>We will also learn how to resolve conflicts and push our changes to GitHub</li>
-<li>For now, let’s keep our <code>my-project</code> folder and we will use it in our next class</li>
-<li>If you want to run ahead, create a repository on GitHub and try pushing to it. We will cover the details next class 🤓</li>
-<li><span class="alert">Questions?</span></li>
+<li><code>04-visualisation.py</code> is gone, and <code>04-new-visualisation.py</code> is back</li>
+<li><code>git log</code> shows your four commits again</li>
+<li>If you see an error, your branch may be called <code>master</code>. Run <code>git checkout master</code></li>
 </ul>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/terminal09.png"><img data-src="figures/terminal09.png" style="width:100.0%"></a></p>
+</div>
+</div></div>
 </div>
 </section>
 <section id="summary" class="slide level2">
-<h2>Summary 📝</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<h2>Summary</h2>
+<div style="margin-top: 30px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Today we learned about:</p>
 <ul>
-<li>The importance of project management</li>
-<li>The benefits of version control systems</li>
-<li>What is Git and why use it</li>
-<li>Why GitHub is a great tool for collaborative projects</li>
-<li>The main Git commands</li>
-<li>The difference between repositories and directories</li>
-<li>How to add, remove, commit, and check changes in a repository</li>
+<li>A <span class="alert">project</span> folder keeps your data, scripts, and results together</li>
+<li><span class="alert">Version control</span> saves the history of your files, so you can go back to an old version</li>
+<li><span class="alert">Git</span> runs on your computer, and <span class="alert">GitHub</span> stores your repositories online</li>
+<li><code>git init</code> creates a repository, and <code>git status</code> shows which files have changed</li>
+<li><code>git add</code> puts changes in the staging area, and <code>git commit</code> saves them</li>
+<li><code>git log</code> shows your commits, and <code>git checkout</code> takes you to one of them</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/spy.png"><img data-src="figures/spy.png" style="width:100.0%"></a></p>
+<div style="text-align: center; margin-top: 0px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/spy.png"><img data-src="figures/spy.png" style="width:90.0%"></a></p>
+</div>
 </div></div>
 </div>
+</section>
+<section id="next-class" class="slide level2">
+<h2>Next class</h2>
+<div style="margin-top: 30px; font-size: 28px;">
+<ul>
+<li><span class="alert">Phew!</span> That was a lot of work! 😅</li>
+<li>In Lecture 06, we will send <code>my-project</code> to GitHub, so please keep the folder</li>
+<li>We will also create branches, merge them, and solve conflicts</li>
+<li>If you want to practise at home, edit some files in <code>my-project</code> and make a few more commits</li>
+<li>Please check that you can log in to your GitHub account before class</li>
+<li><span class="alert">Questions?</span></li>
+</ul>
+</div>
 </section></section>
-<section id="thank-you-very-much-and-see-you-soon" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Thank you very much and see you soon! 😊🙏🏻</h1>
+<section id="thank-you-very-much" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Thank you very much! 😊</h1>
 
 
 </section>

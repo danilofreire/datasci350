@@ -2104,7 +2104,7 @@
     "href": "lectures/lecture-05/05-git-github.html#recap-of-our-last-lecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Recap of our last lecture",
-    "text": "Recap of our last lecture\nIn our last class, we covered\n\n\n\n\nEssential navigation commands: ls, cd, pwd\nUseful directory shortcuts: ~ (home), . (current), .. (parent directory)\nFile manipulation commands: touch, mkdir, rm, rmdir\nFile content commands: cat, head, tail\nWildcards for efficient file matching: * (any characters), ? (any single character)\nBatch operations with {}\nChaining commands with && and ||\nText manipulation tools:\n\nwc, grep, sed"
+    "text": "Recap of our last lecture\n\n\n\n\nCreate, delete, copy, and move files: mkdir, touch, rm, cp, mv\nUse many files at once: wildcards (*, ?) and braces ({})\nCombine commands: pipes (|), &&, and ||\nFind files by name, size, or type: find\nRead and count text: cat, head, tail, wc\nSearch and replace text: grep and sed\nEdit files in the terminal: nano\nSave output to a file: &gt; and &gt;&gt;\nRepeat commands with for loops, and save them in a shell script"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#recap-of-our-last-lecture-1",
@@ -2118,28 +2118,28 @@
     "href": "lectures/lecture-05/05-git-github.html#todays-lecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Today’s lecture",
-    "text": "Today’s lecture\n\n\n\n\nThinking in projects, and how to set one up\nWhat version control is, and why it will save you\nGit and GitHub, and why they are not the same thing\nInstalling Git and introducing yourself to it\nRepositories, the staging area, and commits\ngit init, add, commit, log, and checkout\nBranches, merging, and conflicts come next class"
+    "text": "Today’s lecture\n\n\n\nWe will:\n\nOrganise the files of a data science project\nLearn what version control is, and why we use it\nSee the difference between Git and GitHub\nInstall Git, and add our name and email\nCreate our first repository, and save our work with commits\nGo back to an old version of our files\n\nIn Lecture 06, we will send our repository to GitHub, create branches, and solve conflicts"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#taming-chaos",
     "href": "lectures/lecture-05/05-git-github.html#taming-chaos",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Taming chaos",
-    "text": "Taming chaos\n\n\n\nIn the data science workflow, there are two sorts of surprises and cognitive stress:\n\nAnalytical (often good)\nInfrastructural (almost always bad)\n\n\nAnalytical surprise: you learn something from the data\nInfrastructural surprise: you cannot find what you did last month, the code breaks, the report will not compile, or your collaborator cannot run any of it\nGood project management lets you focus on the right kind of stress"
+    "text": "Taming chaos\n\n\n\nThere are two kinds of surprise in a data science project:\n\nAnalytical surprise: you learn something new from the data. This is often good!\nInfrastructural surprise: you cannot find your files, your code stops working, or your collaborator cannot run it. This is almost always bad\nGood project management helps you avoid the second kind\n\n\n\nYour project should not look like this 😅"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#keeping-future-you-happy",
     "href": "lectures/lecture-05/05-git-github.html#keeping-future-you-happy",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Keeping future-you happy",
-    "text": "Keeping future-you happy\n\n\nIt is tempting to set up a project assuming you will be its only reader\nThat is almost never true. Coauthors and collaborators happen to the best of us 😅\nAnd even alone, there is always future-you, who has forgotten everything\nFuture-you either enjoys the fruits of your work, or fights through your chaos\nSo be kind to future-you. Set up a good workflow now 😊"
+    "text": "Keeping future-you happy\n\n\nWhen we start a project, we often think that nobody else will read it\nThis is almost never true. Most of us work with other people at some point 😅\nAnd even if you work alone, there is always future-you, as in Back to the Future. It is still you, but you have forgotten everything about the project\nIf your files are organised, future-you can start working immediately\nSo be kind to future-you, and organise your project now 😊"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#project-setup",
     "href": "lectures/lecture-05/05-git-github.html#project-setup",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Project setup 👷🏻‍♀️👷🏽‍♂️",
-    "text": "Project setup 👷🏻‍♀️👷🏽‍♂️\n\n\n\nYou should always think in terms of projects!\nA project is a self-contained unit of data science work that can be\n\nShared (e.g., with collaborators)\nRecreated by others (including future-you)\nPackaged (e.g., as a report)\nDumped (exported or archived)\n\n\n\nA project contains:\n\nContent, e.g., raw data, processed data, scripts, functions, documents and other output\nMetadata, e.g., information about tools for running it (required libraries, compilers), version history\n\n\n\nFor a Python project:\n\nThe project is a folder\nThe metadata is .git, plus files like pyproject.toml and uv.lock that record which packages it needs"
+    "text": "Project setup 👷🏻‍♀️👷🏽‍♂️\n\n\n\nA project is a folder with everything you need for one piece of work. If it is well organised, you can:\n\nShare it with other people\nRun it again later, and get the same results\nUse it to write a report\nArchive it when you finish\n\n\n\nA project contains:\n\nContent: data, scripts, documents, and results\nMetadata: information about the project, such as its version history and the packages it needs\n\n\n\nIn a Python project, you will often see:\n\n.git, a hidden folder with the version history\npyproject.toml, a file with the list of packages\nuv.lock, a file with the exact version of each package"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#project-setup-directories",
@@ -2153,35 +2153,35 @@
     "href": "lectures/lecture-05/05-git-github.html#project-setup-scripts",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Project setup: scripts",
-    "text": "Project setup: scripts\n\n\n\n\nScripts are the glue that holds your project together\nThey should be readable and reproducible\nNames should only include letters and numbers with dashes - or underscores _ to separate words\nUse numbering to indicate the order in which files should be run:\n\n00-setup.py\n01-import-data.py\n02-preprocess-data.py\n\nWrite short, modular scripts. Every script serves a purpose in your pipeline\nPut the setup first (e.g., your import lines)\nAlways comment more than you usually do"
+    "text": "Project setup: scripts\n\n\n\n\nScripts are the files with your code. Other people should be able to read them and run them\nIn file names, use only letters and numbers, with - or _ between words\nStart with a number to show the order of the files:\n\n00-setup.py\n01-import-data.py\n02-analysis.py\n\nWrite short scripts, and give each one a single task\nPut your import lines at the top\nWrite more comments than you usually do, as in the example\n\n\nAn example, 01-import-data.py:\n# Remove missing values from the survey data\n# Input:  data/raw/survey.csv\n# Output: data/processed/survey.csv\n\nimport pandas as pd\n\n# Read the raw data\nsurvey = pd.read_csv(\"data/raw/survey.csv\")\n\n# Remove the rows with missing values\nsurvey = survey.dropna()\n\n# Save the processed data\nsurvey.to_csv(\"data/processed/survey.csv\",\n              index=False)"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#what-is-version-control",
     "href": "lectures/lecture-05/05-git-github.html#what-is-version-control",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What is version control?",
-    "text": "What is version control?\n\n\n\n\nVersion control tracks every change you make to a set of files\nIt stores them as snapshots and branches you can move between\nSo you can see how a project grew, and go back to any point in it\nIt gives you a backup, a history, and a way for several people to work at once\nIt scales from a two-file assignment to the Linux kernel"
+    "text": "What is version control?\n\n\n\n\nVersion control saves the history of your files\nEach saved version is a snapshot of the whole project at one moment\nYou can see what changed, when it changed, and who changed it\nYou can go back to any saved version\nSeveral people can work on the same project at the same time\nIn the picture, each circle is a snapshot, and each line is a branch. We will learn about branches in Lecture 06"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#why-version-control",
     "href": "lectures/lecture-05/05-git-github.html#why-version-control",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Why version control?",
-    "text": "Why version control?\n\n\n\n\nSource: PhD Comics"
+    "text": "Why version control?\n\n\n\nSource: Cham (2012)"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#more-reasons-to-use-version-control",
     "href": "lectures/lecture-05/05-git-github.html#more-reasons-to-use-version-control",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "More reasons to use version control",
-    "text": "More reasons to use version control\n\n\n\nHave you ever…\n\nChanged your code, realised it was a mistake and wanted to revert back?\nLost code or had a backup that was too old?\nWanted to see the difference between different versions of your code?\nWanted to submit a change to someone else’s code?\nWanted to see how much work is being done, when, and by whom?\n\nVersion control can help with all of these!"
+    "text": "More reasons to use version control\n\n\n\nHave you ever…\n\nChanged your code, and then wanted the old version back?\nLost your code, or had a backup that was too old?\nWanted to compare two versions of your code?\nWanted to suggest a change to someone else’s code?\nWanted to know who changed a file, and when?\n\nVersion control can help with all of these! It is also much better than an audiobook 😄"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#what-is-git",
     "href": "lectures/lecture-05/05-git-github.html#what-is-git",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What is Git?",
-    "text": "What is Git?\n\n\n\n\n\nGit is a distributed version control system\nImagine Dropbox and Word’s “Track changes” had a baby, except built for code\nThere is a learning curve. It is worth it\nOther version control systems exist, but Git won\nAround 94% of developers used it in 2022. Later surveys stopped asking, because the answer is everyone\nData scientists will assume you know it\n\n\n\n\nGit and GitHub are not the same thing\nGit is the software that tracks your changes, and it runs on your machine\nGitHub hosts your repositories online and adds tools for working with other people\nYou do not need GitHub to use Git, just as you do not need VS Code to write Python\nBut it makes life considerably easier"
+    "text": "What is Git?\n\n\n\n\n\nGit is a distributed version control system\nImagine Dropbox and Word’s “Track changes” had a baby, except built for code\nThere is a learning curve. It is worth it\nOther version control systems exist, but Git won\nAround 94% of developers used it in 2022. The 2025 survey did not ask about it\nData scientists will assume you know it\n\n\n\n\nGit and GitHub are not the same thing\nGit is the software that tracks your changes, and it runs on your machine\nGitHub hosts your repositories online and adds tools for working with other people\nYou do not need GitHub to use Git, just as you do not need VS Code to write Python\nBut it makes life considerably easier"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#git-some-background",
@@ -2195,35 +2195,35 @@
     "href": "lectures/lecture-05/05-git-github.html#github-some-background",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "GitHub: some background",
-    "text": "GitHub: some background\n\n\n\nWhere does GitHub come from?\n\nCreated in 2008, and owned by Microsoft since 2018\nIt does far more than host code: documentation, websites, issue tracking, and automation\nThink of it as a social network for developers\nI am a big fan. My website and this course are both hosted on it\n\n\n\nPlease create an educational account to get free access to GitHub Pro. Use your Emory email address\nYou will receive a GitHub Student Developer Pack with many freebies, including GitHub Copilot, which is an AI tool that helps you write code\nWe will meet Copilot and other AI coding tools in future lectures, but you can start using it now"
+    "text": "GitHub: some background\n\n\n\nWhere does GitHub come from?\n\nCreated in 2008, and owned by Microsoft since 2018\nIt does far more than host code: documentation, websites, issue tracking, and automation\nThink of it as a social network for developers\nI am a big fan. My website and this course are both hosted on it\n\n\n\nPlease create an educational account to get free access to GitHub Pro. Use your Emory email address\nYou will receive a GitHub Student Developer Pack with many freebies, including GitHub Copilot Student, an AI tool that helps you write code. It has fewer features than the paid plans\nRemember that AI tools are not allowed in this course unless a task asks for them"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#first-step-install-git",
     "href": "lectures/lecture-05/05-git-github.html#first-step-install-git",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "First step: install Git",
-    "text": "First step: install Git\n\n\nGit is separate software. You need it installed to use it from the command line or VS Code\nIt is probably there already. Check where it is and which version you have:\n\nwhich git\ngit --version\n\nTo install or update it on a Mac, use Homebrew, “the missing package manager for macOS (or Linux)”:\n\nbrew install git\n\nOn WSL:\n\nsudo apt-get install git\n\nGit for Windows (not WSL): see happygitwithr.com"
+    "text": "First step: install Git\n\n\nYou may already have Git on your computer. To check, run:\n\n\ngit --version\n\n\nIf you see a version number, such as git version 2.56.1, you are ready!\nIf you see an error, install Git with Homebrew, as we did with tree in Lecture 04:\n\n\nbrew install git\n\n\nOn WSL, you can also use apt:\n\n\nsudo apt update\nsudo apt install git\n\n\nIf you use Windows without WSL, please see this guide"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#second-step-introduce-yourself-to-git",
     "href": "lectures/lecture-05/05-git-github.html#second-step-introduce-yourself-to-git",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Second step: introduce yourself to Git",
-    "text": "Second step: introduce yourself to Git\n\n\nGit labels every commit with your name and email, so others know it came from you. This matters most when you use Git without GitHub\nCheck your current settings (opens a pager, q quits):\n\ngit config --list\n\nSet your name and email:\n\ngit config --global user.name 'danilofreire'\ngit config --global user.email 'danilo.freire@emory.edu'\n\nThe name can be your GitHub user name, but does not have to be. The email should match your GitHub account\nName the first branch main. Otherwise Git still uses master, and later commands in this lecture fail:\n\ngit config --global init.defaultBranch main\n\nMore options: Software Carpentry’s setup guide"
+    "text": "Second step: introduce yourself to Git\n\n\nGit adds your name and email to every commit, so other people know who made it\nWrite your name, and the same email address that you use on GitHub:\n\n\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"your.name@emory.edu\"\n\n\nGit calls the first branch master, but GitHub calls it main. We will use main, so please run this command too:\n\n\ngit config --global init.defaultBranch main\n\n\nCheck your settings. If the list is long, press q to leave it:\n\n\ngit config --list\n\n\nEveryone can see the email address in your public commits. If you prefer to hide it, GitHub can give you a private one"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#repositories",
     "href": "lectures/lecture-05/05-git-github.html#repositories",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Repositories",
-    "text": "Repositories\n\n\n\n\nRepositories, usually called repos, store the full history and source control of a project\nThey can either be hosted locally, or on a shared server, such as GitHub\nMost repositories are stored on GitHub, while core contributors make copies of the repository on their machine and update the repository using the push/pull system\nAny repository stored somewhere other than locally is called a remote repository"
+    "text": "Repositories\n\n\n\n\nA repository, or repo, is a project folder that Git tracks. It contains your files and their history\nA folder becomes a repository when you run git init inside it\nGit keeps the history in a hidden folder called .git. Please do not delete it!\nThe repository on your computer is the local repository\nA copy on a server, such as GitHub, is a remote repository\nWe use git push to send our commits to the remote repository, and git pull to bring other people’s commits to our computer\nThe next slide shows the repository of this course"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#repos-vs-directories",
     "href": "lectures/lecture-05/05-git-github.html#repos-vs-directories",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Repos vs directories",
-    "text": "Repos vs directories\n\n\n\n\nA repository is the whole timeline of a project, every change ever made\nA working directory is the project as it looks right now\nA folder on your machine that talks to a repository is itself a repository. We call it a local repository, to distinguish it from the remote one"
+    "text": "Repos vs directories\n\n\n\n\nA repository is the whole timeline of a project, every change ever made\nA working directory is the project as it looks right now\nA folder becomes a repository when you run git init inside it. Git then keeps the history in a hidden folder called .git\nThe repository on your machine is the local repository. It works even if there is no remote one"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#workflow-diagram",
@@ -2237,14 +2237,14 @@
     "href": "lectures/lecture-05/05-git-github.html#main-git-commands",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Main Git commands",
-    "text": "Main Git commands\n\n\n\n\ngit init: initialises a new Git repository\ngit clone: copies an existing repository\ngit add: adds changes to the staging area\ngit commit: commits (saves) changes\ngit push: pushes (uploads) changes\ngit pull: pulls (downloads) changes\ngit status: shows the status of the working directory\ngit diff: shows what changed, line by line\ngit log: shows the commit history\ngit branch: shows the branches in the repository\ngit checkout: switches branches (newer Git also has git switch)\n\nGit documentation"
+    "text": "Main Git commands\n\n\n\n\n\n\nToday\nWhat it does\n\n\n\n\ngit init\nCreates a repository in your folder\n\n\ngit status\nShows which files have changed\n\n\ngit add\nAdds changes to the staging area\n\n\ngit commit\nSaves the changes in the staging area\n\n\ngit log\nShows the list of commits\n\n\ngit checkout\nGoes to another commit or branch\n\n\n\n\n\n\n\nLater\nWhat it does\n\n\n\n\ngit clone\nCopies a repository to your computer\n\n\ngit push\nSends your commits to GitHub\n\n\ngit pull\nBrings new commits from GitHub\n\n\ngit branch\nShows your branches\n\n\ngit diff\nShows what changed, line by line\n\n\n\n\n\n\nYou can find all the commands in the Git documentation"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#lets-create-a-repository-together",
     "href": "lectures/lecture-05/05-git-github.html#lets-create-a-repository-together",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Let’s create a repository together",
-    "text": "Let’s create a repository together\n\n\nLet’s create a new repository on GitHub from scratch!\nWe will create one in our local machine and make some changes\nNext class, I will show you how to clone it and modify it\nWe will also learn how to create branches, merge them, and resolve conflicts\n\n\n\nLet’s do it! 🚀"
+    "text": "Let’s create a repository together\n\n\nNow it is your turn! Please open your terminal and type the commands with me\nWe will create a repository on our own computer, add some files, and make our first commits\nWe will also see an error, so don’t worry when it appears 😉\nPlease keep the folder after class. In Lecture 06, we will send it to GitHub\n\n\n\nLet’s do it! 🚀"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#creating-a-new-repository",
@@ -2279,7 +2279,7 @@
     "href": "lectures/lecture-05/05-git-github.html#first-commit",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "First commit",
-    "text": "First commit\n\n\n\n\nNow our “initial commit” :\n\ngit commit -m \"initial commit\"\n\nWe deleted 04-visualisation.py but never staged the deletion, so the file is still part of this commit\nThat is why it comes back when we travel to this commit later"
+    "text": "First commit\n\n\n\n\nNow our “initial commit”:\n\ngit commit -m \"initial commit\"\n\nWe deleted 04-visualisation.py but never staged the deletion, so the file is still part of this commit\nThat is why it comes back when we travel to this commit later"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#first-commit-1",
@@ -2300,7 +2300,7 @@
     "href": "lectures/lecture-05/05-git-github.html#hands-on-git-checkout",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Hands on! Git checkout",
-    "text": "Hands on! Git checkout\n\n\n\n\nWe use checkout to go back in time to a given commit. Let’s go back to the “initial commit”:\n\ngit checkout 470636f38e409f4f322c48183e19633ebb550625\n\nYour hash will be different. Copy yours from git log, and the first 5-6 characters are enough\nGit warns you about a detached HEAD. That is normal here: you are looking at an old commit, not working on a branch\nCheck the folder!\n04-visualisation.py is back!\nImportant: doing this does not delete our commits. We just move back in time!"
+    "text": "Hands on! Git checkout\n\n\n\n\nWe use checkout to go back in time to a given commit. Let’s go back to the “initial commit”:\n\ngit checkout 470636f\n\nYour hash will be different. Copy yours from git log, and the first seven characters are enough\nGit warns you about a detached HEAD. That is normal here: you are looking at an old commit, not working on a branch\nCheck the folder!\n04-visualisation.py is back!\nImportant: doing this does not delete our commits. We just move back in time!"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#git-checkout-1",
@@ -2320,8 +2320,8 @@
     "objectID": "lectures/lecture-05/05-git-github.html#summary",
     "href": "lectures/lecture-05/05-git-github.html#summary",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Summary 📝",
-    "text": "Summary 📝\n\n\n\nToday we learned about:\n\nThe importance of project management\nThe benefits of version control systems\nWhat is Git and why use it\nWhy GitHub is a great tool for collaborative projects\nThe main Git commands\nThe difference between repositories and directories\nHow to add, remove, commit, and check changes in a repository"
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\nA project folder keeps your data, scripts, and results together\nVersion control saves the history of your files, so you can go back to an old version\nGit runs on your computer, and GitHub stores your repositories online\ngit init creates a repository, and git status shows which files have changed\ngit add puts changes in the staging area, and git commit saves them\ngit log shows your commits, and git checkout takes you to one of them"
   },
   {
     "objectID": "lectures/lecture-06/06-more-git-github.html#recap-of-our-last-lecture",
@@ -9721,5 +9721,110 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Repeat commands: for loops",
     "text": "Repeat commands: for loops\n\n\n\n\nA for loop repeats a command for each item in a list, as in Python or R\nThe basic form is:\n\n\nfor i in LIST\ndo\n  COMMAND $i\ndone\n\n\ni is a variable, and $i is its value\nYou can write the loop on one line, with ; between the parts:\n\n\nfor i in LIST; do COMMAND $i; done\n\n\n\nThis loop creates four folders, from dir1 to dir4:\n\n\nfor i in {1..4}; do mkdir dir$i; done\nls -d dir*\n\ndir1\ndir2\ndir3\ndir4\n\n\n\n{1..4} gives the numbers 1, 2, 3, and 4\nThe loop runs mkdir dir1, then mkdir dir2, and so on\nThen delete the folders:\n\n\nrm -r dir*"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#project-setup-folders",
+    "href": "lectures/lecture-05/05-git-github.html#project-setup-folders",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Project setup: folders",
+    "text": "Project setup: folders\n\n\n\n\nKeep everything inside one main folder\nThe other folders depend on your project. The example on the right is a good start\nKeep your input separate from your output. Raw data and processed data should be in different folders\nUse relative paths. If you are in my-project, write data/raw/survey.csv\nDo not use absolute paths, such as /Users/danilo/my-project/data/raw/survey.csv. They only work on your computer, and they stop working if you move the folder\n\n\nAn example:\nmy-project/\n├── data/\n│   ├── raw/\n│   └── processed/\n├── scripts/\n│   ├── 00-setup.py\n│   ├── 01-import-data.py\n│   └── 02-analysis.py\n├── output/\n│   ├── figures/\n│   └── tables/\n├── README.md\n└── pyproject.toml"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#what-are-git-and-github",
+    "href": "lectures/lecture-05/05-git-github.html#what-are-git-and-github",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "What are Git and GitHub?",
+    "text": "What are Git and GitHub?\n\n\n\n\n\nGit is a version control system that runs on your computer\nIt is distributed: each person has a full copy of the project and its history\nIt is similar to “Track changes” in Word, but made for code\nThere are other systems, but Git is the most popular. Around 94% of developers used it in 2022\nIt takes some time to learn, but many data science jobs expect you to know it\n\n\n\n\nGit and GitHub are not the same thing\nGitHub is a website that stores your Git projects online\nIt also has tools to help you work with other people\nYou can use Git without GitHub, just as you can write Python without VS Code\nBut GitHub makes it much easier to share your work"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#where-does-git-come-from",
+    "href": "lectures/lecture-05/05-git-github.html#where-does-git-come-from",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Where does Git come from?",
+    "text": "Where does Git come from?\n\n\n\n\nLinus Torvalds, who created Linux, also created Git in 2005\nThe Linux developers used a system called BitKeeper. It was not open source, and in 2005 its free version ended\nSo Torvalds wrote his own system, which is free and open source\nHe explains his reasons in this talk from 2007. He has strong opinions! 😄\nThere are also programs that let you use Git with buttons and menus, such as GitHub Desktop and VS Code (in the picture)\nIn this course, we will use Git in the terminal"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#where-does-github-come-from",
+    "href": "lectures/lecture-05/05-git-github.html#where-does-github-come-from",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Where does GitHub come from?",
+    "text": "Where does GitHub come from?\n\n\n\n\nGitHub started in 2008, and Microsoft bought it in 2018\nYou can use it to share code, publish websites, and make lists of tasks\nYou can also follow other people and see their projects, so it is a social network for developers\nI am a big fan! My website and this course are both on GitHub\n\n\n\n\n\n\nHave you asked for your student benefits?\n\nIf not, please apply here with your Emory email address. It is free\nYou will get GitHub Pro, and a Student Developer Pack with free tools from many companies\nThe pack also includes GitHub Copilot Student, an AI tool that helps you write code\nRemember that AI tools are not allowed in this course unless a task asks for them"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#how-git-saves-your-work",
+    "href": "lectures/lecture-05/05-git-github.html#how-git-saves-your-work",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "How Git saves your work",
+    "text": "How Git saves your work\n\n\n\nYour work goes through three places:\n\nWorking directory: the files in your folder, as they are now\nStaging area: the changes you have chosen for the next commit\nRepository: all the commits you have made\n\ngit add puts changes in the staging area, and git commit saves them in the repository\nYou can choose what goes into each commit. For example, if you edit three files but only two are ready, add and commit those two"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#create-a-new-repository",
+    "href": "lectures/lecture-05/05-git-github.html#create-a-new-repository",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Create a new repository",
+    "text": "Create a new repository\n\n\n\n\nCreate a folder called my-project, and go to it:\n\n\nmkdir my-project\ncd my-project\n\n\nTry to add the folder to the staging area. The . means “everything in this folder”:\n\n\ngit add .\n\n\n\nWe get an error! 😟 This folder is not a repository yet, so we need to create one:\n\n\ngit init\n\nDo not run git init in your home directory! Git would try to track all your personal files"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#add-your-first-file",
+    "href": "lectures/lecture-05/05-git-github.html#add-your-first-file",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Add your first file",
+    "text": "Add your first file\n\n\n\n\nCheck the status of your repository. There is nothing to commit yet:\n\n\ngit status\n\n\nCreate a file, add it to the staging area, and check the status again:\n\n\ntouch 01-data-cleaning.py\ngit add 01-data-cleaning.py\ngit status\n\nThe file is now under “Changes to be committed”, so it is in the staging area"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#add-many-files-at-once",
+    "href": "lectures/lecture-05/05-git-github.html#add-many-files-at-once",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Add many files at once",
+    "text": "Add many files at once\n\n\n\n\nCreate three more files, and add them all at once:\n\n\ntouch 02-exploratory-data-analysis.py\ntouch 03-modelling.py\ntouch 04-visualisation.py\ngit add .\ngit status\n\ngit add . adds all the new files in the folder. The staging area now has four files, but we have not made a commit yet"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#delete-a-file",
+    "href": "lectures/lecture-05/05-git-github.html#delete-a-file",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Delete a file",
+    "text": "Delete a file\n\n\n\n\nDelete 04-visualisation.py, and check the status:\n\n\nrm 04-visualisation.py\ngit status\n\nGit now shows the file in two places:\n\n“Changes to be committed” still has the file, because we added it before\n“Changes not staged for commit” says that we deleted it, but we have not added this change"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#make-your-first-commit",
+    "href": "lectures/lecture-05/05-git-github.html#make-your-first-commit",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Make your first commit",
+    "text": "Make your first commit\n\n\n\n\nSave the staging area in a commit. The -m option adds a message that says what you did:\n\n\ngit commit -m \"initial commit\"\n\n\nThe commit has four files, but we deleted 04-visualisation.py. Why is it there?\n\n\n\nWe did not add this change to the staging area, so Git saved the file too. We will see it again soon 😉"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#see-your-commits",
+    "href": "lectures/lecture-05/05-git-github.html#see-your-commits",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "See your commits",
+    "text": "See your commits\n\n\n\n\nShow the list of commits. Press q to leave it:\n\n\ngit log\n\nFor each commit, you can see:\n\nThe commit hash, a long code that identifies the commit\nThe author and the date\nThe message\nHEAD -&gt; main shows where you are now: the latest commit on the main branch"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#make-more-commits",
+    "href": "lectures/lecture-05/05-git-github.html#make-more-commits",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Make more commits",
+    "text": "Make more commits\n\n\n\n\nLet’s make three more commits:\n\n\n# Create two files\ntouch 04-new-visualisation.py\ntouch 05-comments.py\ngit add .\ngit commit -m \"adding files\"\n\n# Add text to a file\necho \"Hello you\" &gt;&gt; 05-comments.py\ngit add .\ngit commit -m \"editing 05-comments.py\"\n\n# Delete a file\nrm 05-comments.py\ngit commit -am \"deleting 05-comments.py\"\n\n# See all the commits\ngit log\n\n\n\n\n\n\nYou don’t need to type the lines that start with #. They are comments\ngit commit -am adds and commits together, but only for files that Git already tracks. For new files, use git add first"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#go-back-to-an-old-commit",
+    "href": "lectures/lecture-05/05-git-github.html#go-back-to-an-old-commit",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Go back to an old commit",
+    "text": "Go back to an old commit\n\n\n\n\nUse git checkout and the hash to go back to the “initial commit”:\n\n\ngit checkout 470636f\n\n\nYour hash will be different. Copy yours from git log. The first seven characters are enough\nGit says that you are in “detached HEAD”. This is normal. You are looking at an old commit, and you are not on a branch\nRun ls, and you will see that 04-visualisation.py is back!\nYour new commits are safe. Git did not delete them"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#go-back-to-the-present",
+    "href": "lectures/lecture-05/05-git-github.html#go-back-to-the-present",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Go back to the present",
+    "text": "Go back to the present\n\n\n\n\nTo return to the latest commit, go back to the main branch:\n\n\ngit checkout main\nls\ngit log\n\n\n04-visualisation.py is gone, and 04-new-visualisation.py is back\ngit log shows your four commits again\nIf you see an error, your branch may be called master. Run git checkout master"
+  },
+  {
+    "objectID": "lectures/lecture-05/05-git-github.html#next-class",
+    "href": "lectures/lecture-05/05-git-github.html#next-class",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Next class",
+    "text": "Next class\n\n\nPhew! That was a lot of work! 😅\nIn Lecture 06, we will send my-project to GitHub, so please keep the folder\nWe will also create branches, merge them, and solve conflicts\nIf you want to practise at home, edit some files in my-project and make a few more commits\nPlease check that you can log in to your GitHub account before class\nQuestions?"
   }
 ]

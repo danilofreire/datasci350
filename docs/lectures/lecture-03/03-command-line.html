@@ -218,78 +218,79 @@ Danilo Freire
 </section>
 <section>
 <section id="recap-and-lecture-overview" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Recap and lecture overview 📚</h1>
+<h1>Recap and lecture overview</h1>
 
 </section>
-<section id="brief-recap-of-last-class" class="slide level2">
-<h2>Brief recap of last class</h2>
-<h3 id="early-computing-and-data-representation">Early computing and data representation</h3>
-<div style="margin-top: 30px; font-size: 27px;">
+<section id="recap-computers-and-binary" class="slide level2">
+<h2>Recap: computers and binary</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>Computers went from <span class="alert">people</span> to mechanical calculators to silicon chips</li>
-<li>The <span class="alert">Von Neumann architecture</span> keeps instructions and data in one memory</li>
-<li>Everything is stored in <span class="alert">binary</span>, base 2, using only 0s and 1s</li>
-<li>One digit is a <span class="alert">bit</span>. Eight bits are a <span class="alert">byte</span></li>
-<li><span class="alert">Hexadecimal</span> is base 16, and one hex digit covers exactly four bits</li>
-<li><span class="alert">Abstraction</span> is what lets numbers stand for images and text</li>
+<li>The first computers were <a href="https://en.wikipedia.org/wiki/Computer_%28occupation%29">people</a>. Then came mechanical calculators, and later silicon chips</li>
+<li>The <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">Von Neumann architecture</a> keeps programs and data in the same memory</li>
+<li>Computers store everything in <a href="https://en.wikipedia.org/wiki/Binary_number">binary</a> (base 2), using only 0s and 1s</li>
+<li>One binary digit is a <span class="alert">bit</span>, and eight bits are a <a href="https://en.wikipedia.org/wiki/Byte">byte</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hexadecimal">Hexadecimal</a> is base 16. In the table, each hex digit is four bits</li>
+<li><a href="https://en.wikipedia.org/wiki/Abstraction_(computer_science)">Abstraction</a> is what lets numbers stand for images and text</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/hexadecimal.png"><img data-src="figures/hexadecimal.png" style="width:100.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/hexadecimal-table.svg"><img data-src="figures/hexadecimal-table.svg" style="width:100.0%"></a></p>
 </div></div>
 </div>
 </section>
-<section id="brief-recap-of-last-class-1" class="slide level2">
-<h2>Brief recap of last class</h2>
-<h3 id="representing-images-colours-and-text">Representing images, colours and text</h3>
-<div style="margin-top: 30px; font-size: 27px;">
+<section id="recap-images-colours-and-text" class="slide level2">
+<h2>Recap: images, colours and text</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>An image is a grid of <span class="alert">pixels</span></li>
-<li><span class="alert">RGB</span> gives each pixel three numbers from 0 to 255: red, green, and blue</li>
-<li>That is 8 bits per channel, so <span class="alert">16.7 million colours</span></li>
-<li>Text is split into characters, and each character gets a number</li>
-<li><span class="alert">ASCII</span> is a lookup table for 128 characters</li>
-<li><span class="alert">Unicode</span> extends it to accents, other alphabets, and emoji</li>
+<li>An image is a grid of <a href="https://en.wikipedia.org/wiki/Pixel">pixels</a></li>
+<li><a href="https://en.wikipedia.org/wiki/RGB_color_model">RGB</a> gives each pixel three numbers from 0 to 255: red, green, and blue</li>
+<li>Each number uses 8 bits, so there are about <span class="alert">16.8 million colours</span></li>
+<li>In the picture, red and green light together make yellow</li>
+<li>In a text, each character has a number</li>
+<li><a href="https://en.wikipedia.org/wiki/ASCII">ASCII</a> is a table of 128 characters</li>
+<li><a href="https://en.wikipedia.org/wiki/Unicode">Unicode</a> adds accents, other alphabets, and emoji</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/rgb.png"><img data-src="figures/rgb.png" style="width:100.0%"></a></p>
 </div></div>
 </div>
 </section>
-<section id="brief-recap-of-last-class-2" class="slide level2">
-<h2>Brief recap of last class</h2>
-<h3 id="programming-languages">Programming languages</h3>
-<div style="margin-top: 30px; font-size: 27px;">
+<section id="recap-programming-languages" class="slide level2">
+<h2>Recap: programming languages</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Konrad Zuse</span> built the first programmable computers in the 1940s</li>
-<li><span class="alert">Assembly</span> gives machine code readable names, one line per instruction</li>
-<li><span class="alert">Low-level languages</span> are fast, but hard to read and write</li>
-<li><span class="alert">High-level languages</span> like Python hide the hardware and run anywhere</li>
-<li><span class="alert">Compiled</span> languages translate first. <span class="alert">Interpreted</span> ones translate as they run</li>
+<li><a href="https://en.wikipedia.org/wiki/Konrad_Zuse">Konrad Zuse</a> built the first working programmable computer, the Z3, in 1941</li>
+<li><a href="https://en.wikipedia.org/wiki/Low-level_programming_language">Low-level languages</a>, like <a href="https://en.wikipedia.org/wiki/Assembly_language">Assembly</a>, are close to machine code. They are fast, but hard to read and write</li>
+<li><a href="https://en.wikipedia.org/wiki/High-level_programming_language">High-level languages</a>, like Python, hide these details, so they are easier to use</li>
+<li>The diagram shows two types of high-level language:
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Compiled_language">Compiled</a>: translated before the program runs</li>
+<li><a href="https://en.wikipedia.org/wiki/Interpreter_(computing)">Interpreted</a>: another program reads the code and runs it</li>
+</ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/high-low-languages.png"><img data-src="figures/high-low-languages.png" style="width:100.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/language-levels.svg"><img data-src="figures/language-levels.svg" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
 <section id="todays-lecture" class="slide level2">
 <h2>Today’s lecture</h2>
-<h3 id="command-line-the-old-school-way-of-interacting-with-computers">Command line: the old-school way of interacting with computers</h3>
-<div style="margin-top: 30px; font-size: 28px;">
+<div style="margin-top: 50px; font-size: 27px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>The <span class="alert">command line</span> is a text interface to your computer</li>
-<li>We will <span class="alert">navigate the file system</span>, and create, move, and delete files</li>
-<li>We will write <span class="alert">shell scripts</span> to automate work you would rather not repeat</li>
-<li>It is still everywhere: <span class="alert">remote servers</span>, <span class="alert">cloud computing</span>, and <span class="alert">automation</span></li>
+<li>With the <a href="https://en.wikipedia.org/wiki/Command-line_interface">command line</a>, you control your computer by typing text, as in the picture</li>
+<li>We will learn what a <span class="alert">terminal</span> and a <span class="alert">shell</span> are, and why data scientists use them</li>
+<li>We will write our first <span class="alert">commands</span>, and learn how to find help</li>
+<li>We will <span class="alert">move between folders</span>, and create, move, and delete files</li>
+<li>In Lecture 04, we will write <a href="https://en.wikipedia.org/wiki/Shell_script">shell scripts</a>, which are files with commands, to automate our work</li>
 <li>Let’s get started! 🤓</li>
 </ul>
 </div><div class="column" style="width:50%;">
@@ -313,114 +314,113 @@ Danilo Freire
 <h1>What is the command line? 💻</h1>
 
 </section>
-<section id="a-computer-in-a-nutshell" class="slide level2">
-<h2>A computer in a nutshell</h2>
-<h3 id="operating-system">Operating system</h3>
-<div style="font-size: 24px;">
+<section id="the-operating-system" class="slide level2">
+<h2>The operating system</h2>
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div style="text-align: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/kernel-and-user-space.png"><img data-src="figures/kernel-and-user-space.png" style="width:100.0%"></a></p>
-<figcaption>Source: Dave Kerr</figcaption>
-</figure>
-</div>
+<div style="font-size: 18px; text-align: center;">
+<p>Source: <a href="https://effective-shell.com/part-2-core-skills/what-is-a-shell/">Dave Kerr (2019)</a></p>
 </div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>The <span class="alert">operating system</span> sits between your programs and the hardware, and manages access to it</li>
-<li>It has two halves: the <span class="alert">kernel</span> and <span class="alert">user space</span></li>
-<li>The <span class="alert">kernel</span> talks to the hardware, runs the drivers, and hands out memory and CPU time</li>
-<li>Code running in the kernel can break everything, which is why <span class="alert">users are kept out of it</span></li>
-<li><span class="alert">User space</span> is where your programs run, each in its own sandbox, asking the kernel for whatever it needs</li>
-<li>Curiosity: the Linux kernel source is <a href="https://github.com/torvalds/linux">on GitHub</a></li>
+<li>The <a href="https://en.wikipedia.org/wiki/Operating_system">operating system</a> (Windows, macOS, or Linux) manages your computer</li>
+<li>The diagram shows its two parts: the <a href="https://en.wikipedia.org/wiki/Kernel_(operating_system)">kernel</a> and <a href="https://en.wikipedia.org/wiki/User_space_and_kernel_space">user space</a></li>
+<li>The <span class="alert">kernel</span> controls the hardware. It also shares memory and CPU time between programs</li>
+<li>An error in the kernel can stop the whole computer, so <span class="alert">normal programs do not run there</span></li>
+<li>They run in <span class="alert">user space</span>, and ask the kernel to use the hardware, for example to save a file</li>
+<li>Curiosity: the code of the Linux kernel is <a href="https://github.com/torvalds/linux">on GitHub</a></li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="a-computer-in-a-nutshell-1" class="slide level2">
-<h2>A computer in a nutshell</h2>
-<h3 id="kernels-and-shells">Kernels and shells</h3>
-<div style="font-size: 26px;">
+<section id="the-shell" class="slide level2">
+<h2>The shell</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:40%;">
 <div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/kernel-and-user-space.png"><img data-src="figures/kernel-and-user-space.png" style="width:100.0%" alt="Source: Dave Kerr"></a> <a href="#/" data-modal-type="image" data-modal-url="figures/walnut.jpeg"><img data-src="figures/walnut.jpeg" style="width:25.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/walnut.jpeg"><img data-src="figures/walnut.jpeg" style="width:75.0%"></a></p>
 </div>
-</div><div class="column" style="width:50%;">
+</div><div class="column" style="width:60%;">
 <ul>
-<li>A <span class="alert">shell</span> is a user space program that lets you reach the system’s resources</li>
-<li>Use it <span class="alert">interactively</span> by typing at a terminal, or run a <span class="alert">script</span>, a file full of commands</li>
-<li>Most people use a <span class="alert">graphical interface</span> instead. Same idea, prettier surface</li>
-<li><span class="alert">Why “kernel” and “shell”?</span> A nut has a soft kernel protected by a hard shell. Useful metaphor, <em>innit</em>?</li>
+<li>A <a href="https://en.wikipedia.org/wiki/Shell_(computing)">shell</a> is a program that reads your commands and runs them</li>
+<li>It is in user space, like your other programs</li>
+<li>You can use it in two ways:
+<ul>
+<li><span class="alert">Interactively</span>: you type a command and see the result</li>
+<li>With a <span class="alert">script</span>: a file with many commands, which run one after the other</li>
+</ul></li>
+<li>Most people use a <a href="https://en.wikipedia.org/wiki/Graphical_user_interface">graphical interface</a> instead, with windows, icons, and a mouse</li>
+<li><span class="alert">Why “kernel” and “shell”?</span> In a nut, like the walnut in the picture, the kernel is the part inside and the shell is the hard part outside</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="interacting-with-the-shell" class="slide level2">
-<h2>Interacting with the shell</h2>
-<h3 id="terminals">Terminals</h3>
-<div style="font-size: 25px;">
+<section id="the-terminal" class="slide level2">
+<h2>The terminal</h2>
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div style="text-align: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"><img data-src="figures/diagram3-terminal-and-shell.png" style="width:100.0%"></a></p>
-<figcaption>Source: Dave Kerr</figcaption>
-</figure>
-</div>
+<div style="font-size: 18px; text-align: center;">
+<p>Source: <a href="https://effective-shell.com/part-2-core-skills/what-is-a-shell/">Dave Kerr (2019)</a></p>
 </div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>You never talk to the shell directly. You talk to a <span class="alert">terminal</span></li>
-<li>A terminal <span class="alert">reads your keystrokes</span>, passes them to a program, and <span class="alert">shows the results</span></li>
-<li>To use a shell interactively, you need a terminal</li>
-<li><span class="alert">Why “terminal”?</span> Before screens, a <a href="https://www.friendlywire.com/articles/vintage-computers/">terminal was hardware</a>: a keyboard wired to a <a href="https://en.wikipedia.org/wiki/Mainframe_computer">mainframe</a>, often many terminals to one machine</li>
-<li>Working on a data centre or cloud machine today is much the same, with a nicer screen 😉</li>
+<li>A <span class="alert">terminal</span> is the window where you type commands and see the results</li>
+<li>The diagram shows what happens when you type a command:
+<ul>
+<li>The <span class="alert">terminal</span> sends your text to the <span class="alert">shell</span></li>
+<li>The shell runs a program, such as <code>tree</code></li>
+<li>The result appears in the terminal</li>
+</ul></li>
+<li><span class="alert">Why “terminal”?</span> In the past, a <a href="https://en.wikipedia.org/wiki/Computer_terminal">terminal was a machine</a> with a keyboard. Many terminals were connected to one large computer, called a <a href="https://en.wikipedia.org/wiki/Mainframe_computer">mainframe</a></li>
+<li>See some <a href="https://www.friendlywire.com/articles/vintage-computers/">photos of old terminals</a> 😎</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="interacting-with-the-shell-1" class="slide level2">
-<h2>Interacting with the shell</h2>
-<h3 id="command-line">Command line</h3>
-<div style="font-size: 25px;">
+<section id="the-command-line" class="slide level2">
+<h2>The command line</h2>
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:45%;">
 <div style="text-align: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"><img data-src="figures/diagram3-terminal-and-shell.png" style="width:100.0%"></a></p>
-<figcaption>Source: Dave Kerr</figcaption>
-</figure>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"><img data-src="figures/diagram3-terminal-and-shell.png" style="width:80.0%"></a></p>
 </div>
+<div style="font-size: 18px; text-align: center;">
+<p>Source: <a href="https://effective-shell.com/part-2-core-skills/what-is-a-shell/">Dave Kerr (2019)</a></p>
 </div>
-</div><div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="ex">$</span> whoami</span>
+<span id="cb1-2"><a></a></span>
+<span id="cb1-3"><a></a><span class="ex">danilo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:55%;">
 <ul>
-<li>A terminal is simply a <span class="alert">text-based interface</span>. The first thing it does is start a shell</li>
-<li>The shell takes input two ways: <span class="alert">interactively</span> from the command line, or from a <span class="alert">script</span></li>
-<li>It sends output back to the terminal, or to a file</li>
-<li>The <span class="alert">command line</span> is the line you type on. You can <a href="https://ohmyz.sh/">customise it</a> with colours and shortcuts</li>
+<li>The <span class="alert">command line</span> is the line where you type a command. In the diagram, it is on the black screen, next to the user</li>
+<li>It starts with a short text, called the <span class="alert">prompt</span>. The prompt often ends with <code>$</code> or <code>%</code></li>
+<li>In the example below the diagram, <code>$</code> is the prompt and <code>whoami</code> is the command. Do not type the <code>$</code></li>
+<li>Press <code>Enter</code> to run the command. The result appears below it</li>
+<li>Many people say “terminal”, “shell”, and “command line” for the same thing, but now you know the difference 😉</li>
+<li>You can change the colours and the prompt, for example with <a href="https://ohmyz.sh/">Oh My Zsh</a></li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="shell-variants" class="slide level2">
 <h2>Shell variants</h2>
-<h3 id="bash-zsh-and-others">Bash, Zsh, and others</h3>
-<div style="margin-top: 30px; font-size: 26px;">
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/runningbashscript.png"><img data-src="figures/runningbashscript.png" style="width:100.0%"></a></p>
 </div><div class="column" style="width:50%;">
 <ul>
-<li>There are <a href="https://en.wikipedia.org/wiki/Comparison_of_command_shells">many shells</a>, and they differ in what they can do</li>
-<li><a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">bash</a> is the default on most Unix-like systems. The name stands for Bourne-Again Shell</li>
-<li><a href="https://en.wikipedia.org/wiki/Z_shell">zsh</a> is the default on macOS</li>
-<li>Windows has <a href="https://en.wikipedia.org/wiki/Cmd.exe">cmd.exe</a> and <a href="https://en.wikipedia.org/wiki/PowerShell">PowerShell</a>. There is also <a href="https://en.wikipedia.org/wiki/C_shell">C Shell</a>, and many more</li>
-<li>Your terminal starts your preferred shell automatically, and you can <a href="https://effective-shell.com/part-1-transitioning-to-the-shell/getting-started/">change which one</a></li>
+<li>There are <a href="https://en.wikipedia.org/wiki/Comparison_of_command_shells">many shells</a>. Basic commands work in both Bash and Zsh</li>
+<li><a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash</a> is the default on most Linux systems, as in the picture. The name means “Bourne-Again Shell”, after the older <a href="https://en.wikipedia.org/wiki/Bourne_shell">Bourne shell</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Z_shell">Zsh</a> has been <a href="https://support.apple.com/en-gb/102360">the default on macOS</a> since 2019</li>
+<li>Windows has <a href="https://en.wikipedia.org/wiki/PowerShell">PowerShell</a> and the older <a href="https://en.wikipedia.org/wiki/Cmd.exe">Command Prompt</a>. Their commands are different, so on Windows we use Bash with <a href="https://learn.microsoft.com/en-us/windows/wsl/about">WSL</a></li>
+<li>You can <a href="https://en.wikipedia.org/wiki/Chsh">change your default shell</a>, but you do not need to</li>
 </ul>
 </div></div>
 </div>
@@ -447,17 +447,16 @@ Danilo Freire
 </div></div>
 </div>
 </section>
-<section id="why-bother-with-the-shell-2" class="slide level2 scrollable">
-<h2>Why bother with the shell?</h2>
-<h3 id="the-programmers-best-friend">The programmer’s best friend</h3>
-<div style="margin-top: 40px; font-size: 30px;">
+<section id="the-programmers-best-friend" class="slide level2 scrollable">
+<h2>The programmer’s best friend</h2>
+<div style="margin-top: 50px; font-size: 28px;">
 <ol type="1">
-<li class="fragment"><p><span class="alert">Speed.</span> Typing beats hunting through menus with a mouse</p></li>
-<li class="fragment"><p><span class="alert">Power.</span> Some things simply cannot be done from a graphical interface</p></li>
-<li class="fragment"><p><span class="alert">Reproducibility.</span> A script can be run again. Clicking cannot</p></li>
-<li class="fragment"><p><span class="alert">Portability.</span> The same commands work on your laptop, a <a href="https://www.raspberrypi.com/">Raspberry Pi</a>, or a supercomputer</p></li>
-<li class="fragment"><p><span class="alert">Automation.</span> Shells are programmable, so repetitive work becomes a script</p></li>
-<li class="fragment"><p><span class="alert">Employability.</span> Servers, containers, and cloud tools mostly run on Linux, which is why <a href="https://effective-shell.com/part-1-transitioning-to-the-shell/the-renaissance-of-the-shell/">the shell is having a renaissance</a></p></li>
+<li class="fragment"><p><span class="alert">Speed.</span> Typing one command is often faster than clicking through many menus</p></li>
+<li class="fragment"><p><span class="alert">Power.</span> Some tasks are very slow with a mouse, such as renaming 500 files. In the shell, you can do them with one line</p></li>
+<li class="fragment"><p><span class="alert">Reproducibility.</span> You can save your commands in a script and run them again. You cannot save your clicks</p></li>
+<li class="fragment"><p><span class="alert">Portability.</span> The same commands work on your laptop, on a <a href="https://www.raspberrypi.com/">Raspberry Pi</a> (a very small computer), and on a supercomputer</p></li>
+<li class="fragment"><p><span class="alert">Automation.</span> A script can do repetitive work for you, for example every morning</p></li>
+<li class="fragment"><p><span class="alert">Employability.</span> Most servers and cloud tools run on Linux, so <a href="https://effective-shell.com/appendices/perspectives/">shell skills are useful in many jobs</a></p></li>
 </ol>
 </div>
 </section></section>
@@ -466,45 +465,42 @@ Danilo Freire
 <h1>The Unix philosophy</h1>
 
 </section>
-<section id="the-unix-philosophy-1" class="slide level2">
-<h2>The Unix philosophy</h2>
-<div style="margin-top: 40px; font-size: 25px;">
+<section id="do-one-thing-and-do-it-well" class="slide level2">
+<h2>Do one thing and do it well</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:55%;">
 <ul>
-<li>Our tools come from <a href="https://en.wikipedia.org/wiki/Unix">Unix</a>, built at Bell Labs from 1969</li>
-<li>They still follow the <a href="https://en.wikipedia.org/wiki/Unix_philosophy">Unix philosophy</a>:</li>
+<li><a href="https://en.wikipedia.org/wiki/Unix">Unix</a> is an operating system from Bell Labs. <a href="https://en.wikipedia.org/wiki/Ken_Thompson">Ken Thompson</a>, <a href="https://en.wikipedia.org/wiki/Dennis_Ritchie">Dennis Ritchie</a>, and others started it in 1969</li>
+<li>macOS and Linux follow its design, so they share many commands</li>
+<li>The <a href="https://en.wikipedia.org/wiki/Unix_philosophy">Unix philosophy</a> is the idea that each program should <span class="alert">do one thing and do it well</span></li>
+<li>You can then <span class="alert">combine small programs</span> to do bigger tasks</li>
+<li>For example, <code>ls</code> lists your files and <code>wc -l</code> counts lines. Together, they count your files:</li>
 </ul>
-<blockquote>
-<p><strong>Do One Thing And Do It Well</strong></p>
-</blockquote>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="ex">$</span> ls <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Each tool is small and does a single job</li>
-<li>Chain the small tools together and you can build something large</li>
-<li>Hence the description: <span class="alert">minimalist and modular</span></li>
+<li>We will learn how to use the <code>|</code> symbol in Lecture 04</li>
 </ul>
 </div><div class="column" style="width:45%;">
 <div style="text-align: center;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/unix-v5.png"><img data-src="figures/unix-v5.png" style="width:100.0%"></a></p>
-<figcaption>Unix Version 5, 1974. The home directories <code>ken</code> and <code>dmr</code> belong to Ken Thompson and Dennis Ritchie</figcaption>
-</figure>
 </div>
+<div style="font-size: 20px; text-align: center;">
+<p>Unix Version 5, from 1974. The folders <code>ken</code> and <code>dmr</code> have code by Ken Thompson and Dennis Ritchie</p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="things-to-use-the-shell-for" class="slide level2">
-<h2>Things to use the shell for</h2>
-<div style="margin-top: 40px; font-size: 32px;">
+<section id="what-can-you-do-with-the-shell" class="slide level2">
+<h2>What can you do with the shell?</h2>
+<div style="margin-top: 50px; font-size: 28px;">
 <ul>
-<li class="fragment"><span class="alert">Find and navigate files</span> faster than any file browser</li>
-<li class="fragment"><span class="alert">Rename and move files in bulk</span>, hundreds at a time</li>
-<li class="fragment"><span class="alert">Version control with Git</span>, which you run from the shell</li>
-<li class="fragment"><span class="alert">Install and update software</span> with a single command</li>
-<li class="fragment"><span class="alert">Connect to remote machines</span> over SSH, including cloud servers</li>
-<li class="fragment"><span class="alert">Run jobs on supercomputers</span>, which often offer nothing but a shell</li>
+<li class="fragment"><span class="alert">Find files</span>, and search for words inside them</li>
+<li class="fragment"><span class="alert">Move, copy, or delete</span> many files at once</li>
+<li class="fragment"><span class="alert">Install and update software</span> with one command</li>
+<li class="fragment"><span class="alert">Save versions of your code</span> with <a href="https://git-scm.com/">Git</a>, which we will learn in this course</li>
+<li class="fragment"><span class="alert">Connect to other computers</span> with <a href="https://en.wikipedia.org/wiki/Secure_Shell">SSH</a>, for example to a server in the cloud</li>
+<li class="fragment"><span class="alert">Use a supercomputer</span>, or a group of connected computers, such as the <a href="https://scholarblogs.emory.edu/rsph-hpc/?p=42">cluster at Emory’s School of Public Health</a></li>
 </ul>
 </div>
 </section></section>
@@ -513,68 +509,93 @@ Danilo Freire
 <h1>Shell basics 🐚 🤓</h1>
 
 </section>
-<section id="shell-first-look" class="slide level2">
-<h2>Shell: First look</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<p>Let’s open up our shell!</p>
-<p>A convenient way to do this is through <a href="https://code.visualstudio.com/docs/editor/integrated-terminal">VS Code’s built-in Terminal</a>.</p>
-<p>Click on the <strong>View</strong> menu, then <strong>Terminal</strong>. You can also use the shortcut <code>Ctrl + `</code> (backtick).</p>
-<p>Your system default shell is loaded. To find out what that is, type <code>echo $SHELL</code> in the terminal.</p>
-<div style="margin-top:30px;">
-
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="ex">$</span> echo <span class="va">$SHELL</span></span>
-<span id="cb1-2"><a></a></span>
-<span id="cb1-3"><a></a><span class="ex">/bin/zsh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It is <a href="https://ohmyz.sh/">Z shell</a> in my case</p>
-<p>… what about you? It is your turn to find out! 🤓</p>
+<section id="open-your-shell" class="slide level2">
+<h2>Open your shell</h2>
+<div style="margin-top: 50px; font-size: 26px;">
+<ul>
+<li>The easiest way is to use the <a href="https://code.visualstudio.com/docs/terminal/basics">terminal in VS Code</a></li>
+<li>Click on the <span class="alert">View</span> menu, then <span class="alert">Terminal</span>. You can also press <code>Ctrl + `</code> (the key is called <a href="https://en.wikipedia.org/wiki/Backtick">backtick</a>)</li>
+<li><span class="alert">Windows users</span>: install WSL first, then open VS Code from Ubuntu. Our <a href="https://danilofreire.github.io/datasci350/06-wsl-tutorial.html">WSL tutorial</a> shows you how</li>
+<li>VS Code opens your default shell. To see which one it is, type <code>echo $SHELL</code> and press <code>Enter</code>:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">$</span> echo <span class="va">$SHELL</span></span>
+<span id="cb3-2"><a></a></span>
+<span id="cb3-3"><a></a><span class="ex">/bin/zsh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>My shell is <a href="https://en.wikipedia.org/wiki/Z_shell">Zsh</a>, because I use a Mac. What about yours? 🤓</li>
+</ul>
 </div>
 </section>
 <section id="your-turn" class="slide level2">
 <h2>Your turn!</h2>
-<div style="margin-top: 30px; font-size: 26px;">
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
-<div class="column" style="width:50%;">
-<p>Of course, it’s always possible to open up the shell directly if you prefer. It’s your turn!</p>
+<div class="column" style="width:55%;">
+<p>Open your terminal and type these commands, one at a time:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>echo $SHELL</code></td>
+<td style="text-align: left;">Shows your default shell</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>whoami</code></td>
+<td style="text-align: left;">Shows your username</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pwd</code></td>
+<td style="text-align: left;">Shows the folder you are in</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>mkdir new-folder</code></td>
+<td style="text-align: left;">Creates a folder</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ls</code></td>
+<td style="text-align: left;">Lists your files and folders</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rmdir new-folder</code></td>
+<td style="text-align: left;">Deletes the empty folder</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ls</code></td>
+<td style="text-align: left;">Shows that the folder is gone</td>
+</tr>
+</tbody>
+</table>
+<p>Compare your results with a colleague. What is different?</p>
+</div><div class="column" style="width:45%;">
+<p>You can also open the terminal without VS Code:</p>
 <ul>
-<li><p><a href="https://www.wikihow.com/Open-a-Terminal-Window-in-Ubuntu">Linux</a></p></li>
-<li><p><a href="https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac">Mac</a></p></li>
-<li><p><span class="alert">Windows</span>: install WSL first, using <a href="https://danilofreire.github.io/datasci350/06-wsl-tutorial.html">our tutorial</a>. It gives you the same shell as everyone else</p></li>
+<li><a href="https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac">Mac</a>: press <code>Cmd + Space</code> and type “Terminal”</li>
+<li><a href="https://ubuntu.com/tutorials/command-line-for-beginners">Linux</a>: press <code>Ctrl + Alt + T</code> in Ubuntu</li>
+<li><a href="https://danilofreire.github.io/datasci350/06-wsl-tutorial.html">Windows</a>: open Ubuntu from the Start menu, after you install WSL</li>
 </ul>
-<p>Feel free to check our class tutorial on <a href="https://danilofreire.github.io/datasci350/01-vscode-anaconda-tutorial.html">how to set up your shell in VS Code</a></p>
-</div><div class="column" style="width:50%;">
-<p>Open your terminal and type the following commands (without the <code>$</code>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="ex">$</span> echo <span class="va">$SHELL</span> </span>
-<span id="cb2-2"><a></a><span class="ex">$</span> whoami </span>
-<span id="cb2-3"><a></a><span class="ex">$</span> pwd </span>
-<span id="cb2-4"><a></a><span class="ex">$</span> mkdir new-folder</span>
-<span id="cb2-5"><a></a><span class="ex">$</span> rmdir new-folder</span>
-<span id="cb2-6"><a></a><span class="ex">$</span> cd ..</span>
-<span id="cb2-7"><a></a><span class="ex">$</span> ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Share your results with a colleague (or the class)!</p>
+<p>If you do not have VS Code yet, see our <a href="https://danilofreire.github.io/datasci350/01-vscode-anaconda-tutorial.html">installation tutorial</a></p>
 </div></div>
 </div>
 </section>
-<section id="shell-first-look-1" class="slide level2">
-<h2>Shell: First look</h2>
-<div style="margin-top: 30px; font-size: 27px;">
-<p>You should see something like:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">username@hostname:~$</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is shell-speak for: “Who am I and where am I?”</p>
+<section id="the-prompt" class="slide level2">
+<h2>The prompt</h2>
+<div style="margin-top: 50px; font-size: 26px;">
+<p>When you open the terminal, you see the prompt. The first example is Bash, on Linux or WSL. The second is Zsh, on a Mac:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a></a><span class="ex">danilo@laptop:~$</span></span>
+<span id="cb4-2"><a></a><span class="ex">danilo@laptop</span> ~ %</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><p><code>username</code> denotes a specific user (one of potentially many on this computer).</p></li>
-<li><p><code>@hostname</code> denotes the name of the computer or server.</p></li>
-<li><p><code>:~</code> denotes the directory path (where <code>~</code> signifies the user’s home directory).</p></li>
-<li><p><code>$</code> (or maybe <code>%</code>) denotes the start of the command prompt.</p>
-<ul>
-<li>(For a special “superuser” called root, the dollar sign will change to a <code>#</code>).</li>
-</ul></li>
+<li><code>danilo</code> is your <span class="alert">username</span></li>
+<li><code>laptop</code> is the <span class="alert">name of the computer</span></li>
+<li><code>~</code> is the <span class="alert">folder</span> you are in, and it changes when you move. The symbol <code>~</code> means your <a href="https://en.wikipedia.org/wiki/Home_directory">home folder</a></li>
+<li><code>$</code> or <code>%</code> is the <span class="alert">end of the prompt</span>. You type your command after it</li>
+<li>If you see <code>#</code> instead, you are the <a href="https://en.wikipedia.org/wiki/Superuser">superuser</a>, also called <code>root</code>. This user can change anything on the computer, so be careful!</li>
+<li>Your prompt may look a little different, and that is fine</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a></a><span class="ex">$</span> whoami</span>
-<span id="cb4-2"><a></a><span class="ex">$</span> pwd</span>
-<span id="cb4-3"><a></a></span>
-<span id="cb4-4"><a></a><span class="ex">dafreir</span></span>
-<span id="cb4-5"><a></a><span class="ex">/Users/dafreir/Documents/github/datasci350/lectures/lecture-03</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -582,98 +603,107 @@ Danilo Freire
 <h1>Syntax</h1>
 
 </section>
-<section id="syntax-1" class="slide level2">
-<h2>Syntax</h2>
-<div style="margin-top: 30px; font-size: 26px;">
+<section id="the-parts-of-a-command" class="slide level2">
+<h2>The parts of a command</h2>
+<div style="margin-top: 50px; font-size: 24px;">
+<p>Most commands have the same structure:</p>
+<p><span class="alert"><strong>command options arguments</strong></span></p>
+<p>For example, this command lists the files in the <code>Documents</code> folder, with details:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a></a><span class="ex">$</span> ls <span class="at">-lh</span> ~/Documents</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin-top: 30px;">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">In the example</th>
+<th style="text-align: left;">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="alert">Command</span></td>
+<td style="text-align: left;"><code>ls</code></td>
+<td style="text-align: left;">What to do: list files</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="alert">Options</span></td>
+<td style="text-align: left;"><code>-lh</code></td>
+<td style="text-align: left;">How to do it: with details and easy-to-read sizes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="alert">Arguments</span></td>
+<td style="text-align: left;"><code>~/Documents</code></td>
+<td style="text-align: left;">What to use: the <code>Documents</code> folder</td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top: 30px;">
+
+</div>
+<ul>
+<li>You always need a command, but options and arguments are often <span class="alert">not required</span>. For example, <code>ls</code> works alone</li>
+<li>Put a <span class="alert">space</span> between the parts</li>
+<li>Capital letters matter: <code>ls -a</code> and <code>ls -A</code> are different</li>
+</ul>
+</div>
+</section>
+<section id="options" class="slide level2">
+<h2>Options</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>All bash commands have the same basic syntax:</p>
-<p><span class="alert"><strong>command option(s) argument(s)</strong></span></p>
-<p><strong>Examples:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a></a><span class="ex">$</span> <span class="co"># list files in the Documents directory </span></span>
-<span id="cb5-2"><a></a><span class="ex">$</span> <span class="co"># in long format and human-readable sizes</span></span>
-<span id="cb5-3"><a></a><span class="ex">$</span></span>
-<span id="cb5-4"><a></a><span class="ex">$</span> ls <span class="at">-lh</span> ~/Documents </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a></a><span class="ex">$</span> <span class="co"># sort the file and display </span></span>
-<span id="cb6-2"><a></a><span class="ex">$</span> <span class="co"># only unique lines</span></span>
-<span id="cb6-3"><a></a><span class="ex">$</span></span>
-<span id="cb6-4"><a></a><span class="ex">$</span> sort <span class="at">-u</span> file.txt </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:50%;">
-<p><span class="alert">Commands</span></p>
 <ul>
-<li><p>You don’t always need options or arguments</p></li>
-<li><p>For example:</p>
+<li><span class="alert">Options</span> change how a command works. They are also called <span class="alert">flags</span></li>
+<li>Most options are a dash and one letter:
 <ul>
-<li><code>ls ~/Documents/</code> and <code>ls -lh ~/Documents</code> are both valid commands that will yield (different) output</li>
+<li><code>ls -l</code> shows details, such as size and date</li>
+<li><code>ls -a</code> shows all files, including <a href="https://en.wikipedia.org/wiki/Hidden_file_and_hidden_directory">hidden ones</a></li>
+<li><code>ls -h</code>, used with <code>-l</code>, shows sizes that are easy to read, such as <code>4K</code></li>
 </ul></li>
-<li><p>However, you always need a command!</p></li>
+<li>Some options are words. They start with two dashes</li>
+<li>You do not need to memorise them. We will soon learn how to look them up</li>
 </ul>
-</div></div>
-</div>
-</section>
-<section id="syntax-2" class="slide level2">
-<h2>Syntax</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>All Bash commands have the same basic syntax:</p>
-<p>command <span class="alert">option(s)</span> argument(s)</p>
-<p><strong>Examples:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a></a><span class="ex">$</span> <span class="co"># list files in the Documents directory </span></span>
-<span id="cb7-2"><a></a><span class="ex">$</span> <span class="co"># in long format and human-readable sizes</span></span>
-<span id="cb7-3"><a></a><span class="ex">$</span></span>
-<span id="cb7-4"><a></a><span class="ex">$</span> ls <span class="at">-lh</span> ~/Documents </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a></a><span class="ex">$</span> <span class="co"># sort the file and display </span></span>
-<span id="cb8-2"><a></a><span class="ex">$</span> <span class="co"># only unique lines</span></span>
-<span id="cb8-3"><a></a><span class="ex">$</span></span>
-<span id="cb8-4"><a></a><span class="ex">$</span> sort <span class="at">-u</span> file.txt </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width: 40%; font-size: 22px;">
-<p><span class="alert">Options</span> (also called <span class="alert">flags</span>)</p>
-<ul>
-<li>Start with a dash, usually one letter</li>
-<li>Chain several under a single dash</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a></a><span class="ex">$</span> ls <span class="at">-l</span> <span class="at">-a</span> <span class="at">-h</span> /var/log  <span class="co"># this works</span></span>
-<span id="cb9-2"><a></a><span class="ex">$</span> ls <span class="at">-lah</span> /var/log      <span class="co"># so does this</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Longer, spelled-out names take two dashes</li>
-</ul>
-<div style="font-size: 24px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a></a><span class="ex">$</span> sort <span class="at">--unique</span> file.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li><code>-l</code> long listing, <code>-a</code> all files including hidden ones, <code>-h</code> readable sizes</li>
-<li><code>-u</code> on <code>sort</code> keeps only unique lines</li>
-<li>Hard to remember what each letter means? <span class="alert">You’re totally right!</span></li>
-</ul>
-</div></div>
-</div>
-</section>
-<section id="syntax-3" class="slide level2">
-<h2>Syntax</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>All Bash commands have the same basic syntax:</p>
-<p>command option(s) <span class="alert">argument(s)</span></p>
-<p><strong>Examples:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a></a><span class="ex">$</span> <span class="co"># list files in the Documents directory </span></span>
-<span id="cb11-2"><a></a><span class="ex">$</span> <span class="co"># with human-readable sizes</span></span>
-<span id="cb11-3"><a></a><span class="ex">$</span> ls <span class="at">-lh</span> ~/Documents/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><br></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a></a><span class="ex">$</span> <span class="co"># sort the file and remove duplicates</span></span>
-<span id="cb12-2"><a></a><span class="ex">$</span> sort <span class="at">-u</span> file.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
-<p><span class="alert">Arguments</span></p>
+<p>You can put several letters after one dash. These two commands do the same thing:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a></a><span class="co"># l: details, a: all, h: readable sizes</span></span>
+<span id="cb6-2"><a></a><span class="ex">$</span> ls <span class="at">-l</span> <span class="at">-a</span> <span class="at">-h</span></span>
+<span id="cb6-3"><a></a><span class="ex">$</span> ls <span class="at">-lah</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<p>These two commands also do the same thing. They sort the lines of a file and remove the repeated ones:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a></a><span class="ex">$</span> sort <span class="at">-u</span> file.txt</span>
+<span id="cb7-2"><a></a><span class="ex">$</span> sort <span class="at">--unique</span> file.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+</div>
+</section>
+<section id="arguments" class="slide level2">
+<h2>Arguments</h2>
+<div style="margin-top: 50px; font-size: 26px;">
+<div class="columns">
+<div class="column" style="width:50%;">
 <ul>
-<li><p>Tell the command <em>what</em> to operate on</p></li>
-<li><p>What counts as a valid argument depends on the command</p></li>
-<li><p>Can be a file, path, a set of files and folders, a string, and more</p></li>
-<li><p>Sometimes more than just one argument is needed:</p></li>
+<li><span class="alert">Arguments</span> tell the command what to work with</li>
+<li>They can be files, folders, or text</li>
+<li>Some commands work without arguments. <code>ls</code> alone lists the folder you are in</li>
+<li>Some accept many arguments. The first example creates three folders</li>
+<li>Some need two. In the second example, <code>mv</code> moves a file:
+<ul>
+<li>The first argument is the file to move</li>
+<li>The second is the new place and the new name</li>
+</ul></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="ex">$</span> mv figs/cat.png best-figs/cat02.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<p>Create three folders:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a></a><span class="ex">$</span> mkdir data code figures</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<p>Move <code>cat.png</code> to the <code>figures</code> folder, and change its name to <code>cat02.png</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a></a><span class="ex">$</span> mv cat.png figures/cat02.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </div>
 </section></section>
@@ -682,109 +712,119 @@ Danilo Freire
 <h1>Help! 🆘 😟</h1>
 
 </section>
-<section id="multiple-ways-to-get-help" class="slide level2">
-<h2>Multiple ways to get help</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<section id="how-to-get-help" class="slide level2">
+<h2>How to get help</h2>
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><p><code>man ls</code> opens the manual page for <code>ls</code>. Press <code>q</code> to quit</p></li>
-<li><p>Manual pages come in numbered sections. Run <code>man man</code> to see them</p></li>
-<li><p><a href="https://cht.sh/"><code>cht.sh</code></a> gives short, practical answers straight in the terminal (you may need to <a href="https://curl.se/download.html">install <code>curl</code></a> first):</p></li>
+<li><code>man ls</code> opens the <span class="alert">manual</span> for <code>ls</code>. We will see it on the next slide</li>
+<li><a href="https://github.com/chubin/cheat.sh"><code>cht.sh</code></a> shows <span class="alert">short examples</span> of a command, as in the picture. You may need to <a href="https://curl.se/download.html">install <code>curl</code></a> first:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a></a><span class="ex">$</span> curl cht.sh/ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div style="text-align: center">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/chtsh.png"><img data-src="figures/chtsh.png" style="width:70.0%"></a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a></a><span class="ex">$</span> curl cht.sh/mv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="text-align: center;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/chtsh.png"><img data-src="figures/chtsh.png" style="width:65.0%"></a></p>
 </div>
 </div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/beatles-help.jpeg"><img data-src="figures/beatles-help.jpeg" style="width:100.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/beatles-help.jpeg"><img data-src="figures/beatles-help.jpeg" style="width:85.0%"></a></p>
 <ul>
-<li>Or you can use an LLM (or Google) to search for help on a command</li>
-<li>There’s a great chance that someone else has already asked the same question you have 😉</li>
+<li>If <code>cht.sh</code> is down, try again later</li>
+<li>You can also <span class="alert">search online</span>. Many people have had the same question before you 😉</li>
+<li>Remember that AI tools are <span class="alert">not allowed</span> in this course, unless a task asks for them</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="multiple-ways-to-get-help-1" class="slide level2">
-<h2>Multiple ways to get help</h2>
-<div style="margin-top: 30px; font-size: 21px;">
+<section id="read-the-manual-with-man" class="slide level2">
+<h2>Read the manual with <code>man</code></h2>
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<ul>
-<li>You can also install the <code>tldr</code> tool (<a href="https://github.com/tldr-pages/tldr">GitHub repository</a>) which provides simplified help pages for common commands. Run it like this: <code>tldr command</code></li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="ex">$</span> tldr ls</span>
-<span id="cb15-2"><a></a></span>
-<span id="cb15-3"><a></a><span class="ex">Successfully</span> updated local database</span>
-<span id="cb15-4"><a></a></span>
-<span id="cb15-5"><a></a><span class="fu">ls</span></span>
-<span id="cb15-6"><a></a></span>
-<span id="cb15-7"><a></a><span class="ex">List</span> directory contents.</span>
-<span id="cb15-8"><a></a><span class="ex">More</span> information: <span class="op">&lt;</span>https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html<span class="op">&gt;</span>.</span>
-<span id="cb15-9"><a></a></span>
-<span id="cb15-10"><a></a><span class="ex">-</span> List files one per line:</span>
-<span id="cb15-11"><a></a>    <span class="fu">ls</span> <span class="at">-1</span></span>
-<span id="cb15-12"><a></a></span>
-<span id="cb15-13"><a></a><span class="ex">-</span> List all files, including hidden files:</span>
-<span id="cb15-14"><a></a>    <span class="fu">ls</span> [-a<span class="kw">|</span><span class="ex">--all]</span></span>
-<span id="cb15-15"><a></a></span>
-<span id="cb15-16"><a></a><span class="ex">-</span> List files with a trailing symbol to indicate file type <span class="er">(</span><span class="ex">directory/,</span> symbolic_link@, executable<span class="pp">*</span>, ...<span class="kw">)</span><span class="bu">:</span></span>
-<span id="cb15-17"><a></a>    <span class="fu">ls</span> [-F<span class="kw">|</span><span class="ex">--classify]</span></span>
-<span id="cb15-18"><a></a></span>
-<span id="cb15-19"><a></a><span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a></a><span class="ex">$</span> man ls</span>
+<span id="cb11-2"><a></a></span>
+<span id="cb11-3"><a></a><span class="ex">LS</span><span class="er">(</span><span class="ex">1</span><span class="kw">)</span>    <span class="ex">General</span> Commands Manual    LS<span class="er">(</span><span class="ex">1</span><span class="kw">)</span></span>
+<span id="cb11-4"><a></a></span>
+<span id="cb11-5"><a></a><span class="ex">NAME</span></span>
+<span id="cb11-6"><a></a>     <span class="fu">ls</span> – list directory contents</span>
+<span id="cb11-7"><a></a></span>
+<span id="cb11-8"><a></a><span class="ex">SYNOPSIS</span></span>
+<span id="cb11-9"><a></a>     <span class="fu">ls</span> <span class="pp">[-</span><span class="ss">ABCFGHILOPRSTU...</span><span class="pp">]</span> [file ...]</span>
+<span id="cb11-10"><a></a></span>
+<span id="cb11-11"><a></a><span class="ex">DESCRIPTION</span></span>
+<span id="cb11-12"><a></a>     <span class="ex">If</span> no operands are given, the</span>
+<span id="cb11-13"><a></a>     <span class="ex">contents</span> of the current directory</span>
+<span id="cb11-14"><a></a>     <span class="ex">are</span> displayed.</span>
+<span id="cb11-15"><a></a></span>
+<span id="cb11-16"><a></a>     <span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/beatles-help.jpeg"><img data-src="figures/beatles-help.jpeg" style="width:100.0%"></a></p>
 <ul>
-<li>For more info on how to get help, see <a href="https://effective-shell.com/part-1-transitioning-to-the-shell/getting-help/">here</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Man_page"><code>man</code></a> is short for “manual”</li>
+<li>This is a short version of the page for <code>ls</code>. The main parts are:
+<ul>
+<li><span class="alert">NAME</span>: what the command does</li>
+<li><span class="alert">SYNOPSIS</span>: how to write it</li>
+<li><span class="alert">DESCRIPTION</span>: details and options</li>
+</ul></li>
+<li><span class="alert">Square brackets</span> mean that a part is not required, so <code>ls</code> works alone</li>
+<li><span class="alert">Three dots</span> after <code>file</code> mean that you can write more than one file or folder</li>
+<li>Press <code>q</code> to close the manual</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="getting-help-with-man" class="slide level2">
-<h2>Getting help with <code>man</code></h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<p>The <code>man</code> command (“manual pages”) is your friend if you need help</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a></a><span class="ex">$</span> man ls</span>
-<span id="cb16-2"><a></a></span>
-<span id="cb16-3"><a></a><span class="ex">LS</span><span class="er">(</span><span class="ex">1</span><span class="kw">)</span>               <span class="ex">General</span> Commands Manual          LS<span class="er">(</span><span class="ex">1</span><span class="kw">)</span></span>
-<span id="cb16-4"><a></a></span>
-<span id="cb16-5"><a></a><span class="ex">NAME</span></span>
-<span id="cb16-6"><a></a>     <span class="fu">ls</span> – list directory contents</span>
-<span id="cb16-7"><a></a></span>
-<span id="cb16-8"><a></a><span class="ex">SYNOPSIS</span></span>
-<span id="cb16-9"><a></a>     <span class="fu">ls</span> <span class="pp">[-</span><span class="ss">@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,</span><span class="pp">]</span> <span class="pp">[--</span><span class="ss">color=when</span><span class="pp">]</span></span>
-<span id="cb16-10"><a></a>    <span class="ex">[-D</span> format] [file ...]</span>
-<span id="cb16-11"><a></a></span>
-<span id="cb16-12"><a></a><span class="ex">DESCRIPTION</span></span>
-<span id="cb16-13"><a></a>     <span class="ex">For</span> each operand that names a file of a type other than directory, ls</span>
-<span id="cb16-14"><a></a>     <span class="ex">displays</span> its name as well as any requested, associated information.  For</span>
-<span id="cb16-15"><a></a>     <span class="ex">each</span> operand that names a file of type directory, ls displays the names</span>
-<span id="cb16-16"><a></a>     <span class="ex">of</span> files contained within that directory, as well as any requested,</span>
-<span id="cb16-17"><a></a>     <span class="ex">associated</span> information.</span>
-<span id="cb16-18"><a></a></span>
-<span id="cb16-19"><a></a>     <span class="ex">If</span> no operands are given, the contents of the current directory are</span>
-<span id="cb16-20"><a></a>     <span class="ex">displayed.</span>  If more than one operand is given, non-directory operands are</span>
-<span id="cb16-21"><a></a></span>
-<span id="cb16-22"><a></a><span class="ex">...</span> <span class="er">(</span><span class="ex">the</span> manual continues<span class="kw">;</span> <span class="ex">press</span> q to quit<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="getting-help-with-man-1" class="slide level2">
-<h2>Getting help with <code>man</code></h2>
-<div style="margin-top: 30px; font-size: 26px;">
+<section id="move-around-a-manual-page" class="slide level2">
+<h2>Move around a manual page</h2>
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><code>man</code> shows the page in a <span class="alert">pager</span>, a small viewer for long text. The keys you need:</p>
-<ul>
-<li><code>j</code> and <code>k</code>, or the arrow keys, move one line</li>
-<li><code>d</code> and <code>u</code> move half a page, <code>space</code> and <code>b</code> a whole one</li>
-<li><code>g</code> and <code>G</code> jump to the very start and the very end</li>
-<li><code>/pattern</code> searches forwards, <code>?pattern</code> backwards. Then <code>n</code> and <code>N</code> for the next and previous hit</li>
-<li><code>q</code> quits</li>
-<li><code>h</code> lists every other key</li>
-</ul>
+<p>Manual pages can be long. These keys help you find what you need:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Key</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Arrow keys</td>
+<td style="text-align: left;">Move up or down one line</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Space</code></td>
+<td style="text-align: left;">Go to the next page</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>b</code></td>
+<td style="text-align: left;">Go back one page</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>g</code> and <code>G</code></td>
+<td style="text-align: left;">Go to the start and to the end</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>/size</code> and <code>Enter</code></td>
+<td style="text-align: left;">Search for the word “size”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>n</code> and <code>N</code></td>
+<td style="text-align: left;">Next and previous result</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>h</code></td>
+<td style="text-align: left;">Show all the keys</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>q</code></td>
+<td style="text-align: left;">Close the manual</td>
+</tr>
+</tbody>
+</table>
+<p>The program that shows the page is called a <a href="https://en.wikipedia.org/wiki/Terminal_pager">pager</a></p>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/rtfm-bayeux.png"><img data-src="figures/rtfm-bayeux.png" style="width:100.0%"></a> <a href="https://en.wikipedia.org/wiki/RTFM">RTFM</a>! 😂</p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/rtfm-bayeux.png"><img data-src="figures/rtfm-bayeux.png" style="width:100.0%"></a></p>
+<p><a href="https://en.wikipedia.org/wiki/RTFM">RTFM</a>! 😂</p>
 <p><strong>Always check the documentation!</strong></p>
 </div>
 </div></div>
@@ -792,20 +832,17 @@ Danilo Freire
 </section>
 <section id="man-page-explorer-challenge" class="slide level2 scrollable">
 <h2><code>man</code> page explorer challenge</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<p>Partner up and choose a command from the list below. Use <code>man</code> to complete these tasks:</p>
-<div style="margin-top: 30px; margin-bottom: 30px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a></a><span class="ex">$</span> <span class="co"># Choose one (or all) of the following commands:</span></span>
-<span id="cb17-2"><a></a><span class="ex">$</span> ls, cp, mv, rm, mkdir, rmdir, touch, cat, find, head, wc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<div style="margin-top: 50px; font-size: 24px;">
+<p>Work with a partner. Each of you chooses a different command: <code>ls</code>, <code>cp</code>, <code>mv</code>, <code>mkdir</code>, <code>touch</code>, <code>cat</code>, <code>sort</code>, or <code>wc</code>. Then use <code>man</code> to do these tasks:</p>
 <ol type="1">
-<li>Summarise the command’s purpose in one sentence</li>
+<li>Explain what the command does in one sentence</li>
 <li>Find an interesting option and explain what it does</li>
-<li>Create an example using your command with at least two options</li>
-<li>Bonus: Combine your command with your partner’s in a single line</li>
+<li>Write an example with your command and at least one option, and run it</li>
+<li><span class="alert">Bonus</span>: run your command and your partner’s command in one line. Put <code>&amp;&amp;</code> between them. The second command runs only if the first one works</li>
 </ol>
-<p>You have about 5-10 minutes. Be ready to share your findings!</p>
-<p>Reflection: How was using <code>man</code> compared to online searches? How might you use it in future projects?</p>
+<p>You have about 5 minutes. Be ready to share what you found!</p>
+<p><span class="alert">Discussion</span>: is <code>man</code> easier or harder to use than an online search? Why?</p>
+<p><span class="alert">WSL users</span>: if <code>man</code> does not work, run <code>sudo apt update</code> and then <code>sudo apt install man-db manpages</code></p>
 </div>
 </section></section>
 <section>
@@ -813,20 +850,20 @@ Danilo Freire
 <h1>Navigating your file system 🧭</h1>
 
 </section>
-<section id="navigating-your-file-system-1" class="slide level2">
-<h2>Navigating your file system</h2>
-<div style="margin-top: 30px; font-size: 26px;">
+<section id="files-and-folders" class="slide level2">
+<h2>Files and folders</h2>
+<div style="margin-top: 50px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li class="fragment">Phones and tablets hide the file system from you completely</li>
-<li class="fragment">In data science you need to find your way around it quickly</li>
-<li class="fragment">The questions that keep coming up:
+<li class="fragment">Phones and tablets hide most of your folders from you</li>
+<li class="fragment">In data science, you need to know where your files are, because your code has to open them</li>
+<li class="fragment">A folder is also called a <a href="https://en.wikipedia.org/wiki/Directory_(computing)">directory</a>. Folders can have other folders inside them</li>
+<li class="fragment">In the terminal, you are always inside one folder. We will learn to answer these questions:
 <ul>
-<li class="fragment">Where am I right now?</li>
-<li class="fragment">Where is my home directory?</li>
-<li class="fragment">Where are my files, and where do I want to put them?</li>
-<li class="fragment">How do I get from here to there?</li>
+<li class="fragment">Where am I now?</li>
+<li class="fragment">What is in this folder?</li>
+<li class="fragment">How do I go to another folder?</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
@@ -834,77 +871,74 @@ Danilo Freire
 </div></div>
 </div>
 </section>
-<section id="navigation" class="slide level2">
-<h2>Navigation</h2>
-<div style="margin-top: 30px; font-size: 21px;">
+<section id="move-between-folders" class="slide level2">
+<h2>Move between folders</h2>
+<div style="margin-top: 50px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Key navigation commands are:</p>
 <ul>
-<li><code>pwd</code> to print (the current) working directory</li>
-<li><code>cd</code> to change directory</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="ex">$</span> pwd</span>
-<span id="cb18-2"><a></a></span>
-<span id="cb18-3"><a></a><span class="ex">/Users/dafreir/Documents/github/datasci350/lectures/lecture-03</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Paths can be <span class="alert">absolute</span> (from the top) or <span class="alert">relative</span> (from where you are). Prefer relative ones, and use these shortcuts:</p>
+<li><code>pwd</code> (print working directory) shows the folder you are in</li>
+<li><code>cd</code> (change directory) moves you to another folder</li>
+<li>A <a href="https://en.wikipedia.org/wiki/Path_(computing)">path</a> is the address of a file or folder. There are two types:
 <ul>
-<li><code>~</code> your home folder</li>
-<li><code>.</code> the current directory</li>
-<li><code>..</code> the directory above</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div class="fragment fade-in">
-<p>Let’s try it out!</p>
-<p>Accessing the <code>figures/</code> directory:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a></a><span class="ex">$</span> <span class="co"># mkdir figures # Create a directory called figures (if it doesn't exist)</span></span>
-<span id="cb19-2"><a></a><span class="ex">$</span> cd figures <span class="co"># Change to the figures directory</span></span>
-<span id="cb19-3"><a></a><span class="ex">$</span> pwd</span>
-<span id="cb19-4"><a></a></span>
-<span id="cb19-5"><a></a><span class="ex">/Users/dafreir/Documents/github/datasci350/lectures/lecture-03/figures</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Now, let’s go up one level:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a></a><span class="ex">$</span> cd ../ <span class="co"># Go up one level, to the parent directory</span></span>
-<span id="cb20-2"><a></a><span class="ex">$</span> pwd</span>
-<span id="cb20-3"><a></a></span>
-<span id="cb20-4"><a></a><span class="ex">/Users/dafreir/Documents/github/datasci350/lectures/lecture-03</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Up two levels:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a></a><span class="ex">$</span> cd ../../ <span class="co"># Go up two levels</span></span>
-<span id="cb21-2"><a></a><span class="ex">$</span> pwd</span>
-<span id="cb21-3"><a></a></span>
-<span id="cb21-4"><a></a><span class="ex">/Users/dafreir/Documents/github/datasci350</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div></div>
-</div>
-</section>
-<section id="navigation-1" class="slide level2">
-<h2>Navigation</h2>
-<div style="font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p>Beware of spaces in names. Say you have a folder called “My Documents” (I’m looking at you, Windows)</p>
-<ul>
-<li><code>cd My Documents</code> fails. Bash reads <code>My</code> and <code>Documents</code> as two separate arguments</li>
-<li>Two ways around it:
-<ul>
-<li>Quote the name: <code>cd "My Documents"</code></li>
-<li>Escape the space: <code>cd My\ Documents</code>. Tab completion does this for you</li>
+<li><span class="alert">Absolute</span>: the full address, such as <code>/Users/danilo/datasci350</code></li>
+<li><span class="alert">Relative</span>: it starts from the folder you are in, such as <code>lectures</code></li>
 </ul></li>
-<li>Better still: <span class="alert">never put spaces in names</span></li>
-<li>Use lowercase with dashes or underscores, like <code>assignment-05</code> or <code>assignment_05</code></li>
+<li><span class="alert">Use relative paths in your projects</span>, so your code also works on other computers</li>
+<li><code>~</code> is your home folder, <code>.</code> is the folder you are in, and <code>..</code> is the folder above</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center; margin-top: 40px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/expanding-brain.jpg"><img data-src="figures/expanding-brain.jpg" style="width:60.0%"></a></p>
+<div class="fragment fade-in" style="margin-top: -20px;">
+<p>Go into the <code>lectures</code> folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a></a><span class="ex">$</span> pwd</span>
+<span id="cb12-2"><a></a><span class="ex">/Users/danilo/datasci350</span></span>
+<span id="cb12-3"><a></a></span>
+<span id="cb12-4"><a></a><span class="ex">$</span> cd lectures</span>
+<span id="cb12-5"><a></a><span class="ex">$</span> pwd</span>
+<span id="cb12-6"><a></a><span class="ex">/Users/danilo/datasci350/lectures</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Go back to the folder above:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="ex">$</span> cd ..</span>
+<span id="cb13-2"><a></a><span class="ex">$</span> pwd</span>
+<span id="cb13-3"><a></a><span class="ex">/Users/danilo/datasci350</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Go up two folders with <code>cd ../..</code></p>
+<p>On Linux and WSL, the path starts with <code>/home</code>, not <code>/Users</code></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="more-navigation-commands-a-cheat-sheet" class="slide level2">
-<h2>More navigation commands: A cheat sheet</h2>
-<div style="margin-top: 30px; font-size: 28px;">
+<section id="do-not-use-spaces-in-names" class="slide level2">
+<h2>Do not use spaces in names</h2>
+<div style="margin-top: 50px; font-size: 25px;">
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>If your folder is called <code>My Documents</code>, this does not work:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a></a><span class="ex">$</span> cd My Documents</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>The space separates arguments, so the shell sees <span class="alert">two</span>: <code>My</code> and <code>Documents</code></li>
+<li>You can solve this in two ways:
+<ul>
+<li>Use quotation marks: <code>cd "My Documents"</code></li>
+<li>Put a <code>\</code> before the space: <code>cd My\ Documents</code></li>
+</ul></li>
+<li><span class="alert">Press the <code>Tab</code> key</span> after the first letters of a name, and the shell completes it for you</li>
+<li>It is better to <span class="alert">avoid spaces</span>. Use <code>-</code> or <code>_</code>, such as <code>assignment-05</code> or <code>assignment_05</code></li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div style="text-align: center;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/expanding-brain.jpg"><img data-src="figures/expanding-brain.jpg" style="width:75.0%"></a></p>
+</div>
+</div></div>
+</div>
+</section>
+<section id="cheat-sheet" class="slide level2">
+<h2>Cheat sheet</h2>
+<div style="margin-top: 50px; font-size: 25px;">
+<p><span class="alert">You do not need to memorise all of these commands today</span>. We will practise them, and learn new ones, in the next classes 😉</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><span class="alert">Getting around</span></p>
+<p><span class="alert">Move around</span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -915,44 +949,44 @@ Danilo Freire
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>pwd</code></td>
-<td style="text-align: left;">Print the working directory</td>
+<td style="text-align: left;">Show the folder you are in</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>cd dir</code></td>
-<td style="text-align: left;">Change directory</td>
+<td style="text-align: left;"><code>cd folder</code></td>
+<td style="text-align: left;">Go to a folder</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cd ..</code></td>
+<td style="text-align: left;">Go to the folder above</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cd ~</code></td>
+<td style="text-align: left;">Go to your home folder</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>cd -</code></td>
-<td style="text-align: left;">Back to where you just were</td>
+<td style="text-align: left;">Go back to the last folder</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>ls</code></td>
-<td style="text-align: left;">List files here</td>
+<td style="text-align: left;">List files and folders</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>ls -l</code></td>
-<td style="text-align: left;">Long format, with details</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;"><code>ls -a</code></td>
 <td style="text-align: left;">Include hidden files</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><code>ls -lh</code></td>
-<td style="text-align: left;">Long format, readable sizes</td>
-</tr>
 <tr class="even">
-<td style="text-align: left;"><code>ls -R</code></td>
-<td style="text-align: left;">Include subdirectories</td>
+<td style="text-align: left;"><code>ls -lh</code></td>
+<td style="text-align: left;">Show details and readable sizes</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>~</code> <code>.</code> <code>..</code></td>
-<td style="text-align: left;">Home, here, one level up</td>
+<td style="text-align: left;"><code>ls -R</code></td>
+<td style="text-align: left;">Include the folders inside</td>
 </tr>
 </tbody>
 </table>
 </div><div class="column" style="width:50%;">
-<p><span class="alert">Working with files</span></p>
+<p><span class="alert">Work with files</span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -963,7 +997,7 @@ Danilo Freire
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>mkdir</code></td>
-<td style="text-align: left;">Create a directory</td>
+<td style="text-align: left;">Create a folder</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>touch</code></td>
@@ -971,23 +1005,23 @@ Danilo Freire
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>cp</code></td>
-<td style="text-align: left;">Copy</td>
+<td style="text-align: left;">Copy a file</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>mv</code></td>
-<td style="text-align: left;">Move, or rename</td>
+<td style="text-align: left;">Move or rename a file</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>rm</code></td>
-<td style="text-align: left;">Delete a file. No undo!</td>
+<td style="text-align: left;">Delete a file <span class="alert">forever</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>rmdir</code></td>
-<td style="text-align: left;">Delete an empty directory</td>
+<td style="text-align: left;">Delete an empty folder</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>cat</code></td>
-<td style="text-align: left;">Show what is in a file</td>
+<td style="text-align: left;">Show the text in a file</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>find</code></td>
@@ -995,86 +1029,76 @@ Danilo Freire
 </tr>
 </tbody>
 </table>
-<p>A fuller list is <a href="https://effective-shell.com/part-1-transitioning-to-the-shell/navigating-your-system/">here</a></p>
+<p>See more in this <a href="https://effective-shell.com/appendices/shell-basics/">quick guide</a></p>
 </div></div>
 </div>
 </section>
 <section id="shell-navigation-exercise" class="slide level2 scrollable">
 <h2>Shell navigation exercise</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<p>Type each command. Look at the result before you move on</p>
+<div style="margin-top: 50px; font-size: 26px;">
+<p>Type each command, and look at the result before you continue:</p>
 <ol type="1">
-<li>Go to your home directory: <code>cd ~</code></li>
-<li>Create a directory and enter it: <code>mkdir practice &amp;&amp; cd practice</code></li>
+<li>Go to your home folder: <code>cd ~</code></li>
+<li>Create a folder and go into it: <code>mkdir practice &amp;&amp; cd practice</code></li>
 <li>Create two empty files: <code>touch file1.txt file2.txt</code></li>
-<li>List the contents: <code>ls</code></li>
+<li>List the files: <code>ls</code></li>
 <li>Rename <code>file2.txt</code> to <code>file3.txt</code>: <code>mv file2.txt file3.txt</code></li>
-<li>List again to check, then go home: <code>ls &amp;&amp; cd ~</code></li>
-<li><span class="alert">Warning</span>: <code>rm -rf</code> deletes at once, with no Trash and no undo. Read the path, then delete the directory: <code>rm -rf practice</code></li>
-<li>Check that it is gone: <code>ls</code></li>
+<li>List the files again, then go home: <code>ls &amp;&amp; cd ~</code></li>
+<li>Delete the folder and the files inside it: <code>rm -r practice</code></li>
+<li>Check that the folder is gone: <code>ls</code></li>
 </ol>
+<p><span class="alert">Be careful with <code>rm</code>!</span> It deletes files immediately, with <span class="alert">no Trash and no undo</span>. Always read the name before you press <code>Enter</code></p>
 </div>
 </section>
-<section id="shell-navigation-exercise-to-try-at-home" class="slide level2 scrollable">
-<h2>Shell navigation exercise to try at home</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
+<section id="question01" class="slide level2 scrollable">
+<h2>Try it at home</h2>
+<div style="margin-top: 50px; font-size: 25px;">
+<p>Write the commands yourself. The cheat sheet can help you:</p>
 <ol type="1">
-<li>Go to your home directory: <code>cd ~</code></li>
-<li>Create a directory: <code>mkdir shell-practice</code></li>
-<li>Enter it: <code>cd shell-practice</code></li>
-<li>Create three empty files: <code>touch file1.txt file2.txt file3.txt</code></li>
-<li>List the contents: <code>ls</code></li>
-<li>Create a subdirectory: <code>mkdir subdir</code></li>
+<li>Go to your home folder</li>
+<li>Create a folder called <code>my-test</code>, and go into it</li>
+<li>Create two files: <code>a.txt</code> and <code>b.txt</code></li>
+<li>Create a folder called <code>backup</code></li>
+<li>Move <code>b.txt</code> into <code>backup</code></li>
+<li>Copy <code>a.txt</code> to a new file, <code>c.txt</code></li>
+<li>List all files, including those in <code>backup</code></li>
+<li>Go to the folder above</li>
+<li>Delete <code>my-test</code> and its files</li>
+<li>Check that the folder is gone</li>
 </ol>
-</div><div class="column" style="width:50%;">
-<ol start="7" type="1">
-<li>Move a file into it: <code>mv file2.txt subdir/</code></li>
-<li>Copy a file: <code>cp file1.txt file4.txt</code></li>
-<li>List everything, subdirectory included: <code>ls -R</code></li>
-<li>Go up one level: <code>cd ..</code></li>
-<li><span class="alert">Warning</span>: the next command deletes the folder and everything inside it. Check the name, then run <code>rm -r shell-practice</code></li>
-<li>Check that it is gone: <code>ls</code></li>
-</ol>
-<p>Bonus: use <code>man</code> to read about any command you used.</p>
-<ul>
-<li>Which commands surprised you?</li>
-<li>Which did you find most useful?</li>
-</ul>
-</div></div>
+<p><a href="#/sec-solution01"><span class="button">Solution</span></a></p>
 </div>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
-<h3 id="today-we">Today we…</h3>
-<div style="margin-top:40px; font-size: 28px;">
+<div style="margin-top: 50px; font-size: 27px;">
 <ul>
-<li class="fragment">The <span class="alert">shell</span> runs your commands. The <span class="alert">terminal</span> is the window you type them in</li>
-<li class="fragment">Every command has the same shape: <code>command [options] arguments</code></li>
-<li class="fragment">Options are short (<code>-l</code>) or spelled out (<code>--unique</code>), and they combine: <code>ls -lah</code></li>
-<li class="fragment"><code>pwd</code> says where you are, <code>ls</code> shows what is there, <code>cd</code> moves you</li>
-<li class="fragment"><code>~</code> is home, <code>.</code> is here, <code>..</code> is one level up</li>
-<li class="fragment"><code>man</code>, <code>tldr</code>, and <code>cht.sh</code> answer your questions. <code>q</code> gets you out of the pager</li>
-<li class="fragment">The <span class="alert">Unix philosophy</span>: small tools that each do one thing, combined to do big things</li>
+<li class="fragment">The <span class="alert">terminal</span> is the window where you type. The <span class="alert">shell</span> reads your commands and runs them</li>
+<li class="fragment">The <span class="alert">Unix philosophy</span>: each program does one thing well, and you can combine them</li>
+<li class="fragment">Most commands have the same structure: <code>command options arguments</code></li>
+<li class="fragment">You can write options together, such as <code>ls -lah</code></li>
+<li class="fragment"><code>pwd</code> shows where you are, <code>ls</code> lists your files, and <code>cd</code> moves you to another folder</li>
+<li class="fragment"><code>~</code> is your home folder, <code>.</code> is the folder you are in, and <code>..</code> is the folder above</li>
+<li class="fragment"><code>man</code> opens the manual of a command. Press <code>q</code> to close it</li>
+<li class="fragment"><code>rm</code> deletes files forever, so be careful!</li>
 </ul>
 </div>
 </section>
 <section id="next-class" class="slide level2">
 <h2>Next class</h2>
-<div style="margin-top:40px; font-size: 25px;">
+<div style="margin-top: 50px; font-size: 25px;">
 <div class="columns">
-<div class="column" style="width:40%;">
+<div class="column" style="width:45%;">
 <ul>
-<li><span class="alert">Managing files</span>: create, copy, move, and delete them from the terminal</li>
-<li><span class="alert">Wildcards and <code>find</code></span>, so you can act on many files at once</li>
-<li><span class="alert">Working with text</span>: <code>cat</code>, <code>head</code>, <code>grep</code>, and <code>sed</code></li>
-<li><span class="alert">Pipes and redirects</span>, chaining small tools into bigger ones. The Unix philosophy in action</li>
-<li><a href="https://en.wikipedia.org/wiki/Shell_script" class="alert">Loops and shell scripts</a>, to automate what you would otherwise repeat</li>
-<li>Bring your laptop. We will be typing 🤓</li>
+<li><span class="alert">Manage files</span>: create, copy, move, and delete them</li>
+<li><span class="alert">Find files</span> with <code>find</code>, and use many files at once with <a href="https://en.wikipedia.org/wiki/Glob_(programming)">wildcards</a>, such as <code>*.csv</code></li>
+<li><span class="alert">Work with text</span>: read, search, and edit files in the terminal, as in the picture</li>
+<li><span class="alert">Combine commands</span> with the <code>|</code> symbol, called a <a href="https://en.wikipedia.org/wiki/Pipeline_(Unix)">pipe</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Shell_script">Write a shell script</a> to repeat your work automatically</li>
+<li>Please bring your laptop. We will type a lot 🤓</li>
 </ul>
-</div><div class="column" style="width:60%;">
-<div style="text-align: center; margin-top: -30px;">
+</div><div class="column" style="width:55%;">
+<div style="text-align: center;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/lecture.png"><img data-src="figures/lecture.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
@@ -1085,11 +1109,31 @@ Danilo Freire
 
 </section>
 
-<section id="thank-you-very-much-and-see-you-soon" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Thank you very much and see you soon! 😊 🙏🏼</h1>
-
+<section>
+<section id="thank-you-very-much" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Thank you very much! 😊</h1>
 
 </section>
+<section id="sec-solution01" class="slide level2">
+<h2>Solution - Try it at home</h2>
+<div style="margin-top: 50px; font-size: 26px;">
+<p>The line numbers are the same as the task numbers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="ex">$</span> cd ~</span>
+<span id="cb15-2"><a></a><span class="ex">$</span> mkdir my-test <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> my-test</span>
+<span id="cb15-3"><a></a><span class="ex">$</span> touch a.txt b.txt</span>
+<span id="cb15-4"><a></a><span class="ex">$</span> mkdir backup</span>
+<span id="cb15-5"><a></a><span class="ex">$</span> mv b.txt backup</span>
+<span id="cb15-6"><a></a><span class="ex">$</span> cp a.txt c.txt</span>
+<span id="cb15-7"><a></a><span class="ex">$</span> ls <span class="at">-R</span></span>
+<span id="cb15-8"><a></a><span class="ex">$</span> cd ..</span>
+<span id="cb15-9"><a></a><span class="ex">$</span> rm <span class="at">-r</span> my-test</span>
+<span id="cb15-10"><a></a><span class="ex">$</span> ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="alert">Bonus</span>: use <code>man</code> to learn a new option for one of these commands</p>
+<p><a href="#/question01"><span class="button">Back to the exercise</span></a></p>
+</div>
+
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

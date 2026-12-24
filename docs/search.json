@@ -1614,7 +1614,7 @@
     "href": "lectures/lecture-03/03-command-line.html#todays-lecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Today’s lecture",
-    "text": "Today’s lecture\nCommand line: the old-school way of interacting with computers\n\n\n\n\nThe command line is a text interface to your computer\nWe will navigate the file system, and create, move, and delete files\nWe will write shell scripts to automate work you would rather not repeat\nIt is still everywhere: remote servers, cloud computing, and automation\nLet’s get started! 🤓"
+    "text": "Today’s lecture\n\n\n\n\nWith the command line, you control your computer by typing text, as in the picture\nWe will learn what a terminal and a shell are, and why data scientists use them\nWe will write our first commands, and learn how to find help\nWe will move between folders, and create, move, and delete files\nIn Lecture 04, we will write shell scripts, which are files with commands, to automate our work\nLet’s get started! 🤓"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#tweet-of-the-day",
@@ -1642,7 +1642,7 @@
     "href": "lectures/lecture-03/03-command-line.html#interacting-with-the-shell",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Interacting with the shell",
-    "text": "Interacting with the shell\nTerminals\n\n\n\n\n\n\n\nSource: Dave Kerr\n\n\n\n\n\nYou never talk to the shell directly. You talk to a terminal\nA terminal reads your keystrokes, passes them to a program, and shows the results\nTo use a shell interactively, you need a terminal\nWhy “terminal”? Before screens, a terminal was hardware: a keyboard wired to a mainframe, often many terminals to one machine\nWorking on a data centre or cloud machine today is much the same, with a nicer screen 😉"
+    "text": "Interacting with the shell\nCommand line\n\n\n\n\n\n\n\nSource: Dave Kerr\n\n\n\n\n\nA terminal is simply a text-based interface. The first thing it does is start a shell\nThe shell takes input two ways: interactively from the command line, or from a script\nIt sends output back to the terminal, or to a file\nThe command line is the line you type on. You can customise it with colours and shortcuts"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#interacting-with-the-shell-1",
@@ -1656,7 +1656,7 @@
     "href": "lectures/lecture-03/03-command-line.html#shell-variants",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Shell variants",
-    "text": "Shell variants\nBash, Zsh, and others\n\n\n\n\n\n\nThere are many shells, and they differ in what they can do\nbash is the default on most Unix-like systems. The name stands for Bourne-Again Shell\nzsh is the default on macOS\nWindows has cmd.exe and PowerShell. There is also C Shell, and many more\nYour terminal starts your preferred shell automatically, and you can change which one"
+    "text": "Shell variants\n\n\n\n\n\n\nThere are many shells. Basic commands work in both Bash and Zsh\nBash is the default on most Linux systems, as in the picture. The name means “Bourne-Again Shell”, after the older Bourne shell\nZsh has been the default on macOS since 2019\nWindows has PowerShell and the older Command Prompt. Their commands are different, so on Windows we use Bash with WSL\nYou can change your default shell, but you do not need to"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#why-bother-with-the-shell-1",
@@ -1677,7 +1677,7 @@
     "href": "lectures/lecture-03/03-command-line.html#the-unix-philosophy-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The Unix philosophy",
-    "text": "The Unix philosophy\n\n\n\n\nOur tools come from Unix, built at Bell Labs from 1969\nThey still follow the Unix philosophy:\n\n\nDo One Thing And Do It Well\n\n\nEach tool is small and does a single job\nChain the small tools together and you can build something large\nHence the description: minimalist and modular\n\n\n\n\n\n\nUnix Version 5, 1974. The home directories ken and dmr belong to Ken Thompson and Dennis Ritchie"
+    "text": "The Unix philosophy\n\n\n\n\nOur tools come from Unix, built at Bell Labs from 1969\nThey still follow the Unix philosophy:\n\n\nDo One Thing And Do It Well\n\n\nEach tool is small and does a single job\nChain the small tools together and you can build something large\nHence the description: minimalist and modular\n\n\n\n\n\n\nUnix Version 5, 1974. The folders ken and dmr hold code by Ken Thompson and Dennis Ritchie"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#things-to-use-the-shell-for",
@@ -1691,21 +1691,21 @@
     "href": "lectures/lecture-03/03-command-line.html#shell-first-look",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Shell: First look",
-    "text": "Shell: First look\n\nLet’s open up our shell!\nA convenient way to do this is through VS Code’s built-in Terminal.\nClick on the View menu, then Terminal. You can also use the shortcut Ctrl + ` (backtick).\nYour system default shell is loaded. To find out what that is, type echo $SHELL in the terminal.\n\n\n\n$ echo $SHELL\n\n/bin/zsh\nIt is Z shell in my case\n… what about you? It is your turn to find out! 🤓"
+    "text": "Shell: First look\n\nYou should see something like:\nusername@hostname:~$\nThis is shell-speak for: “Who am I and where am I?”\n\nusername denotes a specific user (one of potentially many on this computer).\n@hostname denotes the name of the computer or server.\n:~ denotes the directory path (where ~ signifies the user’s home directory).\n$ (or maybe %) denotes the start of the command prompt.\n\n(For a special “superuser” called root, the dollar sign will change to a #).\n\n\n$ whoami\n$ pwd\n\ndafreir\n/Users/dafreir/datasci350/lectures/lecture-03"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#your-turn",
     "href": "lectures/lecture-03/03-command-line.html#your-turn",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Your turn!",
-    "text": "Your turn!\n\n\n\nOf course, it’s always possible to open up the shell directly if you prefer. It’s your turn!\n\nLinux\nMac\nWindows: install WSL first, using our tutorial. It gives you the same shell as everyone else\n\nFeel free to check our class tutorial on how to set up your shell in VS Code\n\nOpen your terminal and type the following commands (without the $):\n$ echo $SHELL \n$ whoami \n$ pwd \n$ mkdir new-folder\n$ rmdir new-folder\n$ cd ..\n$ ls\nShare your results with a colleague (or the class)!"
+    "text": "Your turn!\n\n\n\nOpen your terminal and type these commands, one at a time:\n\n\n\nCommand\nWhat it does\n\n\n\n\necho $SHELL\nShows your default shell\n\n\nwhoami\nShows your username\n\n\npwd\nShows the folder you are in\n\n\nmkdir new-folder\nCreates a folder\n\n\nls\nLists your files and folders\n\n\nrmdir new-folder\nDeletes the empty folder\n\n\nls\nShows that the folder is gone\n\n\n\nCompare your results with a colleague. What is different?\n\nYou can also open the terminal without VS Code:\n\nMac: press Cmd + Space and type “Terminal”\nLinux: press Ctrl + Alt + T in Ubuntu\nWindows: open Ubuntu from the Start menu, after you install WSL\n\nIf you do not have VS Code yet, see our installation tutorial"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#shell-first-look-1",
     "href": "lectures/lecture-03/03-command-line.html#shell-first-look-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Shell: First look",
-    "text": "Shell: First look\n\nYou should see something like:\nusername@hostname:~$\nThis is shell-speak for: “Who am I and where am I?”\n\nusername denotes a specific user (one of potentially many on this computer).\n@hostname denotes the name of the computer or server.\n:~ denotes the directory path (where ~ signifies the user’s home directory).\n$ (or maybe %) denotes the start of the command prompt.\n\n(For a special “superuser” called root, the dollar sign will change to a #).\n\n\n$ whoami\n$ pwd\n\ndafreir\n/Users/dafreir/Documents/github/datasci350/lectures/lecture-03"
+    "text": "Shell: First look\n\nYou should see something like:\nusername@hostname:~$\nThis is shell-speak for: “Who am I and where am I?”\n\nusername denotes a specific user (one of potentially many on this computer).\n@hostname denotes the name of the computer or server.\n:~ denotes the directory path (where ~ signifies the user’s home directory).\n$ (or maybe %) denotes the start of the command prompt.\n\n(For a special “superuser” called root, the dollar sign will change to a #).\n\n\n$ whoami\n$ pwd\n\ndafreir\n/Users/dafreir/datasci350/lectures/lecture-03"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#syntax-1",
@@ -1733,7 +1733,7 @@
     "href": "lectures/lecture-03/03-command-line.html#multiple-ways-to-get-help",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Multiple ways to get help",
-    "text": "Multiple ways to get help\n\n\n\n\nman ls opens the manual page for ls. Press q to quit\nManual pages come in numbered sections. Run man man to see them\ncht.sh gives short, practical answers straight in the terminal (you may need to install curl first):\n\n$ curl cht.sh/ls\n\n\n\n\n\n\nOr you can use an LLM (or Google) to search for help on a command\nThere’s a great chance that someone else has already asked the same question you have 😉"
+    "text": "Multiple ways to get help\n\n\n\n\nman ls opens the manual page for ls. Press q to quit\nManual pages come in numbered sections. Run man man to see them\ncht.sh gives short, practical answers straight in the terminal (you may need to install curl first). The site is sometimes down, so try again later if it fails:\n\n$ curl cht.sh/mv\n\n\n\n\n\n\nOr you can use an LLM (or Google) to search for help on a command\nThere’s a great chance that someone else has already asked the same question you have 😉\nFor more info on how to get help, see here"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#multiple-ways-to-get-help-1",
@@ -1747,7 +1747,7 @@
     "href": "lectures/lecture-03/03-command-line.html#getting-help-with-man",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Getting help with man",
-    "text": "Getting help with man\n\nThe man command (“manual pages”) is your friend if you need help\n$ man ls\n\nLS(1)               General Commands Manual          LS(1)\n\nNAME\n     ls – list directory contents\n\nSYNOPSIS\n     ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when]\n    [-D format] [file ...]\n\nDESCRIPTION\n     For each operand that names a file of a type other than directory, ls\n     displays its name as well as any requested, associated information.  For\n     each operand that names a file of type directory, ls displays the names\n     of files contained within that directory, as well as any requested,\n     associated information.\n\n     If no operands are given, the contents of the current directory are\n     displayed.  If more than one operand is given, non-directory operands are\n\n... (the manual continues; press q to quit)"
+    "text": "Getting help with man\n\nThe man command (“manual pages”) is your friend if you need help\n$ man ls\n\nLS(1)               General Commands Manual          LS(1)\nNAME\n     ls – list directory contents\nSYNOPSIS\n     ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when]\n    [-D format] [file ...]\nDESCRIPTION\n     For each operand that names a file of a type other than directory, ls\n     displays its name as well as any requested, associated information.  For\n     each operand that names a file of type directory, ls displays the names\n     of files contained within that directory, as well as any requested,\n     associated information.\n\n     If no operands are given, the contents of the current directory are\n     displayed.\n\n... (the manual continues; press q to quit)"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#getting-help-with-man-1",
@@ -1761,21 +1761,21 @@
     "href": "lectures/lecture-03/03-command-line.html#man-page-explorer-challenge",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "man page explorer challenge",
-    "text": "man page explorer challenge\n\nPartner up and choose a command from the list below. Use man to complete these tasks:\n\n$ # Choose one (or all) of the following commands:\n$ ls, cp, mv, rm, mkdir, rmdir, touch, cat, find, head, wc\n\n\nSummarise the command’s purpose in one sentence\nFind an interesting option and explain what it does\nCreate an example using your command with at least two options\nBonus: Combine your command with your partner’s in a single line\n\nYou have about 5-10 minutes. Be ready to share your findings!\nReflection: How was using man compared to online searches? How might you use it in future projects?"
+    "text": "man page explorer challenge\n\nWork with a partner. Each of you chooses a different command: ls, cp, mv, mkdir, touch, cat, sort, or wc. Then use man to do these tasks:\n\nExplain what the command does in one sentence\nFind an interesting option and explain what it does\nWrite an example with your command and at least one option, and run it\nBonus: run your command and your partner’s command in one line. Put && between them. The second command runs only if the first one works\n\nYou have about 5 minutes. Be ready to share what you found!\nDiscussion: is man easier or harder to use than an online search? Why?\nWSL users: if man does not work, run sudo apt update and then sudo apt install man-db manpages"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#navigating-your-file-system-1",
     "href": "lectures/lecture-03/03-command-line.html#navigating-your-file-system-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Navigating your file system",
-    "text": "Navigating your file system\n\n\n\n\nPhones and tablets hide the file system from you completely\nIn data science you need to find your way around it quickly\nThe questions that keep coming up:\n\nWhere am I right now?\nWhere is my home directory?\nWhere are my files, and where do I want to put them?\nHow do I get from here to there?"
+    "text": "Navigating your file system\n\n\n\n\nPhones and tablets hide most of the file system from you\nIn data science you need to find your way around it quickly\nThe questions that keep coming up:\n\nWhere am I right now?\nWhere is my home directory?\nWhere are my files, and where do I want to put them?\nHow do I get from here to there?"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#navigation",
     "href": "lectures/lecture-03/03-command-line.html#navigation",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Navigation",
-    "text": "Navigation\n\n\n\nKey navigation commands are:\n\npwd to print (the current) working directory\ncd to change directory\n\n$ pwd\n\n/Users/dafreir/Documents/github/datasci350/lectures/lecture-03\nPaths can be absolute (from the top) or relative (from where you are). Prefer relative ones, and use these shortcuts:\n\n~ your home folder\n. the current directory\n.. the directory above\n\n\n\nLet’s try it out!\nAccessing the figures/ directory:\n$ # mkdir figures # Create a directory called figures (if it doesn't exist)\n$ cd figures # Change to the figures directory\n$ pwd\n\n/Users/dafreir/Documents/github/datasci350/lectures/lecture-03/figures\nNow, let’s go up one level:\n$ cd ../ # Go up one level, to the parent directory\n$ pwd\n\n/Users/dafreir/Documents/github/datasci350/lectures/lecture-03\nUp two levels:\n$ cd ../../ # Go up two levels\n$ pwd\n\n/Users/dafreir/Documents/github/datasci350"
+    "text": "Navigation\n\n\n\nKey navigation commands are:\n\npwd to print (the current) working directory\ncd to change directory\n\n$ pwd\n\n/Users/dafreir/datasci350/lectures/lecture-03\nPaths can be absolute (from the top) or relative (from where you are). Prefer relative ones, and use these shortcuts:\n\n~ your home folder\n. the current directory\n.. the directory above\n\n\n\nLet’s try it out!\nAccessing the figures/ directory:\n$ # mkdir figures # If it doesn't exist\n$ cd figures # Change to figures\n$ pwd\n\n/Users/dafreir/datasci350/lectures/lecture-03/figures\nNow, let’s go up one level:\n$ cd ../ # Go up one level, to the parent directory\n$ pwd\n\n/Users/dafreir/datasci350/lectures/lecture-03\nUp two levels:\n$ cd ../../ # Go up two levels\n$ pwd\n\n/Users/dafreir/datasci350"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#navigation-1",
@@ -1796,7 +1796,7 @@
     "href": "lectures/lecture-03/03-command-line.html#shell-navigation-exercise",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Shell navigation exercise",
-    "text": "Shell navigation exercise\n\nType each command. Look at the result before you move on\n\nGo to your home directory: cd ~\nCreate a directory and enter it: mkdir practice && cd practice\nCreate two empty files: touch file1.txt file2.txt\nList the contents: ls\nRename file2.txt to file3.txt: mv file2.txt file3.txt\nList again to check, then go home: ls && cd ~\nWarning: rm -rf deletes at once, with no Trash and no undo. Read the path, then delete the directory: rm -rf practice\nCheck that it is gone: ls"
+    "text": "Shell navigation exercise\n\nType each command, and look at the result before you continue:\n\nGo to your home folder: cd ~\nCreate a folder and go into it: mkdir practice && cd practice\nCreate two empty files: touch file1.txt file2.txt\nList the files: ls\nRename file2.txt to file3.txt: mv file2.txt file3.txt\nList the files again, then go home: ls && cd ~\nDelete the folder and the files inside it: rm -r practice\nCheck that the folder is gone: ls\n\nBe careful with rm! It deletes files immediately, with no Trash and no undo. Always read the name before you press Enter"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#shell-navigation-exercise-to-try-at-home",
@@ -1810,14 +1810,14 @@
     "href": "lectures/lecture-03/03-command-line.html#summary",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Summary",
-    "text": "Summary\nToday we…\n\n\nThe shell runs your commands. The terminal is the window you type them in\nEvery command has the same shape: command [options] arguments\nOptions are short (-l) or spelled out (--unique), and they combine: ls -lah\npwd says where you are, ls shows what is there, cd moves you\n~ is home, . is here, .. is one level up\nman, tldr, and cht.sh answer your questions. q gets you out of the pager\nThe Unix philosophy: small tools that each do one thing, combined to do big things"
+    "text": "Summary\n\n\nThe terminal is the window where you type. The shell reads your commands and runs them\nThe Unix philosophy: each program does one thing well, and you can combine them\nMost commands have the same structure: command options arguments\nYou can write options together, such as ls -lah\npwd shows where you are, ls lists your files, and cd moves you to another folder\n~ is your home folder, . is the folder you are in, and .. is the folder above\nman opens the manual of a command. Press q to close it\nrm deletes files forever, so be careful!"
   },
   {
     "objectID": "lectures/lecture-03/03-command-line.html#next-class",
     "href": "lectures/lecture-03/03-command-line.html#next-class",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Next class",
-    "text": "Next class\n\n\n\n\nManaging files: create, copy, move, and delete them from the terminal\nWildcards and find, so you can act on many files at once\nWorking with text: cat, head, grep, and sed\nPipes and redirects, chaining small tools into bigger ones. The Unix philosophy in action\nLoops and shell scripts, to automate what you would otherwise repeat\nBring your laptop. We will be typing 🤓"
+    "text": "Next class\n\n\n\n\nManage files: create, copy, move, and delete them\nFind files with find, and use many files at once with wildcards, such as *.csv\nWork with text: read, search, and edit files in the terminal, as in the picture\nCombine commands with the | symbol, called a pipe\nWrite a shell script to repeat your work automatically\nPlease bring your laptop. We will type a lot 🤓"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#brief-recap",
@@ -9342,7 +9342,7 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#hexadecimal-colours-in-html",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Hexadecimal colours in HTML",
-    "text": "Hexadecimal colours in HTML\n\n\nWeb pages write colours as # and six hex digits\nThe first two digits are red, the next two are green, and the last two are blue\nTwo hex digits have 16 x 16 = 256 possible values, from 0 to 255\nSo white is #FFFFFF, black is #000000, and our blue pixel is #1E90FF\nSome colours also have names. Our blue is called dodgerblue\nWith three channels, we can write \\(256^3\\) colours, or about 16.7 million"
+    "text": "Hexadecimal colours in HTML\n\n\nWeb pages write colours as # and six hex digits\nThe first two digits are red, the next two are green, and the last two are blue\nTwo hex digits have 16 x 16 = 256 possible values, from 0 to 255\nSo white is #FFFFFF, black is #000000, and our blue pixel is #1E90FF\nSome colours also have names. Our blue is called dodgerblue\nWith three channels, we can write \\(256^3\\) colours, or about 16.8 million"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#characters-and-glyphs",
@@ -9378,5 +9378,180 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "“Hello, World!” in three ways",
     "text": "“Hello, World!” in three ways\n\n\n\n\n\n\n\nIn ASCII, as hexadecimal bytes:\n\n\n48 65 6C 6C 6F 2C 20 57 6F 72 6C 64 21\n\n\nIn Assembly, for Linux on an Intel or AMD chip:\n\nsection .data\n    message db 'Hello, World!', 10  ; 10 is ASCII for newline\n    msglen  equ $ - message         ; length in bytes\n\nsection .text\n    global _start\n\n_start:\n    mov rax, 1          ; system call number for write\n    mov rdi, 1          ; file descriptor 1 is stdout\n    mov rsi, message    ; address of the string\n    mov rdx, msglen     ; how many bytes to write\n    syscall             ; hand over to the kernel\n\n    mov rax, 60         ; system call number for exit\n    xor rdi, rdi        ; exit status 0\n    syscall             ; hand over to the kernel\n\n\n\n\nIn Python:\n\n\nprint(\"Hello, World!\")\n\n\n\nThe Assembly program has 17 lines, but Python needs only one. It’s easy to see why high-level languages are more popular! 😅"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#recap-computers-and-binary",
+    "href": "lectures/lecture-03/03-command-line.html#recap-computers-and-binary",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Recap: computers and binary",
+    "text": "Recap: computers and binary\n\n\n\n\nThe first computers were people. Then came mechanical calculators, and later silicon chips\nThe Von Neumann architecture keeps programs and data in the same memory\nComputers store everything in binary (base 2), using only 0s and 1s\nOne binary digit is a bit, and eight bits are a byte\nHexadecimal is base 16. In the table, each hex digit is four bits\nAbstraction is what lets numbers stand for images and text"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#recap-images-colours-and-text",
+    "href": "lectures/lecture-03/03-command-line.html#recap-images-colours-and-text",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Recap: images, colours and text",
+    "text": "Recap: images, colours and text\n\n\n\n\nAn image is a grid of pixels\nRGB gives each pixel three numbers from 0 to 255: red, green, and blue\nEach number uses 8 bits, so there are about 16.8 million colours\nIn the picture, red and green light together make yellow\nIn a text, each character has a number\nASCII is a table of 128 characters\nUnicode adds accents, other alphabets, and emoji"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#recap-programming-languages",
+    "href": "lectures/lecture-03/03-command-line.html#recap-programming-languages",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Recap: programming languages",
+    "text": "Recap: programming languages\n\n\n\n\nKonrad Zuse built the first working programmable computer, the Z3, in 1941\nLow-level languages, like Assembly, are close to machine code. They are fast, but hard to read and write\nHigh-level languages, like Python, hide these details, so they are easier to use\nThe diagram shows two types of high-level language:\n\nCompiled: translated before the program runs\nInterpreted: another program reads the code and runs it"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-operating-system",
+    "href": "lectures/lecture-03/03-command-line.html#the-operating-system",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The operating system",
+    "text": "The operating system\n\n\n\n\n\nSource: Dave Kerr (2019)\n\n\n\nThe operating system (Windows, macOS, or Linux) manages your computer\nThe diagram shows its two parts: the kernel and user space\nThe kernel controls the hardware. It also shares memory and CPU time between programs\nAn error in the kernel can stop the whole computer, so normal programs do not run there\nThey run in user space, and ask the kernel to use the hardware, for example to save a file\nCuriosity: the code of the Linux kernel is on GitHub"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-shell",
+    "href": "lectures/lecture-03/03-command-line.html#the-shell",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The shell",
+    "text": "The shell\n\n\n\n\n\n\n\n\nA shell is a program that reads your commands and runs them\nIt is in user space, like your other programs\nYou can use it in two ways:\n\nInteractively: you type a command and see the result\nWith a script: a file with many commands, which run one after the other\n\nMost people use a graphical interface instead, with windows, icons, and a mouse\nWhy “kernel” and “shell”? In a nut, like the walnut in the picture, the kernel is the part inside and the shell is the hard part outside"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-terminal",
+    "href": "lectures/lecture-03/03-command-line.html#the-terminal",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The terminal",
+    "text": "The terminal\n\n\n\n\n\nSource: Dave Kerr (2019)\n\n\n\nA terminal is the window where you type commands and see the results\nThe diagram shows what happens when you type a command:\n\nThe terminal sends your text to the shell\nThe shell runs a program, such as tree\nThe result appears in the terminal\n\nWhy “terminal”? In the past, a terminal was a machine with a keyboard. Many terminals were connected to one large computer, called a mainframe\nSee some photos of old terminals 😎"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-command-line",
+    "href": "lectures/lecture-03/03-command-line.html#the-command-line",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The command line",
+    "text": "The command line\n\n\n\n\n\n\n\nSource: Dave Kerr (2019)\n\n$ whoami\n\ndanilo\n\n\nThe command line is the line where you type a command. In the diagram, it is on the black screen, next to the user\nIt starts with a short text, called the prompt. The prompt often ends with $ or %\nIn the example below the diagram, $ is the prompt and whoami is the command. Do not type the $\nPress Enter to run the command. The result appears below it\nMany people say “terminal”, “shell”, and “command line” for the same thing, but now you know the difference 😉\nYou can change the colours and the prompt, for example with Oh My Zsh"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-programmers-best-friend",
+    "href": "lectures/lecture-03/03-command-line.html#the-programmers-best-friend",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The programmer’s best friend",
+    "text": "The programmer’s best friend\n\n\nSpeed. Typing one command is often faster than clicking through many menus\nPower. Some tasks are very slow with a mouse, such as renaming 500 files. In the shell, you can do them with one line\nReproducibility. You can save your commands in a script and run them again. You cannot save your clicks\nPortability. The same commands work on your laptop, on a Raspberry Pi (a very small computer), and on a supercomputer\nAutomation. A script can do repetitive work for you, for example every morning\nEmployability. Most servers and cloud tools run on Linux, so shell skills are useful in many jobs"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#do-one-thing-and-do-it-well",
+    "href": "lectures/lecture-03/03-command-line.html#do-one-thing-and-do-it-well",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Do one thing and do it well",
+    "text": "Do one thing and do it well\n\n\n\n\nUnix is an operating system from Bell Labs. Ken Thompson, Dennis Ritchie, and others started it in 1969\nmacOS and Linux follow its design, so they share many commands\nThe Unix philosophy is the idea that each program should do one thing and do it well\nYou can then combine small programs to do bigger tasks\nFor example, ls lists your files and wc -l counts lines. Together, they count your files:\n\n$ ls | wc -l\n\nWe will learn how to use the | symbol in Lecture 04\n\n\n\n\n\n\nUnix Version 5, from 1974. The folders ken and dmr have code by Ken Thompson and Dennis Ritchie"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#what-can-you-do-with-the-shell",
+    "href": "lectures/lecture-03/03-command-line.html#what-can-you-do-with-the-shell",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "What can you do with the shell?",
+    "text": "What can you do with the shell?\n\n\nFind files, and search for words inside them\nMove, copy, or delete many files at once\nInstall and update software with one command\nSave versions of your code with Git, which we will learn in this course\nConnect to other computers with SSH, for example to a server in the cloud\nUse a supercomputer, or a group of connected computers, such as the cluster at Emory’s School of Public Health"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#open-your-shell",
+    "href": "lectures/lecture-03/03-command-line.html#open-your-shell",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Open your shell",
+    "text": "Open your shell\n\n\nThe easiest way is to use the terminal in VS Code\nClick on the View menu, then Terminal. You can also press Ctrl + ` (the key is called backtick)\nWindows users: install WSL first, then open VS Code from Ubuntu. Our WSL tutorial shows you how\nVS Code opens your default shell. To see which one it is, type echo $SHELL and press Enter:\n\n$ echo $SHELL\n\n/bin/zsh\n\nMy shell is Zsh, because I use a Mac. What about yours? 🤓"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-prompt",
+    "href": "lectures/lecture-03/03-command-line.html#the-prompt",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The prompt",
+    "text": "The prompt\n\nWhen you open the terminal, you see the prompt. The first example is Bash, on Linux or WSL. The second is Zsh, on a Mac:\ndanilo@laptop:~$\ndanilo@laptop ~ %\n\ndanilo is your username\nlaptop is the name of the computer\n~ is the folder you are in, and it changes when you move. The symbol ~ means your home folder\n$ or % is the end of the prompt. You type your command after it\nIf you see # instead, you are the superuser, also called root. This user can change anything on the computer, so be careful!\nYour prompt may look a little different, and that is fine"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#the-parts-of-a-command",
+    "href": "lectures/lecture-03/03-command-line.html#the-parts-of-a-command",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The parts of a command",
+    "text": "The parts of a command\n\nMost commands have the same structure:\ncommand options arguments\nFor example, this command lists the files in the Documents folder, with details:\n$ ls -lh ~/Documents\n\n\n\n\n\n\n\n\n\n\n\nPart\nIn the example\nWhat it means\n\n\n\n\nCommand\nls\nWhat to do: list files\n\n\nOptions\n-lh\nHow to do it: with details and easy-to-read sizes\n\n\nArguments\n~/Documents\nWhat to use: the Documents folder\n\n\n\n\n\n\n\nYou always need a command, but options and arguments are often not required. For example, ls works alone\nPut a space between the parts\nCapital letters matter: ls -a and ls -A are different"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#options",
+    "href": "lectures/lecture-03/03-command-line.html#options",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Options",
+    "text": "Options\n\n\n\n\nOptions change how a command works. They are also called flags\nMost options are a dash and one letter:\n\nls -l shows details, such as size and date\nls -a shows all files, including hidden ones\nls -h, used with -l, shows sizes that are easy to read, such as 4K\n\nSome options are words. They start with two dashes\nYou do not need to memorise them. We will soon learn how to look them up\n\n\nYou can put several letters after one dash. These two commands do the same thing:\n# l: details, a: all, h: readable sizes\n$ ls -l -a -h\n$ ls -lah\n\nThese two commands also do the same thing. They sort the lines of a file and remove the repeated ones:\n$ sort -u file.txt\n$ sort --unique file.txt"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#arguments",
+    "href": "lectures/lecture-03/03-command-line.html#arguments",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Arguments",
+    "text": "Arguments\n\n\n\n\nArguments tell the command what to work with\nThey can be files, folders, or text\nSome commands work without arguments. ls alone lists the folder you are in\nSome accept many arguments. The first example creates three folders\nSome need two. In the second example, mv moves a file:\n\nThe first argument is the file to move\nThe second is the new place and the new name\n\n\n\nCreate three folders:\n$ mkdir data code figures\n\nMove cat.png to the figures folder, and change its name to cat02.png:\n$ mv cat.png figures/cat02.png"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#how-to-get-help",
+    "href": "lectures/lecture-03/03-command-line.html#how-to-get-help",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "How to get help",
+    "text": "How to get help\n\n\n\n\nman ls opens the manual for ls. We will see it on the next slide\ncht.sh shows short examples of a command, as in the picture. You may need to install curl first:\n\n$ curl cht.sh/mv\n\n\n\n\n\n\nIf cht.sh is down, try again later\nYou can also search online. Many people have had the same question before you 😉\nRemember that AI tools are not allowed in this course, unless a task asks for them"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#read-the-manual-with-man",
+    "href": "lectures/lecture-03/03-command-line.html#read-the-manual-with-man",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Read the manual with man",
+    "text": "Read the manual with man\n\n\n\n$ man ls\n\nLS(1)    General Commands Manual    LS(1)\n\nNAME\n     ls – list directory contents\n\nSYNOPSIS\n     ls [-ABCFGHILOPRSTU...] [file ...]\n\nDESCRIPTION\n     If no operands are given, the\n     contents of the current directory\n     are displayed.\n\n     ...\n\n\nman is short for “manual”\nThis is a short version of the page for ls. The main parts are:\n\nNAME: what the command does\nSYNOPSIS: how to write it\nDESCRIPTION: details and options\n\nSquare brackets mean that a part is not required, so ls works alone\nThree dots after file mean that you can write more than one file or folder\nPress q to close the manual"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#move-around-a-manual-page",
+    "href": "lectures/lecture-03/03-command-line.html#move-around-a-manual-page",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Move around a manual page",
+    "text": "Move around a manual page\n\n\n\nManual pages can be long. These keys help you find what you need:\n\n\n\nKey\nWhat it does\n\n\n\n\nArrow keys\nMove up or down one line\n\n\nSpace\nGo to the next page\n\n\nb\nGo back one page\n\n\ng and G\nGo to the start and to the end\n\n\n/size and Enter\nSearch for the word “size”\n\n\nn and N\nNext and previous result\n\n\nh\nShow all the keys\n\n\nq\nClose the manual\n\n\n\nThe program that shows the page is called a pager\n\n\n\nRTFM! 😂\nAlways check the documentation!"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#files-and-folders",
+    "href": "lectures/lecture-03/03-command-line.html#files-and-folders",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Files and folders",
+    "text": "Files and folders\n\n\n\n\nPhones and tablets hide most of your folders from you\nIn data science, you need to know where your files are, because your code has to open them\nA folder is also called a directory. Folders can have other folders inside them\nIn the terminal, you are always inside one folder. We will learn to answer these questions:\n\nWhere am I now?\nWhat is in this folder?\nHow do I go to another folder?"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#move-between-folders",
+    "href": "lectures/lecture-03/03-command-line.html#move-between-folders",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Move between folders",
+    "text": "Move between folders\n\n\n\n\npwd (print working directory) shows the folder you are in\ncd (change directory) moves you to another folder\nA path is the address of a file or folder. There are two types:\n\nAbsolute: the full address, such as /Users/danilo/datasci350\nRelative: it starts from the folder you are in, such as lectures\n\nUse relative paths in your projects, so your code also works on other computers\n~ is your home folder, . is the folder you are in, and .. is the folder above\n\n\n\nGo into the lectures folder:\n$ pwd\n/Users/danilo/datasci350\n\n$ cd lectures\n$ pwd\n/Users/danilo/datasci350/lectures\nGo back to the folder above:\n$ cd ..\n$ pwd\n/Users/danilo/datasci350\nGo up two folders with cd ../..\nOn Linux and WSL, the path starts with /home, not /Users"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#do-not-use-spaces-in-names",
+    "href": "lectures/lecture-03/03-command-line.html#do-not-use-spaces-in-names",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Do not use spaces in names",
+    "text": "Do not use spaces in names\n\n\n\n\nIf your folder is called My Documents, this does not work:\n\n$ cd My Documents\n\nThe space separates arguments, so the shell sees two: My and Documents\nYou can solve this in two ways:\n\nUse quotation marks: cd \"My Documents\"\nPut a \\ before the space: cd My\\ Documents\n\nPress the Tab key after the first letters of a name, and the shell completes it for you\nIt is better to avoid spaces. Use - or _, such as assignment-05 or assignment_05"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#cheat-sheet",
+    "href": "lectures/lecture-03/03-command-line.html#cheat-sheet",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Cheat sheet",
+    "text": "Cheat sheet\n\nYou do not need to memorise all of these commands today. We will practise them, and learn new ones, in the next classes 😉\n\n\nMove around\n\n\n\nCommand\nWhat it does\n\n\n\n\npwd\nShow the folder you are in\n\n\ncd folder\nGo to a folder\n\n\ncd ..\nGo to the folder above\n\n\ncd ~\nGo to your home folder\n\n\ncd -\nGo back to the last folder\n\n\nls\nList files and folders\n\n\nls -a\nInclude hidden files\n\n\nls -lh\nShow details and readable sizes\n\n\nls -R\nInclude the folders inside\n\n\n\n\nWork with files\n\n\n\nCommand\nWhat it does\n\n\n\n\nmkdir\nCreate a folder\n\n\ntouch\nCreate an empty file\n\n\ncp\nCopy a file\n\n\nmv\nMove or rename a file\n\n\nrm\nDelete a file forever\n\n\nrmdir\nDelete an empty folder\n\n\ncat\nShow the text in a file\n\n\nfind\nSearch for files\n\n\n\nSee more in this quick guide"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#try-it-at-home",
+    "href": "lectures/lecture-03/03-command-line.html#try-it-at-home",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Try it at home",
+    "text": "Try it at home\n\n\n\nWrite the commands yourself. The cheat sheet can help you:\n\nGo to your home folder\nCreate a folder called my-test\nGo into the new folder\nCreate two files: a.txt and b.txt\nCreate a folder called backup\nMove b.txt into backup\nCopy a.txt to a new file, c.txt\nList all files, also in backup\nGo to the folder above\nDelete my-test and its files\nCheck that the folder is gone\n\n\nPress the right arrow to see the solution:\n\n$ cd ~\n$ mkdir my-test\n$ cd my-test\n$ touch a.txt b.txt\n$ mkdir backup\n$ mv b.txt backup\n$ cp a.txt c.txt\n$ ls -R\n$ cd ..\n$ rm -r my-test\n$ ls\nThe line numbers are the same as the task numbers\n\nBonus: use man to learn a new option for one of these commands"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#question01",
+    "href": "lectures/lecture-03/03-command-line.html#question01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Try it at home",
+    "text": "Try it at home\n\nWrite the commands yourself. The cheat sheet can help you:\n\nGo to your home folder\nCreate a folder called my-test, and go into it\nCreate two files: a.txt and b.txt\nCreate a folder called backup\nMove b.txt into backup\nCopy a.txt to a new file, c.txt\nList all files, including those in backup\nGo to the folder above\nDelete my-test and its files\nCheck that the folder is gone\n\nSolution"
+  },
+  {
+    "objectID": "lectures/lecture-03/03-command-line.html#sec-solution01",
+    "href": "lectures/lecture-03/03-command-line.html#sec-solution01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Solution - Try it at home",
+    "text": "Solution - Try it at home\n\nThe line numbers are the same as the task numbers:\n$ cd ~\n$ mkdir my-test && cd my-test\n$ touch a.txt b.txt\n$ mkdir backup\n$ mv b.txt backup\n$ cp a.txt c.txt\n$ ls -R\n$ cd ..\n$ rm -r my-test\n$ ls\nBonus: use man to learn a new option for one of these commands\nBack to the exercise"
   }
 ]

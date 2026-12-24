@@ -493,7 +493,7 @@ To write a small number in binary, start with the largest power of 2 that fits, 
 
 :::: {.columns}
 ::: {.column width="50%"}
-[![](figures/hexadecimal.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/hexadecimal.png"}
+[![](figures/hexadecimal-table.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/hexadecimal-table.svg"}
 :::
 
 ::: {.column width="50%"}
@@ -540,7 +540,7 @@ To write a small number in binary, start with the largest power of 2 that fits, 
 - Two hex digits have 16 x 16 = 256 possible values, from 0 to 255
 - So white is `#FFFFFF`, black is `#000000`, and our blue pixel is `#1E90FF`
 - Some colours also have [names](https://developer.mozilla.org/en-US/docs/Web/CSS/named-color). Our blue is called `dodgerblue`
-- With three channels, we can write $256^3$ colours, or about [16.7 million](https://en.wikipedia.org/wiki/Color_depth)
+- With three channels, we can write $256^3$ colours, or about [16.8 million](https://en.wikipedia.org/wiki/Color_depth)
 :::
 
 ## Your turn! {#question03}

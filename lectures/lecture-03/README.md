@@ -11,13 +11,13 @@ Your first hour in the terminal: what the shell is, why it is worth learning, an
 - The Unix philosophy: small tools that each do one thing, combined to do big things
 - Command syntax, `command [options] arguments`, and how flags like `-lah` combine
 - Getting around with `pwd`, `ls`, and `cd`, plus the `~`, `.`, and `..` shortcuts
-- Finding help with `man`, `tldr`, and `cht.sh`
+- Finding help with `man` and `cht.sh`
 
 ## Practice
 
-There are three exercises: a `man` page challenge to do in pairs, a navigation exercise we work through together, and a longer one to try at home. They all have you create, rename, and delete files from the terminal.
+There are four exercises: your first commands, a `man` page challenge to do in pairs, a navigation exercise we work through together, and one to try at home. The last one has a solution in the appendix.
 
-Be careful with `rm -r` and `rm -rf`. They delete immediately, with no Trash and no undo. Read the path before you press Enter.
+Be careful with `rm` and `rm -r`. They delete immediately, with no Trash and no undo. Read the name before you press Enter.
 
 ## Before the next class
 

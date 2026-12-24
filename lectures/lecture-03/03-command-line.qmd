@@ -19,42 +19,42 @@ editor:
 ---
 
 
-# Recap and lecture overview 📚 {background-color="#1B3A6B"}
+# Recap and lecture overview {background-color="#1B3A6B"}
 
-## Brief recap of last class
-### Early computing and data representation
+## Recap: computers and binary
 
-:::{style="margin-top: 30px; font-size: 27px;"}
-
-:::{.columns}
-:::{.column width="50%"}
-- Computers went from [people]{.alert} to mechanical calculators to silicon chips
-- The [Von Neumann architecture]{.alert} keeps instructions and data in one memory
-- Everything is stored in [binary]{.alert}, base 2, using only 0s and 1s
-- One digit is a [bit]{.alert}. Eight bits are a [byte]{.alert}
-- [Hexadecimal]{.alert} is base 16, and one hex digit covers exactly four bits
-- [Abstraction]{.alert} is what lets numbers stand for images and text
-:::
-
-:::{.column width="50%"}
-[![](figures/hexadecimal.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/hexadecimal.png"}
-:::
-:::
-:::
-
-## Brief recap of last class
-### Representing images, colours and text
-
-:::{style="margin-top: 30px; font-size: 27px;"}
+:::{style="margin-top: 50px; font-size: 26px;"}
 
 :::{.columns}
 :::{.column width="50%"}
-- An image is a grid of [pixels]{.alert}
-- [RGB]{.alert} gives each pixel three numbers from 0 to 255: red, green, and blue
-- That is 8 bits per channel, so [16.7 million colours]{.alert}
-- Text is split into characters, and each character gets a number
-- [ASCII]{.alert} is a lookup table for 128 characters
-- [Unicode]{.alert} extends it to accents, other alphabets, and emoji
+- The first computers were [people](https://en.wikipedia.org/wiki/Computer_%28occupation%29). Then came mechanical calculators, and later silicon chips
+- The [Von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture) keeps programs and data in the same memory
+- Computers store everything in [binary](https://en.wikipedia.org/wiki/Binary_number) (base 2), using only 0s and 1s
+- One binary digit is a [bit]{.alert}, and eight bits are a [byte](https://en.wikipedia.org/wiki/Byte)
+- [Hexadecimal](https://en.wikipedia.org/wiki/Hexadecimal) is base 16. In the table, each hex digit is four bits
+- [Abstraction](https://en.wikipedia.org/wiki/Abstraction_(computer_science)) is what lets numbers stand for images and text
+:::
+
+:::{.column width="50%"}
+[![](figures/hexadecimal-table.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/hexadecimal-table.svg"}
+:::
+:::
+:::
+
+## Recap: images, colours and text
+
+
+:::{style="margin-top: 50px; font-size: 26px;"}
+
+:::{.columns}
+:::{.column width="50%"}
+- An image is a grid of [pixels](https://en.wikipedia.org/wiki/Pixel)
+- [RGB](https://en.wikipedia.org/wiki/RGB_color_model) gives each pixel three numbers from 0 to 255: red, green, and blue
+- Each number uses 8 bits, so there are about [16.8 million colours]{.alert}
+- In the picture, red and green light together make yellow
+- In a text, each character has a number
+- [ASCII](https://en.wikipedia.org/wiki/ASCII) is a table of 128 characters
+- [Unicode](https://en.wikipedia.org/wiki/Unicode) adds accents, other alphabets, and emoji
 :::
 
 :::{.column width="50%"}
@@ -63,39 +63,40 @@ editor:
 :::
 :::
 
-## Brief recap of last class
-### Programming languages
+## Recap: programming languages
 
-:::{style="margin-top: 30px; font-size: 27px;"}
+
+:::{style="margin-top: 50px; font-size: 26px;"}
 
 :::{.columns}
 :::{.column width="50%"}
-- [Konrad Zuse]{.alert} built the first programmable computers in the 1940s
-- [Assembly]{.alert} gives machine code readable names, one line per instruction
-- [Low-level languages]{.alert} are fast, but hard to read and write
-- [High-level languages]{.alert} like Python hide the hardware and run anywhere
-- [Compiled]{.alert} languages translate first. [Interpreted]{.alert} ones translate as they run
+- [Konrad Zuse](https://en.wikipedia.org/wiki/Konrad_Zuse) built the first working programmable computer, the Z3, in 1941
+- [Low-level languages](https://en.wikipedia.org/wiki/Low-level_programming_language), like [Assembly](https://en.wikipedia.org/wiki/Assembly_language), are close to machine code. They are fast, but hard to read and write
+- [High-level languages](https://en.wikipedia.org/wiki/High-level_programming_language), like Python, hide these details, so they are easier to use
+- The diagram shows two types of high-level language:
+  - [Compiled](https://en.wikipedia.org/wiki/Compiled_language): translated before the program runs
+  - [Interpreted](https://en.wikipedia.org/wiki/Interpreter_(computing)): another program reads the code and runs it
 :::
 
 :::{.column width="50%"}
 :::{style="margin-top: -20px;"}
-[![](figures/high-low-languages.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/high-low-languages.png"}
+[![](figures/language-levels.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/language-levels.svg"}
 :::
 :::
 :::
 :::
 
 ## Today's lecture
-### Command line: the old-school way of interacting with computers
 
-:::{style="margin-top: 30px; font-size: 28px;"}
+:::{style="margin-top: 50px; font-size: 27px;"}
 
 :::{.columns}
 :::{.column width="50%"}
-- The [command line]{.alert} is a text interface to your computer
-- We will [navigate the file system]{.alert}, and create, move, and delete files
-- We will write [shell scripts]{.alert} to automate work you would rather not repeat
-- It is still everywhere: [remote servers]{.alert}, [cloud computing]{.alert}, and [automation]{.alert}
+- With the [command line](https://en.wikipedia.org/wiki/Command-line_interface), you control your computer by typing text, as in the picture
+- We will learn what a [terminal]{.alert} and a [shell]{.alert} are, and why data scientists use them
+- We will write our first [commands]{.alert}, and learn how to find help
+- We will [move between folders]{.alert}, and create, move, and delete files
+- In Lecture 04, we will write [shell scripts](https://en.wikipedia.org/wiki/Shell_script), which are files with commands, to automate our work
 - Let's get started! 🤓
 :::
 
@@ -115,106 +116,120 @@ editor:
 
 # What is the command line? 💻 {background-color="#1B3A6B"}
 
-## A computer in a nutshell
-### Operating system
+## The operating system
 
-:::{style="font-size: 24px;"}
-:::{.columns}
-
-::: {.column width="50%"}
-:::{style="text-align: center;"}
-[![Source: Dave Kerr](figures/kernel-and-user-space.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/kernel-and-user-space.png"}
-:::
-:::
-
-::: {.column width="50%"}
-- The [operating system]{.alert} sits between your programs and the hardware, and manages access to it
-- It has two halves: the [kernel]{.alert} and [user space]{.alert}
-- The [kernel]{.alert} talks to the hardware, runs the drivers, and hands out memory and CPU time
-- Code running in the kernel can break everything, which is why [users are kept out of it]{.alert}
-- [User space]{.alert} is where your programs run, each in its own sandbox, asking the kernel for whatever it needs
-- Curiosity: the Linux kernel source is [on GitHub](https://github.com/torvalds/linux)
-:::
-:::
-:::
-
-## A computer in a nutshell
-### Kernels and shells
-
-:::{style="font-size: 26px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
+[![](figures/kernel-and-user-space.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/kernel-and-user-space.png"}
+
+:::{style="font-size: 18px; text-align: center;"}
+Source: [Dave Kerr (2019)](https://effective-shell.com/part-2-core-skills/what-is-a-shell/)
+:::
+:::
+
+:::{.column width="50%"}
+- The [operating system](https://en.wikipedia.org/wiki/Operating_system) (Windows, macOS, or Linux) manages your computer
+- The diagram shows its two parts: the [kernel](https://en.wikipedia.org/wiki/Kernel_(operating_system)) and [user space](https://en.wikipedia.org/wiki/User_space_and_kernel_space)
+- The [kernel]{.alert} controls the hardware. It also shares memory and CPU time between programs
+- An error in the kernel can stop the whole computer, so [normal programs do not run there]{.alert}
+- They run in [user space]{.alert}, and ask the kernel to use the hardware, for example to save a file
+- Curiosity: the code of the Linux kernel is [on GitHub](https://github.com/torvalds/linux)
+:::
+:::
+:::
+
+## The shell
+
+:::{style="margin-top: 50px; font-size: 26px;"}
+:::{.columns}
+:::{.column width="40%"}
 :::{style="text-align: center;"}
-[![Source: Dave Kerr](figures/kernel-and-user-space.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/kernel-and-user-space.png"}
-[![](figures/walnut.jpeg){width="25%"}](#){data-modal-type="image" data-modal-url="figures/walnut.jpeg"}
+[![](figures/walnut.jpeg){width="75%"}](#){data-modal-type="image" data-modal-url="figures/walnut.jpeg"}
 :::
 :::
 
-::: {.column width="50%"}
-- A [shell]{.alert} is a user space program that lets you reach the system's resources
-- Use it [interactively]{.alert} by typing at a terminal, or run a [script]{.alert}, a file full of commands
-- Most people use a [graphical interface]{.alert} instead. Same idea, prettier surface
-- [Why "kernel" and "shell"?]{.alert} A nut has a soft kernel protected by a hard shell. Useful metaphor, _innit_?
+:::{.column width="60%"}
+- A [shell](https://en.wikipedia.org/wiki/Shell_(computing)) is a program that reads your commands and runs them
+- It is in user space, like your other programs
+- You can use it in two ways:
+  - [Interactively]{.alert}: you type a command and see the result
+  - With a [script]{.alert}: a file with many commands, which run one after the other
+- Most people use a [graphical interface](https://en.wikipedia.org/wiki/Graphical_user_interface) instead, with windows, icons, and a mouse
+- [Why "kernel" and "shell"?]{.alert} In a nut, like the walnut in the picture, the kernel is the part inside and the shell is the hard part outside
 :::
 :::
 :::
 
-## Interacting with the shell
-### Terminals
+## The terminal
 
-:::{style="font-size: 25px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-:::{style="text-align: center;"}
-[![Source: Dave Kerr](figures/diagram3-terminal-and-shell.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"}
+[![](figures/diagram3-terminal-and-shell.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"}
+
+:::{style="font-size: 18px; text-align: center;"}
+Source: [Dave Kerr (2019)](https://effective-shell.com/part-2-core-skills/what-is-a-shell/)
 :::
 :::
 
 :::{.column width="50%"}
-- You never talk to the shell directly. You talk to a [terminal]{.alert}
-- A terminal [reads your keystrokes]{.alert}, passes them to a program, and [shows the results]{.alert}
-- To use a shell interactively, you need a terminal
-- [Why "terminal"?]{.alert} Before screens, a [terminal was hardware](https://www.friendlywire.com/articles/vintage-computers/): a keyboard wired to a [mainframe](https://en.wikipedia.org/wiki/Mainframe_computer), often many terminals to one machine
-- Working on a data centre or cloud machine today is much the same, with a nicer screen 😉
+- A [terminal]{.alert} is the window where you type commands and see the results
+- The diagram shows what happens when you type a command:
+  - The [terminal]{.alert} sends your text to the [shell]{.alert}
+  - The shell runs a program, such as `tree`
+  - The result appears in the terminal
+- [Why "terminal"?]{.alert} In the past, a [terminal was a machine](https://en.wikipedia.org/wiki/Computer_terminal) with a keyboard. Many terminals were connected to one large computer, called a [mainframe](https://en.wikipedia.org/wiki/Mainframe_computer)
+- See some [photos of old terminals](https://www.friendlywire.com/articles/vintage-computers/) 😎
 :::
 :::
 :::
 
-## Interacting with the shell
-### Command line
+## The command line
 
-:::{style="font-size: 25px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
-:::{.column width="50%"}
+:::{.column width="45%"}
 :::{style="text-align: center;"}
-[![Source: Dave Kerr](figures/diagram3-terminal-and-shell.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"}
-:::
+[![](figures/diagram3-terminal-and-shell.png){width="80%"}](#){data-modal-type="image" data-modal-url="figures/diagram3-terminal-and-shell.png"}
 :::
 
-:::{.column width="50%"}
-- A terminal is simply a [text-based interface]{.alert}. The first thing it does is start a shell
-- The shell takes input two ways: [interactively]{.alert} from the command line, or from a [script]{.alert}
-- It sends output back to the terminal, or to a file
-- The [command line]{.alert} is the line you type on. You can [customise it](https://ohmyz.sh/) with colours and shortcuts
+:::{style="font-size: 18px; text-align: center;"}
+Source: [Dave Kerr (2019)](https://effective-shell.com/part-2-core-skills/what-is-a-shell/)
+:::
+
+```bash
+$ whoami
+
+danilo
+```
+:::
+
+:::{.column width="55%"}
+- The [command line]{.alert} is the line where you type a command. In the diagram, it is on the black screen, next to the user
+- It starts with a short text, called the [prompt]{.alert}. The prompt often ends with `$` or `%`
+- In the example below the diagram, `$` is the prompt and `whoami` is the command. Do not type the `$`
+- Press `Enter` to run the command. The result appears below it
+- Many people say "terminal", "shell", and "command line" for the same thing, but now you know the difference 😉
+- You can change the colours and the prompt, for example with [Oh My Zsh](https://ohmyz.sh/)
 :::
 :::
 :::
 
 ## Shell variants
-### Bash, Zsh, and others
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+:::{style="margin-top: 50px; font-size: 26px;"}
 :::{.columns}
 :::{.column width="50%"}
 [![](figures/runningbashscript.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/runningbashscript.png"}
 :::
 
 :::{.column width="50%"}
-- There are [many shells](https://en.wikipedia.org/wiki/Comparison_of_command_shells), and they differ in what they can do
-- [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) is the default on most Unix-like systems. The name stands for Bourne-Again Shell
-- [zsh](https://en.wikipedia.org/wiki/Z_shell) is the default on macOS
-- Windows has [cmd.exe](https://en.wikipedia.org/wiki/Cmd.exe) and [PowerShell](https://en.wikipedia.org/wiki/PowerShell). There is also [C Shell](https://en.wikipedia.org/wiki/C_shell), and many more
-- Your terminal starts your preferred shell automatically, and you can [change which one](https://effective-shell.com/part-1-transitioning-to-the-shell/getting-started/)
+- There are [many shells](https://en.wikipedia.org/wiki/Comparison_of_command_shells). Basic commands work in both Bash and Zsh
+- [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) is the default on most Linux systems, as in the picture. The name means "Bourne-Again Shell", after the older [Bourne shell](https://en.wikipedia.org/wiki/Bourne_shell)
+- [Zsh](https://en.wikipedia.org/wiki/Z_shell) has been [the default on macOS](https://support.apple.com/en-gb/102360) since 2019
+- Windows has [PowerShell](https://en.wikipedia.org/wiki/PowerShell) and the older [Command Prompt](https://en.wikipedia.org/wiki/Cmd.exe). Their commands are different, so on Windows we use Bash with [WSL](https://learn.microsoft.com/en-us/windows/wsl/about)
+- You can [change your default shell](https://en.wikipedia.org/wiki/Chsh), but you do not need to
 :::
 :::
 :::
@@ -244,79 +259,78 @@ Why should you use this...
 :::
 :::
 
-## Why bother with the shell?
-### The programmer's best friend
+## The programmer's best friend
 
-:::{style="margin-top: 40px; font-size: 30px;"}
+:::{style="margin-top: 50px; font-size: 28px;"}
 :::{.incremental}
-1. [Speed.]{.alert} Typing beats hunting through menus with a mouse
+1. [Speed.]{.alert} Typing one command is often faster than clicking through many menus
 
-2. [Power.]{.alert} Some things simply cannot be done from a graphical interface
+2. [Power.]{.alert} Some tasks are very slow with a mouse, such as renaming 500 files. In the shell, you can do them with one line
 
-3. [Reproducibility.]{.alert} A script can be run again. Clicking cannot
+3. [Reproducibility.]{.alert} You can save your commands in a script and run them again. You cannot save your clicks
 
-4. [Portability.]{.alert} The same commands work on your laptop, a [Raspberry Pi](https://www.raspberrypi.com/), or a supercomputer
+4. [Portability.]{.alert} The same commands work on your laptop, on a [Raspberry Pi](https://www.raspberrypi.com/) (a very small computer), and on a supercomputer
 
-5. [Automation.]{.alert} Shells are programmable, so repetitive work becomes a script
+5. [Automation.]{.alert} A script can do repetitive work for you, for example every morning
 
-6. [Employability.]{.alert} Servers, containers, and cloud tools mostly run on Linux, which is why [the shell is having a renaissance](https://effective-shell.com/part-1-transitioning-to-the-shell/the-renaissance-of-the-shell/)
+6. [Employability.]{.alert} Most servers and cloud tools run on Linux, so [shell skills are useful in many jobs](https://effective-shell.com/appendices/perspectives/)
 :::
 :::
 
 # The Unix philosophy {background-color="#1B3A6B"}
 
-## The Unix philosophy
+## Do one thing and do it well
 
-:::{style="margin-top: 40px; font-size: 25px;"}
+:::{style="margin-top: 50px; font-size: 26px;"}
 :::{.columns}
 :::{.column width="55%"}
-- Our tools come from [Unix](https://en.wikipedia.org/wiki/Unix), built at Bell Labs from 1969
-- They still follow the [Unix philosophy](https://en.wikipedia.org/wiki/Unix_philosophy):
+- [Unix](https://en.wikipedia.org/wiki/Unix) is an operating system from Bell Labs. [Ken Thompson](https://en.wikipedia.org/wiki/Ken_Thompson), [Dennis Ritchie](https://en.wikipedia.org/wiki/Dennis_Ritchie), and others started it in 1969
+- macOS and Linux follow its design, so they share many commands
+- The [Unix philosophy](https://en.wikipedia.org/wiki/Unix_philosophy) is the idea that each program should [do one thing and do it well]{.alert}
+- You can then [combine small programs]{.alert} to do bigger tasks
+- For example, `ls` lists your files and `wc -l` counts lines. Together, they count your files:
 
-> **Do One Thing And Do It Well**
+```bash
+$ ls | wc -l
+```
 
-- Each tool is small and does a single job
-- Chain the small tools together and you can build something large
-- Hence the description: [minimalist and modular]{.alert}
+- We will learn how to use the `|` symbol in Lecture 04
 :::
 
 :::{.column width="45%"}
 :::{style="text-align: center;"}
-[![Unix Version 5, 1974. The home directories `ken` and `dmr` belong to Ken Thompson and Dennis Ritchie](figures/unix-v5.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/unix-v5.png"}
+[![](figures/unix-v5.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/unix-v5.png"}
+:::
+
+:::{style="font-size: 20px; text-align: center;"}
+Unix Version 5, from 1974. The folders `ken` and `dmr` have code by Ken Thompson and Dennis Ritchie
 :::
 :::
 :::
 :::
 
-## Things to use the shell for
+## What can you do with the shell?
 
-:::{style="margin-top: 40px; font-size: 32px;"}
+:::{style="margin-top: 50px; font-size: 28px;"}
 :::{.incremental}
-- [Find and navigate files]{.alert} faster than any file browser
-- [Rename and move files in bulk]{.alert}, hundreds at a time
-- [Version control with Git]{.alert}, which you run from the shell
-- [Install and update software]{.alert} with a single command
-- [Connect to remote machines]{.alert} over SSH, including cloud servers
-- [Run jobs on supercomputers]{.alert}, which often offer nothing but a shell
+- [Find files]{.alert}, and search for words inside them
+- [Move, copy, or delete]{.alert} many files at once
+- [Install and update software]{.alert} with one command
+- [Save versions of your code]{.alert} with [Git](https://git-scm.com/), which we will learn in this course
+- [Connect to other computers]{.alert} with [SSH](https://en.wikipedia.org/wiki/Secure_Shell), for example to a server in the cloud
+- [Use a supercomputer]{.alert}, or a group of connected computers, such as the [cluster at Emory's School of Public Health](https://scholarblogs.emory.edu/rsph-hpc/?p=42)
 :::
 :::
 
 # Shell basics 🐚 🤓 {background-color="#1B3A6B"}
 
-## Shell: First look
+## Open your shell
 
-:::{style="margin-top: 30px; font-size: 26px;"}
-
-Let's open up our shell!
-
-A convenient way to do this is through [VS Code's built-in Terminal](https://code.visualstudio.com/docs/editor/integrated-terminal).
-
-Click on the **View** menu, then **Terminal**. You can also use the shortcut ``Ctrl + ` `` (backtick).
-
-Your system default shell is loaded. To find out what that is, type `echo $SHELL` in the terminal.
-
-:::{style="margin-top:30px;"}
-:::
+:::{style="margin-top: 50px; font-size: 26px;"}
+- The easiest way is to use the [terminal in VS Code](https://code.visualstudio.com/docs/terminal/basics)
+- Click on the [View]{.alert} menu, then [Terminal]{.alert}. You can also press ``Ctrl + ` `` (the key is called [backtick](https://en.wikipedia.org/wiki/Backtick))
+- [Windows users]{.alert}: install WSL first, then open VS Code from Ubuntu. Our [WSL tutorial](https://danilofreire.github.io/datasci350/06-wsl-tutorial.html) shows you how
+- VS Code opens your default shell. To see which one it is, type `echo $SHELL` and press `Enter`:
 
 ```bash
 $ echo $SHELL
@@ -324,212 +338,153 @@ $ echo $SHELL
 /bin/zsh
 ```
 
-It is [Z shell](https://ohmyz.sh/) in my case
-
-:::{.incremental}
-... what about you? It is your turn to find out! 🤓
-:::
+- My shell is [Zsh](https://en.wikipedia.org/wiki/Z_shell), because I use a Mac. What about yours? 🤓
 :::
 
 ## Your turn!
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
-:::{.column width="50%"}
-Of course, it's always possible to open up the shell directly if you prefer. It's your turn!
+:::{.column width="55%"}
+Open your terminal and type these commands, one at a time:
 
-- [Linux](https://www.wikihow.com/Open-a-Terminal-Window-in-Ubuntu)
+| Command | What it does |
+|:--|:--|
+| `echo $SHELL` | Shows your default shell |
+| `whoami` | Shows your username |
+| `pwd` | Shows the folder you are in |
+| `mkdir new-folder` | Creates a folder |
+| `ls` | Lists your files and folders |
+| `rmdir new-folder` | Deletes the empty folder |
+| `ls` | Shows that the folder is gone |
 
-- [Mac](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)
-
-- [Windows]{.alert}: install WSL first, using [our tutorial](https://danilofreire.github.io/datasci350/06-wsl-tutorial.html). It gives you the same shell as everyone else
-
-Feel free to check our class tutorial on [how to set up your shell in VS Code](https://danilofreire.github.io/datasci350/01-vscode-anaconda-tutorial.html)
+Compare your results with a colleague. What is different?
 :::
 
-:::{.column width="50%"}
-Open your terminal and type the following commands (without the `$`):
+:::{.column width="45%"}
+You can also open the terminal without VS Code:
+
+- [Mac](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac): press `Cmd + Space` and type "Terminal"
+- [Linux](https://ubuntu.com/tutorials/command-line-for-beginners): press `Ctrl + Alt + T` in Ubuntu
+- [Windows](https://danilofreire.github.io/datasci350/06-wsl-tutorial.html): open Ubuntu from the Start menu, after you install WSL
+
+If you do not have VS Code yet, see our [installation tutorial](https://danilofreire.github.io/datasci350/01-vscode-anaconda-tutorial.html)
+:::
+:::
+:::
+
+## The prompt
+
+:::{style="margin-top: 50px; font-size: 26px;"}
+When you open the terminal, you see the prompt. The first example is Bash, on Linux or WSL. The second is Zsh, on a Mac:
 
 ```bash
-$ echo $SHELL 
-$ whoami 
-$ pwd 
-$ mkdir new-folder
-$ rmdir new-folder
-$ cd ..
-$ ls
+danilo@laptop:~$
+danilo@laptop ~ %
 ```
 
-Share your results with a colleague (or the class)!
-:::
-:::
-:::
-
-## Shell: First look
-
-:::{style="margin-top: 30px; font-size: 27px;"}
-You should see something like:
-
-```bash
-username@hostname:~$
-```
-
-This is shell-speak for: "Who am I and where am I?" 
-
-- `username` denotes a specific user (one of potentially many on this computer).
-
-- `@hostname` denotes the name of the computer or server.
-
-- `:~` denotes the directory path (where `~` signifies the user's home directory).
-
-- `$` (or maybe `%`) denotes the start of the command prompt.
-
-    - (For a special "superuser" called root, the dollar sign will change to a `#`).
-
-```bash
-$ whoami
-$ pwd
-
-dafreir
-/Users/dafreir/Documents/github/datasci350/lectures/lecture-03
-```
+- `danilo` is your [username]{.alert}
+- `laptop` is the [name of the computer]{.alert}
+- `~` is the [folder]{.alert} you are in, and it changes when you move. The symbol `~` means your [home folder](https://en.wikipedia.org/wiki/Home_directory)
+- `$` or `%` is the [end of the prompt]{.alert}. You type your command after it
+- If you see `#` instead, you are the [superuser](https://en.wikipedia.org/wiki/Superuser), also called `root`. This user can change anything on the computer, so be careful!
+- Your prompt may look a little different, and that is fine
 :::
 
 # Syntax {background-color="#1B3A6B"}
 
-## Syntax
+## The parts of a command
 
-:::{style="margin-top: 30px; font-size: 26px;"}
-:::{.columns}
-:::{.column width="50%"}
-All bash commands have the same basic syntax:
+:::{style="margin-top: 50px; font-size: 24px;"}
+Most commands have the same structure:
 
-[**command option(s) argument(s)**]{.alert}
+[**command   options   arguments**]{.alert}
 
-**Examples:**
+For example, this command lists the files in the `Documents` folder, with details:
 
 ```bash
-$ # list files in the Documents directory 
-$ # in long format and human-readable sizes
-$
-$ ls -lh ~/Documents 
+$ ls -lh ~/Documents
+```
+
+:::{style="margin-top: 30px;"}
+:::
+
+| Part | In the example | What it means |
+|:-----|:-------|:-----------------------|
+| [Command]{.alert} | `ls` | What to do: list files |
+| [Options]{.alert} | `-lh` | How to do it: with details and easy-to-read sizes |
+| [Arguments]{.alert} | `~/Documents` | What to use: the `Documents` folder |
+
+:::{style="margin-top: 30px;"}
+:::
+
+- You always need a command, but options and arguments are often [not required]{.alert}. For example, `ls` works alone
+- Put a [space]{.alert} between the parts
+- Capital letters matter: `ls -a` and `ls -A` are different
+:::
+
+## Options
+
+:::{style="margin-top: 50px; font-size: 26px;"}
+:::{.columns}
+:::{.column width="50%"}
+- [Options]{.alert} change how a command works. They are also called [flags]{.alert}
+- Most options are a dash and one letter:
+  - `ls -l` shows details, such as size and date
+  - `ls -a` shows all files, including [hidden ones](https://en.wikipedia.org/wiki/Hidden_file_and_hidden_directory)
+  - `ls -h`, used with `-l`, shows sizes that are easy to read, such as `4K`
+- Some options are words. They start with two dashes
+- You do not need to memorise them. We will soon learn how to look them up
+:::
+
+:::{.column width="50%"}
+You can put several letters after one dash. These two commands do the same thing:
+
+```bash
+# l: details, a: all, h: readable sizes
+$ ls -l -a -h
+$ ls -lah
 ```
 
 <br>
 
-```bash
-$ # sort the file and display 
-$ # only unique lines
-$
-$ sort -u file.txt 
-```
-:::
-
-:::{.column width="50%"}
-[Commands]{.alert}
-
-- You don't always need options or arguments
-
-- For example:
-  - `ls ~/Documents/` and `ls -lh ~/Documents` are both valid commands that will yield (different) output
-
-- However, you always need a command!
-:::
-:::
-:::
-
-## Syntax
-
-:::{style="margin-top: 30px; font-size: 26px;"}
-:::{.columns}
-:::{.column width="50%"}
-All Bash commands have the same basic syntax:
-
-command [option(s)]{.alert} argument(s)
-
-**Examples:**
+These two commands also do the same thing. They sort the lines of a file and remove the repeated ones:
 
 ```bash
-$ # list files in the Documents directory 
-$ # in long format and human-readable sizes
-$
-$ ls -lh ~/Documents 
-```
-
-<br>
-
-```bash
-$ # sort the file and display 
-$ # only unique lines
-$
-$ sort -u file.txt 
-```
-:::
-
-:::{.column style="width: 40%; font-size: 22px;"}
-[Options]{.alert} (also called [flags]{.alert})
-
-- Start with a dash, usually one letter
-- Chain several under a single dash
-
-```bash
-$ ls -l -a -h /var/log  # this works
-$ ls -lah /var/log      # so does this
-```
-
-- Longer, spelled-out names take two dashes
-
-:::{style="font-size: 24px;"}
-```bash
+$ sort -u file.txt
 $ sort --unique file.txt
 ```
 :::
-
-- `-l` long listing, `-a` all files including hidden ones, `-h` readable sizes
-- `-u` on `sort` keeps only unique lines
-- Hard to remember what each letter means? [You're totally right!]{.alert}
-:::
 :::
 :::
 
-## Syntax
+## Arguments
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+:::{style="margin-top: 50px; font-size: 26px;"}
 :::{.columns}
 :::{.column width="50%"}
-All Bash commands have the same basic syntax:
+- [Arguments]{.alert} tell the command what to work with
+- They can be files, folders, or text
+- Some commands work without arguments. `ls` alone lists the folder you are in
+- Some accept many arguments. The first example creates three folders
+- Some need two. In the second example, `mv` moves a file:
+  - The first argument is the file to move
+  - The second is the new place and the new name
+:::
 
-command option(s) [argument(s)]{.alert}
-
-**Examples:** 
+:::{.column width="50%"}
+Create three folders:
 
 ```bash
-$ # list files in the Documents directory 
-$ # with human-readable sizes
-$ ls -lh ~/Documents/
+$ mkdir data code figures
 ```
 
 <br>
 
-```bash
-$ # sort the file and remove duplicates
-$ sort -u file.txt
-```
-:::
-
-::: {.column width="50%"}
-[Arguments]{.alert}
-
--   Tell the command *what* to operate on
-
--   What counts as a valid argument depends on the command
-
--   Can be a file, path, a set of files and folders, a string, and more
-
--   Sometimes more than just one argument is needed:
+Move `cat.png` to the `figures` folder, and change its name to `cat02.png`:
 
 ```bash
-$ mv figs/cat.png best-figs/cat02.png
+$ mv cat.png figures/cat02.png
 ```
 :::
 :::
@@ -537,124 +492,96 @@ $ mv figs/cat.png best-figs/cat02.png
 
 # Help! 🆘 😟 {background-color="#1B3A6B"}
 
-## Multiple ways to get help
+## How to get help
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-- `man ls` opens the manual page for `ls`. Press `q` to quit
-
-- Manual pages come in numbered sections. Run `man man` to see them
-
-- [`cht.sh`](https://cht.sh/) gives short, practical answers straight in the terminal (you may need to [install `curl`](https://curl.se/download.html) first):
+- `man ls` opens the [manual]{.alert} for `ls`. We will see it on the next slide
+- [`cht.sh`](https://github.com/chubin/cheat.sh) shows [short examples]{.alert} of a command, as in the picture. You may need to [install `curl`](https://curl.se/download.html) first:
 
 ```bash
-$ curl cht.sh/ls
+$ curl cht.sh/mv
 ```
 
-:::{style="text-align: center"}
-[![](figures/chtsh.png){width="70%"}](#){data-modal-type="image" data-modal-url="figures/chtsh.png"}
+:::{style="text-align: center;"}
+[![](figures/chtsh.png){width="65%"}](#){data-modal-type="image" data-modal-url="figures/chtsh.png"}
 :::
 :::
 
-::: {.column width="50%"}
-[![](figures/beatles-help.jpeg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/beatles-help.jpeg"}
+:::{.column width="50%"}
+[![](figures/beatles-help.jpeg){width="85%"}](#){data-modal-type="image" data-modal-url="figures/beatles-help.jpeg"}
 
-- Or you can use an LLM (or Google) to search for help on a command 
-- There's a great chance that someone else has already asked the same question you have 😉
+- If `cht.sh` is down, try again later
+- You can also [search online]{.alert}. Many people have had the same question before you 😉
+- Remember that AI tools are [not allowed]{.alert} in this course, unless a task asks for them
 :::
 :::
 :::
 
-## Multiple ways to get help
+## Read the manual with `man`
 
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-- You can also install the `tldr` tool ([GitHub repository](https://github.com/tldr-pages/tldr)) which provides simplified help pages for common commands. Run it like this: `tldr command`
-
-```bash
-$ tldr ls
-
-Successfully updated local database
-
-ls
-
-List directory contents.
-More information: <https://www.gnu.org/software/coreutils/manual/html_node/ls-invocation.html>.
-
-- List files one per line:
-    ls -1
-
-- List all files, including hidden files:
-    ls [-a|--all]
-
-- List files with a trailing symbol to indicate file type (directory/, symbolic_link@, executable*, ...):
-    ls [-F|--classify]
-
-...
-```
-:::
-
-::: {.column width="50%"}
-[![](figures/beatles-help.jpeg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/beatles-help.jpeg"}
-
-- For more info on how to get help, see [here](https://effective-shell.com/part-1-transitioning-to-the-shell/getting-help/)
-:::
-:::
-:::
-
-## Getting help with `man`
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-
-The `man` command ("manual pages") is your friend if you need help
-
 ```bash
 $ man ls
 
-LS(1)               General Commands Manual          LS(1)
+LS(1)    General Commands Manual    LS(1)
 
 NAME
      ls – list directory contents
 
 SYNOPSIS
-     ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when]
-    [-D format] [file ...]
+     ls [-ABCFGHILOPRSTU...] [file ...]
 
 DESCRIPTION
-     For each operand that names a file of a type other than directory, ls
-     displays its name as well as any requested, associated information.  For
-     each operand that names a file of type directory, ls displays the names
-     of files contained within that directory, as well as any requested,
-     associated information.
+     If no operands are given, the
+     contents of the current directory
+     are displayed.
 
-     If no operands are given, the contents of the current directory are
-     displayed.  If more than one operand is given, non-directory operands are
-
-... (the manual continues; press q to quit)
+     ...
 ```
-
 :::
 
-## Getting help with `man`
+:::{.column width="50%"}
+- [`man`](https://en.wikipedia.org/wiki/Man_page) is short for "manual"
+- This is a short version of the page for `ls`. The main parts are:
+  - [NAME]{.alert}: what the command does
+  - [SYNOPSIS]{.alert}: how to write it
+  - [DESCRIPTION]{.alert}: details and options
+- [Square brackets]{.alert} mean that a part is not required, so `ls` works alone
+- [Three dots]{.alert} after `file` mean that you can write more than one file or folder
+- Press `q` to close the manual
+:::
+:::
+:::
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+## Move around a manual page
+
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-`man` shows the page in a [pager]{.alert}, a small viewer for long text. The keys you need:
+Manual pages can be long. These keys help you find what you need:
 
-- `j` and `k`, or the arrow keys, move one line
-- `d` and `u` move half a page, `space` and `b` a whole one
-- `g` and `G` jump to the very start and the very end
-- `/pattern` searches forwards, `?pattern` backwards. Then `n` and `N` for the next and previous hit
-- `q` quits
-- `h` lists every other key
+| Key | What it does |
+|:--|:--|
+| Arrow keys | Move up or down one line |
+| `Space` | Go to the next page |
+| `b` | Go back one page |
+| `g` and `G` | Go to the start and to the end |
+| `/size` and `Enter` | Search for the word "size" |
+| `n` and `N` | Next and previous result |
+| `h` | Show all the keys |
+| `q` | Close the manual |
+
+The program that shows the page is called a [pager](https://en.wikipedia.org/wiki/Terminal_pager)
 :::
 
 :::{.column width="50%"}
 :::{style="text-align: center;"}
 [![](figures/rtfm-bayeux.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/rtfm-bayeux.png"}
+
 [RTFM](https://en.wikipedia.org/wiki/RTFM)! 😂
 
 **Always check the documentation!**
@@ -665,246 +592,222 @@ DESCRIPTION
 
 ## `man` page explorer challenge
 
-:::{style="margin-top: 30px; font-size: 26px;"}
-Partner up and choose a command from the list below. Use `man` to complete these tasks:
+:::{style="margin-top: 50px; font-size: 24px;"}
+Work with a partner. Each of you chooses a different command: `ls`, `cp`, `mv`, `mkdir`, `touch`, `cat`, `sort`, or `wc`. Then use `man` to do these tasks:
 
-:::{style="margin-top: 30px; margin-bottom: 30px;"}
-```bash
-$ # Choose one (or all) of the following commands:
-$ ls, cp, mv, rm, mkdir, rmdir, touch, cat, find, head, wc
-```
-:::
-
-1. Summarise the command's purpose in one sentence
+1. Explain what the command does in one sentence
 2. Find an interesting option and explain what it does
-3. Create an example using your command with at least two options
-4. Bonus: Combine your command with your partner's in a single line
+3. Write an example with your command and at least one option, and run it
+4. [Bonus]{.alert}: run your command and your partner's command in one line. Put `&&` between them. The second command runs only if the first one works
 
-You have about 5-10 minutes. Be ready to share your findings!
+You have about 5 minutes. Be ready to share what you found!
 
-Reflection: How was using `man` compared to online searches? How might you use it in future projects?
+[Discussion]{.alert}: is `man` easier or harder to use than an online search? Why?
+
+[WSL users]{.alert}: if `man` does not work, run `sudo apt update` and then `sudo apt install man-db manpages`
 :::
 
 # Navigating your file system 🧭 {background-color="#1B3A6B"}
 
-## Navigating your file system
+## Files and folders
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+:::{style="margin-top: 50px; font-size: 26px;"}
 :::{.columns}
 :::{.column width="50%"}
 :::{.incremental}
-- Phones and tablets hide the file system from you completely
-- In data science you need to find your way around it quickly
-- The questions that keep coming up:
-  - Where am I right now?
-  - Where is my home directory?
-  - Where are my files, and where do I want to put them?
-  - How do I get from here to there?
+- Phones and tablets hide most of your folders from you
+- In data science, you need to know where your files are, because your code has to open them
+- A folder is also called a [directory](https://en.wikipedia.org/wiki/Directory_(computing)). Folders can have other folders inside them
+- In the terminal, you are always inside one folder. We will learn to answer these questions:
+  - Where am I now?
+  - What is in this folder?
+  - How do I go to another folder?
 :::
 :::
 
-::: {.column width="50%"}
+:::{.column width="50%"}
 [![](figures/that-way-giphy.gif){width="100%"}](#){data-modal-type="image" data-modal-url="figures/that-way-giphy.gif"}
 :::
 :::
 :::
 
-## Navigation
+## Move between folders
 
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 50px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-Key navigation commands are:
-
-- `pwd` to print (the current) working directory
-- `cd` to change directory
-
-```bash
-$ pwd
-
-/Users/dafreir/Documents/github/datasci350/lectures/lecture-03
-```
-
-Paths can be [absolute]{.alert} (from the top) or [relative]{.alert} (from where you are). Prefer relative ones, and use these shortcuts:
-
-- `~` your home folder
-- `.` the current directory
-- `..` the directory above
+- `pwd` (print working directory) shows the folder you are in
+- `cd` (change directory) moves you to another folder
+- A [path](https://en.wikipedia.org/wiki/Path_(computing)) is the address of a file or folder. There are two types:
+  - [Absolute]{.alert}: the full address, such as `/Users/danilo/datasci350`
+  - [Relative]{.alert}: it starts from the folder you are in, such as `lectures`
+- [Use relative paths in your projects]{.alert}, so your code also works on other computers
+- `~` is your home folder, `.` is the folder you are in, and `..` is the folder above
 :::
 
 :::{.column width="50%"}
-:::{.fragment .fade-in}
-
-Let's try it out!
-
-Accessing the `figures/` directory:
+:::{.fragment .fade-in style="margin-top: -20px;"}
+Go into the `lectures` folder:
 
 ```bash
-$ # mkdir figures # Create a directory called figures (if it doesn't exist)
-$ cd figures # Change to the figures directory
 $ pwd
+/Users/danilo/datasci350
 
-/Users/dafreir/Documents/github/datasci350/lectures/lecture-03/figures
+$ cd lectures
+$ pwd
+/Users/danilo/datasci350/lectures
 ```
 
-Now, let's go up one level:
+Go back to the folder above:
 
 ```bash
-$ cd ../ # Go up one level, to the parent directory
+$ cd ..
 $ pwd
-
-/Users/dafreir/Documents/github/datasci350/lectures/lecture-03
+/Users/danilo/datasci350
 ```
 
-Up two levels:
+Go up two folders with `cd ../..`
+
+On Linux and WSL, the path starts with `/home`, not `/Users`
+:::
+:::
+:::
+:::
+
+## Do not use spaces in names
+
+:::{style="margin-top: 50px; font-size: 25px;"}
+:::{.columns}
+:::{.column width="55%"}
+- If your folder is called `My Documents`, this does not work:
 
 ```bash
-$ cd ../../ # Go up two levels
-$ pwd
-
-/Users/dafreir/Documents/github/datasci350
+$ cd My Documents
 ```
+
+- The space separates arguments, so the shell sees [two]{.alert}: `My` and `Documents`
+- You can solve this in two ways:
+  - Use quotation marks: `cd "My Documents"`
+  - Put a `\` before the space: `cd My\ Documents`
+- [Press the `Tab` key]{.alert} after the first letters of a name, and the shell completes it for you
+- It is better to [avoid spaces]{.alert}. Use `-` or `_`, such as `assignment-05` or `assignment_05`
+:::
+
+:::{.column width="45%"}
+:::{style="text-align: center;"}
+[![](figures/expanding-brain.jpg){width="75%"}](#){data-modal-type="image" data-modal-url="figures/expanding-brain.jpg"}
 :::
 :::
 :::
 :::
 
-## Navigation
+## Cheat sheet
 
-:::{style="font-size: 24px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
+[You do not need to memorise all of these commands today]{.alert}. We will practise them, and learn new ones, in the next classes 😉
+
 :::{.columns}
 :::{.column width="50%"}
-Beware of spaces in names. Say you have a folder called "My Documents" (I'm looking at you, Windows)
-
-- `cd My Documents` fails. Bash reads `My` and `Documents` as two separate arguments
-- Two ways around it:
-  - Quote the name: `cd "My Documents"`
-  - Escape the space: `cd My\ Documents`. Tab completion does this for you
-- Better still: [never put spaces in names]{.alert}
-- Use lowercase with dashes or underscores, like `assignment-05` or `assignment_05`
-:::
-
-::: {.column width="50%"}
-:::{style="text-align: center; margin-top: 40px;"}
-[![](figures/expanding-brain.jpg){width="60%"}](#){data-modal-type="image" data-modal-url="figures/expanding-brain.jpg"}
-:::
-:::
-:::
-:::
-
-## More navigation commands: A cheat sheet
-
-:::{style="margin-top: 30px; font-size: 28px;"}
-:::{.columns}
-:::{.column width="50%"}
-[Getting around]{.alert}
+[Move around]{.alert}
 
 | Command | What it does |
 |:--|:--|
-| `pwd` | Print the working directory |
-| `cd dir` | Change directory |
-| `cd -` | Back to where you just were |
-| `ls` | List files here |
-| `ls -l` | Long format, with details |
+| `pwd` | Show the folder you are in |
+| `cd folder` | Go to a folder |
+| `cd ..` | Go to the folder above |
+| `cd ~` | Go to your home folder |
+| `cd -` | Go back to the last folder |
+| `ls` | List files and folders |
 | `ls -a` | Include hidden files |
-| `ls -lh` | Long format, readable sizes |
-| `ls -R` | Include subdirectories |
-| `~` `.` `..` | Home, here, one level up |
+| `ls -lh` | Show details and readable sizes |
+| `ls -R` | Include the folders inside |
 :::
 
 :::{.column width="50%"}
-[Working with files]{.alert}
+[Work with files]{.alert}
 
 | Command | What it does |
 |:--|:--|
-| `mkdir` | Create a directory |
+| `mkdir` | Create a folder |
 | `touch` | Create an empty file |
-| `cp` | Copy |
-| `mv` | Move, or rename |
-| `rm` | Delete a file. No undo! |
-| `rmdir` | Delete an empty directory |
-| `cat` | Show what is in a file |
+| `cp` | Copy a file |
+| `mv` | Move or rename a file |
+| `rm` | Delete a file [forever]{.alert} |
+| `rmdir` | Delete an empty folder |
+| `cat` | Show the text in a file |
 | `find` | Search for files |
 
-A fuller list is [here](https://effective-shell.com/part-1-transitioning-to-the-shell/navigating-your-system/)
+See more in this [quick guide](https://effective-shell.com/appendices/shell-basics/)
 :::
 :::
 :::
 
 ## Shell navigation exercise
 
-:::{style="margin-top: 30px; font-size: 26px;"}
-Type each command. Look at the result before you move on
+:::{style="margin-top: 50px; font-size: 26px;"}
+Type each command, and look at the result before you continue:
 
-1. Go to your home directory: `cd ~`
-2. Create a directory and enter it: `mkdir practice && cd practice`
+1. Go to your home folder: `cd ~`
+2. Create a folder and go into it: `mkdir practice && cd practice`
 3. Create two empty files: `touch file1.txt file2.txt`
-4. List the contents: `ls`
+4. List the files: `ls`
 5. Rename `file2.txt` to `file3.txt`: `mv file2.txt file3.txt`
-6. List again to check, then go home: `ls && cd ~`
-7. [Warning]{.alert}: `rm -rf` deletes at once, with no Trash and no undo. Read the path, then delete the directory: `rm -rf practice`
-8. Check that it is gone: `ls`
+6. List the files again, then go home: `ls && cd ~`
+7. Delete the folder and the files inside it: `rm -r practice`
+8. Check that the folder is gone: `ls`
+
+[Be careful with `rm`!]{.alert} It deletes files immediately, with [no Trash and no undo]{.alert}. Always read the name before you press `Enter`
 :::
 
-## Shell navigation exercise to try at home
+## Try it at home {#question01}
 
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}  
-1. Go to your home directory: `cd ~`
-2. Create a directory: `mkdir shell-practice`
-3. Enter it: `cd shell-practice`
-4. Create three empty files: `touch file1.txt file2.txt file3.txt`
-5. List the contents: `ls`
-6. Create a subdirectory: `mkdir subdir`
-:::
+:::{style="margin-top: 50px; font-size: 25px;"}
+Write the commands yourself. The cheat sheet can help you:
 
-:::{.column width="50%"}
-7. Move a file into it: `mv file2.txt subdir/`
-8. Copy a file: `cp file1.txt file4.txt`
-9. List everything, subdirectory included: `ls -R`
-10. Go up one level: `cd ..`
-11. [Warning]{.alert}: the next command deletes the folder and everything inside it. Check the name, then run `rm -r shell-practice`
-12. Check that it is gone: `ls`
+1. Go to your home folder
+2. Create a folder called `my-test`, and go into it
+3. Create two files: `a.txt` and `b.txt`
+4. Create a folder called `backup`
+5. Move `b.txt` into `backup`
+6. Copy `a.txt` to a new file, `c.txt`
+7. List all files, including those in `backup`
+8. Go to the folder above
+9. Delete `my-test` and its files
+10. Check that the folder is gone
 
-Bonus: use `man` to read about any command you used.
-
-- Which commands surprised you?
-- Which did you find most useful?
-:::
-:::
+[[Solution]{.button}](#sec-solution01)
 :::
 
 ## Summary
-### Today we...
 
-:::{style="margin-top:40px; font-size: 28px;"}
+:::{style="margin-top: 50px; font-size: 27px;"}
 :::{.incremental}
-- The [shell]{.alert} runs your commands. The [terminal]{.alert} is the window you type them in
-- Every command has the same shape: `command [options] arguments`
-- Options are short (`-l`) or spelled out (`--unique`), and they combine: `ls -lah`
-- `pwd` says where you are, `ls` shows what is there, `cd` moves you
-- `~` is home, `.` is here, `..` is one level up
-- `man`, `tldr`, and `cht.sh` answer your questions. `q` gets you out of the pager
-- The [Unix philosophy]{.alert}: small tools that each do one thing, combined to do big things
+- The [terminal]{.alert} is the window where you type. The [shell]{.alert} reads your commands and runs them
+- The [Unix philosophy]{.alert}: each program does one thing well, and you can combine them
+- Most commands have the same structure: `command options arguments`
+- You can write options together, such as `ls -lah`
+- `pwd` shows where you are, `ls` lists your files, and `cd` moves you to another folder
+- `~` is your home folder, `.` is the folder you are in, and `..` is the folder above
+- `man` opens the manual of a command. Press `q` to close it
+- `rm` deletes files forever, so be careful!
 :::
 :::
 
 ## Next class
 
-:::{style="margin-top:40px; font-size: 25px;"}
+:::{style="margin-top: 50px; font-size: 25px;"}
 :::{.columns}
-:::{.column width="40%"}
-- [Managing files]{.alert}: create, copy, move, and delete them from the terminal
-- [Wildcards and `find`]{.alert}, so you can act on many files at once
-- [Working with text]{.alert}: `cat`, `head`, `grep`, and `sed`
-- [Pipes and redirects]{.alert}, chaining small tools into bigger ones. The Unix philosophy in action
-- [Loops and shell scripts](https://en.wikipedia.org/wiki/Shell_script){.alert}, to automate what you would otherwise repeat
-- Bring your laptop. We will be typing 🤓
+:::{.column width="45%"}
+- [Manage files]{.alert}: create, copy, move, and delete them
+- [Find files]{.alert} with `find`, and use many files at once with [wildcards](https://en.wikipedia.org/wiki/Glob_(programming)), such as `*.csv`
+- [Work with text]{.alert}: read, search, and edit files in the terminal, as in the picture
+- [Combine commands]{.alert} with the `|` symbol, called a [pipe](https://en.wikipedia.org/wiki/Pipeline_(Unix))
+- [Write a shell script](https://en.wikipedia.org/wiki/Shell_script) to repeat your work automatically
+- Please bring your laptop. We will type a lot 🤓
 :::
 
-:::{.column width="60%"}
-:::{style="text-align: center; margin-top: -30px;"}
+:::{.column width="55%"}
+:::{style="text-align: center;"}
 [![](figures/lecture.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/lecture.png"}
 :::
 :::
@@ -913,4 +816,27 @@ Bonus: use `man` to read about any command you used.
 
 # Questions? 😉 {background-color="#1B3A6B"}
 
-# Thank you very much and see you soon! 😊 🙏🏼{background-color="#1B3A6B"}
+# Thank you very much! 😊 {background-color="#1B3A6B"}
+
+## Solution - Try it at home {#sec-solution01}
+
+:::{style="margin-top: 50px; font-size: 26px;"}
+The line numbers are the same as the task numbers:
+
+```bash
+$ cd ~
+$ mkdir my-test && cd my-test
+$ touch a.txt b.txt
+$ mkdir backup
+$ mv b.txt backup
+$ cp a.txt c.txt
+$ ls -R
+$ cd ..
+$ rm -r my-test
+$ ls
+```
+
+[Bonus]{.alert}: use `man` to learn a new option for one of these commands
+
+[[Back to the exercise]{.button}](#question01)
+:::

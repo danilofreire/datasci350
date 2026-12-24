@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 518" role="img" aria-label="Table with the 16 hexadecimal digits, from 0 to F, and their values in binary, from 0000 to 1111, and in decimal, from 0 to 15." font-family="'Open Sans', Helvetica, Arial, sans-serif" text-anchor="middle">
+  <rect width="620" height="518" fill="#ffffff"/>
+  <rect width="620" height="38" fill="#1B3A6B"/>
+  <g fill="#ffffff" font-size="19" font-weight="700">
+    <text x="103" y="26">Hexadecimal</text>
+    <text x="310" y="26">Binary</text>
+    <text x="517" y="26">Decimal</text>
+  </g>
+  <g fill="#dde5f2">
+    <rect y="68" width="620" height="30"/>
+    <rect y="128" width="620" height="30"/>
+    <rect y="188" width="620" height="30"/>
+    <rect y="248" width="620" height="30"/>
+    <rect y="308" width="620" height="30"/>
+    <rect y="368" width="620" height="30"/>
+    <rect y="428" width="620" height="30"/>
+    <rect y="488" width="620" height="30"/>
+  </g>
+  <g fill="#222222" font-size="19">
+    <text x="103" y="60" fill="#1B3A6B" font-weight="700">0</text>
+    <text x="310" y="60" font-family="Menlo, Consolas, monospace">0000</text>
+    <text x="517" y="60">0</text>
+    <text x="103" y="90" fill="#1B3A6B" font-weight="700">1</text>
+    <text x="310" y="90" font-family="Menlo, Consolas, monospace">0001</text>
+    <text x="517" y="90">1</text>
+    <text x="103" y="120" fill="#1B3A6B" font-weight="700">2</text>
+    <text x="310" y="120" font-family="Menlo, Consolas, monospace">0010</text>
+    <text x="517" y="120">2</text>
+    <text x="103" y="150" fill="#1B3A6B" font-weight="700">3</text>
+    <text x="310" y="150" font-family="Menlo, Consolas, monospace">0011</text>
+    <text x="517" y="150">3</text>
+    <text x="103" y="180" fill="#1B3A6B" font-weight="700">4</text>
+    <text x="310" y="180" font-family="Menlo, Consolas, monospace">0100</text>
+    <text x="517" y="180">4</text>
+    <text x="103" y="210" fill="#1B3A6B" font-weight="700">5</text>
+    <text x="310" y="210" font-family="Menlo, Consolas, monospace">0101</text>
+    <text x="517" y="210">5</text>
+    <text x="103" y="240" fill="#1B3A6B" font-weight="700">6</text>
+    <text x="310" y="240" font-family="Menlo, Consolas, monospace">0110</text>
+    <text x="517" y="240">6</text>
+    <text x="103" y="270" fill="#1B3A6B" font-weight="700">7</text>
+    <text x="310" y="270" font-family="Menlo, Consolas, monospace">0111</text>
+    <text x="517" y="270">7</text>
+    <text x="103" y="300" fill="#1B3A6B" font-weight="700">8</text>
+    <text x="310" y="300" font-family="Menlo, Consolas, monospace">1000</text>
+    <text x="517" y="300">8</text>
+    <text x="103" y="330" fill="#1B3A6B" font-weight="700">9</text>
+    <text x="310" y="330" font-family="Menlo, Consolas, monospace">1001</text>
+    <text x="517" y="330">9</text>
+    <text x="103" y="360" fill="#1B3A6B" font-weight="700">A</text>
+    <text x="310" y="360" font-family="Menlo, Consolas, monospace">1010</text>
+    <text x="517" y="360">10</text>
+    <text x="103" y="390" fill="#1B3A6B" font-weight="700">B</text>
+    <text x="310" y="390" font-family="Menlo, Consolas, monospace">1011</text>
+    <text x="517" y="390">11</text>
+    <text x="103" y="420" fill="#1B3A6B" font-weight="700">C</text>
+    <text x="310" y="420" font-family="Menlo, Consolas, monospace">1100</text>
+    <text x="517" y="420">12</text>
+    <text x="103" y="450" fill="#1B3A6B" font-weight="700">D</text>
+    <text x="310" y="450" font-family="Menlo, Consolas, monospace">1101</text>
+    <text x="517" y="450">13</text>
+    <text x="103" y="480" fill="#1B3A6B" font-weight="700">E</text>
+    <text x="310" y="480" font-family="Menlo, Consolas, monospace">1110</text>
+    <text x="517" y="480">14</text>
+    <text x="103" y="510" fill="#1B3A6B" font-weight="700">F</text>
+    <text x="310" y="510" font-family="Menlo, Consolas, monospace">1111</text>
+    <text x="517" y="510">15</text>
+  </g>
+  <rect x="1" y="1" width="618" height="516" fill="none" stroke="#1B3A6B" stroke-width="2"/>
+</svg>

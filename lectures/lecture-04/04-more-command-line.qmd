@@ -22,7 +22,6 @@ editor:
 # Recap 📚 {background-color="#1B3A6B"}
 
 ## Brief recap
-### Why the shell?
 
 :::{style="margin-top: 30px; font-size: 25px;"}
 
@@ -34,7 +33,7 @@ editor:
 - [Options start with a dash,]{.alert} and they combine: `ls -lah`
 - `pwd` says where you are, `ls` shows what is there, `cd` moves you
 - `~` is home, `.` is here, `..` is one level up
-- `man`, `tldr`, and `cht.sh` when you get stuck
+- `man` and `cht.sh` help you when you get stuck
 :::
 
 :::{.column width="50%"}
@@ -46,88 +45,49 @@ editor:
 :::
 :::
 
-## The `man` command issue in WSL
+## WSL users: how to fix `man`
 
-:::{style="margin-top: 30px; font-size: 24px;"}
-- On Windows WSL, `man` often does not work out of the box
-- Minimal Ubuntu images ship without the manual pages to save space
-- You will see `man: command not found`, or `No manual entry for ls`
+:::{style="margin-top: 50px; font-size: 25px;"}
+- On [WSL](https://learn.microsoft.com/en-us/windows/wsl/about), the `man` command sometimes does not work
+- Some Ubuntu installations leave out the manual pages to save space
 
-[Possible solutions:]{.alert}
+[If you see `man: command not found`]{.alert}, install the manual:
 
-:::: {.columns}
-::: {.column width="50%"}
-Installation options:
+```bash
+sudo apt update
+sudo apt install man-db manpages
+```
 
-- Install the `man-db` and `manpages` packages:
-  ```bash
-  sudo apt update
-  sudo apt install man-db manpages
-  ```
+[If you see `No manual entry for ls`, or a message about a "minimized" system]{.alert}, restore the missing pages. This takes a few minutes:
 
-- Alternative installation command:
+```bash
+sudo apt install unminimize
+sudo unminimize
+```
 
-  ```bash
-  sudo apt install man
-  ```
-:::
-
-::: {.column width="50%"}
-Testing the installation:
-
-- After installation, test with:
-  ```bash
-  man ls
-  man cp
-  man man
-  ```
-:::
-::::
+- Then test it with `man ls`. Press `q` to close the manual
 :::
 
 ## Installing software: Homebrew
 
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="52%"}
-- [Homebrew](https://brew.sh) is a [package manager]{.alert}: it downloads, installs, and updates command line tools for you
-- It works on macOS, Linux, and WSL. Install it by pasting this into your terminal:
+:::{style="margin-top: 30px; font-size: 25px;"}
+- [Homebrew](https://brew.sh) is a [package manager]{.alert}. It installs and updates command line tools for you
+- It works on macOS, Linux, and WSL. We will use it in this course, so [please install it today]{.alert}
+- Website: <https://brew.sh/>
+
+[1. Paste this command into your terminal.]{.alert} It may ask for your computer password. You will not see the letters when you type, and that is normal:
 
 ```bash
-/bin/bash -c "$(curl -fsSL \
-https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-- After that, installing a tool is one line:
+[2. Do not close the terminal!]{.alert} Copy and run the commands that appear under "Next steps", so that your shell can find `brew`
 
-```text
-$ brew install jq
-==> Fetching downloads for: jq
-✔︎ Bottle jq (1.8.2)
-==> Pouring jq--1.8.2.arm64_tahoe.bottle.1.tar.gz
-🍺  /opt/homebrew/Cellar/jq/1.8.2: 20 files, 1.2MB
+[3. Test it.]{.alert} Install `tree`, a small tool that we will use later in this lecture:
+
+```bash
+brew install tree
 ```
-
-- `brew list` shows what you have, `brew upgrade` updates everything, `brew uninstall name` removes one
-- On Windows WSL and Ubuntu you can also use `apt`: `sudo apt install jq`
-:::
-
-:::{.column width="48%"}
-:::{style="text-align: center; margin-top: -30px;"}
-[![](figures/homebrew-home-2026.png){width="88%"}](#){data-modal-type="image" data-modal-url="figures/homebrew-home-2026.png"}
-:::
-:::{style="text-align: center; font-size: 17px;"}
-<https://brew.sh>
-:::
-
-:::{style="background: rgba(27, 58, 107, 0.08); padding: 12px; border-radius: 10px; font-size: 19px; margin-top: 10px;"}
-Packages you may meet in this course and beyond:
-
-- `git`, `gh` (GitHub CLI), `wget`, `curl`, `tree`, `tldr`
-- `jq` (read JSON), `duckdb`, `sqlite`, `pandoc`, `quarto`, `uv`, `neovim`
-:::
-:::
-:::
 :::
 
 # Managing your files 🗂 {background-color="#1B3A6B"}
@@ -151,244 +111,227 @@ Packages you may meet in this course and beyond:
 :::
 :::
 
-## Create: `mkdir` and `touch`
+## Create and delete: `mkdir`, `touch`, and `rm`
 
-:::{style="margin-top: 30px; font-size: 25px;"}
+:::{style="margin-top: 30px; font-size: 24px;"}
+The next examples use the files of this lecture, so your results will be different. You can practise with your own files
+
 :::{.columns}
 :::{.column width="50%"}
-- `mkdir` creates directories:
+- `mkdir` creates a folder:
 
 ```{bash, eval=FALSE, echo=TRUE}
 mkdir testing
 ```
-- `-p` creates the parent directories too, builds a [whole tree in one command]{.alert}, and never complains if a directory already exists:
+
+- `-p` also creates the parent folder, `testing02`:
 
 ```{bash, eval=FALSE, echo=TRUE}
 mkdir -p testing02/subdir
 ```
-:::
 
-:::{.column width="50%"}
-- `touch` creates empty files:
+- `touch` creates empty files. If a file already exists, its [contents do not change]{.alert}:
 
 ```{bash, eval=FALSE, echo=TRUE}
 touch testing/test1.txt testing/test2.txt
 ```
 
-- On a file that already exists, `touch` only updates its timestamps. [The contents stay untouched]{.alert}
 - Check that it worked:
 
 ```{bash, echo=TRUE}
 ls testing
 ```
 :::
-:::
-:::
 
-## Remove: `rm` and `rmdir`
-
-:::{style="margin-top: 30px; font-size: 25px;"}
-:::{.columns}
 :::{.column width="50%"}
-- Let's delete the objects that we just created 
-- Start with one of the `.txt` files, by using `rm`
-- We could delete all the files at the same time, but you'll see why I want to keep some
+- `rm` deletes files:
 
 ```{bash, eval=FALSE, echo=TRUE}
 rm testing/test1.txt
 ```
 
+- `rmdir` deletes a folder, but only if it is [empty]{.alert}:
+
+```{bash, eval=FALSE, echo=TRUE}
+rmdir testing
+rmdir: testing: Directory not empty
+```
+
+- `rm -r` ([recursive]{.alert}) deletes a folder and everything inside it:
+
+```{bash, eval=FALSE, echo=TRUE}
+rm -r testing
+```
+
+- `rm -rf` ([force]{.alert}) does the same, but never asks for confirmation. Check the path first!
+
 ```{bash, eval=TRUE, echo=FALSE}
 touch test.txt
 ```
 :::
-
-:::{.column width="50%"}
-- The equivalent command for directories is `rmdir`
-
-```{bash, eval=FALSE, echo=TRUE}
-rmdir testing
-
-rmdir: testing: Directory not empty
-```
-
-- `rmdir` only removes [empty]{.alert} directories
-- For a directory with files in it, use `rm -r` ([recursive]{.alert}). `-r` and `-R` are the same thing for `rm`
-- Adding `-f` ([force]{.alert}) never asks and ignores missing files. Double-check the path first
-
-```{bash, eval=FALSE, echo=TRUE}
-rm -rf testing ## Success
-```
-:::
 :::
 :::
 
-## Copy: `cp`
+## Copy and move: `cp` and `mv`
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-Syntax: `cp object path/newname`
-
-- Leave out `newname` and the copy keeps the original one
-- [Careful]{.alert}: `cp` overwrites a file with the same name without asking. Add `-i` to be asked first
-
 ```{bash, eval=TRUE, echo=FALSE}
 rm -rf ./copies
 ```
 
+- `cp` copies a file. Without a new name, the copy keeps the [original name]{.alert}:
+
 ```{bash, echo=TRUE}
-## Create new "copies" sub-directory
-mkdir ./copies
+mkdir copies
+cp sonnets.txt copies/
+```
 
-## Now copy across a file (with a new name)
-cp ./04-more-command-line.qmd ./copies/abc.txt
+- You can also give the copy a [new name]{.alert}:
 
-## Show that we were successful
-ls ./copies
+```{bash, echo=TRUE}
+cp sonnets.txt copies/poems.txt
+```
+
+- To copy a folder and everything inside it, add `-r`:
+
+```{bash, echo=TRUE}
+cp -r figures copies/
+```
+
+- The `/` at the end shows that `copies/` is a [folder]{.alert}. If the folder does not exist, you get an error
+:::
+
+:::{.column width="50%"}
+- `mv` moves a file to another folder:
+
+```{bash, echo=TRUE}
+mv test.txt copies/
+```
+
+- `mv` also [renames]{.alert} a file:
+
+```{bash, echo=TRUE}
+mv copies/test.txt copies/test-b.txt
+```
+
+- Check the result:
+
+```{bash, echo=TRUE}
+ls copies/
+```
+
+- [Careful]{.alert}: `cp` and `mv` replace a file with the same name without asking. Add `-i` to be asked first
+
+```{bash, eval=TRUE, echo=FALSE}
+rm -rf ./copies
+```
+:::
+:::
+:::
+
+## Use many files at once: wildcards
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+- [Wildcards](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm) are symbols that replace other characters in a file name
+- `*` replaces [any number]{.alert} of characters. This finds all files that end with `.png`:
+
+```{bash, echo=TRUE}
+ls figures/*.png
+```
+
+- `?` replaces [exactly one]{.alert} character:
+
+```{bash, echo=TRUE}
+ls figures/tim?.jpg
+```
+
+- Two `?` replace exactly two characters:
+
+```{bash, echo=TRUE}
+ls figures/tim??.jpg
+```
+
+- Wildcards also work with `cp`, `mv`, and `rm`. Before you use `rm`, [test the wildcard with `ls`]{.alert}
+:::
+
+## Combine commands with pipes: `|`
+
+:::{style="margin-top: 30px; font-size: 25px;"}
+- `|` is called a [pipe]{.alert}. It takes the output of the command on its left and gives it to the command on its right
+- In Lecture 03, we used `ls | wc -l` to count files. `ls` gives one file name per line, and `wc -l` counts the lines:
+
+```{bash, echo=TRUE}
+# How many files are in the "figures" directory?
+ls figures | wc -l
+```
+
+- `sort` puts lines in order, and `sort -r` reverses the order
+- `head -n 3` keeps only the first three lines
+- You can use more than one pipe in the same line:
+
+```{bash, echo=TRUE}
+# List the files, reverse the order, and keep the first three
+ls figures | sort -r | head -n 3
+```
+
+- Each command does one job, and the data goes from left to right
+:::
+
+## Find files by name: `find`
+
+:::{style="margin-top: 30px; font-size: 25px;"}
+- `find` locates files and directories by name, size, type, and more
+- Syntax: `find path(s) -options expression`
+- `-name` matches a name. Put the name in quotes:
+
+```{bash, echo=TRUE}
+# "." is the current directory. macOS needs a path, Linux assumes "."
+find . -name "*.txt"
+```
+
+- `-iname` does the same, but ignores capitals (case `i`nsensitive). You can also search in more than one directory:
+
+```{bash, echo=TRUE}
+find ./ ../lecture-03/ -iname "*.QMD"
+```
+:::
+
+## Other ways to search with `find`
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+- `-type` searches by type: `f` for files and `d` for directories:
+
+```{bash, echo=TRUE}
+find . -type d -name "me*"
+```
+
+- `-size` searches by size, in `k`, `M`, or `G`. This finds files larger than 500 KB:
+
+```{bash, echo=TRUE}
+find . -size +500k | sort
 ```
 :::
 
 :::{.column width="50%"}
-Copying a directory needs `-r`, so that everything inside comes along:
+- If you write two conditions, `find` uses [both]{.alert}, as in the first example
+- Use `-or` if only one condition needs to be true:
 
 ```{bash, echo=TRUE}
-cp -r ./figures ./copies
-ls ./copies/figures/
-```
-:::
-:::
-:::
-
-## Move (and rename): `mv`
-
-:::{style="margin-top: 30px; font-size: 25px;"}
-- Syntax: `mv object path/newname`
-- Leave out `newname` and the file keeps the one it has
-
-```{bash, echo=TRUE}
-## Move a file to see how it works
-mv ./test.txt ./copies/
-ls ./copies
-```
-
-- Moving a file within the same directory, but under a new name, is how you [rename]{.alert} it
-
-```{bash, eval=TRUE, echo=TRUE}
-## Rename test.txt to test-b.txt
-mv ./copies/test.txt ./copies/test-b.txt
-ls ./copies
-```
-
-```{bash, eval=TRUE, echo=FALSE}
-rm ./copies/test-b.txt
-```
-:::
-
-## Wildcards
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-- [Wildcards](http://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm) stand in for other characters. Two of them matter most
-
-- `*` matches [any number]{.alert} of characters. Use it to act on a whole class of files at once
-
-```{bash, echo=TRUE}
-# List all files in the "figures" directory that end with ".png"
-ls figures/*.png 
-```
-
-- `?` matches [exactly one]{.alert} character. Use it to tell similar names apart
-
-```{bash, echo=TRUE}
-# List all files in the "figures" directory that start with "tim" and end with ".jpg"
-ls figures/tim?.jpg 
-```
-You can repeat `?`, and [the number of them changes the result]{.alert}
-
-```{bash, echo=TRUE}
-# List all files in the "figures" directory that start with "time" and end with ".jpg"
-ls figures/tim??.jpg
-```
-:::
-
-## Find
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-- `find` locates files and directories by name, size, type, and more
-- Syntax: `find path(s) -options expression`
-- `-iname` matches a name, ignoring capitals (case `i`nsensitive):
-
-```{bash, echo=TRUE}
-# "." is the current directory. macOS needs a path, Linux assumes "."
-find ./ ../lecture-03/ -iname "*.qmd" 
-```
-- `-size` filters by size, with `k`, `M`, or `G` for kilo, mega, and gigabytes:
-
-```{bash, echo=TRUE}
-# Find files larger than 500 KB
-find . -size +500k | sort # Sort the output 
-```
-
-- `-type` filters by kind: `d` for directories, `f` for files:
-
-```{bash, echo=TRUE}
-# Find all directories in the current directory
-find ./ -type d | sort # Sort the output
-```
-:::
-
-
-## Find
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-- Combine conditions with `-and`, `-or`, and `-not` (or `!`)
-- Two conditions side by side already mean `-and`
-
-```{bash, echo=TRUE}
-# Find all .txt files that are larger than 1KB
-find . -name "*.txt" -size +1k
-```
-
-```{bash, echo=TRUE}
-# Find all .txt files OR .qmd files
 find . -name "*.txt" -or -name "*.qmd"
 ```
 
+- Use `-not` to exclude files:
+
 ```{bash, echo=TRUE}
-# Find files that are NOT .csv or .gif files
-find ./figures -not -name "*.csv" -and -not -name "*.gif"
+find . -name "*.txt" -not -name "test*"
 ```
 :::
-
-## Find
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-- `-maxdepth n` and `-mindepth n` control how deep the search goes
-
-```{bash, echo=TRUE}
-# Search only in current directory, not subdirectories
-find . -maxdepth 1 -name "*.txt"
-```
-
-```{bash, echo=TRUE}
-# Skip current directory, search only in subdirectories
-find . -mindepth 2 -name "*.txt"
-```
-
-- `-exec` runs a command on every result. `{}` stands for the filename, and the line must end with `\;`
-
-```{bash, echo=TRUE}
-# Print the size and name of each .txt file
-find . -name "*.txt" -exec ls -lh {} \;
-```
-
-```{bash, echo=TRUE}
-# Count lines in each .csv file
-find . -name "*.csv" -exec wc -l {} \;
-```
 :::
-
-# File management exercise 📂 {background-color="#1B3A6B"}
+:::
 
 ## File management exercise {#sec-exercise-01}
 ### I will show you some time-saving tips after the exercise
@@ -435,19 +378,19 @@ Your tasks:
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
-:::{.column width="50%"}
+:::{.column width="45%"}
 - `{}` expands into several names at once, so one command does the work of many
 - `touch file{1..3}.txt` creates `file1.txt`, `file2.txt`, `file3.txt`
 - `mkdir dir{a,b,c}` creates `dira`, `dirb`, `dirc`
 - It works with any command: `cp`, `mv`, `rm`
 :::
 
-:::{.column width="50%"}
+:::{.column width="55%"}
 - For example:
 
 ```{bash, echo=TRUE}
 mkdir -p project/{scripts,data,docs}
-touch project/scripts/{preprocessing,analysis,visualization}.py
+touch project/scripts/{clean,analysis,plot}.py
 touch project/data/data{1..5}.csv
 touch project/docs/{readme.txt,notes.txt}
 ls project/data
@@ -471,19 +414,21 @@ ls project/docs
 :::{.column width="50%"}
 - `&&` runs the next command only if the first one [succeeded]{.alert}
   - `mkdir my-dir && ls my-dir`
+  - If `mkdir` gives an error, `ls` does not run
 - `||` runs it only if the first one [failed]{.alert}
   - `mkdir my-dir || echo "Directory already exists"`
-- Chain them to handle both cases in one line
+  - If `mkdir` works, you do not see the message
+- To remember them, read `&&` as "and then", and `||` as "or else"
+- Use `&&` when the second command needs the first one, as in `cd my-dir && ls`
 :::
 
 :::{.column width="50%"}
 - `tree` draws the structure of a directory
-- Install it with `brew install tree` on macOS, or `sudo apt-get install tree` on Linux and WSL
-  - [More information here](https://github.com/Old-Man-Programmer/tree)
+- You installed [`tree`](https://github.com/Old-Man-Programmer/tree) with Homebrew. On Ubuntu and WSL, `sudo apt install tree` also works
 
 ```{bash, echo=TRUE}
-mkdir -p book/{code,data,text}/chapter-{1..3} && \
-tree book
+mkdir -p book/{code,data,text}/chapter-{1..3} \
+&& tree book
 ```
 
 ```{bash, echo=FALSE, eval=TRUE}
@@ -495,88 +440,60 @@ rm -rf project && rm -rf book
 
 # Working with text files 📄 {background-color="#1B3A6B"}
 
-## Working with text files
-
-:::{style="margin-top: 30px; font-size: 27px;"}
-:::{.columns}
-:::{.column width="50%"}
-- Data scientists spend [a lot of time with text]{.alert}: scripts, Markdown, CSVs, logs
-- Python and R are excellent for analysing text, and you will use them later
-- The shell is excellent at a different job: looking at text, and quickly
-- It is also already installed, on every machine you will ever log into
-- The next few slides only scratch the surface
-:::
-
-::: {.column width="30%"}
-:::{style="text-align: center; margin-top: -30px; margin-left: 50px;"}
-[![](figures/bookshelf.gif){width="150%"}](#){data-modal-type="image" data-modal-url="figures/bookshelf.gif"}
-:::
-:::
-:::
-:::
-
-## Counting text: `wc`
+## Count text: `wc`
 
 :::{style="margin-top: 30px; font-size: 25px;"}
-- `wc` counts lines, words, and bytes, in that order. `wc -m` counts characters instead
-- Let's try it on a file holding all of Shakespeare's sonnets. [Source](http://www.gutenberg.org/cache/epub/1041/pg1041.txt)
+- `wc` ("word count") counts the lines, words, and bytes in a file
+- We will use a file with all of Shakespeare's sonnets, from [Project Gutenberg](https://www.gutenberg.org/ebooks/1041)
+- First, download the file with `curl`. The `-o` option gives the file a name, and the `\` means that the command continues on the next line:
+
+```{bash, eval=FALSE, echo=TRUE}
+curl -o sonnets.txt \
+https://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt
+```
+
+- Then count:
 
 ```{bash, echo=TRUE}
-## Download the file. -o is to specify the output filename
-# curl -o sonnets.txt https://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt
 wc sonnets.txt
 ```
 
-The byte count looks high because `wc` also counts the invisible newline `\n` at the end of every line
+- The order is always the same: 3,029 [lines]{.alert}, 20,701 [words]{.alert}, and 119,751 [bytes]{.alert}
+- To see only one number, use `wc -l` (lines), `wc -w` (words), or `wc -c` (bytes)
+
+If `curl` does not work, open [the file on GitHub](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-04/sonnets.txt) and click on "Download raw file"
 :::
 
-:::{.callout-note}
-Download the `sonnets.txt` file at <https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-04/sonnets.txt>. Click on "Download raw file". Or use `curl` as shown in the code above. [Download curl here](https://curl.se/download.html), or install it with `brew install curl` (macOS, Linux, WSL) or `sudo apt install curl` (Ubuntu and WSL).
-:::
-
-## Read text: `cat`
+## Read text: `cat`, `head`, and `tail`
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-- `cat` ("concatenate") prints the [whole]{.alert} file at once
-- Fine for short files. Painful for long ones, as you are about to see
-- `-n` adds line numbers
-- Shakespeare's sonnets will overflow this slide, which is rather the point 😅
-:::
+- `cat` shows the [whole]{.alert} file, and `-n` adds line numbers:
 
-:::{.column width="50%"}
 ```{bash, echo=TRUE}
-cat -n sonnets.txt
+cat -n survive.txt
 ```
-:::
-:::
-:::
 
-## Preview: `head` and `tail`
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- `head` shows the first lines of a file, `tail` the last
-- Both default to 10 lines. `-n` sets how many
+- This is good for short files. `sonnets.txt` has 3,029 lines, so do not try it in class 😅
+- `head` shows the [first]{.alert} lines. It shows 10 lines, but you can change this with `-n`:
 
 ```{bash, echo=TRUE}
-head -n 3 sonnets.txt ## First 3 rows
+head -n 3 sonnets.txt
 ```
 :::
 
 :::{.column width="50%"}
-- `tail` works the same way, counting from the bottom:
+- `tail` shows the [last]{.alert} lines. It also shows 10 lines, and `-n` works in the same way:
 
 ```{bash, echo=TRUE}
-tail -n 1 sonnets.txt ## Last row
+tail -n 1 sonnets.txt
 ```
 
-- `tail -n +N` starts at line N and shows everything after it:
+- With a `+`, `tail` starts at that line and goes to the end of the file. This starts at line 3027:
 
 ```{bash, echo=TRUE}
-tail -n +3024 sonnets.txt ## Show everything from line 3024
+tail -n +3027 sonnets.txt
 ```
 :::
 :::
@@ -584,7 +501,7 @@ tail -n +3024 sonnets.txt ## Show everything from line 3024
 
 ## Search: `grep`
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
 - `grep` finds lines that match a pattern
@@ -594,22 +511,74 @@ tail -n +3024 sonnets.txt ## Show everything from line 3024
 ```{bash, echo=TRUE}
 grep -n "Shall I compare thee" sonnets.txt
 ```
-- `-v` ("invert match") does the opposite, showing lines that do *not* match
-- Square brackets hold a [set of characters]{.alert}, and match any [one]{.alert} of them
-- `[,.?]` means "a comma, or a full stop, or a question mark". `[a-z]` is a range, and `[^a-z]` means "anything except"
-- You can put ranges side by side, with no comma between them. `[a-zA-Z0-9]` is every letter, capital or not, plus every digit: `grep "[a-zA-Z0-9]" file.txt`
+
+- `-v` ("invert match") does the opposite, showing lines that do *not* match:
+
+```{bash, echo=TRUE}
+grep -v "afraid" survive.txt
+```
 :::
 
 :::{.column width="50%"}
-- Below: lines with no comma, full stop, or question mark, limited to the first 30
+- `-i` ignores capitals, so "AFRAID" also finds "afraid":
+
 ```{bash, echo=TRUE}
-grep -v "[,.?]" sonnets.txt | head -n 30
+grep -i "AFRAID" survive.txt
+```
+
+- `-c` counts the lines that match:
+
+```{bash, echo=TRUE}
+grep -c "time" sonnets.txt
+```
+
+- [Careful]{.alert}: this also finds "times" and "sometimes"
+- `-w` finds only the whole word:
+
+```{bash, echo=TRUE}
+grep -c -w "time" sonnets.txt
+```
+
+- `man grep` lists many more options
+:::
+:::
+:::
+
+## Search for patterns with `grep`
+
+:::{style="margin-top: 30px; font-size: 23px;"}
+:::{.columns}
+:::{.column width="50%"}
+- `[ ]` finds [one]{.alert} of the characters inside the brackets. `[,.?]` finds a comma, a full stop, or a question mark
+- `[a-z]` finds any small letter, and `[0-9]` finds any digit
+- You can put them together: `[a-zA-Z0-9]` finds any letter or digit
+- `[^a-z]` finds any character that is [not]{.alert} a small letter
+- Outside the brackets, `^` means the [start of the line]{.alert}, and `$` means the [end of the line]{.alert}
+:::
+
+:::{.column width="50%"}
+- Lines with no comma, full stop, or question mark, limited to the first 5:
+
+```{bash, echo=TRUE}
+grep -v "[,.?]" sonnets.txt | head -n 5
+```
+
+- Lines that start with "Title":
+
+```{bash, echo=TRUE}
+grep "^Title" sonnets.txt
+```
+
+- Lines that end with "day?":
+
+```{bash, echo=TRUE}
+grep "day?$" sonnets.txt
 ```
 :::
 :::
 :::
 
-## Search: `grep`
+## Search many files with `grep -r`
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
@@ -635,8 +604,6 @@ grep -r "pasta" ./meals/
 ```{bash, echo=TRUE}
 grep -rl "pasta" ./meals/
 ```
-
-- `man grep` lists many more. `-i` ignores capitals, which is usually what you want
 :::
 :::
 :::
@@ -644,42 +611,55 @@ grep -rl "pasta" ./meals/
 ## Try it yourself! {#sec-exercise-02}
 
 :::{style="margin-top: 30px; font-size: 24px;"}
-- Now it's your turn to practice with text files!
+- Now it's your turn to practise with text files!
 - Download the text file with Shakespeare's Sonnets from [our repository](https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-04/sonnets.txt) or use `curl` as shown before
 - Go to the terminal and navigate to the directory where you saved the file
 - Then try to do the following:
-  - Find all lines in sonnets.txt that contain the word "time" 
+  - Find all lines in sonnets.txt that contain the word "time", but not "times" or "sometimes"
   - View the last 20 lines in sonnets.txt
   - Count the number of lines and words in sonnets.txt
-  - [Tricky question:]{.alert} Find all lines in sonnets.txt that [start]{.alert} with "and" 
-  - [Super tricky question:]{.alert} Find all lines in sonnets.txt that start with "and" _and_ "And"  [[Appendix 02]{.button}](#sec-appendix-02)
+  - [Bonus:]{.alert} Count the lines that contain the word "love", with or without capitals. Use a pipe and `wc -l`
+
+[[Answer: Appendix 02]{.button}](#sec-appendix-02)
 :::
 
-## Manipulate text: `sed`
+## Replace text: `sed`
 
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="50%"}
-- `sed` is a [stream editor]{.alert}. It transforms text as it flows past, from a file or from a pipe
-- `s/old/new/g` substitutes. `s` is substitute, `g` means every match on the line
-- On its own it prints the result and leaves the file alone:
+:::{style="margin-top: 30px; font-size: 24px;"}
+- `sed` changes text, line by line
+- `s/old/new/g` replaces `old` with `new`. The `s` means "substitute"
+- The `g` means "global": it replaces every match on the line. Without it, `sed` replaces only the first one
+- `sed` shows the result, but it [does not change the file]{.alert}:
 
 ```{bash, echo=TRUE}
 sed 's/Project Gutenberg/Project Googleberg/g' sonnets.txt | head -n 5
 ```
 
-- [Warning]{.alert}: `-i` edits the file in place and [overwrites the original]{.alert}
-  - `sed -i 's/Project Gutenberg/Project Googleberg/g' sonnets.txt`
-  - On macOS, add empty quotes after `-i`: `sed -i '' 's/.../.../g' sonnets.txt`
+- [Warning]{.alert}: `-i` edits the file in place and [overwrites the original]{.alert}. The command is different on macOS, which needs empty quotes after `-i`:
+
+```{bash, echo=TRUE, eval=FALSE}
+# Linux and WSL
+sed -i 's/Project Gutenberg/Project Googleberg/g' sonnets.txt
+
+# macOS
+sed -i '' 's/Project Gutenberg/Project Googleberg/g' sonnets.txt
+```
 :::
 
-:::{.column width="50%"}
-- Without `g`, only the first match on each line is replaced
+## Delete and print lines with `sed`
+
+:::{style="margin-top: 30px; font-size: 25px;"}
 - `sed` does more than substitute. It can delete, insert, and rearrange lines
 - `d` deletes every line that matches:
 
 ```{bash, echo=TRUE, eval=FALSE}
 sed '/Project Gutenberg/d' sonnets.txt
+```
+
+- You can also use a line number. This deletes line 2:
+
+```{bash, echo=TRUE, eval=FALSE}
+sed '2d' sonnets.txt
 ```
 
 - `-n` with `p` prints only the lines you ask for. Here, lines 80 to 85:
@@ -689,8 +669,6 @@ sed -n '80,85p' sonnets.txt
 ```
 
 - To read more about `sed`, check out the [GNU documentation](https://www.gnu.org/software/sed/manual/sed.html)
-:::
-:::
 :::
 
 ## Do you want to know more about `sed`?
@@ -703,7 +681,7 @@ sed -n '80,85p' sonnets.txt
 
 -   [This chapter](https://effective-shell.com/part-3-manipulating-text/regex-essentials/) discussing regex in the context of the shell
 
--   [Regular Expression in Python](https://docs.python.org/3/howto/regex.html)
+-   [Regular expressions in Python](https://docs.python.org/3/howto/regex.html)
 
 -   [This base R regex intro](https://stat.ethz.ch/R-manual/R-devel/library/base/html/regex.html)
 
@@ -716,57 +694,32 @@ sed -n '80,85p' sonnets.txt
 :::
 :::
 
-## Nano: a CLI-based text editor
-### For when you need to make quick edits
+## Edit files in the terminal: `nano`
 
 :::{style="margin-top: 30px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-- `nano` is a simple text editor that runs inside the terminal
-- Useful for a quick edit when opening VS Code would be overkill, and essential on a remote server
-- Open a file with `nano filename`
-- Arrow keys to move, `Ctrl + O` to save, `Ctrl + X` to exit
-- macOS ships `pico`, which opens when you type `nano`. `brew install nano` gets the real one. WSL usually has it, or `sudo apt install nano`
-- More in the [GNU documentation](https://www.nano-editor.org/docs.php)
+- `nano` is a simple [text editor]{.alert} inside the terminal. It is useful for quick edits, and when you work on a remote server
+- Open a file: `nano survive.txt`
+- Move with the arrow keys. Save with `Ctrl + O` and then `Enter`. Exit with `Ctrl + X`
+- The commands are at the bottom of the screen, as in the picture. There, `^` means `Ctrl`
+- On a Mac, `nano` opens a similar editor called `pico`. To get the real one, run `brew install nano`
+- More in the [nano documentation](https://www.nano-editor.org/docs.php)
 :::
 
 :::{.column width="50%"}
-[![Click on the image to enlarge it](figures/nano.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/nano.png"}
+[![Click on the image to enlarge it](figures/nano-survive.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/nano-survive.png"}
 :::
 :::
 :::
 
 # Redirects, pipes, and loops 🔁 {background-color="#1B3A6B"}
 
-## Redirects, pipes, and loops
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- Small tools become powerful when you connect them
-- A [pipe]{.alert} feeds one command's output into the next, like `%>%` in R
-- A [redirect]{.alert} sends output into a file instead of onto the screen
-- A [loop]{.alert} repeats a command over a list
-- This is the Unix philosophy in practice: one thing done well, many times over
-:::
-
-::: {.column width="50%"}
-[![](figures/pipe.gif){width="100%"}](#){data-modal-type="image" data-modal-url="figures/pipe.gif"}
-:::
-:::
-:::
-
 ## Redirect: `>`
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 - `>` sends output to a file instead of the screen
-- `echo` just prints a message, so it makes an easy example:
-
-```{bash, echo=TRUE, eval=FALSE}
-echo "At first, I was afraid, I was petrified"
-```
-
-To save it instead, redirect it into a filename of your choice:
+- `echo` shows a message on the screen. To save the message, add `>` and a file name:
 
 ```{bash, eval=FALSE, echo=TRUE}
 echo "At first, I was afraid, I was petrified" > survive.txt
@@ -788,72 +741,51 @@ cat survive.txt
 ```{bash, eval=TRUE, echo=FALSE}
 cat survive.txt
 ```
-:::
-
-## Pipes: `|`
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-- `|` takes the output of the command on its left and feeds it to the one on its right
-- Chain simple operations and you get a complex one, with no script and no temporary files
-- An example using commands you already know:
-
-```{bash, echo=TRUE}
-# Read the sonnets.txt file, find all lines that contain the word "time", and count the number of lines and words
-cat sonnets.txt | grep "time" | wc -lw
-```
-
-- Each stage does one job, and the data flows left to right
-
-```{bash, echo=TRUE}
-# Another example: find all lines in sonnets.txt that contain the word "love" and print the first 5 lines
-cat sonnets.txt | grep "love" | head -n 5
-```
-:::
-
-## Iteration with *for* loops
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-- A `for` loop repeats an operation over a list
-- It works much like a `for` loop in Python or R
-- The `$` marks a variable, so `$i` is the current item
-
-- Basic syntax:
-
-``` {bash, eval=FALSE, echo=TRUE}
-for i in LIST
-do 
-  OPERATION $i ## the $ sign indicates a variable in bash
-done
-```
-
-- `;` ends a statement, so the whole loop fits on one line:
+- You can also save the result of `grep`:
 
 ```{bash, eval=FALSE, echo=TRUE}
-for i in LIST; do OPERATION $i; done
+grep -w "love" sonnets.txt > love.txt
 ```
-
-Semicolons are not limited to loops. They end a statement anywhere in Bash
 :::
 
-## Example 1: Create directories with a *for* loop
+## Repeat commands: *for* loops
 
 :::{style="margin-top: 30px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-- A loop in action, creating `dir1` through `dir4`:
+- A `for` loop repeats a command for each item in a list, as in Python or R
+- The basic form is:
 
-```{bash, echo=TRUE}
-for i in {1..4}; do mkdir dir$i; done
-ls -d dir*
-rm -rf dir*
+```{bash, eval=FALSE, echo=TRUE}
+for i in LIST
+do
+  COMMAND $i
+done
+```
+
+- `i` is a [variable]{.alert}, and `$i` is its value
+- You can write the loop on one line, with `;` between the parts:
+
+```{bash, eval=FALSE, echo=TRUE}
+for i in LIST; do COMMAND $i; done
 ```
 :::
 
 :::{.column width="50%"}
-- `{1..4}` generates the sequence 1, 2, 3, 4
-- Each pass through the loop sets `$i` to the next number
-- `mkdir dir$i` therefore runs four times, as `mkdir dir1`, `mkdir dir2`, and so on
-- Change the list and the same loop does something else entirely
+- This loop creates four folders, from `dir1` to `dir4`:
+
+```{bash, echo=TRUE}
+for i in {1..4}; do mkdir dir$i; done
+ls -d dir*
+```
+
+- `{1..4}` gives the numbers 1, 2, 3, and 4
+- The loop runs `mkdir dir1`, then `mkdir dir2`, and so on
+- Then delete the folders:
+
+```{bash, echo=TRUE}
+rm -r dir*
+```
 :::
 :::
 :::
@@ -877,24 +809,11 @@ rm -rf dir*
 :::
 :::
 
-## Example: Shell script
+## Example: write a shell script
 
 :::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
 - Let's script the project structure we built by hand earlier: create it, list it, remove it
-- We will call the file `create_project.sh`
-- The first line, `#!/bin/bash`, is the [shebang](https://en.wikipedia.org/wiki/Shebang_(Unix))
-- It tells the system which interpreter should run the file
-- To write a Python script, the shebang would be `#!/usr/bin/env python3` 
-  - `env` looks `python3` up on your `PATH`, so the same file runs wherever Python is installed
-:::
-
-:::{.column width="50%"}
-- Paste the code below into a text editor and save it as `create_project.sh`
-- Make the script executable by running `chmod +x create_project.sh`
-- Run the script by typing `./create_project.sh`
-- The `./` is not decoration, as the shell does not search the current directory unless you point at it
+- Paste this code into a text editor and save it as `create_project.sh`:
 
 ```{bash, echo=TRUE, eval=FALSE}
 #!/bin/bash
@@ -903,8 +822,20 @@ touch project/scripts/{preprocessing,analysis,visualization}.py
 touch project/data/{raw_data,processed_data}.csv
 touch project/docs/{readme.txt,notes.txt}
 ls -alh project
-rm -rf project
+rm -r project
 ```
+
+- The first line, `#!/bin/bash`, is the [shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)). It tells the system which interpreter should run the file
+- To write a Python script, the shebang would be `#!/usr/bin/env python3`
+  - `env` looks `python3` up on your `PATH`, so the same file runs wherever Python is installed
+:::
+
+## Example: run a shell script
+
+:::{style="margin-top: 30px; font-size: 25px;"}
+- Make the script executable with `chmod +x`. You only do this once
+- Then run it with `./` before the name
+- You need the `./` because the shell does not search the current directory for commands
 
 ```{bash, echo=TRUE}
 ## Make the script executable
@@ -913,8 +844,6 @@ chmod +x create_project.sh
 ## Run the script
 ./create_project.sh
 ```
-:::
-:::
 :::
 
 # Next steps 🚀 {background-color="#1B3A6B"}
@@ -928,9 +857,9 @@ The goal today was to [demystify the shell]{.alert}, so it does not intimidate y
 
 Things we left out:
 
-- [File permissions](https://www.redhat.com/en/blog/linux-file-permissions-explained) and [user roles](https://ss64.com/bash/chmod.html), which matter the moment you share a machine
-- [Environment variables](https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux) and [SSH](https://www.ssh.com/academy/ssh). Both come back in the cloud lectures
-- Watching what your machine is doing, with [top](https://ss64.com/bash/top.html) and [htop](https://hisham.hm/htop/)
+- [File permissions](https://www.redhat.com/en/blog/linux-file-permissions-explained) and the other uses of [`chmod`](https://ss64.com/bash/chmod.html), which matter the moment you share a machine
+- [Environment variables](https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux) and [SSH](https://www.ssh.com/academy/ssh). We will use them in Lectures 14 and 16
+- Watching what your machine is doing, with [top](https://ss64.com/bash/top.html) and [htop](https://htop.dev/)
 - Running commands in parallel with [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html). We return to parallelism in Lecture 21
 - Automation: try this [overview](https://stat545.com/automation-overview.html), or [Code and Data for the Social Sciences](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf)
 :::
@@ -946,13 +875,12 @@ Things we left out:
 :::{style="margin-top: 30px; font-size: 26px;"}
 If you want to dig deeper, check out
 
-- [The Unix Shell](http://swcarpentry.github.io/shell-novice/) (Software Carpentry)
+- [The Unix Shell](https://swcarpentry.github.io/shell-novice/) (Software Carpentry)
 - [The Unix Workbench](https://seankross.com/the-unix-workbench/) (Sean Kross)
 - [Data Science at the Command Line](https://www.datascienceatthecommandline.com/) (Jeroen Janssens)
 - [Effective Shell](https://effective-shell.com/) (Dave Kerr)
-- [Efficient Way To Process Large Text/Log Files Using Awk With Python](https://techblogs.42gears.com/efficient-way-to-process-large-text-log-files-usin-wpython/)
 - [Using AWK and R to parse 25tb](https://livefreeordichotomize.com/posts/2019-06-04-using-awk-and-r-to-parse-25tb/) (Nick Strayer)
-- [`./jq`](https://jqlang.github.io/jq/)
+- [`./jq`](https://jqlang.org/)
 - [`awk`](https://en.wikipedia.org/wiki/AWK)
 - [`neovim`](https://neovim.io/)
 :::
@@ -962,10 +890,10 @@ If you want to dig deeper, check out
 :::{style="margin-top: 30px;"}
 - `mkdir` and `touch` create, `rm` and `rmdir` delete, `cp` and `mv` copy and move
 - Wildcards (`*`, `?`) and braces (`{}`) let one command act on many files
-- `find` locates files by name, size, type, or depth, and `-exec` acts on what it finds
+- `|` pipes one command into the next. The Unix philosophy in practice
+- `find` locates files by name, size, or type
 - `cat`, `head`, `tail`, and `wc` look at text. `grep` searches it, `sed` edits it
 - `>` writes output to a file, `>>` appends to it
-- `|` pipes one command into the next. The Unix philosophy in practice
 - `for` loops repeat work, and a [shell script]{.alert} saves it for next time
 :::
 
@@ -990,76 +918,72 @@ If you want to dig deeper, check out
 :::
 :::
 
-# And that's all for today! 🥳 {background-color="#1B3A6B"}
+# Thank you very much! 😊 {background-color="#1B3A6B"}
 
-# Thank you very much and see you soon! 😊 🙏🏼{background-color="#1B3A6B"}
+## Appendix 01: Create, rename, and copy {#sec-appendix-01}
 
-## Appendix 01: Solution to the exercise {#sec-appendix-01}
-
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 30px; font-size: 24px;"}
 
 ```{bash, echo=TRUE}
-# Create the project structure
+# 1. Create the folders and the files
 mkdir -p project/{scripts,data,docs}
-
-# Create the required files
 touch project/scripts/{preprocessing,analysis,visualization}.py
 touch project/data/{raw_data,processed_data}.csv
-touch project/docs/{readme.txt,notes.txt} # Extension explicit
+touch project/docs/{readme.txt,notes.txt}
 
-# Rename raw_data.csv to input_data.csv
+# 2. Rename raw_data.csv to input_data.csv
 mv project/data/raw_data.csv project/data/input_data.csv
 
-# Copy all Python files in scripts to a new backup directory
+# 3. Copy the Python files into a new backup folder
 mkdir project/backup
 cp project/scripts/*.py project/backup/
+```
+:::
 
-# Remove the notes.txt file from the docs directory
+## Appendix 01: Delete and list
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+
+```{bash, echo=TRUE}
+# 4. Delete notes.txt from the docs folder
 rm project/docs/notes.txt
 
-# List all folders in the project directory in long and human-readable format
-ls -alh project
+# 5. List the folders in long and human-readable format
+ls -lh project
 
-## Remove all folders
-rm -rf project
+# 6. Delete everything
+rm -r project
 ```
 
-[[Back to the main text]{.button}](#sec-exercise-01)
+[[Back to the exercise]{.button}](#sec-exercise-01)
 :::
 
 ## Appendix 02: Solution to the exercise {#sec-appendix-02}
 
+:::{style="margin-top: 30px; font-size: 22px;"}
+- The word "time" is in 41 lines. Here are the first 5:
+
 ```{bash, echo=TRUE}
-# Find all lines in sonnets.txt that contain the word "time"
-grep "time" sonnets.txt
+grep -w "time" sonnets.txt | head -n 5
 ```
 
-## Appendix 02: Solution to the exercise
+- View the last 20 lines. The output is long, so it is not on this slide:
 
-```{bash, echo=TRUE}
-# View the last 20 lines in sonnets.txt
+```{bash, echo=TRUE, eval=FALSE}
 tail -n 20 sonnets.txt
 ```
 
-## Appendix 02: Solution to the exercise
+- Count the lines and the words:
 
 ```{bash, echo=TRUE}
-# Count the number of lines and words in sonnets.txt
 wc -lw sonnets.txt
 ```
 
-## Appendix 02: Solution to the exercise
+- [Bonus]{.alert}: count the lines with the word "love", with or without capitals:
 
 ```{bash, echo=TRUE}
-# Find all lines in sonnets.txt that start with "and"
-# Poem lines start with two spaces, so allow spaces before "and"
-grep -n "^ *and" sonnets.txt
+grep -i -w "love" sonnets.txt | wc -l
 ```
 
-```{bash, echo=TRUE}
-# Find all lines in sonnets.txt that start with "and" and "And"
-# You have to include the -i flag to ignore case! (first 10 of 249 lines)
-grep -in "^ *and" sonnets.txt | head -n 10
-```
-
-[[Back to the main text]{.button}](#sec-exercise-02)
+[[Back to the exercise]{.button}](#sec-exercise-02)
+:::

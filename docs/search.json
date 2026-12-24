@@ -1824,7 +1824,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#brief-recap",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Brief recap",
-    "text": "Brief recap\nWhy the shell?\n\n\n\n\nA terminal is the text window you type into. A shell is the program inside it that reads your commands and runs them\nThe command line gives you speed, power, reproducibility, and portability\nEvery command has the same shape: command options arguments\nOptions start with a dash, and they combine: ls -lah\npwd says where you are, ls shows what is there, cd moves you\n~ is home, . is here, .. is one level up\nman, tldr, and cht.sh when you get stuck"
+    "text": "Brief recap\n\n\n\n\nA terminal is the text window you type into. A shell is the program inside it that reads your commands and runs them\nThe command line gives you speed, power, reproducibility, and portability\nEvery command has the same shape: command options arguments\nOptions start with a dash, and they combine: ls -lah\npwd says where you are, ls shows what is there, cd moves you\n~ is home, . is here, .. is one level up\nman and cht.sh help you when you get stuck"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#the-man-command-issue-in-wsl",
@@ -1873,7 +1873,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#wildcards",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Wildcards",
-    "text": "Wildcards\n\n\nWildcards stand in for other characters. Two of them matter most\n* matches any number of characters. Use it to act on a whole class of files at once\n\n\n# List all files in the \"figures\" directory that end with \".png\"\nls figures/*.png \n\nfigures/bash.png\nfigures/course-repo.png\nfigures/homebrew-home-2026.png\nfigures/linux-bash.png\nfigures/nano.png\n\n\n\n? matches exactly one character. Use it to tell similar names apart\n\n\n# List all files in the \"figures\" directory that start with \"tim\" and end with \".jpg\"\nls figures/tim?.jpg \n\nfigures/time.jpg\n\n\nYou can repeat ?, and the number of them changes the result\n\n# List all files in the \"figures\" directory that start with \"time\" and end with \".jpg\"\nls figures/tim??.jpg\n\nfigures/time2.jpg"
+    "text": "Wildcards\n\n\nWildcards stand in for other characters. Two of them matter most\n* matches any number of characters. Use it to act on a whole class of files at once\n\n\n# List all files in the \"figures\" directory that end with \".png\"\nls figures/*.png \n\nfigures/bash.png\nfigures/course-repo.png\nfigures/homebrew-home-2026.png\nfigures/linux-bash.png\nfigures/nano.png\n\n\n\n? matches exactly one character. Use it to tell similar names apart\n\n\n# The same, but \"tim\", then exactly one character, then \".jpg\"\nls figures/tim?.jpg \n\nfigures/time.jpg\n\n\nYou can repeat ?, and the number of them changes the result\n\n# Now \"tim\", then exactly two characters, then \".jpg\"\nls figures/tim??.jpg\n\nfigures/time2.jpg"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#find",
@@ -1908,14 +1908,14 @@
     "href": "lectures/lecture-04/04-more-command-line.html#how-to-use-to-create-multiple-files-or-directories",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "How to use {} to create multiple files or directories",
-    "text": "How to use {} to create multiple files or directories\n\n\n\n\n{} expands into several names at once, so one command does the work of many\ntouch file{1..3}.txt creates file1.txt, file2.txt, file3.txt\nmkdir dir{a,b,c} creates dira, dirb, dirc\nIt works with any command: cp, mv, rm\n\n\n\nFor example:\n\n\nmkdir -p project/{scripts,data,docs}\ntouch project/scripts/{preprocessing,analysis,visualization}.py\ntouch project/data/data{1..5}.csv\ntouch project/docs/{readme.txt,notes.txt}\nls project/data\n\ndata1.csv\ndata2.csv\ndata3.csv\ndata4.csv\ndata5.csv\n\n\n\nls project/scripts\n\nanalysis.py\npreprocessing.py\nvisualization.py\n\n\n\nls project/docs\n\nnotes.txt\nreadme.txt"
+    "text": "How to use {} to create multiple files or directories\n\n\n\n\n{} expands into several names at once, so one command does the work of many\ntouch file{1..3}.txt creates file1.txt, file2.txt, file3.txt\nmkdir dir{a,b,c} creates dira, dirb, dirc\nIt works with any command: cp, mv, rm\n\n\n\nFor example:\n\n\nmkdir -p project/{scripts,data,docs}\ntouch project/scripts/{clean,analysis,plot}.py\ntouch project/data/data{1..5}.csv\ntouch project/docs/{readme.txt,notes.txt}\nls project/data\n\ndata1.csv\ndata2.csv\ndata3.csv\ndata4.csv\ndata5.csv\n\n\n\nls project/scripts\n\nanalysis.py\nclean.py\nplot.py\n\n\n\nls project/docs\n\nnotes.txt\nreadme.txt"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#other-tips-and-tree",
     "href": "lectures/lecture-04/04-more-command-line.html#other-tips-and-tree",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Other tips: &&, || and tree",
-    "text": "Other tips: &&, || and tree\n\n\n\n\n&& runs the next command only if the first one succeeded\n\nmkdir my-dir && ls my-dir\n\n|| runs it only if the first one failed\n\nmkdir my-dir || echo \"Directory already exists\"\n\nChain them to handle both cases in one line\n\n\n\ntree draws the structure of a directory\nInstall it with brew install tree on macOS, or sudo apt-get install tree on Linux and WSL\n\nMore information here\n\n\n\nmkdir -p book/{code,data,text}/chapter-{1..3} && \\\ntree book\n\nbook\n├── code\n│   ├── chapter-1\n│   ├── chapter-2\n│   └── chapter-3\n├── data\n│   ├── chapter-1\n│   ├── chapter-2\n│   └── chapter-3\n└── text\n    ├── chapter-1\n    ├── chapter-2\n    └── chapter-3\n\n13 directories, 0 files"
+    "text": "Other tips: &&, || and tree\n\n\n\n\n&& runs the next command only if the first one succeeded\n\nmkdir my-dir && ls my-dir\nIf mkdir gives an error, ls does not run\n\n|| runs it only if the first one failed\n\nmkdir my-dir || echo \"Directory already exists\"\nIf mkdir works, you do not see the message\n\nTo remember them, read && as “and then”, and || as “or else”\nUse && when the second command needs the first one, as in cd my-dir && ls\n\n\n\ntree draws the structure of a directory\nYou installed tree with Homebrew. On Ubuntu and WSL, sudo apt install tree also works\n\n\nmkdir -p book/{code,data,text}/chapter-{1..3} \\\n&& tree book\n\nbook\n├── code\n│   ├── chapter-1\n│   ├── chapter-2\n│   └── chapter-3\n├── data\n│   ├── chapter-1\n│   ├── chapter-2\n│   └── chapter-3\n└── text\n    ├── chapter-1\n    ├── chapter-2\n    └── chapter-3\n\n13 directories, 0 files"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#working-with-text-files-1",
@@ -1929,7 +1929,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#counting-text-wc",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Counting text: wc",
-    "text": "Counting text: wc\n\n\nwc counts lines, words, and bytes, in that order. wc -m counts characters instead\nLet’s try it on a file holding all of Shakespeare’s sonnets. Source\n\n\n## Download the file. -o is to specify the output filename\n# curl -o sonnets.txt https://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt\nwc sonnets.txt\n\n    3029   20701  119751 sonnets.txt\n\n\nThe byte count looks high because wc also counts the invisible newline \\n at the end of every line\n\n\n\n\n\n\n\nNote\n\n\nDownload the sonnets.txt file at https://github.com/danilofreire/datasci350/blob/main/lectures/lecture-04/sonnets.txt. Click on “Download raw file”. Or use curl as shown in the code above. Download curl here, or install it with brew install curl (macOS, Linux, WSL) or sudo apt install curl (Ubuntu and WSL)."
+    "text": "Counting text: wc\n\n\nwc counts lines, words, and bytes, in that order. wc -m counts characters instead\nLet’s try it on a file holding all of Shakespeare’s sonnets, from Project Gutenberg\nFirst, download the file. -o sets the name of the new file:\n\n\ncurl -o sonnets.txt \\\nhttps://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt\n\n\nThen count:\n\n\nwc sonnets.txt\n\n    3029   20701  119751 sonnets.txt\n\n\n\nThe file has 3,029 lines, 20,701 words, and 119,751 bytes\n\n\n\n\n\n\n\n\nNote\n\n\nmacOS already has curl. If it is missing on Ubuntu or WSL, run sudo apt install curl. You can also open the file on GitHub and click on “Download raw file”"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#read-text-cat",
@@ -1943,14 +1943,14 @@
     "href": "lectures/lecture-04/04-more-command-line.html#preview-head-and-tail",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Preview: head and tail",
-    "text": "Preview: head and tail\n\n\n\n\nhead shows the first lines of a file, tail the last\nBoth default to 10 lines. -n sets how many\n\n\nhead -n 3 sonnets.txt ## First 3 rows\n\n﻿The Project Gutenberg EBook of Shakespeare's Sonnets, by William Shakespeare\n\nThis eBook is for the use of anyone anywhere at no cost and with\n\n\n\n\ntail works the same way, counting from the bottom:\n\n\ntail -n 1 sonnets.txt ## Last row\n\nsubscribe to our email newsletter to hear about new eBooks.\n\n\n\ntail -n +N starts at line N and shows everything after it:\n\n\ntail -n +3024 sonnets.txt ## Show everything from line 3024\n\n     www.gutenberg.org\n\nThis Web site includes information about Project Gutenberg-tm,\nincluding how to make donations to the Project Gutenberg Literary\nArchive Foundation, how to help produce our new eBooks, and how to\nsubscribe to our email newsletter to hear about new eBooks."
+    "text": "Preview: head and tail\n\n\n\n\nhead shows the first lines of a file, tail the last\nBoth default to 10 lines. -n sets how many\n\n\nhead -n 3 sonnets.txt ## First 3 rows\n\n﻿The Project Gutenberg EBook of Shakespeare's Sonnets, by William Shakespeare\n\nThis eBook is for the use of anyone anywhere at no cost and with\n\n\n\n\ntail works the same way, counting from the bottom:\n\n\ntail -n 1 sonnets.txt ## Last row\n\nsubscribe to our email newsletter to hear about new eBooks.\n\n\n\ntail -n +N starts at line N and shows everything after it:\n\n\ntail -n +3024 sonnets.txt ## From line 3024\n\n     www.gutenberg.org\n\nThis Web site includes information about Project Gutenberg-tm,\nincluding how to make donations to the Project Gutenberg Literary\nArchive Foundation, how to help produce our new eBooks, and how to\nsubscribe to our email newsletter to hear about new eBooks."
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#search-grep",
     "href": "lectures/lecture-04/04-more-command-line.html#search-grep",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Search: grep",
-    "text": "Search: grep\n\n\n\n\ngrep finds lines that match a pattern\n-n (“number”) also reports the line number\nHere is the opening of Shakespeare’s Sonnet 18:\n\n\ngrep -n \"Shall I compare thee\" sonnets.txt\n\n336:  Shall I compare thee to a summer's day?\n\n\n\n-v (“invert match”) does the opposite, showing lines that do not match\nSquare brackets hold a set of characters, and match any one of them\n[,.?] means “a comma, or a full stop, or a question mark”. [a-z] is a range, and [^a-z] means “anything except”\nYou can put ranges side by side, with no comma between them. [a-zA-Z0-9] is every letter, capital or not, plus every digit: grep \"[a-zA-Z0-9]\" file.txt\n\n\n\nBelow: lines with no comma, full stop, or question mark, limited to the first 30\n\n\ngrep -v \"[,.?]\" sonnets.txt | head -n 30\n\n\nThis eBook is for the use of anyone anywhere at no cost and with\nre-use it under the terms of the Project Gutenberg License included\n\n\nTitle: Shakespeare's Sonnets\n\nAuthor: William Shakespeare\n\n\nLanguage: English\n\n\n*** START OF THIS PROJECT GUTENBERG EBOOK SHAKESPEARE'S SONNETS ***\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTHE SONNETS"
+    "text": "Search: grep\n\n\n\n\ngrep finds lines that match a pattern\n-n (“number”) also reports the line number\nHere is the opening of Shakespeare’s Sonnet 18:\n\n\ngrep -n \"Shall I compare thee\" sonnets.txt\n\n336:  Shall I compare thee to a summer's day?\n\n\n\n-v (“invert match”) does the opposite, showing lines that do not match:\n\n\ngrep -v \"afraid\" survive.txt\n\n'Kept thinking I could never live without you by my side\n\n\n\n\n-i ignores capitals, so “AFRAID” also finds “afraid”:\n\n\ngrep -i \"AFRAID\" survive.txt\n\nAt first, I was afraid, I was petrified\n\n\n\n-c counts the lines that match:\n\n\ngrep -c \"time\" sonnets.txt\n\n57\n\n\n\nCareful: this also finds “times” and “sometimes”\n-w finds only the whole word:\n\n\ngrep -c -w \"time\" sonnets.txt\n\n41\n\n\n\nman grep lists many more options"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#search-grep-1",
@@ -1964,7 +1964,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#sec-exercise-02",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Try it yourself!",
-    "text": "Try it yourself!\n\n\nNow it’s your turn to practice with text files!\nDownload the text file with Shakespeare’s Sonnets from our repository or use curl as shown before\nGo to the terminal and navigate to the directory where you saved the file\nThen try to do the following:\n\nFind all lines in sonnets.txt that contain the word “time”\nView the last 20 lines in sonnets.txt\nCount the number of lines and words in sonnets.txt\nTricky question: Find all lines in sonnets.txt that start with “and”\nSuper tricky question: Find all lines in sonnets.txt that start with “and” and “And” Appendix 02"
+    "text": "Try it yourself!\n\n\nNow it’s your turn to practise with text files!\nDownload the text file with Shakespeare’s Sonnets from our repository or use curl as shown before\nGo to the terminal and navigate to the directory where you saved the file\nThen try to do the following:\n\nFind all lines in sonnets.txt that contain the word “time”, but not “times” or “sometimes”\nView the last 20 lines in sonnets.txt\nCount the number of lines and words in sonnets.txt\nBonus: Count the lines that contain the word “love”, with or without capitals. Use a pipe and wc -l\n\n\nAnswer: Appendix 02"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#manipulate-text-sed",
@@ -1978,7 +1978,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#do-you-want-to-know-more-about-sed",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Do you want to know more about sed?",
-    "text": "Do you want to know more about sed?\nMake sure to master regular expressions!\n\n\n\nGood starting points are:\n\nThis chapter discussing regex in the context of the shell\nRegular Expression in Python\nThis base R regex intro\nThis vignette from the stringr package"
+    "text": "Do you want to know more about sed?\nMake sure to master regular expressions!\n\n\n\nGood starting points are:\n\nThis chapter discussing regex in the context of the shell\nRegular expressions in Python\nThis base R regex intro\nThis vignette from the stringr package"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#nano-a-cli-based-text-editor",
@@ -1999,7 +1999,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#redirect",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Redirect: >",
-    "text": "Redirect: &gt;\n\n\n&gt; sends output to a file instead of the screen\necho just prints a message, so it makes an easy example:\n\n\necho \"At first, I was afraid, I was petrified\"\n\nTo save it instead, redirect it into a filename of your choice:\n\necho \"At first, I was afraid, I was petrified\" &gt; survive.txt\nfind survive.txt ## Show that it now exists\n\n\n\nsurvive.txt\n\n\n\n&gt;&gt; appends to a file. &gt; overwrites whatever was there\nMixing the two up is a common way to lose work\n\n\necho \"'Kept thinking I could never live without you by my side\" &gt;&gt; survive.txt\ncat survive.txt\n\n\n\nAt first, I was afraid, I was petrified\n'Kept thinking I could never live without you by my side"
+    "text": "Redirect: &gt;\n\n\n&gt; sends output to a file instead of the screen\necho shows a message on the screen. To save the message, add &gt; and a file name:\n\n\necho \"At first, I was afraid, I was petrified\" &gt; survive.txt\nfind survive.txt ## Show that it now exists\n\n\n\nsurvive.txt\n\n\n\n&gt;&gt; appends to a file. &gt; overwrites whatever was there\nMixing the two up is a common way to lose work\n\n\necho \"'Kept thinking I could never live without you by my side\" &gt;&gt; survive.txt\ncat survive.txt\n\n\n\nAt first, I was afraid, I was petrified\n'Kept thinking I could never live without you by my side\n\n\n\nYou can also save the result of grep:\n\n\ngrep -w \"love\" sonnets.txt &gt; love.txt"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#pipes",
@@ -2041,21 +2041,21 @@
     "href": "lectures/lecture-04/04-more-command-line.html#things-we-didnt-cover-here",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Things we didn’t cover here",
-    "text": "Things we didn’t cover here\n\n\n\nThe goal today was to demystify the shell, so it does not intimidate you when it turns up again later in the course\nThings we left out:\n\nFile permissions and user roles, which matter the moment you share a machine\nEnvironment variables and SSH. Both come back in the cloud lectures\nWatching what your machine is doing, with top and htop\nRunning commands in parallel with GNU parallel. We return to parallelism in Lecture 21\nAutomation: try this overview, or Code and Data for the Social Sciences"
+    "text": "Things we didn’t cover here\n\n\n\nThe goal today was to demystify the shell, so it does not intimidate you when it turns up again later in the course\nThings we left out:\n\nFile permissions and the other uses of chmod, which matter the moment you share a machine\nEnvironment variables and SSH. We will use them in Lectures 14 and 16\nWatching what your machine is doing, with top and htop\nRunning commands in parallel with GNU parallel. We return to parallelism in Lecture 21\nAutomation: try this overview, or Code and Data for the Social Sciences"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#additional-materials",
     "href": "lectures/lecture-04/04-more-command-line.html#additional-materials",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Additional materials",
-    "text": "Additional materials\n\nIf you want to dig deeper, check out\n\nThe Unix Shell (Software Carpentry)\nThe Unix Workbench (Sean Kross)\nData Science at the Command Line (Jeroen Janssens)\nEffective Shell (Dave Kerr)\nEfficient Way To Process Large Text/Log Files Using Awk With Python\nUsing AWK and R to parse 25tb (Nick Strayer)\n./jq\nawk\nneovim"
+    "text": "Additional materials\n\nIf you want to dig deeper, check out\n\nThe Unix Shell (Software Carpentry)\nThe Unix Workbench (Sean Kross)\nData Science at the Command Line (Jeroen Janssens)\nEffective Shell (Dave Kerr)\nUsing AWK and R to parse 25tb (Nick Strayer)\n./jq\nawk\nneovim"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#summary",
     "href": "lectures/lecture-04/04-more-command-line.html#summary",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Summary",
-    "text": "Summary\n\n\nmkdir and touch create, rm and rmdir delete, cp and mv copy and move\nWildcards (*, ?) and braces ({}) let one command act on many files\nfind locates files by name, size, type, or depth, and -exec acts on what it finds\ncat, head, tail, and wc look at text. grep searches it, sed edits it\n&gt; writes output to a file, &gt;&gt; appends to it\n| pipes one command into the next. The Unix philosophy in practice\nfor loops repeat work, and a shell script saves it for next time"
+    "text": "Summary\n\n\nmkdir and touch create, rm and rmdir delete, cp and mv copy and move\nWildcards (*, ?) and braces ({}) let one command act on many files\n| pipes one command into the next. The Unix philosophy in practice\nfind locates files by name, size, or type\ncat, head, tail, and wc look at text. grep searches it, sed edits it\n&gt; writes output to a file, &gt;&gt; appends to it\nfor loops repeat work, and a shell script saves it for next time"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#next-class",
@@ -2068,15 +2068,15 @@
     "objectID": "lectures/lecture-04/04-more-command-line.html#sec-appendix-01",
     "href": "lectures/lecture-04/04-more-command-line.html#sec-appendix-01",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Appendix 01: Solution to the exercise",
-    "text": "Appendix 01: Solution to the exercise\n\n\n# Create the project structure\nmkdir -p project/{scripts,data,docs}\n\n# Create the required files\ntouch project/scripts/{preprocessing,analysis,visualization}.py\ntouch project/data/{raw_data,processed_data}.csv\ntouch project/docs/{readme.txt,notes.txt} # Extension explicit\n\n# Rename raw_data.csv to input_data.csv\nmv project/data/raw_data.csv project/data/input_data.csv\n\n# Copy all Python files in scripts to a new backup directory\nmkdir project/backup\ncp project/scripts/*.py project/backup/\n\n# Remove the notes.txt file from the docs directory\nrm project/docs/notes.txt\n\n# List all folders in the project directory in long and human-readable format\nls -alh project\n\n## Remove all folders\nrm -rf project\n\ntotal 0\ndrwxr-xr-x@  6 dafreir  staff   192B Sep 25 18:13 .\ndrwxr-xr-x@ 14 dafreir  staff   448B Sep 25 18:13 ..\ndrwxr-xr-x@  5 dafreir  staff   160B Sep 25 18:13 backup\ndrwxr-xr-x@  4 dafreir  staff   128B Sep 25 18:13 data\ndrwxr-xr-x@  3 dafreir  staff    96B Sep 25 18:13 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Sep 25 18:13 scripts\n\n\nBack to the main text"
+    "section": "Appendix 01: Create, rename, and copy",
+    "text": "Appendix 01: Create, rename, and copy\n\n\n# 1. Create the folders and the files\nmkdir -p project/{scripts,data,docs}\ntouch project/scripts/{preprocessing,analysis,visualization}.py\ntouch project/data/{raw_data,processed_data}.csv\ntouch project/docs/{readme.txt,notes.txt}\n\n# 2. Rename raw_data.csv to input_data.csv\nmv project/data/raw_data.csv project/data/input_data.csv\n\n# 3. Copy the Python files into a new backup folder\nmkdir project/backup\ncp project/scripts/*.py project/backup/"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#sec-appendix-02",
     "href": "lectures/lecture-04/04-more-command-line.html#sec-appendix-02",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 02: Solution to the exercise",
-    "text": "Appendix 02: Solution to the exercise\n\n# Find all lines in sonnets.txt that contain the word \"time\"\ngrep \"time\" sonnets.txt\n\n  But as the riper should by time decease,\n  Now is the time that face should form another;\n  Despite of wrinkles this thy golden time.\n  For never-resting time leads summer on\n  Or ten times happier, be it ten for one;\n  Ten times thy self were happier than thou art,\n  If ten of thine ten times refigur'd thee:\n  If all were minded so, the times should cease\n  When I do count the clock that tells the time,\n  That thou among the wastes of time must go,\n  Who will believe my verse in time to come,\n    But were some child of yours alive that time,\n  Sometime too hot the eye of heaven shines,\n  And every fair from fair sometime declines,\n  When in eternal lines to time thou grow'st,\n  But when in thee time's furrows I behold,\n  And with old woes new wail my dear time's waste:\n  Compare them with the bett'ring of the time,\n    This wish I have; then ten times happy me!\n  Be thou the tenth Muse, ten times more in worth\n  To entertain the time with thoughts of love,\n  Which time and thoughts so sweetly doth deceive,\n  When I am sometime absent from thy heart,\n  I must attend time's leisure with my moan;\n  Another time mine eye is my heart's guest,\n  Against that time, if ever that time come,\n  Against that time when thou shalt strangely pass,\n  Against that time do I ensconce me here,\n  That sometimes anger thrusts into his hide,\n  So is the time that keeps you as my chest,\n  Than unswept stone, besmear'd with sluttish time.\n  Upon the hours, and times of your desire?\n  I have no precious time at all to spend;\n  I should in thought control your times of pleasure,\n  That you yourself may privilage your time\n    And yet to times in hope, my verse shall stand.\n  For such a time do I now fortify\n  When sometime lofty towers I see down-raz'd,\n  Thy worth the greater being woo'd of time;\n  That time of year thou mayst in me behold\n  Sometime all full with feasting on your sight,\n  Why with the time do I not glance aside\n  Some fresher stamp of the time-bettering days.\n  And yet this time removed was summer's time;\n  In gentle numbers time so idly spent;\n  And make time's spoils despised every where.\n    Therefore like her, I sometime hold my tongue:\n  When in the chronicle of wasted time\n  Of this our time, all you prefiguring;\n  Now with the drops of this most balmy time,\n    Where time and outward form would show it dead.\n  Just to the time, not with the time exchang'd,\n  And given to time your own dear-purchas'd right;\n  As I by yours, you've pass'd a hell of time;\n  Whereto th' inviting time our fashion calls:\n    To this I witness call the fools of time,\n  May time disgrace and wretched minutes kill."
+    "text": "Appendix 02: Solution to the exercise\n\n\nThe word “time” is in 41 lines. Here are the first 5:\n\n\ngrep -w \"time\" sonnets.txt | head -n 5\n\n  But as the riper should by time decease,\n  Now is the time that face should form another;\n  Despite of wrinkles this thy golden time.\n  For never-resting time leads summer on\n  When I do count the clock that tells the time,\n\n\n\nView the last 20 lines. The output is long, so it is not on this slide:\n\n\ntail -n 20 sonnets.txt\n\n\nCount the lines and the words:\n\n\nwc -lw sonnets.txt\n\n    3029   20701 sonnets.txt\n\n\n\nBonus: count the lines with the word “love”, with or without capitals:\n\n\ngrep -i -w \"love\" sonnets.txt | wc -l\n\n     181\n\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-02-solution-to-the-exercise",
@@ -6668,7 +6668,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#installing-software-homebrew",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Installing software: Homebrew",
-    "text": "Installing software: Homebrew\n\n\n\n\nHomebrew is a package manager: it downloads, installs, and updates command line tools for you\nIt works on macOS, Linux, and WSL. Install it by pasting this into your terminal:\n\n/bin/bash -c \"$(curl -fsSL \\\nhttps://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n\nAfter that, installing a tool is one line:\n\n$ brew install jq\n==&gt; Fetching downloads for: jq\n✔︎ Bottle jq (1.8.2)\n==&gt; Pouring jq--1.8.2.arm64_tahoe.bottle.1.tar.gz\n🍺  /opt/homebrew/Cellar/jq/1.8.2: 20 files, 1.2MB\n\nbrew list shows what you have, brew upgrade updates everything, brew uninstall name removes one\nOn Windows WSL and Ubuntu you can also use apt: sudo apt install jq\n\n\n\n\n\n\nhttps://brew.sh\n\n\nPackages you may meet in this course and beyond:\n\ngit, gh (GitHub CLI), wget, curl, tree, tldr\njq (read JSON), duckdb, sqlite, pandoc, quarto, uv, neovim"
+    "text": "Installing software: Homebrew\n\n\nHomebrew is a package manager. It installs and updates command line tools for you\nIt works on macOS, Linux, and WSL. We will use it in this course, so please install it today\nWebsite: https://brew.sh/\n\n1. Paste this command into your terminal. It may ask for your computer password. You will not see the letters when you type, and that is normal:\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n2. Do not close the terminal! Copy and run the commands that appear under “Next steps”, so that your shell can find brew\n3. Test it. Install tree, a small tool that we will use later in this lecture:\nbrew install tree"
   },
   {
     "objectID": "lectures/lecture-05/05-git-github.html#adding-and-removing-files-from-the-repo",
@@ -9553,5 +9553,173 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Solution - Try it at home",
     "text": "Solution - Try it at home\n\nThe line numbers are the same as the task numbers:\n$ cd ~\n$ mkdir my-test && cd my-test\n$ touch a.txt b.txt\n$ mkdir backup\n$ mv b.txt backup\n$ cp a.txt c.txt\n$ ls -R\n$ cd ..\n$ rm -r my-test\n$ ls\nBonus: use man to learn a new option for one of these commands\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#wsl-users-how-to-fix-man",
+    "href": "lectures/lecture-04/04-more-command-line.html#wsl-users-how-to-fix-man",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "WSL users: how to fix man",
+    "text": "WSL users: how to fix man\n\n\nOn WSL, the man command sometimes does not work\nSome Ubuntu installations leave out the manual pages to save space\n\nIf you see man: command not found, install the manual:\nsudo apt update\nsudo apt install man-db manpages\nIf you see No manual entry for ls, or a message about a “minimized” system, restore the missing pages. This takes a few minutes:\nsudo apt install unminimize\nsudo unminimize\n\nThen test it with man ls. Press q to close the manual"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#combine-commands-with-pipes",
+    "href": "lectures/lecture-04/04-more-command-line.html#combine-commands-with-pipes",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Combine commands with pipes: |",
+    "text": "Combine commands with pipes: |\n\n\n| is called a pipe. It takes the output of the command on its left and gives it to the command on its right\nIn Lecture 03, we used ls | wc -l to count files. ls gives one file name per line, and wc -l counts the lines:\n\n\n# How many files are in the \"figures\" directory?\nls figures | wc -l\n\n      13\n\n\n\nsort puts lines in order, and sort -r reverses the order\nhead -n 3 keeps only the first three lines\nYou can use more than one pipe in the same line:\n\n\n# List the files, reverse the order, and keep the first three\nls figures | sort -r | head -n 3\n\ntime2.jpg\ntime.jpg\npipe.gif\n\n\n\nEach command does one job, and the data goes from left to right"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#find-files-by-name-find",
+    "href": "lectures/lecture-04/04-more-command-line.html#find-files-by-name-find",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Find files by name: find",
+    "text": "Find files by name: find\n\n\nfind locates files and directories by name, size, type, and more\nSyntax: find path(s) -options expression\n-name matches a name. Put the name in quotes:\n\n\n# \".\" is the current directory. macOS needs a path, Linux assumes \".\"\nfind . -name \"*.txt\"\n\n./sonnets.txt\n./testing/test1.txt\n./testing/test2.txt\n./survive.txt\n\n\n\n-iname does the same, but ignores capitals (case insensitive). You can also search in more than one directory:\n\n\nfind ./ ../lecture-03/ -iname \"*.QMD\"\n\n./04-more-command-line.qmd\n../lecture-03/03-command-line.qmd"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#find-files-by-size-and-type",
+    "href": "lectures/lecture-04/04-more-command-line.html#find-files-by-size-and-type",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Find files by size and type",
+    "text": "Find files by size and type\n\n\n-size filters by size, with k, M, or G for kilo, mega, and gigabytes:\n\n\n# Find files larger than 500 KB, and sort the output\nfind . -size +500k | sort\n\n./figures/automation.gif\n./figures/bookshelf.gif\n./figures/course-repo.png\n./figures/evil-laugh.gif\n./figures/pipe.gif\n\n\n\n-type filters by kind: d for directories, f for files:\n\n\n# Find the directories here, but not inside them\nfind . -maxdepth 1 -type d | sort\n\n.\n./_extensions\n./figures\n./meals\n./testing\n\n\n\n-maxdepth 1 stops the search from going into other directories"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#combine-conditions-in-find",
+    "href": "lectures/lecture-04/04-more-command-line.html#combine-conditions-in-find",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Combine conditions in find",
+    "text": "Combine conditions in find\n\n\nCombine conditions with -and, -or, and -not (or !)\nTwo conditions side by side already mean -and\n\n\n# Find all .txt files that are larger than 1KB\nfind . -name \"*.txt\" -size +1k\n\n./sonnets.txt\n\n\n\n# Find all .txt files OR .qmd files\nfind . -name \"*.txt\" -or -name \"*.qmd\"\n\n./sonnets.txt\n./testing/test1.txt\n./testing/test2.txt\n./04-more-command-line.qmd\n./survive.txt\n\n\n\n# Find files that are NOT .png or .gif files\nfind ./figures -type f -not -name \"*.png\" -not -name \"*.gif\"\n\n./figures/time.jpg\n./figures/time2.jpg\n./figures/next.jpg"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#control-how-deep-find-goes",
+    "href": "lectures/lecture-04/04-more-command-line.html#control-how-deep-find-goes",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Control how deep find goes",
+    "text": "Control how deep find goes\n\n\n-maxdepth n and -mindepth n control how deep the search goes\n\n\n# Search only in the current directory, not in subdirectories\nfind . -maxdepth 1 -name \"*.txt\"\n\n./sonnets.txt\n./survive.txt\n\n\n\n# Skip the current directory, search only in subdirectories\nfind . -mindepth 2 -name \"*.txt\"\n\n./testing/test1.txt\n./testing/test2.txt"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#run-a-command-on-every-result--exec",
+    "href": "lectures/lecture-04/04-more-command-line.html#run-a-command-on-every-result--exec",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Run a command on every result: -exec",
+    "text": "Run a command on every result: -exec\n\n\n-exec runs a command on every result\n{} stands for the filename, and the line must end with \\;\n\n\n# Print the size and name of each .txt file\nfind . -name \"*.txt\" -exec ls -lh {} \\;\n\n-rw-r--r--@ 1 dafreir  staff   117K May  8  2026 ./sonnets.txt\n-rw-r--r--@ 1 dafreir  staff     0B May  8  2026 ./testing/test1.txt\n-rw-r--r--@ 1 dafreir  staff     0B May  8  2026 ./testing/test2.txt\n-rw-r--r--@ 1 dafreir  staff    97B May  8  2026 ./survive.txt\n\n\n\n# Count lines in each .csv file\nfind . -name \"*.csv\" -exec wc -l {} \\;\n\n       8 ./meals/mealplan.csv\n       2 ./meals/tuesday.csv\n       2 ./meals/monday.csv\n       2 ./meals/thursday.csv\n       2 ./meals/wednesday.csv\n       2 ./meals/saturday.csv\n       2 ./meals/sunday.csv\n       2 ./meals/friday.csv"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#search-for-patterns-with-grep",
+    "href": "lectures/lecture-04/04-more-command-line.html#search-for-patterns-with-grep",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Search for patterns with grep",
+    "text": "Search for patterns with grep\n\n\n\n\n[ ] finds one of the characters inside the brackets. [,.?] finds a comma, a full stop, or a question mark\n[a-z] finds any small letter, and [0-9] finds any digit\nYou can put them together: [a-zA-Z0-9] finds any letter or digit\n[^a-z] finds any character that is not a small letter\nOutside the brackets, ^ means the start of the line, and $ means the end of the line\n\n\n\nLines with no comma, full stop, or question mark, limited to the first 5:\n\n\ngrep -v \"[,.?]\" sonnets.txt | head -n 5\n\n\nThis eBook is for the use of anyone anywhere at no cost and with\nre-use it under the terms of the Project Gutenberg License included\n\n\n\nLines that start with “Title”:\n\n\ngrep \"^Title\" sonnets.txt\n\nTitle: Shakespeare's Sonnets\n\n\n\nLines that end with “day?”:\n\n\ngrep \"day?$\" sonnets.txt\n\n  Shall I compare thee to a summer's day?\n  And swear that brightness doth not grace the day?"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#search-many-files-with-grep--r",
+    "href": "lectures/lecture-04/04-more-command-line.html#search-many-files-with-grep--r",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Search many files with grep -r",
+    "text": "Search many files with grep -r\n\n\n\n\ngrep can search many files at once\nThis is how you find which file defines a function you are looking for\n\n\n## To visualise the tree structure\ntree meals\n\nmeals\n├── friday.csv\n├── mealplan.csv\n├── monday.csv\n├── saturday.csv\n├── sunday.csv\n├── thursday.csv\n├── tuesday.csv\n└── wednesday.csv\n\n1 directory, 8 files\n\n\n\n\n-r (recursive) searches a directory and everything under it. Here, every line mentioning “pasta”:\n\n\ngrep -r \"pasta\" ./meals/\n\n./meals/mealplan.csv:monday,muesli,sandwich,pasta\n./meals/monday.csv:monday,muesli,sandwich,pasta\n\n\n\n-l lists only the file names, not the matching lines:\n\n\ngrep -rl \"pasta\" ./meals/\n\n./meals/mealplan.csv\n./meals/monday.csv"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#replace-text-sed",
+    "href": "lectures/lecture-04/04-more-command-line.html#replace-text-sed",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Replace text: sed",
+    "text": "Replace text: sed\n\n\nsed changes text, line by line\ns/old/new/g replaces old with new. The s means “substitute”\nThe g means “global”: it replaces every match on the line. Without it, sed replaces only the first one\nsed shows the result, but it does not change the file:\n\n\nsed 's/Project Gutenberg/Project Googleberg/g' sonnets.txt | head -n 5\n\n﻿The Project Googleberg EBook of Shakespeare's Sonnets, by William Shakespeare\n\nThis eBook is for the use of anyone anywhere at no cost and with\nalmost no restrictions whatsoever.  You may copy it, give it away or\nre-use it under the terms of the Project Googleberg License included\n\n\n\nWarning: -i edits the file in place and overwrites the original. The command is different on macOS, which needs empty quotes after -i:\n\n\n# Linux and WSL\nsed -i 's/Project Gutenberg/Project Googleberg/g' sonnets.txt\n\n# macOS\nsed -i '' 's/Project Gutenberg/Project Googleberg/g' sonnets.txt"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#delete-and-print-lines-with-sed",
+    "href": "lectures/lecture-04/04-more-command-line.html#delete-and-print-lines-with-sed",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Delete and print lines with sed",
+    "text": "Delete and print lines with sed\n\n\nsed does more than substitute. It can delete, insert, and rearrange lines\nd deletes every line that matches:\n\n\nsed '/Project Gutenberg/d' sonnets.txt\n\n\nYou can also use a line number. This deletes line 2:\n\n\nsed '2d' sonnets.txt\n\n\n-n with p prints only the lines you ask for. Here, lines 80 to 85:\n\n\nsed -n '80,85p' sonnets.txt\n\n  Look in thy glass and tell the face thou viewest\n  Now is the time that face should form another;\n  Whose fresh repair if now thou not renewest,\n  Thou dost beguile the world, unbless some mother.\n  For where is she so fair whose unear'd womb\n  Disdains the tillage of thy husbandry?\n\n\n\nTo read more about sed, check out the GNU documentation"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#use-pipes-to-search-text",
+    "href": "lectures/lecture-04/04-more-command-line.html#use-pipes-to-search-text",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Use pipes to search text",
+    "text": "Use pipes to search text\n\n\nYou have already used | with ls, find, and grep\nPipes let you combine simple commands, with no script and no temporary files\n\n\n# Count the lines and words in all lines that contain the word \"time\"\ncat sonnets.txt | grep -w \"time\" | wc -lw\n\n      41     335\n\n\n\n# Print the first 5 lines that contain the word \"love\"\ncat sonnets.txt | grep -w \"love\" | head -n 5\n\n  Of his self-love to stop posterity?\n    No love toward others in that bosom sits\n  For shame! deny that thou bear'st love to any,\n  Shall hate be fairer lodg'd than gentle love?\n    Make thee another self for love of me,\n\n\n\nYou can also save the result, with a pipe and a redirect in the same line:\n\n\ncat sonnets.txt | grep -w \"love\" &gt; love.txt"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#example-write-a-shell-script",
+    "href": "lectures/lecture-04/04-more-command-line.html#example-write-a-shell-script",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Example: write a shell script",
+    "text": "Example: write a shell script\n\n\nLet’s script the project structure we built by hand earlier: create it, list it, remove it\nPaste this code into a text editor and save it as create_project.sh:\n\n\n#!/bin/bash\nmkdir -p project/{scripts,data,docs}\ntouch project/scripts/{preprocessing,analysis,visualization}.py\ntouch project/data/{raw_data,processed_data}.csv\ntouch project/docs/{readme.txt,notes.txt}\nls -alh project\nrm -r project\n\n\nThe first line, #!/bin/bash, is the shebang. It tells the system which interpreter should run the file\nTo write a Python script, the shebang would be #!/usr/bin/env python3\n\nenv looks python3 up on your PATH, so the same file runs wherever Python is installed"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#example-run-a-shell-script",
+    "href": "lectures/lecture-04/04-more-command-line.html#example-run-a-shell-script",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Example: run a shell script",
+    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 24 17:55 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 17:55 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 17:55 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 scripts"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
+    "href": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 01: Delete and list",
+    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 17:55 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 24 17:55 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 24 17:55 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 17:55 scripts\n\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-02-tricky-questions",
+    "href": "lectures/lecture-04/04-more-command-line.html#appendix-02-tricky-questions",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 02: Tricky questions",
+    "text": "Appendix 02: Tricky questions\n\n\n^ is the start of the line, and then there are two spaces. Here are the first 5 of 209 lines:\n\n\ngrep \"^  And\" sonnets.txt | head -n 5\n\n  And only herald to the gaudy spring,\n  And tender churl mak'st waste in niggarding:\n  And dig deep trenches in thy beauty's field,\n  And being frank she lends to those are free:\n  And that unfair which fairly doth excel;\n\n\n\nSend those lines to a second grep, then count them:\n\n\ngrep \"^  And\" sonnets.txt | grep -w \"love\" | wc -l\n\n      15\n\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#create-and-delete-mkdir-touch-and-rm",
+    "href": "lectures/lecture-04/04-more-command-line.html#create-and-delete-mkdir-touch-and-rm",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Create and delete: mkdir, touch, and rm",
+    "text": "Create and delete: mkdir, touch, and rm\n\nThe next examples use the files of this lecture, so your results will be different. You can practise with your own files\n\n\n\nmkdir creates a folder:\n\n\nmkdir testing\n\n\n-p also creates the parent folder, testing02:\n\n\nmkdir -p testing02/subdir\n\n\ntouch creates empty files. If a file already exists, its contents do not change:\n\n\ntouch testing/test1.txt testing/test2.txt\n\n\nCheck that it worked:\n\n\nls testing\n\ntest1.txt\ntest2.txt\n\n\n\n\nrm deletes files:\n\n\nrm testing/test1.txt\n\n\nrmdir deletes a folder, but only if it is empty:\n\n\nrmdir testing\nrmdir: testing: Directory not empty\n\n\nrm -r (recursive) deletes a folder and everything inside it:\n\n\nrm -r testing\n\n\nrm -rf (force) does the same, but never asks for confirmation. Check the path first!"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#copy-and-move-cp-and-mv",
+    "href": "lectures/lecture-04/04-more-command-line.html#copy-and-move-cp-and-mv",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Copy and move: cp and mv",
+    "text": "Copy and move: cp and mv\n\n\n\n\ncp copies a file. Without a new name, the copy keeps the original name:\n\n\nmkdir copies\ncp sonnets.txt copies/\n\n\nYou can also give the copy a new name:\n\n\ncp sonnets.txt copies/poems.txt\n\n\nTo copy a folder and everything inside it, add -r:\n\n\ncp -r figures copies/\n\n\nThe / at the end shows that copies/ is a folder. If the folder does not exist, you get an error\n\n\n\nmv moves a file to another folder:\n\n\nmv test.txt copies/\n\n\nmv also renames a file:\n\n\nmv copies/test.txt copies/test-b.txt\n\n\nCheck the result:\n\n\nls copies/\n\nfigures\npoems.txt\nsonnets.txt\ntest-b.txt\n\n\n\nCareful: cp and mv replace a file with the same name without asking. Add -i to be asked first"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#use-many-files-at-once-wildcards",
+    "href": "lectures/lecture-04/04-more-command-line.html#use-many-files-at-once-wildcards",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Use many files at once: wildcards",
+    "text": "Use many files at once: wildcards\n\n\nWildcards are symbols that replace other characters in a file name\n* replaces any number of characters. This finds all files that end with .png:\n\n\nls figures/*.png\n\nfigures/bash.png\nfigures/course-repo.png\nfigures/homebrew-home-2026.png\nfigures/linux-bash.png\nfigures/nano-survive.png\nfigures/nano.png\n\n\n\n? replaces exactly one character:\n\n\nls figures/tim?.jpg\n\nfigures/time.jpg\n\n\n\nTwo ? replace exactly two characters:\n\n\nls figures/tim??.jpg\n\nfigures/time2.jpg\n\n\n\nWildcards also work with cp, mv, and rm. Before you use rm, test the wildcard with ls"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#other-ways-to-search-with-find",
+    "href": "lectures/lecture-04/04-more-command-line.html#other-ways-to-search-with-find",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Other ways to search with find",
+    "text": "Other ways to search with find\n\n\n\n\n-type searches by type: f for files and d for directories:\n\n\nfind . -type d -name \"me*\"\n\n./meals\n\n\n\n-size searches by size, in k, M, or G. This finds files larger than 500 KB:\n\n\nfind . -size +500k | sort\n\n./figures/automation.gif\n./figures/bookshelf.gif\n./figures/course-repo.png\n./figures/evil-laugh.gif\n./figures/pipe.gif\n\n\n\n\nIf you write two conditions, find uses both, as in the first example\nUse -or if only one condition needs to be true:\n\n\nfind . -name \"*.txt\" -or -name \"*.qmd\"\n\n./sonnets.txt\n./testing/test1.txt\n./testing/test2.txt\n./04-more-command-line.qmd\n./survive.txt\n\n\n\nUse -not to exclude files:\n\n\nfind . -name \"*.txt\" -not -name \"test*\"\n\n./sonnets.txt\n./survive.txt"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#count-text-wc",
+    "href": "lectures/lecture-04/04-more-command-line.html#count-text-wc",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Count text: wc",
+    "text": "Count text: wc\n\n\nwc (“word count”) counts the lines, words, and bytes in a file\nWe will use a file with all of Shakespeare’s sonnets, from Project Gutenberg\nFirst, download the file with curl. The -o option gives the file a name, and the \\ means that the command continues on the next line:\n\n\ncurl -o sonnets.txt \\\nhttps://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt\n\n\nThen count:\n\n\nwc sonnets.txt\n\n    3029   20701  119751 sonnets.txt\n\n\n\nThe order is always the same: 3,029 lines, 20,701 words, and 119,751 bytes\nTo see only one number, use wc -l (lines), wc -w (words), or wc -c (bytes)\n\nIf curl does not work, open the file on GitHub and click on “Download raw file”"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#read-text-cat-head-and-tail",
+    "href": "lectures/lecture-04/04-more-command-line.html#read-text-cat-head-and-tail",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Read text: cat, head, and tail",
+    "text": "Read text: cat, head, and tail\n\n\n\n\ncat shows the whole file, and -n adds line numbers:\n\n\ncat -n survive.txt\n\n     1  At first, I was afraid, I was petrified\n     2  'Kept thinking I could never live without you by my side\n\n\n\nThis is good for short files. sonnets.txt has 3,029 lines, so do not try it in class 😅\nhead shows the first lines. It shows 10 lines, but you can change this with -n:\n\n\nhead -n 3 sonnets.txt\n\n﻿The Project Gutenberg EBook of Shakespeare's Sonnets, by William Shakespeare\n\nThis eBook is for the use of anyone anywhere at no cost and with\n\n\n\n\ntail shows the last lines. It also shows 10 lines, and -n works in the same way:\n\n\ntail -n 1 sonnets.txt\n\nsubscribe to our email newsletter to hear about new eBooks.\n\n\n\nWith a +, tail starts at that line and goes to the end of the file. This starts at line 3027:\n\n\ntail -n +3027 sonnets.txt\n\nincluding how to make donations to the Project Gutenberg Literary\nArchive Foundation, how to help produce our new eBooks, and how to\nsubscribe to our email newsletter to hear about new eBooks."
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#edit-files-in-the-terminal-nano",
+    "href": "lectures/lecture-04/04-more-command-line.html#edit-files-in-the-terminal-nano",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Edit files in the terminal: nano",
+    "text": "Edit files in the terminal: nano\n\n\n\n\nnano is a simple text editor inside the terminal. It is useful for quick edits, and when you work on a remote server\nOpen a file: nano survive.txt\nMove with the arrow keys. Save with Ctrl + O and then Enter. Exit with Ctrl + X\nThe commands are at the bottom of the screen, as in the picture. There, ^ means Ctrl\nOn a Mac, nano opens a similar editor called pico. To get the real one, run brew install nano\nMore in the nano documentation\n\n\n\n\n\nClick on the image to enlarge it"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#repeat-commands-for-loops",
+    "href": "lectures/lecture-04/04-more-command-line.html#repeat-commands-for-loops",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Repeat commands: for loops",
+    "text": "Repeat commands: for loops\n\n\n\n\nA for loop repeats a command for each item in a list, as in Python or R\nThe basic form is:\n\n\nfor i in LIST\ndo\n  COMMAND $i\ndone\n\n\ni is a variable, and $i is its value\nYou can write the loop on one line, with ; between the parts:\n\n\nfor i in LIST; do COMMAND $i; done\n\n\n\nThis loop creates four folders, from dir1 to dir4:\n\n\nfor i in {1..4}; do mkdir dir$i; done\nls -d dir*\n\ndir1\ndir2\ndir3\ndir4\n\n\n\n{1..4} gives the numbers 1, 2, 3, and 4\nThe loop runs mkdir dir1, then mkdir dir2, and so on\nThen delete the folders:\n\n\nrm -r dir*"
   }
 ]

@@ -9,11 +9,12 @@ Everything you can do to files, text, and repetitive work without ever touching 
 - Installing command line tools with Homebrew (`brew install`)
 - Managing files: `mkdir`, `touch`, `rm`, `rmdir`, `cp`, and `mv`
 - Acting on many files at once with wildcards (`*`, `?`) and braces (`{}`)
-- Locating files with `find`, by name, size, type, or depth
+- Combining commands with pipes (`|`)
+- Finding files with `find`, by name, size, or type
 - Reading text with `cat`, `head`, `tail`, and `wc`
-- Searching with `grep` and editing with `sed`
+- Searching with `grep`, including simple patterns, and editing with `sed`
 - `nano`, for quick edits inside the terminal
-- Redirects (`>`, `>>`), pipes (`|`), `for` loops, and your first shell script
+- Redirects (`>`, `>>`), `for` loops, and your first shell script
 
 ## Files in this folder
 

@@ -2055,7 +2055,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#summary",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Summary",
-    "text": "Summary\n\n\nmkdir and touch create, rm and rmdir delete, cp and mv copy and move\nWildcards (*, ?) and braces ({}) let one command act on many files\n| pipes one command into the next. The Unix philosophy in practice\nfind locates files by name, size, or type\ncat, head, tail, and wc look at text. grep searches it, sed edits it\n&gt; writes output to a file, &gt;&gt; appends to it\nfor loops repeat work, and a shell script saves it for next time"
+    "text": "Summary\n\n\nmkdir creates folders and touch creates files\ncp copies, mv moves or renames, and rm and rmdir delete\nWildcards (*, ?) and braces ({}) help you work with many files at once\nThe pipe (|) sends the output of one command to the next\nfind searches for files by name, size, or type\ncat, head, and tail show a file, and wc counts its lines and words\ngrep searches for text, and sed replaces or deletes it\n&gt; saves the output to a file, and &gt;&gt; adds it to the end of a file\nfor loops repeat commands, and a shell script saves them in a file"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#next-class",
@@ -2069,7 +2069,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#sec-appendix-01",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Create, rename, and copy",
-    "text": "Appendix 01: Create, rename, and copy\n\n\n# 1. Create the folders and the files\nmkdir -p project/{scripts,data,docs}\ntouch project/scripts/{preprocessing,analysis,visualization}.py\ntouch project/data/{raw_data,processed_data}.csv\ntouch project/docs/{readme.txt,notes.txt}\n\n# 2. Rename raw_data.csv to input_data.csv\nmv project/data/raw_data.csv project/data/input_data.csv\n\n# 3. Copy the Python files into a new backup folder\nmkdir project/backup\ncp project/scripts/*.py project/backup/"
+    "text": "Appendix 01: Create, rename, and copy\n\n\n# 1. Create the folders and the files\nmkdir -p project/{scripts,data,docs}\ntouch project/scripts/{preprocessing,analysis,visualization}.py\ntouch project/data/{raw_data,processed_data}.csv\ntouch project/docs/{readme.txt,notes.txt}\n\n# 2. Rename raw_data.csv to input_data.csv\nmv project/data/raw_data.csv project/data/input_data.csv\n\n# 3. Copy the Python files into a new backup folder\nmkdir project/backup\ncp project/scripts/*.py project/backup/\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#sec-appendix-02",
@@ -9650,14 +9650,14 @@
     "href": "lectures/lecture-04/04-more-command-line.html#example-run-a-shell-script",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Example: run a shell script",
-    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 24 17:55 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 17:55 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 17:55 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 scripts"
+    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 18:30 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 24 18:30 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 18:30 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 18:30 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 18:30 scripts"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
     "href": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Delete and list",
-    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 17:55 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 24 17:55 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 24 17:55 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 17:55 scripts\n\n\nBack to the exercise"
+    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 18:30 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 24 18:30 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 24 18:30 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 18:30 scripts\n\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-02-tricky-questions",

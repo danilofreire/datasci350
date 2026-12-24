@@ -1224,11 +1224,11 @@ dir4</code></pre>
 <span id="cb102-5"><a></a><span class="ex">./create_project.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>total 0
-drwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 .
-drwxr-xr-x@ 13 dafreir  staff   416B Dec 24 17:55 ..
-drwxr-xr-x@  4 dafreir  staff   128B Dec 24 17:55 data
-drwxr-xr-x@  4 dafreir  staff   128B Dec 24 17:55 docs
-drwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 scripts</code></pre>
+drwxr-xr-x@  5 dafreir  staff   160B Dec 24 18:30 .
+drwxr-xr-x@ 13 dafreir  staff   416B Dec 24 18:30 ..
+drwxr-xr-x@  4 dafreir  staff   128B Dec 24 18:30 data
+drwxr-xr-x@  4 dafreir  staff   128B Dec 24 18:30 docs
+drwxr-xr-x@  5 dafreir  staff   160B Dec 24 18:30 scripts</code></pre>
 </div>
 </div>
 </div>
@@ -1277,13 +1277,15 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 scripts</code></pre>
 <h2>Summary</h2>
 <div style="margin-top: 30px;">
 <ul>
-<li><code>mkdir</code> and <code>touch</code> create, <code>rm</code> and <code>rmdir</code> delete, <code>cp</code> and <code>mv</code> copy and move</li>
-<li>Wildcards (<code>*</code>, <code>?</code>) and braces (<code>{}</code>) let one command act on many files</li>
-<li><code>|</code> pipes one command into the next. The Unix philosophy in practice</li>
-<li><code>find</code> locates files by name, size, or type</li>
-<li><code>cat</code>, <code>head</code>, <code>tail</code>, and <code>wc</code> look at text. <code>grep</code> searches it, <code>sed</code> edits it</li>
-<li><code>&gt;</code> writes output to a file, <code>&gt;&gt;</code> appends to it</li>
-<li><code>for</code> loops repeat work, and a <span class="alert">shell script</span> saves it for next time</li>
+<li><code>mkdir</code> creates folders and <code>touch</code> creates files</li>
+<li><code>cp</code> copies, <code>mv</code> moves or renames, and <code>rm</code> and <code>rmdir</code> delete</li>
+<li>Wildcards (<code>*</code>, <code>?</code>) and braces (<code>{}</code>) help you work with many files at once</li>
+<li>The pipe (<code>|</code>) sends the output of one command to the next</li>
+<li><code>find</code> searches for files by name, size, or type</li>
+<li><code>cat</code>, <code>head</code>, and <code>tail</code> show a file, and <code>wc</code> counts its lines and words</li>
+<li><code>grep</code> searches for text, and <code>sed</code> replaces or deletes it</li>
+<li><code>&gt;</code> saves the output to a file, and <code>&gt;&gt;</code> adds it to the end of a file</li>
+<li><code>for</code> loops repeat commands, and a <span class="alert">shell script</span> saves them in a file</li>
 </ul>
 </div>
 </section>
@@ -1334,6 +1336,7 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 scripts</code></pre>
 <span id="cb104-11"><a></a><span class="fu">mkdir</span> project/backup</span>
 <span id="cb104-12"><a></a><span class="fu">cp</span> project/scripts/<span class="pp">*</span>.py project/backup/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>
 </div>
 </section>
 <section id="appendix-01-delete-and-list" class="slide level2">
@@ -1350,10 +1353,10 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 24 17:55 scripts</code></pre>
 <span id="cb105-8"><a></a><span class="fu">rm</span> <span class="at">-r</span> project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>total 0
-drwxr-xr-x@ 5 dafreir  staff   160B Dec 24 17:55 backup
-drwxr-xr-x@ 4 dafreir  staff   128B Dec 24 17:55 data
-drwxr-xr-x@ 3 dafreir  staff    96B Dec 24 17:55 docs
-drwxr-xr-x@ 5 dafreir  staff   160B Dec 24 17:55 scripts</code></pre>
+drwxr-xr-x@ 5 dafreir  staff   160B Dec 24 18:30 backup
+drwxr-xr-x@ 4 dafreir  staff   128B Dec 24 18:30 data
+drwxr-xr-x@ 3 dafreir  staff    96B Dec 24 18:30 docs
+drwxr-xr-x@ 5 dafreir  staff   160B Dec 24 18:30 scripts</code></pre>
 </div>
 </div>
 <p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>

@@ -888,13 +888,15 @@ If you want to dig deeper, check out
 ## Summary
 
 :::{style="margin-top: 30px;"}
-- `mkdir` and `touch` create, `rm` and `rmdir` delete, `cp` and `mv` copy and move
-- Wildcards (`*`, `?`) and braces (`{}`) let one command act on many files
-- `|` pipes one command into the next. The Unix philosophy in practice
-- `find` locates files by name, size, or type
-- `cat`, `head`, `tail`, and `wc` look at text. `grep` searches it, `sed` edits it
-- `>` writes output to a file, `>>` appends to it
-- `for` loops repeat work, and a [shell script]{.alert} saves it for next time
+- `mkdir` creates folders and `touch` creates files
+- `cp` copies, `mv` moves or renames, and `rm` and `rmdir` delete
+- Wildcards (`*`, `?`) and braces (`{}`) help you work with many files at once
+- The pipe (`|`) sends the output of one command to the next
+- `find` searches for files by name, size, or type
+- `cat`, `head`, and `tail` show a file, and `wc` counts its lines and words
+- `grep` searches for text, and `sed` replaces or deletes it
+- `>` saves the output to a file, and `>>` adds it to the end of a file
+- `for` loops repeat commands, and a [shell script]{.alert} saves them in a file
 :::
 
 ## Next class
@@ -938,6 +940,8 @@ mv project/data/raw_data.csv project/data/input_data.csv
 mkdir project/backup
 cp project/scripts/*.py project/backup/
 ```
+
+[[Back to the exercise]{.button}](#sec-exercise-01)
 :::
 
 ## Appendix 01: Delete and list

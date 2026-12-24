@@ -8,9 +8,9 @@ How computers store everything, from a number to a photograph, using nothing but
 
 - A short history of computing, from the abacus to the transistor
 - The Von Neumann architecture, which almost every computer still follows
-- Binary and hexadecimal, and how to convert between them and decimal
+- Binary and hexadecimal, and how computers use them to store colours
 - ASCII and Unicode, and how text becomes numbers
-- Konrad Zuse, assembly language, and why high-level languages exist
+- Konrad Zuse, Assembly, and the difference between compiled and interpreted languages
 
 ## Practice
 
@@ -18,7 +18,7 @@ The deck has five sets of exercises: coin conversions, decimal to binary, binary
 
 ## Before the next class
 
-1. Install a terminal. Use WSL on Windows, or iTerm2 on a Mac.
+1. Get your terminal ready. On Windows, install WSL. On a Mac, you already have one, but iTerm2 is a good alternative.
 2. Install VS Code if you have not already.
 3. Bring your laptop. We start writing commands.
 

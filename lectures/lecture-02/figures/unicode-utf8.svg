@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 470" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four characters with their Unicode codes and their UTF-8 bytes in hexadecimal">
+<rect width="620" height="470" fill="#ffffff"/>
+<rect width="620" height="50" fill="#1B3A6B"/>
+<text x="65" y="32" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">Character</text>
+<text x="205" y="32" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">Unicode</text>
+<text x="445" y="32" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">Bytes in UTF-8 (hexadecimal)</text>
+<rect x="0" y="50" width="620" height="105" fill="#EEF2F7"/>
+<text x="65" y="120" font-size="52" fill="#1B3A6B" text-anchor="middle">A</text>
+<text x="205" y="110" font-size="24" fill="#333333" text-anchor="middle" font-family="Menlo, Consolas, monospace">U+0041</text>
+<rect x="285" y="74" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="321" y="111" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">41</text>
+<text x="65" y="225" font-size="52" fill="#1B3A6B" text-anchor="middle">é</text>
+<text x="205" y="215" font-size="24" fill="#333333" text-anchor="middle" font-family="Menlo, Consolas, monospace">U+00E9</text>
+<rect x="285" y="179" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="321" y="216" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">C3</text>
+<rect x="367" y="179" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="403" y="216" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">A9</text>
+<rect x="0" y="260" width="620" height="105" fill="#EEF2F7"/>
+<text x="65" y="330" font-size="52" fill="#1B3A6B" text-anchor="middle">中</text>
+<text x="205" y="320" font-size="24" fill="#333333" text-anchor="middle" font-family="Menlo, Consolas, monospace">U+4E2D</text>
+<rect x="285" y="284" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="321" y="321" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">E4</text>
+<rect x="367" y="284" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="403" y="321" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">B8</text>
+<rect x="449" y="284" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="485" y="321" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">AD</text>
+<text x="65" y="435" font-size="52" fill="#1B3A6B" text-anchor="middle">😉</text>
+<text x="205" y="425" font-size="24" fill="#333333" text-anchor="middle" font-family="Menlo, Consolas, monospace">U+1F609</text>
+<rect x="285" y="389" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="321" y="426" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">F0</text>
+<rect x="367" y="389" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="403" y="426" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">9F</text>
+<rect x="449" y="389" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="485" y="426" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">98</text>
+<rect x="531" y="389" width="72" height="56" rx="8" fill="#2F6DB5"/>
+<text x="567" y="426" font-size="26" fill="#ffffff" text-anchor="middle" font-family="Menlo, Consolas, monospace">89</text>
+</svg>

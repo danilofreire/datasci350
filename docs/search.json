@@ -1299,7 +1299,7 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#course-information",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Course information",
-    "text": "Course information\n\n\n\n\n\n\n\nThree themes: reliability, reproducibility, and robustness\nWhat we cover:\n\nCommand line and shell scripting\nVersion control with Git and GitHub\nReproducible reports with Quarto\nAI-assisted programming\nCloud computing\nGetting data from the web\nScaling and parallel computing\nContainers with Docker\n\n\n\n\n\n\nGrading:\n\n50% assignments (10)\n30% in-class quizzes (5)\n20% final project\n\n\n\n\n\n\nAI is allowed in all assignments and quizzes\nDiscuss with classmates, but submit your own work\nLate submissions: 10% off per day\nMore details on the course repository"
+    "text": "Course information\n\n\n\n\n\n\n\nThree themes: reliability, reproducibility, and robustness\nWhat we cover:\n\nCommand line and shell scripting\nVersion control with Git and GitHub\nReproducible reports with Quarto\nAI-assisted programming\nCloud computing\nGetting data from the web\nScaling and parallel computing\nContainers with Docker\n\n\n\n\n\n\nGrading:\n\n30% assignments (10)\n50% in-class paper quizzes (5, lowest dropped)\n20% final project\n\n\n\n\n\n\nAI is not allowed, unless a task asks you to use it\nDiscuss with classmates, but submit your own work\nOral checks: the TA or I may ask you to explain your problem sets\nLate submissions: 10% off per day\nMore details on the course repository"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#software-installation",
@@ -1320,49 +1320,49 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#the-first-computers",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The first computers",
-    "text": "The first computers\n\n\n\n\n\n\nHistorically, a computer was a person who makes calculations, especially with a calculating machine\nTo do calculations we use numbers. How to represent them?\n\nFingers\nPebbles\nStrings (Inca Khipu)\nAbacus\n\n\n\n\n Video: How to use an abacus"
+    "text": "The first computers\n\n\n\n\n\n\n\nHistorically, a computer was a person who did calculations\nTeams of human computers, often women, split long calculations and worked in parallel\nTwo teams often did the same work separately, to check the results\nWe use numbers to do calculations. How do we represent them?\n\nFingers\nPebbles\nStrings (Inca Khipu)\nAbacus\n\n\n\n\n\n Video: How to use an abacus"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#four-species-mechanical-calculators",
     "href": "lectures/lecture-02/02-computational-literacy.html#four-species-mechanical-calculators",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Four-species mechanical calculators",
-    "text": "Four-species mechanical calculators\n\n\n\n\n\n\n\n\nThe first mechanical calculator capable of performing all four basic arithmetic operations (addition, subtraction, multiplication, and division)\nInvented by Gottfried Wilhelm Leibniz in 1694\nIf you took a statistics course before the late 1970s, you likely used this type of mechanical calculator for your computations"
+    "text": "Four-species mechanical calculators\n\n\n\n\n\n\n\nA 20th-century Brunsviga calculator\n\n\n\n\nThe first mechanical calculator capable of performing all four basic arithmetic operations (addition, subtraction, multiplication, and division)\nGottfried Wilhelm Leibniz designed it around 1672 and completed it in 1694\nIt was not reliable. When one carry caused another, as in 999 + 1, the user had to finish the sum by hand\nLeibniz also explained how to convert decimal numbers to binary in 1679\nMechanical calculators lasted for centuries. Brunsviga’s last model was made until about 1970"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#silicon-based-computers",
     "href": "lectures/lecture-02/02-computational-literacy.html#silicon-based-computers",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Silicon-based computers",
-    "text": "Silicon-based computers\n\n\n\n\n\n\n\n\nThe 1970s put a whole CPU on one silicon chip:\n\nTransistors act as switches for electronic signals\nIntegrated circuits combine multiple transistors on a single chip\nMicroprocessors are integrated circuits that contain the functions of a computer’s central processing unit (CPU)\nThey follow the Von Neumann architecture"
+    "text": "Silicon-based computers\n\n\n\n\n\n\n\n\n\nEarly electronic computers used vacuum tubes, like the one from 1941 in the photo\nTransistors act as switches for electronic signals\nIntegrated circuits combine multiple transistors on a single chip\nMicroprocessors are integrated circuits that contain the functions of a computer’s central processing unit (CPU)\nIn the 1970s, engineers put a whole CPU on one silicon chip. The Intel 4004 (1971) had 2,300 transistors"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#von-neumann-architecture",
     "href": "lectures/lecture-02/02-computational-literacy.html#von-neumann-architecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Von Neumann architecture",
-    "text": "Von Neumann architecture\n\n\n\n\n\n\n\n\n\nThe Von Neumann architecture keeps programs and data in the same memory\nFive parts: memory, control unit (directs the others), arithmetic logic unit (does the maths), input, and output\nInstructions travel from slow storage (a hard disk) to fast RAM, then to the CPU\nThe CPU repeats one cycle: fetch, decode, execute\nProposed in 1945, when programs were still seen as part of the machine\nAlmost every computer you use today works this way"
+    "text": "Von Neumann architecture\n\n\n\n\n\n\n\nSource: Alan Richards (c. 1952)\n\n\n\n\nThe Von Neumann architecture keeps programs and data in the same memory\nFive parts: memory, control unit (directs the others), arithmetic logic unit (does the maths), input, and output\nInstructions travel from slow storage (a hard disk) to fast RAM, then to the CPU\nThe CPU repeats one cycle: fetch, decode, execute\nJohn von Neumann described it in 1945. Before that, a new program often meant rewiring the machine\nAlmost every computer you use today works this way"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#von-neumann-architecture-1",
     "href": "lectures/lecture-02/02-computational-literacy.html#von-neumann-architecture-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Von Neumann architecture",
-    "text": "Von Neumann architecture\n\n\n\n\n\n\n\n\n\nAdvantages:\n\nOne memory for everything, so the design stays simple and cheap\nPrograms can be loaded, changed, and replaced like any other data\n\nDisadvantages:\n\nThe Von Neumann bottleneck: one bus (the wires linking the CPU to memory) carries both instructions and data, so only one can move at a time\nThe CPU sits idle while it waits for memory. Modern chips hide this with caches\nThe Harvard architecture splits the two memories. Most CPUs today use a mix of both"
+    "text": "Von Neumann architecture\n\n\n\n\n\n\n\n\n\nAdvantages:\n\nOne memory for everything, so the design stays simple and cheap\nPrograms can be loaded, changed, and replaced like any other data\n\nDisadvantages:\n\nThe Von Neumann bottleneck: one bus (the wires linking the CPU to memory) carries both instructions and data, so only one can move at a time\nThe CPU sits idle while it waits for memory. Caches reduce this problem\n\nAlternative:\n\nThe Harvard architecture has separate memories for programs and data. Most CPUs today use a mix of both designs"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#computers-run-on-0s-and-1s",
     "href": "lectures/lecture-02/02-computational-literacy.html#computers-run-on-0s-and-1s",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Computers run on 0s and 1s",
-    "text": "Computers run on 0s and 1s\n\n\n\n\n\n\n\nComputers store everything as 0s and 1s\nA transistor is a switch: high voltage is 1, low voltage is 0\nThey are tiny and cheap. A laptop chip holds tens of billions of transistors (up to ~200 billion in the largest GPUs) and performs billions of operations per second!\nTwo states are the simplest thing a switch can do\n\n\nSo how do we get to text, images, and video?\nBy abstraction, keeping only the detail we need\nA colour becomes three numbers. A number becomes 0s and 1s\nEach layer hides the one below"
+    "text": "Computers run on 0s and 1s\n\n\n\n\n\n\n\nComputers store everything as 0s and 1s\nA transistor is a switch: high voltage is 1, low voltage is 0\nThey are tiny and cheap. A laptop chip has tens of billions of them, and it does billions of operations per second!\nSome chips have many more, such as Nvidia’s Rubin GPU, with 336 billion\n\n\nSo how do we get to text, images, and video?\nBy abstraction, keeping only the detail we need\nA colour becomes three numbers. A number becomes 0s and 1s\nEach layer hides the one below\n\n\n\n\n\nSource: Pablo Picasso (1945-46)"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#converting-coins-to-dollars",
     "href": "lectures/lecture-02/02-computational-literacy.html#converting-coins-to-dollars",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Converting coins to dollars",
-    "text": "Converting coins to dollars\n\n\n\n\n\n\n\n\n\nWe can convert between number systems by translating a value from one system to the other\nFor example, the coins on the left represent the same value as $0.87\nUsing pictures is clunky. Let’s make a new representation system for coins"
+    "text": "Converting coins to dollars\n\n\n\n\n\n\n\n\n\nWe can write the same value in different number systems\nThe coins on the left are worth $0.87\nDrawing coins takes time, so let’s write them as a number with four digits: quarters, dimes, nickels, and pennies\n\nc3102 = 3 x $0.25 + 1 x $0.10 + 0 x $0.05 + 2 x $0.01 = $0.87"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#converting-coins-to-dollars-1",
@@ -1376,7 +1376,7 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#converting-dollars-to-coins",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Converting dollars to coins",
-    "text": "Converting dollars to coins\n\n\n\n\n\n\nHow do we convert money from dollars to coins? Assume we want to minimise the number of coins used\nFor example, what is $0.59 in coin representation? Use the same four-digit system: quarters, dimes, nickels, and pennies\n$0.59 = 2 x $0.25 + 0 x $0.10 + 1 x $0.05 + 4 x $0.01 = c2014"
+    "text": "Converting dollars to coins\n\n\n\n\n\n\nNow the other way round. How do we write $0.59 with as few coins as possible?\nStart with the largest coin that fits, then move to the next one\n\nTwo quarters, and $0.09 is left\nNo dimes, because a dime is too big\nOne nickel, and $0.04 is left\nFour pennies\n\n$0.59 = 2 x $0.25 + 0 x $0.10 + 1 x $0.05 + 4 x $0.01 = c2014"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#question-coins",
@@ -1390,14 +1390,14 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#number-systems-binary",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Number systems – binary",
-    "text": "Number systems – binary\n\n\nBack to computers! 💻\nBinary writes numbers with only 0s and 1s\nCoins counted 1s, 5s, 10s, and 25s. Binary counts 1s, 2s, 4s, and 8s\nWhy those? They are powers of 2\nOne digit is a bit: 101 has three bits\nEight bits are a byte: 10101010\nCounting up:\n\n0 is zero\n1 is one\n10 is two\n100 is four\n1000 is eight… and so on!"
+    "text": "Number systems – binary\n\n\nBack to computers! 💻\nBinary writes numbers with only 0s and 1s\nCoins counted 1s, 5s, 10s, and 25s. Binary counts 1s, 2s, 4s, and 8s\nWhy those? They are powers of 2\nOne digit is a bit: 101 has three bits\nEight bits are a byte: 10101010\nEach new digit on the left is worth twice as much:\n\n1 is one\n10 is two\n100 is four\n1000 is eight… and so on!"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#quick-question",
     "href": "lectures/lecture-02/02-computational-literacy.html#quick-question",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Quick question!",
-    "text": "Quick question!\n\n\n\n\nQuestion: what is the binary representation of the decimal number 3?\n\n\n\n101\n\n\n\n\n\n11\n\n\n\n\n\n111\n\n\n\n\n010"
+    "text": "Quick question!\n\n\n\n\nQuestion: how do we write the number 3 in binary?\n\n\n\n101\n\n\n\n\n\n11\n\n\n\n\n\n111\n\n\n\n\n010"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#question01",
@@ -1418,14 +1418,14 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#binary-and-abstraction-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Binary and abstraction",
-    "text": "Binary and abstraction\n\n\nNow that we can represent numbers using binary, we can represent everything computers store using binary! 🤓\nWe just need to use abstraction to interpret bits or numbers in particular ways\nLet’s consider colours, images, and text"
+    "text": "Binary and abstraction\n\n\n\n\n\nComputers only work with 0s and 1s, so everything they store must be converted to binary 🤓\nThis includes numbers, text, images, sound, video, and the programs themselves\nThe same bits can mean different things. For example, 01000001 can be:\n\nThe number 65\nThe letter A\nA dark shade of grey\n\nThe program decides how to read the bits. This is abstraction again\nNext, we will see how this works with colours, images, and text"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#images-as-collections-of-colours",
     "href": "lectures/lecture-02/02-computational-literacy.html#images-as-collections-of-colours",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Images as collections of colours",
-    "text": "Images as collections of colours\n\n\n\n\n\n\nHow can we convert an image to numbers?\nFirst, we need to convert the image into a grid of colours, where each dot of colour has a distinct hue\nA dot of colour in this context is called a pixel\nNow we just need to represent a single colour (a pixel) as a number"
+    "text": "Images as collections of colours\n\n\n\n\n\n\nHow can we convert an image to numbers?\nFirst, we divide it into a grid of small squares, called pixels\nEach pixel has only one colour\nThen we write each colour as a number"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#images-as-collections-of-colours-1",
@@ -1438,15 +1438,15 @@
     "objectID": "lectures/lecture-02/02-computational-literacy.html#number-systems-hexadecimal",
     "href": "lectures/lecture-02/02-computational-literacy.html#number-systems-hexadecimal",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Number systems – Hexadecimal",
-    "text": "Number systems – Hexadecimal\nWhat is hexadecimal?\n\n\n\n\n\n\n\n\n\nWhen we represent values with multiple bytes, it is hard to distinguish where numbers begin and end\nHexadecimal is a number system with 16 digits: 0123456789ABCDEF\nIt is used to represent binary numbers in a more compact way\nEach hex digit corresponds to 4 binary bits, making it a shorthand for binary:\n\n0000 = 0\n0001 = 1\n0010 = 2\n…\n1110 = E\n1111 = F"
+    "section": "Number systems – hexadecimal",
+    "text": "Number systems – hexadecimal\n\n\n\n\n\n\n\n\n\nLong binary numbers are hard to read. This is one blue pixel in RGB: 000111101001000011111111\nHexadecimal has 16 digits: 0 to 9, then A to F\nA is 10, B is 11, and so on until F, which is 15\nOne hex digit replaces four bits, so a byte needs only two hex digits\nThe same pixel in hexadecimal is 1E90FF"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#question02",
     "href": "lectures/lecture-02/02-computational-literacy.html#question02",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Binary to hex conversion",
-    "text": "Binary to hex conversion\n\n\nConvert binary to hex by grouping into blocks of four bits\nExample: Binary 1001 1110 0000 1010 converts to Hex 9E0A (9, 14, 0, 10)\n\n\nPractice Exercise 02:\n\nConvert the decimal number 13 to binary\nConvert the decimal number 13 to hexadecimal\n\n\n\nSolutions"
+    "section": "Convert between binary and hexadecimal",
+    "text": "Convert between binary and hexadecimal\n\n\nSplit the binary number into groups of four bits, starting from the right\n1001 1110 0000 1010 is 9E0A in hexadecimal (9, 14, 0, 10)\nTo go back to binary, write four bits for each hex digit\n\n\nPractice Exercise 02:\n\nConvert the decimal number 14 to binary, then to hexadecimal\nConvert 11000101 to hexadecimal\nConvert 7E to binary\n\n\n\nSolutions"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#hexadecimal-and-html",
@@ -1460,7 +1460,7 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#represent-text-as-individual-characters",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Represent text as individual characters",
-    "text": "Represent text as individual characters\nCharacters and glyphs\n\n\n\n\n\n\n\n\n\nNext, how do we represent text?\nFirst, we break it down into smaller parts, like with images. In this case, we break text down into individual characters\nA character is the smallest component of text, like A, B, or /\nA glyph is the graphical representation of a character\nThe display of glyphs is typically handled by GUI (Graphical User Interface) toolkits or font renderers"
+    "text": "Represent text as individual characters\nLookup tables\n\n\n\n\n\n\n\n\n\nFor example, the text “Hello World” becomes H, e, l, l, o, space, W, o, r, l, d\nUnlike colours, characters do not have a logical connection to numbers\nTo represent characters as numbers, we use a lookup table called ASCII\nASCII stands for American Standard Code for Information Interchange\nAs long as every computer uses the same lookup table, computers can always translate a set of numbers into the same set of characters"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#represent-text-as-individual-characters-1",
@@ -1474,7 +1474,7 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#ascii-is-nothing-but-a-simple-lookup-table",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "ASCII is nothing but a simple lookup table",
-    "text": "ASCII is nothing but a simple lookup table\nYes, really!\n\n\n\n\n\n\n\nASCII maps the numbers 0 to 127 to characters\nThat range needs 7 bits, so a character fits in one byte\nA is 65, a is 97, and a space is 32\nThe first 32 entries are not letters at all. They are control codes, like tab and newline\nExplore the whole table here"
+    "text": "ASCII is nothing but a simple lookup table\nYes, really!\n\n\n\n\n\n\n\nASCII maps the numbers 0 to 127 to characters\nThat range needs 7 bits, so a character fits in one byte\nA is 65, a is 97, and a space is 32\nThe first 32 entries are not letters at all. They are control codes, like tab and newline\nIn the table, A is in column 4, row 1, so it is 41 in hex\nSee all 128 codes in the full ASCII table"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#question-ascii",
@@ -1488,14 +1488,14 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#question03",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Your turn!",
-    "text": "Your turn!\nPractice Exercise 03\n\n\n\n\n\n\n\nTranslate the following binary into ASCII text:\nWork in hexadecimal or in decimal\n\n01011001 01100001 01111001\n\n\nSolutions"
+    "text": "Your turn!\n\nPractice Exercise 03:\n\nConvert the decimal number 37 to binary\nConvert the decimal number 300 to hexadecimal\nThe web colour #FFA500 has a red, a green, and a blue part. Write each part in decimal. Which colour is it?\n\n\n\nSolutions"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#ascii-limitations",
     "href": "lectures/lecture-02/02-computational-literacy.html#ascii-limitations",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "ASCII limitations",
-    "text": "ASCII limitations\n\n\n128 slots go a long way, but not far enough\nNo accents, so “café” is out of reach. No Greek, Arabic, or Chinese either\n\n\n\nUnicode has room for about 1.1 million characters, and its first 128 are ASCII\nUTF-8 is how we store it: one byte for ASCII, up to four for the rest\nEmoji live there too. 😉 is U+1F609\n“Danilo” is \\u0044\\u0061\\u006e\\u0069\\u006c\\u006f\nBrowse the table, or decode text here"
+    "text": "ASCII limitations\n\n\n\n\n\n\n\nASCII has only 128 codes, which is enough for English\nBut it has no accents, so we can’t write “café”. It has no Greek, Arabic, or Chinese either\nUnicode solves this problem. It has space for about 1.1 million characters, and the first 128 are the same as in ASCII\nUTF-8 turns Unicode into bytes. ASCII characters use one byte, and the others use two to four\nEmoji are Unicode characters too 😉\n“Danilo” is \\u0044\\u0061\\u006e\\u0069\\u006c\\u006f\nYou can see all the characters or decode text"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#the-genesis-of-programming",
@@ -1509,42 +1509,42 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#what-is-assembly-language",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What is Assembly language?",
-    "text": "What is Assembly language?\n\n\n\n\n\n\n\n\n\nAssembly language is a low-level programming language that allows writing machine code in human-readable text\nEach instruction corresponds to a single machine code instruction\nThe first assemblers were human! Programmers translated their code to binary by hand\nKathleen Booth wrote the first assembly language in 1947"
+    "text": "What is Assembly language?\n\n\n\n\n\n\n\nSource: Michael Holley (1980)\n\n\n\n\nMachine code is only numbers. Assembly gives a short name to each instruction\nLDA A means “load a value into A”, a small memory space in the CPU. Its code is 86\nRESETA is 00010011 in binary, or 13 in hexadecimal\nSo LDA A #RESETA becomes 86 13\nA program called an assembler does this translation. Before that, programmers did it by hand!\nKathleen Booth wrote the first assembly language in 1947"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#some-curious-facts-about-assembly",
     "href": "lectures/lecture-02/02-computational-literacy.html#some-curious-facts-about-assembly",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Some curious facts about Assembly!",
-    "text": "Some curious facts about Assembly!\n\n\n\n\n\n\n\nMargaret Hamilton and the Apollo 11 code\n\n\n\n\n\n\nThe Apollo 11 mission to the moon was programmed in assembly language\nThe code is available here: https://github.com/chrislgarry/Apollo-11 (good luck reading it! 😅)\nOne of the files is the BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc 🔥 🚀\nBut if Assembly is so fast and efficient, why don’t we use it all the time?"
+    "text": "Some curious facts about Assembly!\n\n\n\n\n\n\nMargaret Hamilton and the Apollo 11 code\n\n\nSource: Draper Laboratory (1969)\n\n\n\n\n\nThe Apollo 11 mission to the moon was programmed in assembly language\nYou can read the code on GitHub (good luck! 😅)\nOne of the files is called BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc 🔥 🚀\nBut if Assembly is so fast and efficient, why don’t we use it all the time?"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#low-level-vs-high-level-languages",
     "href": "lectures/lecture-02/02-computational-literacy.html#low-level-vs-high-level-languages",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Low-level vs high-level languages",
-    "text": "Low-level vs high-level languages\n\n\n\n\n\n\n\nLow-level languages are closer to machine code and are harder to read and write\nHigh-level languages abstract from hardware details and are portable across different systems\n\n\n\n\n\nCompiled Languages: Convert code to binary instructions before execution (e.g., C++, Fortran, Go)\nInterpreted Languages: Run inside a program that interprets and executes commands immediately (e.g., R, Python)"
+    "text": "Low-level vs high-level languages\n\n\n\n\n\n\n\nLow-level languages, like Assembly, are close to machine code. They are fast, but hard to read and write\nEach type of CPU needs its own code (Intel, Apple M4, etc.)\nHigh-level languages hide these details, so the same code can run on different computers\nCompiled languages are translated before the program runs, so they are usually faster (C++, Fortran, Go)\nInterpreted languages use a program that reads the code and runs it immediately (Python, R)"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#low-level-vs-high-level-languages-1",
     "href": "lectures/lecture-02/02-computational-literacy.html#low-level-vs-high-level-languages-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Low-level vs high-level languages",
-    "text": "Low-level vs high-level languages\nCode that is worth a thousand words\n\n\n\n\n\n\n\n“Hello, World!” as raw bytes (hex), straight from the ASCII table:\n\n\n48 65 6C 6C 6F 2C 20 57 6F 72 6C 64 21\n\n\n“Hello, World!” in Assembly (x86-64 Assembly for Linux)\n\nsection .data\n    message db 'Hello, World!', 10  ; 10 is ASCII for newline\n    msglen  equ $ - message         ; length, worked out by the assembler\n\nsection .text\n    global _start\n\n_start:\n    mov rax, 1          ; system call number for write\n    mov rdi, 1          ; file descriptor 1 is stdout\n    mov rsi, message    ; address of the string\n    mov rdx, msglen     ; how many bytes to write\n    syscall             ; hand over to the kernel\n\n    mov rax, 60         ; system call number for exit\n    xor rdi, rdi        ; exit status 0\n    syscall             ; hand over to the kernel\n\n\n\n\n“Hello, World!” in Python:\n\n\nprint(\"Hello, World!\")\n\n\n\nIt’s easy to see why high-level languages are more popular! 😅"
+    "text": "Low-level vs high-level languages\nCode that is worth a thousand words\n\n\n\n\n\n\n\n“Hello, World!” as raw bytes (hex), straight from the ASCII table:\n\n\n48 65 6C 6C 6F 2C 20 57 6F 72 6C 64 21\n\n\n“Hello, World!” in Assembly (x86-64 Assembly for Linux)\n\nsection .data\n    message db 'Hello, World!', 10  ; 10 is ASCII for newline\n    msglen  equ $ - message         ; length in bytes\n\nsection .text\n    global _start\n\n_start:\n    mov rax, 1          ; system call number for write\n    mov rdi, 1          ; file descriptor 1 is stdout\n    mov rsi, message    ; address of the string\n    mov rdx, msglen     ; how many bytes to write\n    syscall             ; hand over to the kernel\n\n    mov rax, 60         ; system call number for exit\n    xor rdi, rdi        ; exit status 0\n    syscall             ; hand over to the kernel\n\n\n\n\n“Hello, World!” in Python:\n\n\nprint(\"Hello, World!\")\n\n\n\nIt’s easy to see why high-level languages are more popular! 😅"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#summary-1",
     "href": "lectures/lecture-02/02-computational-literacy.html#summary-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Summary",
-    "text": "Summary\n\n\n\n\n\nA computer was once a person. Then came the abacus, Leibniz’s calculator, and the transistor\nThe Von Neumann architecture keeps programs and data in one memory. Almost every machine still works this way\nEverything is stored as 0s and 1s. Binary counts in powers of 2, and hexadecimal packs four bits into one digit\nASCII gives 128 characters a number each. Unicode stretches that to about 1.1 million, emoji included\nKonrad Zuse built the first programmable digital computers, and assembly gave machine code readable names\nHigh-level languages hide all of it. Compilers translate ahead of time, interpreters as they go"
+    "text": "Summary\n\n\n\n\n\nA computer was once a person. Machines slowly took over the job, from Leibniz’s calculator to modern chips\nIn the Von Neumann architecture, programs and data share the same memory. Most computers still work this way\nComputers store everything as 0s and 1s. One hexadecimal digit replaces four bits\nASCII has 128 characters, and Unicode has space for about 1.1 million, including emoji 😉\nAssembly gives names to machine code instructions, and high-level languages hide them from us\nA compiler translates the whole program first, and an interpreter reads the code and runs it"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#next-class",
     "href": "lectures/lecture-02/02-computational-literacy.html#next-class",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Next class",
-    "text": "Next class\n\n\n\n\n\nWe will learn about the command line and shell scripting in the terminal\nPlease have your terminal ready (WSL on Windows), and we will start coding!\nIf you have VS Code, that’s even better! 😉\nPlease check the installation tutorials for more information, and let me know if you have any questions 😃\n\n\n\n\n\nAssignment 01 is already online. Please check it out! It is due next Thursday 😉"
+    "text": "Next class\n\n\n\n\n\nWe will learn about the command line and shell scripting in the terminal\nPlease have your terminal ready (WSL on Windows), and we will start coding!\nIf you have VS Code, that’s even better! 😉\nPlease check the installation tutorials for more information, and let me know if you have any questions 😃\n\n\n\n\n\nAssignment 01 comes out next class"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#sec-solution-coins",
@@ -1565,14 +1565,14 @@
     "href": "lectures/lecture-02/02-computational-literacy.html#sec-solution02",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Solution - Practice exercise 02",
-    "text": "Solution - Practice exercise 02\n\n\nDecimal 13 is 1101 in binary.\n\n\nBreak it down: \\(13 = (1 \\times 2^3) + (1 \\times 2^2) + (0 \\times 2^1) + (1 \\times 2^0)\\).\n\n\nBinary 1101 is D in hexadecimal.\n\n\nGroup the binary into blocks of four: 1101.\nConvert each block to hex: 1101 (binary) = D (hex).\nLet’s take a closer look at how to convert the binary number 1101 to hexadecimal:\nStart with the binary number: 1101\nConvert it to decimal by summing the powers of 2:\n\n\\(1 \\times 2^3\\) = 8\n\\(1 \\times 2^2\\) = 4\n\\(0 \\times 2^1\\) = 0\n\\(1 \\times 2^0\\) = 1\n\nAdd the decimal values: \\(8 + 4 + 0 + 1 = 13\\)\nThe decimal number 13 corresponds to the hexadecimal number D.\nTherefore, binary 1101 is D in hexadecimal.\nYou can check your answers with this number converter.\n\nBack to the exercise"
+    "text": "Solution - Practice exercise 02\n\n\n14 is 1110 in binary and E in hexadecimal\n\n\\(14 = 8 + 4 + 2\\)\nHex digits go on after 9: A is 10, B is 11, C is 12, D is 13, and E is 14\n\n11000101 is C5 in hexadecimal\n\n1100 is 12, or C, and 0101 is 5\n\n7E is 01111110 in binary\n\n7 is 0111, and E is 1110\n\n\nYou can check your answers with this number converter\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#sec-solution03",
     "href": "lectures/lecture-02/02-computational-literacy.html#sec-solution03",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Solution - Practice exercise 03",
-    "text": "Solution - Practice exercise 03\n\nSplit each byte in half. Every half is one hex digit, which makes the lookup quicker.\n\n\n\nBinary\nHalves\nHex\nDecimal\nCharacter\n\n\n\n\n01011001\n0101 1001\n59\n89\nY\n\n\n01100001\n0110 0001\n61\n97\na\n\n\n01111001\n0111 1001\n79\n121\ny\n\n\n\nResult: Yay\nBack to the exercise"
+    "text": "Solution - Practice exercise 03\n\n\n37 in binary is 100101\n\n\\(37 = 32 + 4 + 1\\)\n\n300 in hexadecimal is 12C\n\nIn binary, \\(300 = 256 + 32 + 8 + 4\\), or 100101100\nIn groups of four bits, 0001 0010 1100 is 1, 2, and 12 (C)\n\n#FFA500 is orange, or RGB (255, 165, 0)\n\nRed: FF is 1111 1111, or 255\nGreen: A5 is 1010 0101, or \\(128 + 32 + 4 + 1 = 165\\)\nBlue: 00 is 0\n\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-02/02-computational-literacy.html#sec-solution-ascii",
@@ -9280,5 +9280,103 @@
     "title": "Welcome to Data Science Computing!",
     "section": "Reproducible environments",
     "text": "Reproducible environments\n\n\n\n\nuv and Docker for reproducible environments"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#convert-hexadecimal-to-decimal",
+    "href": "lectures/lecture-02/02-computational-literacy.html#convert-hexadecimal-to-decimal",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Convert hexadecimal to decimal",
+    "text": "Convert hexadecimal to decimal\n\nIn a two-digit hex number, the first digit counts 16s and the second counts 1s\n\nFor example, 3C = 3 x 16 + 12 x 1 = 60\n\n\n\n\n\n16\n1\n\n\n\n\n3\nC (12)\n\n\n\n\n\nAnother example: A5 = 10 x 16 + 5 x 1 = 165\n\n\n\n\n\n16\n1\n\n\n\n\nA (10)\n5\n\n\n\n\n\nThe largest is FF = 15 x 16 + 15 x 1 = 255, the same as one full byte"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#convert-decimal-to-binary-or-hexadecimal",
+    "href": "lectures/lecture-02/02-computational-literacy.html#convert-decimal-to-binary-or-hexadecimal",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Convert decimal to binary or hexadecimal",
+    "text": "Convert decimal to binary or hexadecimal\n\nDivide by the base until you reach 0, then read the remainders from bottom to top\n\n\n50 in binary: divide by 2\n\n\n\n\nDivision\nResult\nRemainder\n\n\n\n\n50 / 2\n25\n0\n\n\n25 / 2\n12\n1\n\n\n12 / 2\n6\n0\n\n\n6 / 2\n3\n0\n\n\n3 / 2\n1\n1\n\n\n1 / 2\n0\n1\n\n\n\n\nThe answer is 110010\n\n700 in hexadecimal: divide by 16\n\n\n\n\nDivision\nResult\nRemainder\n\n\n\n\n700 / 16\n43\n12 (C)\n\n\n43 / 16\n2\n11 (B)\n\n\n2 / 16\n0\n2\n\n\n\n\nThe answer is 2BC\n\nTo check your work in Python: bin(50), hex(700), and int(\"2BC\", 16)"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#question04",
+    "href": "lectures/lecture-02/02-computational-literacy.html#question04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Your turn!",
+    "text": "Your turn!\nPractice Exercise 04\n\n\n\n\n\n\n\nTranslate the following binary into ASCII text:\nWork in hexadecimal or in decimal\n\n01011001 01100001 01111001\n\n\nSolutions"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#is-english-the-next-programming-language",
+    "href": "lectures/lecture-02/02-computational-literacy.html#is-english-the-next-programming-language",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Is English the next programming language? 🤖",
+    "text": "Is English the next programming language? 🤖\n\n\nFrom machine code to Assembly to Python, each step hides more details from us\nNow AI tools can write code from plain English\n\nDiscussion: what do we gain and what do we lose with each step?\n\n\nWe gain\n\nMore people can write programs\nWe write less code, and it is easier to read\nWe can think about the problem, not the machine\n\n\nWe lose\n\nControl over speed and memory\nKnowledge of what the computer is doing\nWith AI, maybe the understanding of our own code\n\n\n\n\nIs English just one more step? A compiler follows fixed rules, but an AI tool has to guess what we mean"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#sec-solution04",
+    "href": "lectures/lecture-02/02-computational-literacy.html#sec-solution04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Solution - Practice exercise 04",
+    "text": "Solution - Practice exercise 04\n\nSplit each byte in half. Every half is one hex digit, which makes the lookup quicker.\n\n\n\nBinary\nHalves\nHex\nDecimal\nCharacter\n\n\n\n\n01011001\n0101 1001\n59\n89\nY\n\n\n01100001\n0110 0001\n61\n97\na\n\n\n01111001\n0111 1001\n79\n121\ny\n\n\n\nResult: Yay\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#todays-learning-objectives",
+    "href": "lectures/lecture-02/02-computational-literacy.html#todays-learning-objectives",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Today’s learning objectives",
+    "text": "Today’s learning objectives\n\n\n\n\nExplain how computers store numbers, colours, and text as 0s and 1s\nConvert numbers between binary, decimal, and hexadecimal\nDecode text with an ASCII table, and explain why we need Unicode\nDescribe how computers and programming languages developed, from Leibniz to Python\nExplain the difference between low-level and high-level languages, and between compiled and interpreted ones"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#convert-between-binary-and-decimal",
+    "href": "lectures/lecture-02/02-computational-literacy.html#convert-between-binary-and-decimal",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Convert between binary and decimal",
+    "text": "Convert between binary and decimal\n\nTo read a binary number, add the powers of 2 that have a 1 below them\n\n00011000 = 16 + 8 = 24\n\n\n\n\n\n128\n64\n32\n16\n8\n4\n2\n1\n\n\n\n\n0\n0\n0\n1\n1\n0\n0\n0\n\n\n\n\n\n10010001 = 128 + 16 + 1 = 145\n\n\n\n\n\n128\n64\n32\n16\n8\n4\n2\n1\n\n\n\n\n1\n0\n0\n1\n0\n0\n0\n1\n\n\n\n\nTo write a small number in binary, start with the largest power of 2 that fits, as we did with the coins\n\n20 = 16 + 4, so it is 10100"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#the-rgb-colour-model",
+    "href": "lectures/lecture-02/02-computational-literacy.html#the-rgb-colour-model",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "The RGB colour model",
+    "text": "The RGB colour model\n\n\n\n\nThe RGB colour model describes a pixel with three numbers from 0 to 255\nOne for red, one for green, and one for blue\n0 means none of that colour, 255 means as much as possible\nWhite is (255, 255, 255), black is (0, 0, 0)\nTry different colours with this RGB colour picker\nIn binary, each number needs 8 digits, so one pixel needs 24. Hexadecimal makes this shorter"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#hexadecimal-colours-in-html",
+    "href": "lectures/lecture-02/02-computational-literacy.html#hexadecimal-colours-in-html",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Hexadecimal colours in HTML",
+    "text": "Hexadecimal colours in HTML\n\n\nWeb pages write colours as # and six hex digits\nThe first two digits are red, the next two are green, and the last two are blue\nTwo hex digits have 16 x 16 = 256 possible values, from 0 to 255\nSo white is #FFFFFF, black is #000000, and our blue pixel is #1E90FF\nSome colours also have names. Our blue is called dodgerblue\nWith three channels, we can write \\(256^3\\) colours, or about 16.7 million"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#characters-and-glyphs",
+    "href": "lectures/lecture-02/02-computational-literacy.html#characters-and-glyphs",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Characters and glyphs",
+    "text": "Characters and glyphs\n\n\n\n\n\n\n\n\n\nHow do we represent text?\nAs with images, we break it down into smaller parts, called characters\nA character is one letter, digit, space, or symbol, like A, 7, or /\nA glyph is the drawing of a character\nThe picture has nine glyphs, but only one character: the letter a\nComputers store the character, and the font decides which glyph we see\nThe graphical user interface (GUI) then draws the glyph on the screen"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#ascii-and-lookup-tables",
+    "href": "lectures/lecture-02/02-computational-literacy.html#ascii-and-lookup-tables",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "ASCII and lookup tables",
+    "text": "ASCII and lookup tables\n\n\n\n\n\n\n\n\n\n“Hello World” has 11 characters: H, e, l, l, o, space, W, o, r, l, d\nNo formula turns a letter into a number, so people had to choose one for each character\nThe list of characters and their numbers is a lookup table\nOne of the most famous is ASCII, the American Standard Code for Information Interchange\nIf every computer uses the same table, they all read the same text\nPeople also use these characters to make pictures, like Homer here. This is called ASCII art 😄"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#how-to-read-the-ascii-table",
+    "href": "lectures/lecture-02/02-computational-literacy.html#how-to-read-the-ascii-table",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "How to read the ASCII table",
+    "text": "How to read the ASCII table\n\n\n\n\n\n\n\nASCII gives a character to each number from 0 to 127\nA is in column 4, row 1, so it is 41 in hexadecimal\nThe small number next to it is the decimal code, 65\nUppercase and lowercase letters have different codes: A is 65, but a is 97\nCodes 0 to 31 are not in the table. They are control codes, like tab and new line\n128 codes need only 7 bits, so each character fits in one byte\nSee all the codes in the full ASCII table"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#konrad-zuses-computers",
+    "href": "lectures/lecture-02/02-computational-literacy.html#konrad-zuses-computers",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Konrad Zuse’s computers",
+    "text": "Konrad Zuse’s computers\n\n\n\n\n\n\n\nSource: Venusianer (2006)\n\n\n\n\nKonrad Zuse was a German engineer and computer pioneer\nHe built the Z3 in 1941, the first working programmable, fully automatic digital computer\nA bomb destroyed the original in 1943, so the photo shows a replica\nLike his earlier Z1 (1938), the Z3 used binary arithmetic and read its instructions from punched film\nHis Z4 (1945) started with only 256 bytes of memory. The text on this slide needs more than that!\nZuse also designed the first high-level programming language, Plankalkül (“calculus for planning”)"
+  },
+  {
+    "objectID": "lectures/lecture-02/02-computational-literacy.html#hello-world-in-three-ways",
+    "href": "lectures/lecture-02/02-computational-literacy.html#hello-world-in-three-ways",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "“Hello, World!” in three ways",
+    "text": "“Hello, World!” in three ways\n\n\n\n\n\n\n\nIn ASCII, as hexadecimal bytes:\n\n\n48 65 6C 6C 6F 2C 20 57 6F 72 6C 64 21\n\n\nIn Assembly, for Linux on an Intel or AMD chip:\n\nsection .data\n    message db 'Hello, World!', 10  ; 10 is ASCII for newline\n    msglen  equ $ - message         ; length in bytes\n\nsection .text\n    global _start\n\n_start:\n    mov rax, 1          ; system call number for write\n    mov rdi, 1          ; file descriptor 1 is stdout\n    mov rsi, message    ; address of the string\n    mov rdx, msglen     ; how many bytes to write\n    syscall             ; hand over to the kernel\n\n    mov rax, 60         ; system call number for exit\n    xor rdi, rdi        ; exit status 0\n    syscall             ; hand over to the kernel\n\n\n\n\nIn Python:\n\n\nprint(\"Hello, World!\")\n\n\n\nThe Assembly program has 17 lines, but Python needs only one. It’s easy to see why high-level languages are more popular! 😅"
   }
 ]

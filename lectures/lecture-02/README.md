@@ -14,7 +14,7 @@ How computers store everything, from a number to a photograph, using nothing but
 
 ## Practice
 
-The deck has four sets of exercises: coin conversions, decimal to binary, binary to hexadecimal, and decoding ASCII. Each one has a Solutions button that jumps to the worked answer, and a button to jump back. Try them before looking.
+The deck has five sets of exercises: coin conversions, decimal to binary, binary to hexadecimal, larger numbers and web colours, and decoding ASCII. Each one has a Solutions button that jumps to the worked answer, and a button to jump back. Try them before looking.
 
 ## Before the next class
 

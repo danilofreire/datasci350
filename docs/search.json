@@ -9650,14 +9650,14 @@
     "href": "lectures/lecture-04/04-more-command-line.html#example-run-a-shell-script",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Example: run a shell script",
-    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 18:30 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 24 18:30 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 18:30 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 24 18:30 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 24 18:30 scripts"
+    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 25 00:53 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 25 00:53 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 25 00:53 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
     "href": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Delete and list",
-    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 18:30 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 24 18:30 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 24 18:30 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 24 18:30 scripts\n\n\nBack to the exercise"
+    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 25 00:53 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 25 00:53 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 scripts\n\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-02-tricky-questions",

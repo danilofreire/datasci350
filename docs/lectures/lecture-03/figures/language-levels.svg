@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 460" role="img" aria-label="An interpreter reads Python code and runs its own machine code. A compiler turns C++ code into machine code. An assembler turns Assembly into machine code. The CPU runs machine code in all three cases." font-family="'Open Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" viewBox="0 0 620 460" role="img" aria-label="An interpreter reads Python code and runs its own machine code. A compiler turns C++ code into machine code. An assembler turns Assembly into machine code. The CPU runs machine code in all three cases." font-family="'Open Sans', Helvetica, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
 <rect width="620" height="460" fill="white"/>
 <text x="207" y="22" font-size="17" fill="#444" font-weight="bold" text-anchor="middle" font-family="'Open Sans', Helvetica, Arial, sans-serif">High-level</text>

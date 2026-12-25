@@ -481,15 +481,31 @@ gh repo view --web
 
 ## Practice in class: what will Git show? {#sec-exercise-01}
 
-:::{style="margin-top: 30px; font-size: 23px;"}
-Work in pairs. When there is a question, write your answer on paper [before you run the command]{.alert}. Tasks 1 and 2 are about the command line, and tasks 3 to 6 are about Git
+:::{style="margin-top: 30px; font-size: 24px;"}
+Work in pairs. When there is a question, write your answer on paper [before you run the command]{.alert}
 
+:::{.columns}
+:::{.column width="50%"}
 1. Create a folder called `class-practice`, and go to it. Create `clean.py` and `plot.py` with one command
-2. Use `echo` to write a line in `clean.py`, and then add a second line. [When do you need `>`, and when `>>`?]{.alert}
-3. Create a repository, and commit both files with the message "Initial commit". [What does `git status` show before and after `git add`?]{.alert}
-4. Add a line to `plot.py`, and commit it with the message "Add plto". Correct the message with `--amend`. [How many commits does `git log --oneline` show?]{.alert}
-5. Add another line to `plot.py`, and run `git stash`. [What will `git status` show?]{.alert} Bring the line back, and commit it
+
+2. Use `echo` to write a line in `clean.py`, and then add a second line\
+[When do you need `>`, and when `>>`?]{.alert}
+
+3. Create a repository, and commit both files with the message "Initial commit"\
+[What does `git status` show before and after `git add`?]{.alert}
+:::
+
+:::{.column width="50%"}
+4. Add a line to `plot.py`, and commit it with the message "Add plto". Correct the message with `git commit --amend`\
+[How many commits does `git log --oneline` show?]{.alert}
+
+5. Add another line to `plot.py`, and run `git stash`\
+[What will `git status` show?]{.alert}\
+Then bring the line back, and commit it
+
 6. Send the folder to a private repository on GitHub with one command, and open it in the browser
+:::
+:::
 
 [[Answer: Appendix 01]{.button}](#sec-appendix-01)
 :::
@@ -560,28 +576,43 @@ Check your work with `git log --oneline` and `git status`
 :::{.column width="50%"}
 
 ```{verbatim}
-# 1. Create the folder and the files
+# 1. Create the folder, and go to it
 mkdir class-practice
 cd class-practice
+
+# Create both files with one command
 touch clean.py plot.py
 
-# 2. Write two lines
+# 2. Write the first line
+# > replaces everything in the file
 echo "# Clean the data" > clean.py
+
+# Add the second line
+# >> adds the text to the end of the file
 echo "# Remove missing values" >> clean.py
-
-# 3. Create the repository, and commit
-git init
-git status
-git add .
-git status
-git commit -m "Initial commit"
 ```
-
 :::
 
 :::{.column width="50%"}
-- 2: `>` replaces everything in the file. `>>` adds the text to the end, so you need it for the second line
-- 3: Before `git add`, both files are under `Untracked files`. After it, they are under `Changes to be committed`
+
+```{verbatim}
+# 3. Create the repository
+git init
+
+# Before git add, you see both files
+# under "Untracked files"
+git status
+
+# Stage both files
+git add .
+
+# After git add, they are under
+# "Changes to be committed"
+git status
+
+# Commit both files
+git commit -m "Initial commit"
+```
 
 [[Back to the exercise]{.button}](#sec-exercise-01)
 :::
@@ -595,30 +626,42 @@ git commit -m "Initial commit"
 :::{.column width="50%"}
 
 ```{verbatim}
-# 4. Commit, and correct the message
+# 4. Add a line, and commit it
 echo "# Plot the data" >> plot.py
 git commit -am "Add plto"
-git commit --amend -m "Add plot"
-git log --oneline
 
-# 5. Stash the change, and bring it back
+# Correct the message
+git commit --amend -m "Add plot"
+
+# You see two commits: "Initial commit"
+# and "Add plot". The corrected commit
+# replaces the wrong one
+git log --oneline
+```
+:::
+
+:::{.column width="50%"}
+
+```{verbatim}
+# 5. Add another line, and stash it
 echo "# Save the plot" >> plot.py
 git stash
+
+# You see "nothing to commit, working
+# tree clean". Your line is in the stash
 git status
+
+# Bring the line back, and commit it
 git stash pop
 git commit -am "Save plot"
 
 # 6. Send the folder to GitHub
 gh repo create class-practice --private \
   --source=. --push
+
+# Open it in the browser
 gh repo view --web
 ```
-
-:::
-
-:::{.column width="50%"}
-- 4: Two commits, "Initial commit" and "Add plot". The corrected commit replaces the wrong one
-- 5: `nothing to commit, working tree clean`. Your line is in the stash
 
 [[Back to the exercise]{.button}](#sec-exercise-01)
 :::
@@ -632,37 +675,81 @@ gh repo view --web
 :::{.column width="50%"}
 
 ```{verbatim}
-# 1. Create the folder and the repository
+# 1. Create the folder, and go to it
 mkdir git-practice
 cd git-practice
+
+# Create the repository
 git init
 
-# 2. Create the files
+# 2. Create the folder src
 mkdir src
-touch src/{main,utils,test}.py
 
-# 3. Write the text, and commit everything
-echo 'print("Hello")' > src/main.py
-cat src/main.py
-git add .
-git commit -m "Initial commit"
+# Create three files with one command
+touch src/{main,utils,test}.py
 ```
 :::
 
 :::{.column width="50%"}
 
 ```{verbatim}
-# 4. Change the text, and correct the message
-echo 'print("Hello, world")' > src/main.py
-git diff
-git commit -am "Updte greeting"
-git commit --amend -m "Update greeting"
+# 3. Write the text in main.py
+echo 'print("Hello")' > src/main.py
 
+# You see print("Hello")
+cat src/main.py
+
+# Stage everything, and commit
+# Git says "3 files changed"
+git add .
+git commit -m "Initial commit"
+```
+
+[[Back to the exercise]{.button}](#sec-exercise-02)
+:::
+:::
+:::
+
+## Appendix 02: Files and commits (continued)
+
+:::{style="margin-top: 30px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+
+```{verbatim}
+# 4. Replace the text in main.py
+echo 'print("Hello, world")' > src/main.py
+
+# You see the old line with a -,
+# and the new line with a +
+git diff
+
+# Commit with the wrong message
+git commit -am "Updte greeting"
+
+# Correct the message
+git commit --amend -m "Update greeting"
+```
+:::
+
+:::{.column width="50%"}
+
+```{verbatim}
 # 5. Rename the file
 mv src/test.py src/test_main.py
+
+# You see main.py, test_main.py,
+# and utils.py
 ls src
+
+# Commit the change
+# Git says "rename src/{test.py => ...}"
 git add .
 git commit -m "Rename test file"
+
+# You see three commits. The message
+# with the error is not there
+git log --oneline
 ```
 
 [[Back to the exercise]{.button}](#sec-exercise-02)
@@ -677,51 +764,123 @@ git commit -m "Rename test file"
 :::{.column width="50%"}
 
 ```{verbatim}
-# 6. Create the branch and two commits
+# 6. Create the branch, and go to it
 git checkout -b hotfix
+
+# Make the first commit
 echo "temp/" > .gitignore
 git add .gitignore
 git commit -m "Add gitignore"
+
+# Make the second commit
 touch ideas.txt
 git add ideas.txt
 git commit -m "Add ideas"
-
-# 7. Copy the first commit. Use your own hash
-git checkout main
-git log hotfix --oneline
-git cherry-pick ba2b22e
-
-# 8. Stash the change
-echo "# TODO" >> src/utils.py
-git stash
-git status
 ```
 :::
 
 :::{.column width="50%"}
 
 ```{verbatim}
-# 9. Bring it back, and commit it
-git stash pop
-cat src/utils.py
-git commit -am "Add TODO"
+# 7. Go back to main
+git checkout main
 
-# 10. Undo the commit
-git revert --no-edit HEAD
-cat src/utils.py
+# "Add gitignore" is the second line
+# Copy its hash
+git log hotfix --oneline
 
-# 11. Merge the branch, and delete it
-git merge --no-edit hotfix
-ls
-git branch -d hotfix
+# Copy the commit. Use your own hash
+git cherry-pick ba2b22e
 
-# 12. Send the folder to GitHub
-gh repo create git-practice --private \
-  --source=. --push
-gh repo view --web
+# "Add gitignore" is now the first line
+# "Add ideas" is not there
+git log --oneline
 ```
 
 - If your branch is called `master`, use that name in step 7. Run `git branch` to check
+
+[[Back to the exercise]{.button}](#sec-exercise-03)
+:::
+:::
+:::
+
+## Appendix 03: Branches and GitHub (continued)
+
+:::{style="margin-top: 30px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+
+```{verbatim}
+# 8. Add the line, and stash it
+echo "# TODO" >> src/utils.py
+git stash
+
+# You see "nothing to commit, working
+# tree clean"
+git status
+
+# 9. Bring the change back
+git stash pop
+
+# You see # TODO
+cat src/utils.py
+
+# Commit the change
+git commit -am "Add TODO"
+```
+:::
+
+:::{.column width="50%"}
+
+```{verbatim}
+# 10. Undo the last commit
+git revert --no-edit HEAD
+
+# You see nothing, because the file
+# is empty again
+cat src/utils.py
+
+# You see "Add TODO", and above it
+# the commit that undoes it
+git log --oneline
+```
+
+[[Back to the exercise]{.button}](#sec-exercise-03)
+:::
+:::
+:::
+
+## Appendix 03: Branches and GitHub (end)
+
+:::{style="margin-top: 30px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+
+```{verbatim}
+# 11. Merge the branch into main
+# Git says "Merge made by..."
+git merge --no-edit hotfix
+
+# You see ideas.txt and src
+ls
+
+# Delete the branch
+# Git says "Deleted branch hotfix"
+git branch -d hotfix
+```
+:::
+
+:::{.column width="50%"}
+
+```{verbatim}
+# 12. Create the private repository,
+# and send your commits
+gh repo create git-practice --private \
+  --source=. --push
+
+# Open it in the browser
+gh repo view --web
+```
 
 [[Back to the exercise]{.button}](#sec-exercise-03)
 :::

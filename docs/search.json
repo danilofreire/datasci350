@@ -10028,7 +10028,7 @@
     "href": "lectures/lecture-07/07-practice.html#sec-exercise-01",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Practice in class: what will Git show?",
-    "text": "Practice in class: what will Git show?\n\nWork in pairs. When there is a question, write your answer on paper before you run the command. Tasks 1 and 2 are about the command line, and tasks 3 to 6 are about Git\n\nCreate a folder called class-practice, and go to it. Create clean.py and plot.py with one command\nUse echo to write a line in clean.py, and then add a second line. When do you need &gt;, and when &gt;&gt;?\nCreate a repository, and commit both files with the message “Initial commit”. What does git status show before and after git add?\nAdd a line to plot.py, and commit it with the message “Add plto”. Correct the message with --amend. How many commits does git log --oneline show?\nAdd another line to plot.py, and run git stash. What will git status show? Bring the line back, and commit it\nSend the folder to a private repository on GitHub with one command, and open it in the browser\n\nAnswer: Appendix 01"
+    "text": "Practice in class: what will Git show?\n\nWork in pairs. When there is a question, write your answer on paper before you run the command\n\n\n\nCreate a folder called class-practice, and go to it. Create clean.py and plot.py with one command\nUse echo to write a line in clean.py, and then add a second line\nWhen do you need &gt;, and when &gt;&gt;?\nCreate a repository, and commit both files with the message “Initial commit”\nWhat does git status show before and after git add?\n\n\n\nAdd a line to plot.py, and commit it with the message “Add plto”. Correct the message with git commit --amend\nHow many commits does git log --oneline show?\nAdd another line to plot.py, and run git stash\nWhat will git status show?\nThen bring the line back, and commit it\nSend the folder to a private repository on GitHub with one command, and open it in the browser\n\n\nAnswer: Appendix 01"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#sec-exercise-02",
@@ -10056,14 +10056,14 @@
     "href": "lectures/lecture-07/07-practice.html#sec-appendix-01",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Practice in class",
-    "text": "Appendix 01: Practice in class\n\n\n\n# 1. Create the folder and the files\nmkdir class-practice\ncd class-practice\ntouch clean.py plot.py\n\n# 2. Write two lines\necho \"# Clean the data\" &gt; clean.py\necho \"# Remove missing values\" &gt;&gt; clean.py\n\n# 3. Create the repository, and commit\ngit init\ngit status\ngit add .\ngit status\ngit commit -m \"Initial commit\"\n\n\n2: &gt; replaces everything in the file. &gt;&gt; adds the text to the end, so you need it for the second line\n3: Before git add, both files are under Untracked files. After it, they are under Changes to be committed\n\nBack to the exercise"
+    "text": "Appendix 01: Practice in class\n\n\n\n# 1. Create the folder, and go to it\nmkdir class-practice\ncd class-practice\n\n# Create both files with one command\ntouch clean.py plot.py\n\n# 2. Write the first line\n# &gt; replaces everything in the file\necho \"# Clean the data\" &gt; clean.py\n\n# Add the second line\n# &gt;&gt; adds the text to the end of the file\necho \"# Remove missing values\" &gt;&gt; clean.py\n\n# 3. Create the repository\ngit init\n\n# Before git add, you see both files\n# under \"Untracked files\"\ngit status\n\n# Stage both files\ngit add .\n\n# After git add, they are under\n# \"Changes to be committed\"\ngit status\n\n# Commit both files\ngit commit -m \"Initial commit\"\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#sec-appendix-02",
     "href": "lectures/lecture-07/07-practice.html#sec-appendix-02",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 02: Files and commits",
-    "text": "Appendix 02: Files and commits\n\n\n\n# 1. Create the folder and the repository\nmkdir git-practice\ncd git-practice\ngit init\n\n# 2. Create the files\nmkdir src\ntouch src/{main,utils,test}.py\n\n# 3. Write the text, and commit everything\necho 'print(\"Hello\")' &gt; src/main.py\ncat src/main.py\ngit add .\ngit commit -m \"Initial commit\"\n\n# 4. Change the text, and correct the message\necho 'print(\"Hello, world\")' &gt; src/main.py\ngit diff\ngit commit -am \"Updte greeting\"\ngit commit --amend -m \"Update greeting\"\n\n# 5. Rename the file\nmv src/test.py src/test_main.py\nls src\ngit add .\ngit commit -m \"Rename test file\"\nBack to the exercise"
+    "text": "Appendix 02: Files and commits\n\n\n\n# 1. Create the folder, and go to it\nmkdir git-practice\ncd git-practice\n\n# Create the repository\ngit init\n\n# 2. Create the folder src\nmkdir src\n\n# Create three files with one command\ntouch src/{main,utils,test}.py\n\n# 3. Write the text in main.py\necho 'print(\"Hello\")' &gt; src/main.py\n\n# You see print(\"Hello\")\ncat src/main.py\n\n# Stage everything, and commit\n# Git says \"3 files changed\"\ngit add .\ngit commit -m \"Initial commit\"\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#sec-exercise-03",
@@ -10077,13 +10077,34 @@
     "href": "lectures/lecture-07/07-practice.html#appendix-01-practice-in-class-continued",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Practice in class (continued)",
-    "text": "Appendix 01: Practice in class (continued)\n\n\n\n# 4. Commit, and correct the message\necho \"# Plot the data\" &gt;&gt; plot.py\ngit commit -am \"Add plto\"\ngit commit --amend -m \"Add plot\"\ngit log --oneline\n\n# 5. Stash the change, and bring it back\necho \"# Save the plot\" &gt;&gt; plot.py\ngit stash\ngit status\ngit stash pop\ngit commit -am \"Save plot\"\n\n# 6. Send the folder to GitHub\ngh repo create class-practice --private \\\n  --source=. --push\ngh repo view --web\n\n\n4: Two commits, “Initial commit” and “Add plot”. The corrected commit replaces the wrong one\n5: nothing to commit, working tree clean. Your line is in the stash\n\nBack to the exercise"
+    "text": "Appendix 01: Practice in class (continued)\n\n\n\n# 4. Add a line, and commit it\necho \"# Plot the data\" &gt;&gt; plot.py\ngit commit -am \"Add plto\"\n\n# Correct the message\ngit commit --amend -m \"Add plot\"\n\n# You see two commits: \"Initial commit\"\n# and \"Add plot\". The corrected commit\n# replaces the wrong one\ngit log --oneline\n\n# 5. Add another line, and stash it\necho \"# Save the plot\" &gt;&gt; plot.py\ngit stash\n\n# You see \"nothing to commit, working\n# tree clean\". Your line is in the stash\ngit status\n\n# Bring the line back, and commit it\ngit stash pop\ngit commit -am \"Save plot\"\n\n# 6. Send the folder to GitHub\ngh repo create class-practice --private \\\n  --source=. --push\n\n# Open it in the browser\ngh repo view --web\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#sec-appendix-03",
     "href": "lectures/lecture-07/07-practice.html#sec-appendix-03",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 03: Branches and GitHub",
-    "text": "Appendix 03: Branches and GitHub\n\n\n\n# 6. Create the branch and two commits\ngit checkout -b hotfix\necho \"temp/\" &gt; .gitignore\ngit add .gitignore\ngit commit -m \"Add gitignore\"\ntouch ideas.txt\ngit add ideas.txt\ngit commit -m \"Add ideas\"\n\n# 7. Copy the first commit. Use your own hash\ngit checkout main\ngit log hotfix --oneline\ngit cherry-pick ba2b22e\n\n# 8. Stash the change\necho \"# TODO\" &gt;&gt; src/utils.py\ngit stash\ngit status\n\n# 9. Bring it back, and commit it\ngit stash pop\ncat src/utils.py\ngit commit -am \"Add TODO\"\n\n# 10. Undo the commit\ngit revert --no-edit HEAD\ncat src/utils.py\n\n# 11. Merge the branch, and delete it\ngit merge --no-edit hotfix\nls\ngit branch -d hotfix\n\n# 12. Send the folder to GitHub\ngh repo create git-practice --private \\\n  --source=. --push\ngh repo view --web\n\nIf your branch is called master, use that name in step 7. Run git branch to check\n\nBack to the exercise"
+    "text": "Appendix 03: Branches and GitHub\n\n\n\n# 6. Create the branch, and go to it\ngit checkout -b hotfix\n\n# Make the first commit\necho \"temp/\" &gt; .gitignore\ngit add .gitignore\ngit commit -m \"Add gitignore\"\n\n# Make the second commit\ntouch ideas.txt\ngit add ideas.txt\ngit commit -m \"Add ideas\"\n\n# 7. Go back to main\ngit checkout main\n\n# \"Add gitignore\" is the second line\n# Copy its hash\ngit log hotfix --oneline\n\n# Copy the commit. Use your own hash\ngit cherry-pick ba2b22e\n\n# \"Add gitignore\" is now the first line\n# \"Add ideas\" is not there\ngit log --oneline\n\nIf your branch is called master, use that name in step 7. Run git branch to check\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#appendix-02-files-and-commits-continued",
+    "href": "lectures/lecture-07/07-practice.html#appendix-02-files-and-commits-continued",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 02: Files and commits (continued)",
+    "text": "Appendix 02: Files and commits (continued)\n\n\n\n# 4. Replace the text in main.py\necho 'print(\"Hello, world\")' &gt; src/main.py\n\n# You see the old line with a -,\n# and the new line with a +\ngit diff\n\n# Commit with the wrong message\ngit commit -am \"Updte greeting\"\n\n# Correct the message\ngit commit --amend -m \"Update greeting\"\n\n# 5. Rename the file\nmv src/test.py src/test_main.py\n\n# You see main.py, test_main.py,\n# and utils.py\nls src\n\n# Commit the change\n# Git says \"rename src/{test.py =&gt; ...}\"\ngit add .\ngit commit -m \"Rename test file\"\n\n# You see three commits. The message\n# with the error is not there\ngit log --oneline\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#appendix-03-branches-and-github-continued",
+    "href": "lectures/lecture-07/07-practice.html#appendix-03-branches-and-github-continued",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 03: Branches and GitHub (continued)",
+    "text": "Appendix 03: Branches and GitHub (continued)\n\n\n\n# 8. Add the line, and stash it\necho \"# TODO\" &gt;&gt; src/utils.py\ngit stash\n\n# You see \"nothing to commit, working\n# tree clean\"\ngit status\n\n# 9. Bring the change back\ngit stash pop\n\n# You see # TODO\ncat src/utils.py\n\n# Commit the change\ngit commit -am \"Add TODO\"\n\n# 10. Undo the last commit\ngit revert --no-edit HEAD\n\n# You see nothing, because the file\n# is empty again\ncat src/utils.py\n\n# You see \"Add TODO\", and above it\n# the commit that undoes it\ngit log --oneline\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#appendix-03-branches-and-github-end",
+    "href": "lectures/lecture-07/07-practice.html#appendix-03-branches-and-github-end",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 03: Branches and GitHub (end)",
+    "text": "Appendix 03: Branches and GitHub (end)\n\n\n\n# 11. Merge the branch into main\n# Git says \"Merge made by...\"\ngit merge --no-edit hotfix\n\n# You see ideas.txt and src\nls\n\n# Delete the branch\n# Git says \"Deleted branch hotfix\"\ngit branch -d hotfix\n\n# 12. Create the private repository,\n# and send your commits\ngh repo create git-practice --private \\\n  --source=. --push\n\n# Open it in the browser\ngh repo view --web\nBack to the exercise"
   }
 ]

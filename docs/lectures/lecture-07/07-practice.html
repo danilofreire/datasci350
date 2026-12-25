@@ -223,28 +223,25 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 
 <section>
 <section id="recap-and-lecture-overview" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Recap and lecture overview 📚</h1>
+<h1>Recap and lecture overview</h1>
 
 </section>
 <section id="recap-of-our-last-lecture" class="slide level2">
 <h2>Recap of our last lecture</h2>
-<h3 id="in-our-last-class-we-covered">In our last class, we covered</h3>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>How to <code>push</code> and <code>pull</code> changes to and from remote repositories</li>
-<li>Using <code>.gitignore</code> to avoid tracking certain files</li>
-<li>Creating and managing branches with <code>git branch</code> and <code>git checkout</code></li>
-<li>The difference between <code>clone</code> and <code>fork</code> repositories</li>
-<li>Resolving conflicts when multiple people change the same code</li>
-<li>Going back to specific commits with <code>git checkout</code> and <code>git reset</code></li>
-<li>Workflow for merging branches back to <code>master/main</code></li>
+<li><code>git push</code> sends your commits to GitHub, and <code>git pull</code> brings new commits to your computer</li>
+<li><code>.gitignore</code> lists the files that Git should ignore</li>
+<li>A <span class="alert">merge conflict</span> happens when two commits change the same line</li>
+<li><code>git checkout -b</code> creates a <span class="alert">branch</span>, and <code>git merge</code> joins it to the branch you are on</li>
+<li>A <span class="alert">clone</span> is a copy on your computer, and a <span class="alert">fork</span> is a copy in your GitHub account</li>
+<li>In the picture, <code>feature-1</code> starts from <code>main</code>. After two commits, we merge it into <code>main</code>. <span class="alert"><code>HEAD</code></span> shows where you are now</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/git-ref.png"><img data-src="figures/git-ref.png" style="width:100.0%"></a></p>
-<p>Source: <a href="https://marklodato.github.io/visual-git-guide/index-en.html">Lodato (2010)</a></p>
+<div style="text-align: center; margin-top: 0px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/commits-branches.svg"><img data-src="figures/commits-branches.svg" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
@@ -256,14 +253,14 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <div class="column" style="width:50%;">
 <p>Today we will cover:</p>
 <ul>
-<li>Understanding changes with <code>git diff</code></li>
-<li>Amending commits with <code>git commit --amend</code></li>
-<li>Cherry-picking commits with, well, <code>git cherry-pick</code> 😅</li>
-<li>Understanding <code>git rebase</code> and its uses</li>
-<li>Saving work temporarily with <code>git stash</code></li>
-<li>Checking your GitHub CLI setup</li>
-<li>GitHub CLI repository management</li>
-<li><span class="alert">Mock-up quiz!</span></li>
+<li>Seeing what changed with <code>git diff</code></li>
+<li>Correcting your last commit with <code>git commit --amend</code></li>
+<li>Undoing commits with <code>git reset</code> and <code>git revert</code></li>
+<li>Copying one commit with, well, <code>git cherry-pick</code> 😅</li>
+<li>Moving your commits with <code>git rebase</code></li>
+<li>Saving unfinished work with <code>git stash</code></li>
+<li>Sending a folder to GitHub with one command</li>
+<li><span class="alert">Practice exercises!</span></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
@@ -271,77 +268,105 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </div>
 </div></div>
 </div>
-</section>
-<section id="tweet-of-the-day" class="slide level2">
-<h2>Tweet of the day</h2>
-<h3 id="this-is-very-interesting">This is very interesting! 🤯</h3>
-<div style="text-align: center; margin-top: 30px; font-size: 22px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/tweet-jev.png"><img data-src="figures/tweet-jev.png" style="width:30.0%"></a></p>
-<p><a href="https://x.com/CompleteSkeptic/status/2099925684256899543" class="uri">https://x.com/CompleteSkeptic/status/2099925684256899543</a></p>
-<p><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" class="uri">https://typesafe.ai/blog/introducing-system-one-models-and-jev</a></p>
-</div>
 </section></section>
 <section>
 <section id="understanding-changes-with-git-diff" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Understanding changes with git diff 🔍</h1>
+<h1>Understanding changes with git diff</h1>
 
 </section>
 <section id="what-is-git-diff" class="slide level2">
 <h2>What is <code>git diff</code>?</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
 <li><code>git diff</code> shows <span class="alert">what has changed</span>, line by line</li>
-<li>It compares your working directory, the staging area, commits, or branches</li>
-<li>Read it before every commit. It is the cheapest way to catch a mistake</li>
-<li>Let’s make a change in <code>my-project</code> and look at it</li>
+<li>Read it before every commit. It helps you find mistakes early</li>
+<li>Let’s change a file in <code>my-project</code>:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="bu">echo</span> <span class="st">"# This is a data cleaning script"</span> <span class="op">&gt;&gt;</span> ./01-data-cleaning.py</span>
-<span id="cb1-2"><a></a><span class="fu">git</span> diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/diff-01.png"><img data-src="figures/diff-01.png" style="width:80.0%"></a></p>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a></a>echo "# This is a data cleaning script" \</span>
+<span id="cb1-2"><a></a>  &gt;&gt; 01-data-cleaning.py</span>
+<span id="cb1-3"><a></a>git diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Reading the output:</p>
 <ul>
-<li><code>a/</code> is the old version, <code>b/</code> is the new one</li>
-<li><code>index e69de29..42b9fb1</code>: short IDs of the file before and after the change</li>
-<li><code>100644</code> means a regular file (<a href="https://git-scm.com/book/en/v2/Git-Internals-Git-Objects#_tree_objects">other file modes</a>)</li>
-<li><code>@@ -0,0 +1 @@</code>: old file had 0 lines, new file has 1 line starting at line 1</li>
-<li><code>+</code> before a line: added</li>
-<li><code>-</code> before a line: removed</li>
+<li>If the output is long, press <code>q</code> to leave it</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/diff-01.png"><img data-src="figures/diff-01.png" style="width:88.0%"></a></p>
+</div>
+<p>How to read the picture:</p>
+<ul>
+<li><code>a/</code> is the old version, and <code>b/</code> is the new one</li>
+<li><code>+</code> is a line you added, and <code>-</code> is a line you removed</li>
+<li><code>@@ -0,0 +1 @@</code> shows where the change is. The old file had no lines, and the new one has 1 line</li>
+<li>You can ignore the line that starts with <code>index</code>. It has the short IDs of the two versions</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="common-git-diff-commands" class="slide level2">
 <h2>Common <code>git diff</code> commands</h2>
-<div style="margin-top: 30px; font-size: 21px;">
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Basic diff commands:</strong></p>
+<div class="column" style="width:52%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>git diff</code></td>
+<td style="text-align: left;">Changes you have not staged</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git diff --staged</code></td>
+<td style="text-align: left;">Changes you have staged</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git diff HEAD</code></td>
+<td style="text-align: left;">All changes since your last commit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span style="white-space: nowrap;"><code>git diff --name-only</code></span></td>
+<td style="text-align: left;">Only the names of the files</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git diff old..new</code></td>
+<td style="text-align: left;">Changes between two commits or branches</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><code>git diff</code>: shows unstaged changes in working directory</li>
-<li><code>git diff --staged</code>: shows staged changes ready to commit</li>
-<li><code>git diff HEAD</code>: shows all changes since last commit</li>
-<li><code>git diff --name-only</code>: shows only filenames that changed</li>
+<li>After <code>git add</code>, <code>git diff</code> shows nothing. <span class="alert">Your change is not lost</span>. It is in the staging area, so use <code>git diff --staged</code></li>
 </ul>
-<div style="margin-top: -20px; text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/diff-one-line.png"><img data-src="figures/diff-one-line.png" style="width:100.0%"></a></p>
+</div><div class="column" style="width:48%;">
+<div style="margin-top: -20px;">
+<p>To compare two commits, copy their hashes from <code>git log --oneline</code>. <span class="alert">Write the older one first</span>:</p>
 </div>
-</div><div class="column" style="width:50%;">
-<p><strong>Comparing commits:</strong></p>
-<ul>
-<li><code>git diff commit1..commit2</code>: compares two specific commits</li>
-<li><code>git diff branch1..branch2</code>: compares two branches</li>
-<li><code>git diff --stat</code>: shows summary of changes (files modified, insertions, deletions)</li>
-</ul>
-<div style="margin-top: -20px; text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/diff-commits.png"><img data-src="figures/diff-commits.png" style="width:100.0%"></a></p>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a></a>git diff e26f18f..6107dd8</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>This is part of the output:</p>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a></a>@@ -1,4 +1,4 @@</span>
+<span id="cb3-2"><a></a> # Some file extensions and ...</span>
+<span id="cb3-3"><a></a> *.csv</span>
+<span id="cb3-4"><a></a>-datasets/</span>
+<span id="cb3-5"><a></a>+data-raw/</span>
+<span id="cb3-6"><a></a> secrets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><code>@@ -1,4 +1,4 @@</code> means that in the original file, lines 1 to 4 were present, and in the new file, lines 1 to 4 are also present, but with some changes</li>
+<li>The new commit has <code>data-raw/</code> in place of <code>datasets/</code></li>
+<li><code>-1,4 +1,4</code> means that Git shows 4 lines of each version, from line 1</li>
 </ul>
 </div></div>
 </div>
@@ -351,187 +376,215 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <h1>Amending and undoing commits</h1>
 
 </section>
-<section id="what-is-git-commit---amend" class="slide level2">
-<h2>What is <code>git commit --amend</code>?</h2>
+<section id="correct-your-last-commit---amend" class="slide level2">
+<h2>Correct your last commit: <code>--amend</code></h2>
 <div style="margin-top: 30px; font-size: 24px;">
-<ul>
-<li><code>git commit --amend</code> <span class="alert">rewrites your last commit</span></li>
-<li>Use it when you mistyped the message, or forgot to add a file</li>
-<li>Whatever is staged gets folded into the previous commit</li>
-<li><span class="alert">Only amend commits you have not pushed</span>. Rewriting shared history causes trouble for everyone else</li>
-</ul>
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/amend-message.png"><img data-src="figures/amend-message.png" style="width:60.0%"></a></p>
-</div>
-</div>
-</section>
-<section id="how-to-amend-commits" class="slide level2">
-<h2>How to amend commits</h2>
-<div style="margin-top: 30px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>Amending the commit message:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">-m</span> <span class="st">"New commit message"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Adding forgotten files:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="fu">git</span> add forgotten-file.txt</span>
-<span id="cb3-2"><a></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Both together:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a></a><span class="fu">git</span> add new-file.txt</span>
-<span id="cb4-2"><a></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">-m</span> <span class="st">"Updated commit message"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:50%;">
-<p><strong>Important rules:</strong></p>
 <ul>
-<li>Only amend <span class="alert">local commits</span></li>
-<li>Don’t amend commits that have been pushed to a shared repository, as it rewrites history</li>
-<li>To undo a pushed commit, use <code>git revert</code>, which adds a new commit that reverses it</li>
-<li>Always communicate with your team before amending shared history</li>
+<li><code>git commit --amend</code> <span class="alert">replaces your last commit</span> with a new one</li>
+<li>To correct the message:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a></a>git commit --amend -m "correct message"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>To add a file you forgot, and keep the message:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a></a>git add forgotten-file.txt</span>
+<span id="cb5-2"><a></a>git commit --amend --no-edit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><span class="alert">Only amend commits you have not pushed</span>. Other people may already have the old commit</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/amend-message.png"><img data-src="figures/amend-message.png" style="width:100.0%"></a></p>
+</div>
+<ul>
+<li>In the picture, the hash changes from <code>df36314</code> to <code>bc088e6</code>, because this is a new commit</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="undoing-commits-with-git-reset" class="slide level2">
-<h2>Undoing commits with <code>git reset</code></h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="undo-commits-with-git-reset" class="slide level2">
+<h2>Undo commits with <code>git reset</code></h2>
+<div style="margin-top: 30px; font-size: 23px;">
+<div class="columns">
+<div class="column" style="width:54%;">
+<ul>
+<li><code>git reset</code> moves your branch back to an older commit</li>
+<li><code>HEAD~1</code> means “one commit before the last one”. Use <code>HEAD~2</code> to undo two commits, and so on</li>
+<li>There are three options:</li>
+</ul>
+<div style="margin: 25px 0px;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Your changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>git reset --soft HEAD~1</code></td>
+<td style="text-align: left;">Stay in the staging area</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git reset HEAD~1</code></td>
+<td style="text-align: left;">Stay in your files, but not staged</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git reset --hard HEAD~1</code></td>
+<td style="text-align: left;"><span class="alert">Are deleted</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The second one is the default, and <span class="alert">usually the best choice</span>. You can check your files before you commit again</li>
+</ul>
+</div><div class="column" style="width:46%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/reset-default.png"><img data-src="figures/reset-default.png" style="width:100.0%"></a></p>
+</div>
+<ul>
+<li>In the picture, I undo the commit <code>correct message</code>. The last commit is now <code>Add feature1.txt</code>, and Git lists the file that is no longer staged</li>
+<li><span class="alert">Be careful with <code>--hard</code></span>. It also deletes changes that you have not committed, and Git cannot bring them back</li>
+<li>Only use <code>git reset</code> on commits you have not pushed</li>
+</ul>
+</div></div>
+</div>
+</section>
+<section id="undo-a-pushed-commit-with-git-revert" class="slide level2">
+<h2>Undo a pushed commit with <code>git revert</code></h2>
+<div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>If you made a mistake, git allows you to undo commits</li>
-<li><code>git reset</code> can move the HEAD pointer to a previous commit</li>
-<li><code>--soft</code> keeps your changes staged</li>
-<li><code>--mixed</code> (the default) keeps them, but unstaged. <span class="alert">This is usually what you want</span>, so you can review the files before committing again</li>
-<li><code>--hard</code> throws them away entirely</li>
-<li><span class="alert">Use with caution too!</span> Hard reset will delete uncommitted changes</li>
+<li><code>git revert</code> creates <span class="alert">a new commit that does the opposite</span> of an old one</li>
+<li>The old commit stays in the history, so this is <span class="alert">safe for commits you have pushed</span></li>
+<li>Find the hash, revert the commit, and push:</li>
 </ul>
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/undo.png"><img data-src="figures/undo.png" style="width:100.0%"></a></p>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a></a># Find the hash of the commit</span>
+<span id="cb6-2"><a></a>git log --oneline</span>
+<span id="cb6-3"><a></a></span>
+<span id="cb6-4"><a></a># Create a commit that does the opposite</span>
+<span id="cb6-5"><a></a>git revert --no-edit 7d0491e</span>
+<span id="cb6-6"><a></a></span>
+<span id="cb6-7"><a></a># Send the new commit to GitHub</span>
+<span id="cb6-8"><a></a>git push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<ul>
+<li><code>--no-edit</code> keeps the message that Git writes for you</li>
+</ul>
 </div><div class="column" style="width:50%;">
 <div style="margin-top: -20px;">
-<p><strong>Undo last commit, keep changes staged:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a></a><span class="fu">git</span> reset <span class="at">--soft</span> HEAD~1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Undo last commit, keep changes unstaged:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a></a><span class="fu">git</span> reset HEAD~1   <span class="co"># same as git reset --mixed HEAD~1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Undo last commit and discard changes:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a></a><span class="fu">git</span> reset <span class="at">--hard</span> HEAD~1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>You can undo as many commits as needed by changing the number after <code>HEAD~</code>, such as <code>HEAD~2</code> for the last two commits</li>
-</ul>
+<p>After the revert, <code>git log --oneline</code> shows both commits:</p>
 </div>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a></a>d7e6c0b Revert "Add wrong result"</span>
+<span id="cb7-2"><a></a>7d0491e Add wrong result</span>
+<span id="cb7-3"><a></a>71b95b1 Add comments</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Which command should you use?</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Small mistake in the last commit</td>
+<td style="text-align: left;"><span style="white-space: nowrap;"><code>git commit --amend</code></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Undo commits you have not pushed</td>
+<td style="text-align: left;"><code>git reset</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Undo a commit you have pushed</td>
+<td style="text-align: left;"><code>git revert</code></td>
+</tr>
+</tbody>
+</table>
 </div></div>
 </div>
 </section></section>
 <section>
-<section id="cherry-picking-commits" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Cherry-picking commits</h1>
+<section id="copying-and-moving-commits" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Copying and moving commits</h1>
 
 </section>
-<section id="what-is-git-cherry-pick" class="slide level2">
-<h2>What is <code>git cherry-pick</code>?</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<section id="copy-one-commit-with-git-cherry-pick" class="slide level2">
+<h2>Copy one commit with <code>git cherry-pick</code></h2>
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li><code>git cherry-pick</code> allows you to <span class="alert">pick specific commits</span> from one branch and apply them to another</li>
-<li>Useful when you want to apply a bug fix or feature from one branch to another</li>
-<li>Each commit is applied individually with its own commit message</li>
-<li>Can be used to backport changes to older versions</li>
-<li><span class="alert">Creates new commits</span> rather than modifying existing ones</li>
-<li>More details: <a href="https://www.atlassian.com/git/tutorials/cherry-pick">Atlassian’s cherry-pick tutorial</a></li>
+<li><code>git cherry-pick</code> <span class="alert">copies one commit</span> from another branch to the branch you are on</li>
+<li>Use it when you want one commit, but not the whole branch</li>
+<li>In the picture, <code>new-branch</code> has two commits, <code>hotfix</code> and <code>wrong code</code>. I copy the first one to <code>main</code> (<code>master</code> in the picture):</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/cherry-pick.png"><img data-src="figures/cherry-pick.png" style="width:100.0%"></a></p>
-</div>
-</div></div>
-</div>
-</section>
-<section id="using-git-cherry-pick" class="slide level2">
-<h2>Using <code>git cherry-pick</code></h2>
-<div style="margin-top: 30px; font-size: 22px;">
-<div class="columns">
-<div class="column" style="width:45%;">
-<p><strong>Basic cherry-pick:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a></a><span class="co"># Cherry-pick a single commit</span></span>
-<span id="cb8-2"><a></a><span class="fu">git</span> cherry-pick abc1234</span>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a></a># Find the hash of the commit</span>
+<span id="cb8-2"><a></a>git log new-branch --oneline</span>
 <span id="cb8-3"><a></a></span>
-<span id="cb8-4"><a></a><span class="co"># Cherry-pick multiple commits</span></span>
-<span id="cb8-5"><a></a><span class="fu">git</span> cherry-pick abc1234 def5678</span>
+<span id="cb8-4"><a></a># Go to the branch that needs the copy</span>
+<span id="cb8-5"><a></a>git checkout main</span>
 <span id="cb8-6"><a></a></span>
-<span id="cb8-7"><a></a><span class="co"># Cherry-pick a range of commits (^ includes abc1234 itself)</span></span>
-<span id="cb8-8"><a></a><span class="fu">git</span> cherry-pick abc1234^..def5678</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>After cherry-picking:</strong></p>
+<span id="cb8-7"><a></a># Copy the commit</span>
+<span id="cb8-8"><a></a>git cherry-pick 616ad8d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li>The commit is applied to your current branch</li>
-<li>It creates a new commit with the same changes</li>
-<li>Original commit history is preserved</li>
+<li>The copy is a new commit, so it has a new hash. The original stays in <code>new-branch</code></li>
 </ul>
-</div><div class="column" style="width:55%;">
-<p><strong>Handling conflicts:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a></a><span class="co"># If conflicts occur during cherry-pick</span></span>
-<span id="cb9-2"><a></a><span class="fu">git</span> cherry-pick <span class="at">--continue</span>  <span class="co"># After resolving conflicts</span></span>
-<span id="cb9-3"><a></a><span class="fu">git</span> cherry-pick <span class="at">--abort</span>     <span class="co"># Cancel the cherry-pick</span></span>
-<span id="cb9-4"><a></a><span class="fu">git</span> cherry-pick <span class="at">--skip</span>      <span class="co"># Skip the current commit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Common use cases:</strong></p>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/cherry-pick.png"><img data-src="figures/cherry-pick.png" style="width:82.0%"></a></p>
+</div>
 <ul>
-<li>Applying hotfixes to multiple branches</li>
-<li>Backporting features to release branches</li>
-<li>Moving specific commits between branches</li>
+<li>If there is a conflict, solve it, run <code>git add</code>, and then <code>git cherry-pick --continue</code></li>
 </ul>
 </div></div>
 </div>
-</section></section>
-<section>
-<section id="understanding-git-rebase" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Understanding git rebase</h1>
-
 </section>
-<section id="understanding-git-rebase-1" class="slide level2">
-<h2>Understanding <code>git rebase</code></h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:40%;">
-<ul>
-<li><code>git rebase</code> allows you to <span class="alert">move or combine commits</span> to a new base commit</li>
-<li>Changes the commit history by replaying commits on top of another base</li>
-<li>Creates a <span class="alert">linear, clean commit history</span></li>
-<li>Useful for keeping feature branches up to date with main branch</li>
-<li><span class="alert">Rewrites commit history</span> - avoid using it on shared or public branches!</li>
-<li>More details: <a href="https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase">Atlassian’s rebase tutorial</a></li>
-</ul>
-</div><div class="column" style="width:60%;">
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/rebase.png"><img data-src="figures/rebase.png" style="width:70.0%"></a></p>
-</div>
-</div></div>
-</div>
-</section>
-<section id="types-of-rebasing" class="slide level2">
-<h2>Types of rebasing</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="move-your-commits-with-git-rebase" class="slide level2">
+<h2>Move your commits with <code>git rebase</code></h2>
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>Interactive rebase:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a></a><span class="co"># Interactive rebase of last 3 commits</span></span>
-<span id="cb10-2"><a></a><span class="fu">git</span> rebase <span class="at">-i</span> HEAD~3</span>
-<span id="cb10-3"><a></a></span>
-<span id="cb10-4"><a></a><span class="co"># Interactive rebase of the commits after abc1234</span></span>
-<span id="cb10-5"><a></a><span class="fu">git</span> rebase <span class="at">-i</span> abc1234</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Rebase onto another branch:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a></a><span class="co"># Rebase current branch onto main</span></span>
-<span id="cb11-2"><a></a><span class="fu">git</span> rebase main</span>
-<span id="cb11-3"><a></a></span>
-<span id="cb11-4"><a></a><span class="co"># Rebase feature branch onto main</span></span>
-<span id="cb11-5"><a></a><span class="fu">git</span> checkout feature-branch</span>
-<span id="cb11-6"><a></a><span class="fu">git</span> rebase main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:50%;">
-<p><strong>During interactive rebase you can:</strong></p>
 <ul>
-<li><code>pick</code>: use the commit as-is</li>
-<li><code>reword</code>: change the commit message</li>
-<li><code>edit</code>: modify the commit contents</li>
-<li><code>squash</code>: combine with the previous commit</li>
-<li><code>drop</code>: remove the commit entirely</li>
-<li>To reorder commits, move the lines themselves</li>
+<li>While you work on a branch, <code>main</code> may get new commits</li>
+<li><code>git rebase main</code> puts your commits <span class="alert">after the newest commit of <code>main</code></span>:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a></a># Go to the branch you want to move</span>
+<span id="cb9-2"><a></a>git checkout new-branch</span>
+<span id="cb9-3"><a></a></span>
+<span id="cb9-4"><a></a># Put its commits after main</span>
+<span id="cb9-5"><a></a>git rebase main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>In the picture, <code>D</code> and <code>E</code> become <code>D'</code> and <code>E'</code>. They have the same changes, but new hashes. The history is now one line</li>
+<li><span class="alert">Do not rebase commits you have pushed</span></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/rebase-diagram.svg"><img data-src="figures/rebase-diagram.svg" style="width:92.0%"></a></p>
+</div>
+<ul>
+<li><code>git merge</code> also joins the branches, and it does not change old commits. <span class="alert">If you are not sure, use <code>merge</code></span></li>
+<li>To cancel, run <code>git rebase --abort</code></li>
+<li>Read more: <a href="https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase">Atlassian’s rebase tutorial</a></li>
 </ul>
 </div></div>
 </div>
@@ -543,323 +596,389 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </section>
 <section id="what-is-git-stash" class="slide level2">
 <h2>What is <code>git stash</code>?</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
-<div class="column" style="width:43%;">
+<div class="column" style="width:45%;">
 <ul>
-<li><code>git stash</code> <span class="alert">puts your uncommitted changes aside</span>, leaving a clean working directory. <span class="alert">This is very useful!</span></li>
-<li>Think of it as a clipboard for work in progress</li>
-<li>Stashes pile up in a stack, so the last one you saved is the first one back</li>
-<li>Read more: <a href="https://www.atlassian.com/git/tutorials/saving-changes/git-stash">Atlassian’s stash tutorial</a></li>
+<li><code>git stash</code> <span class="alert">puts your uncommitted changes aside</span>, and your files go back to the last commit. <span class="alert">This is very useful!</span></li>
+<li><code>git stash pop</code> brings the changes back</li>
 </ul>
-<p><strong>Use it when:</strong></p>
+<p>Use it when:</p>
 <ul>
-<li>An urgent fix arrives and you are mid-way through something else</li>
-<li>You want to <code>pull</code> but have local changes in the way</li>
-<li>You are experimenting and want to park the experiment</li>
-<li>You started work on the wrong branch</li>
+<li>You need to correct something else first</li>
+<li>You want to <code>pull</code>, but Git says that your changes are in the way</li>
+<li>You started to work on the wrong branch</li>
 </ul>
-</div><div class="column" style="width:57%;">
-<div style="text-align: center; margin-top: 20px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a></a><span class="co"># 1. On feature-branch, you edit a tracked file</span></span>
-<span id="cb12-2"><a></a><span class="bu">echo</span> <span class="st">"df = df.dropna()"</span> <span class="op">&gt;&gt;</span> 01-data-cleaning.py</span>
-<span id="cb12-3"><a></a><span class="fu">git</span> status   <span class="co"># modified: 01-data-cleaning.py</span></span>
-<span id="cb12-4"><a></a></span>
-<span id="cb12-5"><a></a><span class="co"># 2. A bug report arrives. Park your edit</span></span>
-<span id="cb12-6"><a></a><span class="fu">git</span> stash</span>
-<span id="cb12-7"><a></a><span class="fu">git</span> status   <span class="co"># nothing to commit, working tree clean</span></span>
-<span id="cb12-8"><a></a></span>
-<span id="cb12-9"><a></a><span class="co"># 3. Fix the bug on main</span></span>
-<span id="cb12-10"><a></a><span class="fu">git</span> checkout main</span>
-<span id="cb12-11"><a></a><span class="bu">echo</span> <span class="st">"# Fixed typo"</span> <span class="op">&gt;&gt;</span> README.md</span>
-<span id="cb12-12"><a></a><span class="fu">git</span> commit <span class="at">-am</span> <span class="st">"Fix typo in README"</span></span>
-<span id="cb12-13"><a></a></span>
-<span id="cb12-14"><a></a><span class="co"># 4. Go back and pick up where you left off</span></span>
-<span id="cb12-15"><a></a><span class="fu">git</span> checkout feature-branch</span>
-<span id="cb12-16"><a></a><span class="fu">git</span> stash pop  <span class="co"># your dropna() line is back</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>By default, <code>git stash</code> ignores new files that Git does not track. Use <code>git stash -u</code> to <span class="alert">include them</span></p>
+<p>Read more: <a href="https://www.atlassian.com/git/tutorials/saving-changes/git-stash">Atlassian’s stash tutorial</a></p>
+</div><div class="column" style="width:55%;">
+<div style="margin-top: 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a></a># 1. Start a branch, and change a file</span>
+<span id="cb10-2"><a></a>git checkout -b feature-2</span>
+<span id="cb10-3"><a></a>echo "df = df.dropna()" &gt;&gt; 01-data-cleaning.py</span>
+<span id="cb10-4"><a></a></span>
+<span id="cb10-5"><a></a># 2. There is an error in main! Stash your work</span>
+<span id="cb10-6"><a></a>git stash</span>
+<span id="cb10-7"><a></a></span>
+<span id="cb10-8"><a></a># 3. Correct the error in main</span>
+<span id="cb10-9"><a></a>git checkout main</span>
+<span id="cb10-10"><a></a>echo "# Fix the model" &gt;&gt; 03-modelling.py</span>
+<span id="cb10-11"><a></a>git commit -am "Fix the model"</span>
+<span id="cb10-12"><a></a></span>
+<span id="cb10-13"><a></a># 4. Go back, and continue your work</span>
+<span id="cb10-14"><a></a>git checkout feature-2</span>
+<span id="cb10-15"><a></a>git stash pop</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<ul>
+<li>After step 2, <code>git status</code> says <code>nothing to commit, working tree clean</code></li>
+<li>After step 4, your <code>dropna()</code> line is back</li>
+</ul>
 </div></div>
 </div>
 </section>
-<section id="basic-git-stash-commands" class="slide level2">
-<h2>Basic <code>git stash</code> commands</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="more-about-git-stash" class="slide level2">
+<h2>More about <code>git stash</code></h2>
+<div style="margin-top: 30px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><strong>Saving and restoring stashes:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="co"># Stash current changes (tracked files only)</span></span>
-<span id="cb13-2"><a></a><span class="fu">git</span> stash</span>
-<span id="cb13-3"><a></a></span>
-<span id="cb13-4"><a></a><span class="co"># Stash with a descriptive message</span></span>
-<span id="cb13-5"><a></a><span class="fu">git</span> stash push <span class="at">-m</span> <span class="st">"WIP: adding user authentication"</span></span>
-<span id="cb13-6"><a></a></span>
-<span id="cb13-7"><a></a><span class="co"># Stash including untracked files</span></span>
-<span id="cb13-8"><a></a><span class="fu">git</span> stash <span class="at">-u</span></span>
-<span id="cb13-9"><a></a></span>
-<span id="cb13-10"><a></a><span class="co"># Stash including untracked and ignored files</span></span>
-<span id="cb13-11"><a></a><span class="fu">git</span> stash <span class="at">-a</span></span>
-<span id="cb13-12"><a></a></span>
-<span id="cb13-13"><a></a><span class="co"># Restore most recent stash and remove from stack</span></span>
-<span id="cb13-14"><a></a><span class="fu">git</span> stash pop</span>
-<span id="cb13-15"><a></a></span>
-<span id="cb13-16"><a></a><span class="co"># Restore most recent stash but keep in stack</span></span>
-<span id="cb13-17"><a></a><span class="fu">git</span> stash apply</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:50%;">
-<p><strong>Managing multiple stashes:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a></a><span class="co"># List all stashes</span></span>
-<span id="cb14-2"><a></a><span class="fu">git</span> stash list</span>
-<span id="cb14-3"><a></a></span>
-<span id="cb14-4"><a></a><span class="co"># Apply a specific stash</span></span>
-<span id="cb14-5"><a></a><span class="fu">git</span> stash apply stash@{2}</span>
-<span id="cb14-6"><a></a></span>
-<span id="cb14-7"><a></a><span class="co"># Drop a specific stash</span></span>
-<span id="cb14-8"><a></a><span class="fu">git</span> stash drop stash@{1}</span>
-<span id="cb14-9"><a></a></span>
-<span id="cb14-10"><a></a><span class="co"># Clear all stashes (use with caution!)</span></span>
-<span id="cb14-11"><a></a><span class="fu">git</span> stash clear</span>
-<span id="cb14-12"><a></a></span>
-<span id="cb14-13"><a></a><span class="co"># Show changes in most recent stash</span></span>
-<span id="cb14-14"><a></a><span class="fu">git</span> stash show</span>
-<span id="cb14-15"><a></a></span>
-<span id="cb14-16"><a></a><span class="co"># Show changes in stash with diff</span></span>
-<span id="cb14-17"><a></a><span class="fu">git</span> stash show <span class="at">-p</span> stash@{0}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></div>
+<p>You started to work on <code>main</code>, but you wanted a new branch! 😱 Move your changes with <code>git stash</code>:</p>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a></a># Save your changes</span>
+<span id="cb11-2"><a></a>git stash</span>
+<span id="cb11-3"><a></a></span>
+<span id="cb11-4"><a></a># Create the new branch, and go to it</span>
+<span id="cb11-5"><a></a>git checkout -b feature-3</span>
+<span id="cb11-6"><a></a></span>
+<span id="cb11-7"><a></a># Bring your changes back</span>
+<span id="cb11-8"><a></a>git stash pop</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="moving-changes-to-another-branch-with-git-stash" class="slide level2">
-<h2>Moving changes to another branch with <code>git stash</code></h2>
-<div style="margin-top: 30px; font-size: 20px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>A very common scenario:</strong></p>
-<p>You’ve been coding away, only to realise you’re on the <span class="alert">wrong branch</span>! 😱</p>
-<p><code>git stash</code> makes it easy to move your uncommitted changes to the correct branch:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="co"># You're on main but should be on feature-x</span></span>
-<span id="cb15-2"><a></a><span class="co"># First, stash your changes</span></span>
-<span id="cb15-3"><a></a><span class="fu">git</span> stash push <span class="at">-m</span> <span class="st">"Move to feature-x branch"</span></span>
-<span id="cb15-4"><a></a></span>
-<span id="cb15-5"><a></a><span class="co"># Switch to the correct branch</span></span>
-<span id="cb15-6"><a></a><span class="fu">git</span> checkout feature-x</span>
-<span id="cb15-7"><a></a></span>
-<span id="cb15-8"><a></a><span class="co"># Apply your stashed changes</span></span>
-<span id="cb15-9"><a></a><span class="fu">git</span> stash pop</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This technique works for both tracked and untracked files (use <code>git stash -u</code> for untracked).</p>
-</div><div class="column" style="width:50%;">
-<p><strong>Creating a new branch from stash:</strong></p>
-<p>If the branch doesn’t exist yet, you can create it directly from the stash:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a></a><span class="co"># Stash your current work</span></span>
-<span id="cb16-2"><a></a><span class="fu">git</span> stash</span>
-<span id="cb16-3"><a></a></span>
-<span id="cb16-4"><a></a><span class="co"># Create new branch with stashed changes</span></span>
-<span id="cb16-5"><a></a><span class="fu">git</span> stash branch new-feature-branch</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This command:</p>
 <ul>
-<li>Creates a new branch from where you stashed</li>
-<li>Checks out the new branch</li>
-<li>Applies the stash</li>
-<li>Drops the stash if applied successfully</li>
+<li>If the branch already exists, use <code>git checkout feature-3</code></li>
+<li>If there is a conflict, solve it as in Lecture 06. Git <span class="alert">keeps the stash</span>, so you do not lose your work</li>
 </ul>
-<p><span class="alert">Pro tip:</span> This is the safest way to recover stashed work if you’re unsure about conflicts!</p>
+</div><div class="column" style="width:50%;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>git stash</code></td>
+<td style="text-align: left;">Saves your changes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git stash -u</code></td>
+<td style="text-align: left;">Also saves new files</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git stash list</code></td>
+<td style="text-align: left;">Lists your stashes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git stash show -p</code></td>
+<td style="text-align: left;">Shows the changes in the last stash</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>git stash pop</code></td>
+<td style="text-align: left;">Brings the last stash back, and deletes it from the list</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>git stash drop</code></td>
+<td style="text-align: left;">Deletes the last stash</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>You can have many stashes. <code>pop</code> brings back <span class="alert">the last one you saved</span></li>
+</ul>
 </div></div>
 </div>
 </section></section>
 <section>
 <section id="github-cli" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>GitHub CLI 🖥️</h1>
+<h1>GitHub CLI</h1>
 
 </section>
-<section id="is-your-github-cli-ready" class="slide level2">
-<h2>Is your GitHub CLI ready?</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>You installed <code>gh</code> and logged in during lecture 06. Let’s check both</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a></a><span class="ex">gh</span> <span class="at">--version</span>     <span class="co"># is gh installed?</span></span>
-<span id="cb17-2"><a></a><span class="ex">gh</span> auth status   <span class="co"># which account is active?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Command not found? Mac: <code>brew install gh</code>. WSL: <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md#debian">Linux instructions</a></li>
-<li>Not logged in? Run <code>gh auth login</code> (next slide)</li>
-<li>Today: <span class="alert">pull requests and issues</span> without leaving the terminal</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/gh-cli.png"><img data-src="figures/gh-cli.png" style="width:100.0%"></a></p>
-</div>
-</div></div>
-</div>
-</section>
-<section id="how-to-connect-your-terminal-to-github" class="slide level2">
-<h2>How to connect your terminal to GitHub</h2>
-<div style="margin-top: 30px; font-size: 22px;">
-<p><strong>Authenticate with GitHub:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="ex">gh</span> auth login</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Select GitHub.com</li>
-<li>Choose HTTPS Git operations</li>
-<li>Choose <code>Y</code> to authenticate Git with your GitHub credentials</li>
-<li>Choose <code>Login with a web browser</code></li>
-<li>Copy the one-time code, then press <code>Enter</code> to open the link in your browser</li>
-</ul>
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/auth.png"><img data-src="figures/auth.png" style="width:90.0%"></a></p>
-</div>
-<ul>
-<li>And you’re all set to use GitHub CLI! 🎉</li>
-</ul>
-</div>
-</section>
-<section id="working-with-repositories-pull-requests-and-issues" class="slide level2">
-<h2>Working with repositories, pull requests, and issues</h2>
-<div style="margin-top: 30px; font-size: 22px;">
-<div class="columns">
-<div class="column" style="width:40%;">
-<p><strong>Repository operations:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a></a><span class="co"># List your repositories</span></span>
-<span id="cb19-2"><a></a><span class="ex">gh</span> repo list</span>
-<span id="cb19-3"><a></a></span>
-<span id="cb19-4"><a></a><span class="co"># View repository details</span></span>
-<span id="cb19-5"><a></a><span class="ex">gh</span> repo view <span class="at">--web</span></span>
-<span id="cb19-6"><a></a></span>
-<span id="cb19-7"><a></a><span class="co"># Clone a repository</span></span>
-<span id="cb19-8"><a></a><span class="ex">gh</span> repo clone owner/repo</span>
-<span id="cb19-9"><a></a></span>
-<span id="cb19-10"><a></a><span class="co"># Archive/unarchive a repository</span></span>
-<span id="cb19-11"><a></a><span class="ex">gh</span> repo archive</span>
-<span id="cb19-12"><a></a><span class="ex">gh</span> repo unarchive</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:60%;">
-<p><strong>Pull requests and issues:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a></a><span class="co"># Create a new pull request</span></span>
-<span id="cb20-2"><a></a><span class="ex">gh</span> pr create <span class="at">--title</span> <span class="st">"My PR"</span> <span class="at">--body</span> <span class="st">"Description of my PR"</span></span>
-<span id="cb20-3"><a></a></span>
-<span id="cb20-4"><a></a><span class="co"># List pull requests</span></span>
-<span id="cb20-5"><a></a><span class="ex">gh</span> pr list</span>
-<span id="cb20-6"><a></a></span>
-<span id="cb20-7"><a></a><span class="co"># View pull request details</span></span>
-<span id="cb20-8"><a></a><span class="ex">gh</span> pr view 123 <span class="at">--web</span></span>
-<span id="cb20-9"><a></a></span>
-<span id="cb20-10"><a></a><span class="co"># Create a new issue</span></span>
-<span id="cb20-11"><a></a><span class="ex">gh</span> issue create <span class="at">--title</span> <span class="st">"My Issue"</span> <span class="at">--body</span> <span class="st">"Description of my issue"</span></span>
-<span id="cb20-12"><a></a></span>
-<span id="cb20-13"><a></a><span class="co"># List issues</span></span>
-<span id="cb20-14"><a></a><span class="ex">gh</span> issue list</span>
-<span id="cb20-15"><a></a></span>
-<span id="cb20-16"><a></a><span class="co"># View issue details</span></span>
-<span id="cb20-17"><a></a><span class="ex">gh</span> issue view 456 <span class="at">--web</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></div>
-</div>
-</section></section>
-<section>
-<section id="github-cli---practical-examples" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>GitHub CLI - Practical Examples 💡</h1>
-
-</section>
-<section id="real-world-github-cli-usage" class="slide level2">
-<h2>Real-world GitHub CLI usage</h2>
+<section id="send-a-folder-to-github-with-one-command" class="slide level2">
+<h2>Send a folder to GitHub with one command</h2>
 <div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a></a><span class="fu">mkdir</span> new-project <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> new-project</span>
-<span id="cb21-2"><a></a><span class="bu">echo</span> <span class="st">"# New project"</span> <span class="op">&gt;</span> README.md</span>
-<span id="cb21-3"><a></a><span class="fu">git</span> init <span class="kw">&amp;&amp;</span> <span class="fu">git</span> add . <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"first commit"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/repo-create01.png"><img data-src="figures/repo-create01.png" style="width:100.0%"></a></p>
+<ul>
+<li>In Lecture 06, we created an empty repository, and then used <code>git remote add</code> and <code>git push</code></li>
+<li><code>gh</code> can do the three steps together. First, create a folder with one commit:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a></a>mkdir new-project</span>
+<span id="cb12-2"><a></a>cd new-project</span>
+<span id="cb12-3"><a></a>git init</span>
+<span id="cb12-4"><a></a>echo "# New project" &gt; README.md</span>
+<span id="cb12-5"><a></a>git add README.md</span>
+<span id="cb12-6"><a></a>git commit -m "first commit"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>More information: <a href="https://cli.github.com/manual/gh_repo_create" class="uri">https://cli.github.com/manual/gh_repo_create</a></li>
+<li>Then create the repository, push, and open it:</li>
 </ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a></a>gh repo create new-project --private \</span>
+<span id="cb13-2"><a></a>  --source=. --push</span>
+<span id="cb13-3"><a></a>gh repo view --web</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div><div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a></a><span class="ex">gh</span> repo create</span>
-<span id="cb22-2"><a></a><span class="co"># Follow the prompts</span></span>
-<span id="cb22-3"><a></a><span class="ex">gh</span> repo view <span class="at">--web</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/repo-create02.png"><img data-src="figures/repo-create02.png" style="width:100.0%"></a></p>
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/gh-repo.png"><img data-src="figures/gh-repo.png" style="width:100.0%"></a></p>
 </div>
 <ul>
-<li>You can even create a new repository and push your local code to it in one command!</li>
+<li><code>--source=.</code> means “use this folder”, and <code>--push</code> sends your commits</li>
+<li><code>--private</code> means that only you can see the repository. Use <code>--public</code> to share it</li>
+<li><code>gh repo view --web</code> opens the page in the picture</li>
+<li>More information in the <a href="https://cli.github.com/manual/gh_repo_create">GitHub CLI manual</a></li>
+<li><span class="alert">Goodbye, GitHub Desktop!</span> 👋</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a></a><span class="ex">gh</span> repo create new-project <span class="at">--public</span> <span class="at">--source</span><span class="op">=</span>. <span class="at">--push</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
-</div>
-</section>
-<section id="goodbye-github-desktop" class="slide level2">
-<h2>Goodbye, GitHub Desktop! 👋</h2>
-<div style="margin-top: 30px; font-size: 23px; text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/gh-repo.png"><img data-src="figures/gh-repo.png" style="width:100.0%"></a></p>
 </div>
 </section></section>
 <section>
 <section id="practice-time" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Practice Time! ⏱️</h1>
+<h1>Practice time! ⏱️</h1>
 
 </section>
-<section id="git-practice-quiz" class="slide level2 scrollable">
-<h2>Git practice quiz</h2>
-<div style="margin-top: 30px; font-size: 19px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="alert">Set up the repository</span></p>
+<section id="sec-exercise-01" class="slide level2 scrollable">
+<h2>Practice in class: what will Git show?</h2>
+<div style="margin-top: 30px; font-size: 23px;">
+<p>Work in pairs. When there is a question, write your answer on paper <span class="alert">before you run the command</span>. Tasks 1 and 2 are about the command line, and tasks 3 to 6 are about Git</p>
 <ol type="1">
-<li>Create a <code>git-practice</code> directory, move into it, and initialise a repository</li>
-<li>Create a <code>src</code> folder, then use brace expansion to create <code>main.py</code>, <code>utils.py</code> and <code>test.py</code> inside it in one command</li>
-<li>Use <code>echo</code> to write <code>print("Hello")</code> into <code>src/main.py</code>, and check its contents with <code>cat</code>. Commit everything: “Initial commit”</li>
+<li>Create a folder called <code>class-practice</code>, and go to it. Create <code>clean.py</code> and <code>plot.py</code> with one command</li>
+<li>Use <code>echo</code> to write a line in <code>clean.py</code>, and then add a second line. <span class="alert">When do you need <code>&gt;</code>, and when <code>&gt;&gt;</code>?</span></li>
+<li>Create a repository, and commit both files with the message “Initial commit”. <span class="alert">What does <code>git status</code> show before and after <code>git add</code>?</span></li>
+<li>Add a line to <code>plot.py</code>, and commit it with the message “Add plto”. Correct the message with <code>--amend</code>. <span class="alert">How many commits does <code>git log --oneline</code> show?</span></li>
+<li>Add another line to <code>plot.py</code>, and run <code>git stash</code>. <span class="alert">What will <code>git status</code> show?</span> Bring the line back, and commit it</li>
+<li>Send the folder to a private repository on GitHub with one command, and open it in the browser</li>
 </ol>
-<p><span class="alert">Check and fix</span></p>
-<ol start="4" type="1">
-<li>Use <code>echo</code> to replace the text with <code>print("Hello, world")</code>, then run <code>git diff</code>. Commit with the message “Updte greeting”, then fix the typo with <code>--amend</code></li>
-<li>Rename <code>src/test.py</code> to <code>src/test_main.py</code>, check with <code>ls src</code>, and commit: “Rename test file”</li>
-</ol>
-</div><div class="column" style="width:50%;">
-<p><span class="alert">Branches and stash</span></p>
-<ol start="6" type="1">
-<li>Create and switch to a branch called <code>hotfix</code>. Add a <code>.gitignore</code> containing <code>temp/</code> and commit: “Add gitignore”</li>
-<li>Switch back to your default branch. Use <code>git log hotfix --oneline</code> to find the ID of the “Add gitignore” commit, then bring over only that commit with <code>cherry-pick</code></li>
-<li>Add <code># TODO</code> to <code>src/utils.py</code>, stash the change, and check that <code>git status</code> is clean</li>
-<li>Bring the change back with <code>git stash pop</code>, then use <code>cat</code> to confirm <code># TODO</code> is there</li>
-</ol>
-<p><span class="alert">To GitHub</span></p>
-<ol start="10" type="1">
-<li>Create a private GitHub repository from this folder, and open it in the browser</li>
-</ol>
-</div></div>
-<div style="text-align: center;">
-<p>Check your work with <code>git log --oneline</code> and <code>git status</code>. Answers are in the appendix at the end of this lecture</p>
+<p><a href="#/sec-appendix-01"><span class="button">Answer: Appendix 01</span></a></p>
 </div>
+</section>
+<section id="sec-exercise-02" class="slide level2 scrollable">
+<h2>Practice at home: files and commits</h2>
+<div style="margin-top: 30px; font-size: 25px;">
+<ol type="1">
+<li>Create a folder called <code>git-practice</code>, go to it, and create a repository</li>
+<li>Create a folder called <code>src</code>. Then create <code>main.py</code>, <code>utils.py</code>, and <code>test.py</code> inside it with one command. Use <code>{}</code></li>
+<li>Use <code>echo</code> to write <code>print("Hello")</code> in <code>src/main.py</code>, and check it with <code>cat</code>. Commit everything with the message “Initial commit”</li>
+<li>Use <code>echo</code> to replace the text with <code>print("Hello, world")</code>, and run <code>git diff</code>. Commit with the message “Updte greeting”, and then correct the message with <code>--amend</code></li>
+<li>Rename <code>src/test.py</code> to <code>src/test_main.py</code>, check it with <code>ls src</code>, and commit with the message “Rename test file”</li>
+</ol>
+<p>Check your work with <code>git log --oneline</code> and <code>git status</code></p>
+<p><a href="#/sec-appendix-02"><span class="button">Answer: Appendix 02</span></a></p>
+</div>
+</section>
+<section id="sec-exercise-03" class="slide level2 scrollable">
+<h2>Practice at home: branches and GitHub</h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<ol start="6" type="1">
+<li>Create a branch called <code>hotfix</code>, and go to it. Make two commits:</li>
+</ol>
+<ul>
+<li>Create a <code>.gitignore</code> file with the line <code>temp/</code>, and commit it with the message “Add gitignore”</li>
+<li>Create a file called <code>ideas.txt</code>, and commit it with the message “Add ideas”</li>
+</ul>
+<ol start="7" type="1">
+<li>Go back to <code>main</code>. Use <code>git log hotfix --oneline</code> to find the hash of “Add gitignore”, and copy only that commit with <code>cherry-pick</code></li>
+<li>Add the line <code># TODO</code> to <code>src/utils.py</code>, stash the change, and check that <code>git status</code> is clean</li>
+<li>Bring the change back, check it with <code>cat</code>, and commit it with the message “Add TODO”</li>
+<li>Undo your last commit with <code>git revert</code>, and check <code>src/utils.py</code> again</li>
+<li>Merge <code>hotfix</code> into <code>main</code>, and delete the branch. Use <code>ls</code> to check that <code>ideas.txt</code> is there</li>
+<li>Create a private repository on GitHub from this folder, and open it in the browser</li>
+</ol>
+<p><a href="#/sec-appendix-03"><span class="button">Answer: Appendix 03</span></a></p>
+</div>
+</section>
+<section id="summary" class="slide level2">
+<h2>Summary</h2>
+<div style="margin-top: 30px; font-size: 25px;">
+<ul>
+<li><code>git diff</code> shows what you changed, and <code>git diff --staged</code> shows what you will commit</li>
+<li><code>git commit --amend</code> corrects your last commit</li>
+<li><code>git reset</code> undoes commits that are <span class="alert">only on your computer</span>. Be careful with <code>--hard</code>, because it deletes your changes</li>
+<li><code>git revert</code> undoes a commit that you <span class="alert">have already pushed</span>, with a new commit</li>
+<li><code>git cherry-pick</code> copies one commit to the branch you are on</li>
+<li><code>git rebase main</code> puts your commits after the newest commit of <code>main</code></li>
+<li><code>git stash</code> saves unfinished work for later, and <code>git stash pop</code> brings it back</li>
+<li><code>gh repo create</code> with <code>--source=.</code> and <code>--push</code> sends a folder to GitHub</li>
+<li><span class="alert">Do not use <code>--amend</code>, <code>reset</code>, or <code>rebase</code> on commits you have pushed</span></li>
+</ul>
+</div>
+</section>
+<section id="next-class" class="slide level2">
+<h2>Next class</h2>
+<div style="margin-top: 30px; font-size: 26px;">
+<ul>
+<li>We will review Lectures 02 to 07 for <span class="alert">Quiz 01</span></li>
+<li>We will practise the command line and Git again, and do a short mock quiz on paper</li>
+<li>Please do the “Practice at home” exercise. It covers most of the Git commands in the course</li>
+<li><span class="alert">Bring your questions</span>, and a list of the topics you find difficult 🤓</li>
+</ul>
 </div>
 </section></section>
-<section id="and-thats-a-wrap" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>And that’s a wrap! 🎉</h1>
+<section id="thank-you-very-much" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Thank you very much! 😊</h1>
 
 </section>
 
 <section>
-<section id="appendix-quiz-answers" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Appendix: Quiz answers</h1>
+<section id="appendix-answers" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Appendix: answers</h1>
 
 </section>
-<section id="solutions-to-practice-quiz" class="slide level2 scrollable">
-<h2>Solutions to practice quiz</h2>
-<div style="margin-top: 30px; font-size: 21px;">
-<p>Here are the answers to the practice quiz. Try to complete the quiz first before checking these answers!</p>
-<ol type="1">
-<li><code>mkdir git-practice &amp;&amp; cd git-practice &amp;&amp; git init</code></li>
-<li><code>mkdir src &amp;&amp; touch src/{main,utils,test}.py</code></li>
-<li><code>echo 'print("Hello")' &gt; src/main.py &amp;&amp; cat src/main.py &amp;&amp; git add . &amp;&amp; git commit -m "Initial commit"</code></li>
-<li><code>echo 'print("Hello, world")' &gt; src/main.py &amp;&amp; git diff</code>, then <code>git commit -am "Updte greeting"</code> and <code>git commit --amend -m "Update greeting"</code></li>
-<li><code>mv src/test.py src/test_main.py &amp;&amp; ls src &amp;&amp; git add . &amp;&amp; git commit -m "Rename test file"</code>
+<section id="sec-appendix-01" class="slide level2">
+<h2>Appendix 01: Practice in class</h2>
+<div style="margin-top: 30px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a></a># 1. Create the folder and the files</span>
+<span id="cb14-2"><a></a>mkdir class-practice</span>
+<span id="cb14-3"><a></a>cd class-practice</span>
+<span id="cb14-4"><a></a>touch clean.py plot.py</span>
+<span id="cb14-5"><a></a></span>
+<span id="cb14-6"><a></a># 2. Write two lines</span>
+<span id="cb14-7"><a></a>echo "# Clean the data" &gt; clean.py</span>
+<span id="cb14-8"><a></a>echo "# Remove missing values" &gt;&gt; clean.py</span>
+<span id="cb14-9"><a></a></span>
+<span id="cb14-10"><a></a># 3. Create the repository, and commit</span>
+<span id="cb14-11"><a></a>git init</span>
+<span id="cb14-12"><a></a>git status</span>
+<span id="cb14-13"><a></a>git add .</span>
+<span id="cb14-14"><a></a>git status</span>
+<span id="cb14-15"><a></a>git commit -m "Initial commit"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
 <ul>
-<li><code>git mv src/test.py src/test_main.py</code> does the same and stages it in one step</li>
-</ul></li>
-<li><code>git checkout -b hotfix &amp;&amp; echo "temp/" &gt; .gitignore &amp;&amp; git add .gitignore &amp;&amp; git commit -m "Add gitignore"</code></li>
-<li><code>git checkout main &amp;&amp; git log hotfix --oneline</code>, then <code>git cherry-pick &lt;commit-id&gt;</code>
+<li>2: <code>&gt;</code> replaces everything in the file. <code>&gt;&gt;</code> adds the text to the end, so you need it for the second line</li>
+<li>3: Before <code>git add</code>, both files are under <code>Untracked files</code>. After it, they are under <code>Changes to be committed</code></li>
+</ul>
+<p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="appendix-01-practice-in-class-continued" class="slide level2">
+<h2>Appendix 01: Practice in class (continued)</h2>
+<div style="margin-top: 30px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a></a># 4. Commit, and correct the message</span>
+<span id="cb15-2"><a></a>echo "# Plot the data" &gt;&gt; plot.py</span>
+<span id="cb15-3"><a></a>git commit -am "Add plto"</span>
+<span id="cb15-4"><a></a>git commit --amend -m "Add plot"</span>
+<span id="cb15-5"><a></a>git log --oneline</span>
+<span id="cb15-6"><a></a></span>
+<span id="cb15-7"><a></a># 5. Stash the change, and bring it back</span>
+<span id="cb15-8"><a></a>echo "# Save the plot" &gt;&gt; plot.py</span>
+<span id="cb15-9"><a></a>git stash</span>
+<span id="cb15-10"><a></a>git status</span>
+<span id="cb15-11"><a></a>git stash pop</span>
+<span id="cb15-12"><a></a>git commit -am "Save plot"</span>
+<span id="cb15-13"><a></a></span>
+<span id="cb15-14"><a></a># 6. Send the folder to GitHub</span>
+<span id="cb15-15"><a></a>gh repo create class-practice --private \</span>
+<span id="cb15-16"><a></a>  --source=. --push</span>
+<span id="cb15-17"><a></a>gh repo view --web</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
 <ul>
-<li>If <code>git init</code> gave you a branch called <code>master</code>, use that name instead. Check with <code>git branch</code></li>
-</ul></li>
-<li><code>echo "# TODO" &gt;&gt; src/utils.py &amp;&amp; git stash &amp;&amp; git status</code></li>
-<li><code>git stash pop &amp;&amp; cat src/utils.py</code></li>
-<li><code>gh repo create git-practice --private --source=. --push &amp;&amp; gh repo view --web</code></li>
-</ol>
+<li>4: Two commits, “Initial commit” and “Add plot”. The corrected commit replaces the wrong one</li>
+<li>5: <code>nothing to commit, working tree clean</code>. Your line is in the stash</li>
+</ul>
+<p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-appendix-02" class="slide level2">
+<h2>Appendix 02: Files and commits</h2>
+<div style="margin-top: 30px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a></a># 1. Create the folder and the repository</span>
+<span id="cb16-2"><a></a>mkdir git-practice</span>
+<span id="cb16-3"><a></a>cd git-practice</span>
+<span id="cb16-4"><a></a>git init</span>
+<span id="cb16-5"><a></a></span>
+<span id="cb16-6"><a></a># 2. Create the files</span>
+<span id="cb16-7"><a></a>mkdir src</span>
+<span id="cb16-8"><a></a>touch src/{main,utils,test}.py</span>
+<span id="cb16-9"><a></a></span>
+<span id="cb16-10"><a></a># 3. Write the text, and commit everything</span>
+<span id="cb16-11"><a></a>echo 'print("Hello")' &gt; src/main.py</span>
+<span id="cb16-12"><a></a>cat src/main.py</span>
+<span id="cb16-13"><a></a>git add .</span>
+<span id="cb16-14"><a></a>git commit -m "Initial commit"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb17-1"><a></a># 4. Change the text, and correct the message</span>
+<span id="cb17-2"><a></a>echo 'print("Hello, world")' &gt; src/main.py</span>
+<span id="cb17-3"><a></a>git diff</span>
+<span id="cb17-4"><a></a>git commit -am "Updte greeting"</span>
+<span id="cb17-5"><a></a>git commit --amend -m "Update greeting"</span>
+<span id="cb17-6"><a></a></span>
+<span id="cb17-7"><a></a># 5. Rename the file</span>
+<span id="cb17-8"><a></a>mv src/test.py src/test_main.py</span>
+<span id="cb17-9"><a></a>ls src</span>
+<span id="cb17-10"><a></a>git add .</span>
+<span id="cb17-11"><a></a>git commit -m "Rename test file"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/sec-exercise-02"><span class="button">Back to the exercise</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="sec-appendix-03" class="slide level2">
+<h2>Appendix 03: Branches and GitHub</h2>
+<div style="margin-top: 30px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a></a># 6. Create the branch and two commits</span>
+<span id="cb18-2"><a></a>git checkout -b hotfix</span>
+<span id="cb18-3"><a></a>echo "temp/" &gt; .gitignore</span>
+<span id="cb18-4"><a></a>git add .gitignore</span>
+<span id="cb18-5"><a></a>git commit -m "Add gitignore"</span>
+<span id="cb18-6"><a></a>touch ideas.txt</span>
+<span id="cb18-7"><a></a>git add ideas.txt</span>
+<span id="cb18-8"><a></a>git commit -m "Add ideas"</span>
+<span id="cb18-9"><a></a></span>
+<span id="cb18-10"><a></a># 7. Copy the first commit. Use your own hash</span>
+<span id="cb18-11"><a></a>git checkout main</span>
+<span id="cb18-12"><a></a>git log hotfix --oneline</span>
+<span id="cb18-13"><a></a>git cherry-pick ba2b22e</span>
+<span id="cb18-14"><a></a></span>
+<span id="cb18-15"><a></a># 8. Stash the change</span>
+<span id="cb18-16"><a></a>echo "# TODO" &gt;&gt; src/utils.py</span>
+<span id="cb18-17"><a></a>git stash</span>
+<span id="cb18-18"><a></a>git status</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a></a># 9. Bring it back, and commit it</span>
+<span id="cb19-2"><a></a>git stash pop</span>
+<span id="cb19-3"><a></a>cat src/utils.py</span>
+<span id="cb19-4"><a></a>git commit -am "Add TODO"</span>
+<span id="cb19-5"><a></a></span>
+<span id="cb19-6"><a></a># 10. Undo the commit</span>
+<span id="cb19-7"><a></a>git revert --no-edit HEAD</span>
+<span id="cb19-8"><a></a>cat src/utils.py</span>
+<span id="cb19-9"><a></a></span>
+<span id="cb19-10"><a></a># 11. Merge the branch, and delete it</span>
+<span id="cb19-11"><a></a>git merge --no-edit hotfix</span>
+<span id="cb19-12"><a></a>ls</span>
+<span id="cb19-13"><a></a>git branch -d hotfix</span>
+<span id="cb19-14"><a></a></span>
+<span id="cb19-15"><a></a># 12. Send the folder to GitHub</span>
+<span id="cb19-16"><a></a>gh repo create git-practice --private \</span>
+<span id="cb19-17"><a></a>  --source=. --push</span>
+<span id="cb19-18"><a></a>gh repo view --web</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>If your branch is called <code>master</code>, use that name in step 7. Run <code>git branch</code> to check</li>
+</ul>
+<p><a href="#/sec-exercise-03"><span class="button">Back to the exercise</span></a></p>
+</div></div>
 </div>
 
 

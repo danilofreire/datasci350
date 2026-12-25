@@ -2566,28 +2566,28 @@
     "href": "lectures/lecture-07/07-practice.html#recap-of-our-last-lecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Recap of our last lecture",
-    "text": "Recap of our last lecture\nIn our last class, we covered\n\n\n\n\nHow to push and pull changes to and from remote repositories\nUsing .gitignore to avoid tracking certain files\nCreating and managing branches with git branch and git checkout\nThe difference between clone and fork repositories\nResolving conflicts when multiple people change the same code\nGoing back to specific commits with git checkout and git reset\nWorkflow for merging branches back to master/main\n\n\n\n\nSource: Lodato (2010)"
+    "text": "Recap of our last lecture\n\n\n\n\ngit push sends your commits to GitHub, and git pull brings new commits to your computer\n.gitignore lists the files that Git should ignore\nA merge conflict happens when two commits change the same line\ngit checkout -b creates a branch, and git merge joins it to the branch you are on\nA clone is a copy on your computer, and a fork is a copy in your GitHub account\nIn the picture, feature-1 starts from main. After two commits, we merge it into main. HEAD shows where you are now"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#todays-lecture",
     "href": "lectures/lecture-07/07-practice.html#todays-lecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Today’s lecture",
-    "text": "Today’s lecture\n\n\n\nToday we will cover:\n\nUnderstanding changes with git diff\nAmending commits with git commit --amend\nCherry-picking commits with, well, git cherry-pick 😅\nUnderstanding git rebase and its uses\nSaving work temporarily with git stash\nChecking your GitHub CLI setup\nGitHub CLI repository management\nMock-up quiz!"
+    "text": "Today’s lecture\n\n\n\nToday we will cover:\n\nSeeing what changed with git diff\nCorrecting your last commit with git commit --amend\nUndoing commits with git reset and git revert\nCopying one commit with, well, git cherry-pick 😅\nMoving your commits with git rebase\nSaving unfinished work with git stash\nSending a folder to GitHub with one command\nPractice exercises!"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#what-is-git-diff",
     "href": "lectures/lecture-07/07-practice.html#what-is-git-diff",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What is git diff?",
-    "text": "What is git diff?\n\n\n\n\ngit diff shows what has changed, line by line\nIt compares your working directory, the staging area, commits, or branches\nRead it before every commit. It is the cheapest way to catch a mistake\nLet’s make a change in my-project and look at it\n\necho \"# This is a data cleaning script\" &gt;&gt; ./01-data-cleaning.py\ngit diff\n\n\n\n\nReading the output:\n\na/ is the old version, b/ is the new one\nindex e69de29..42b9fb1: short IDs of the file before and after the change\n100644 means a regular file (other file modes)\n@@ -0,0 +1 @@: old file had 0 lines, new file has 1 line starting at line 1\n+ before a line: added\n- before a line: removed"
+    "text": "What is git diff?\n\n\n\n\ngit diff shows what has changed, line by line\nRead it before every commit. It helps you find mistakes early\nLet’s change a file in my-project:\n\n\necho \"# This is a data cleaning script\" \\\n  &gt;&gt; 01-data-cleaning.py\ngit diff\n\n\nIf the output is long, press q to leave it\n\n\n\n\n\nHow to read the picture:\n\na/ is the old version, and b/ is the new one\n+ is a line you added, and - is a line you removed\n@@ -0,0 +1 @@ shows where the change is. The old file had no lines, and the new one has 1 line\nYou can ignore the line that starts with index. It has the short IDs of the two versions"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#common-git-diff-commands",
     "href": "lectures/lecture-07/07-practice.html#common-git-diff-commands",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Common git diff commands",
-    "text": "Common git diff commands\n\n\n\nBasic diff commands:\n\ngit diff: shows unstaged changes in working directory\ngit diff --staged: shows staged changes ready to commit\ngit diff HEAD: shows all changes since last commit\ngit diff --name-only: shows only filenames that changed\n\n\n\n\n\nComparing commits:\n\ngit diff commit1..commit2: compares two specific commits\ngit diff branch1..branch2: compares two branches\ngit diff --stat: shows summary of changes (files modified, insertions, deletions)\n\n\n\n\n\n@@ -1,4 +1,4 @@ means that in the original file, lines 1 to 4 were present, and in the new file, lines 1 to 4 are also present, but with some changes"
+    "text": "Common git diff commands\n\n\n\n\n\n\n\n\n\n\nCommand\nWhat it shows\n\n\n\n\ngit diff\nChanges you have not staged\n\n\ngit diff --staged\nChanges you have staged\n\n\ngit diff HEAD\nAll changes since your last commit\n\n\ngit diff --name-only\nOnly the names of the files\n\n\ngit diff old..new\nChanges between two commits or branches\n\n\n\n\nAfter git add, git diff shows nothing. Your change is not lost. It is in the staging area, so use git diff --staged\n\n\n\nTo compare two commits, copy their hashes from git log --oneline. Write the older one first:\n\n\ngit diff e26f18f..6107dd8\n\nThis is part of the output:\n\n@@ -1,4 +1,4 @@\n # Some file extensions and ...\n *.csv\n-datasets/\n+data-raw/\n secrets.txt\n\n\nThe new commit has data-raw/ in place of datasets/\n-1,4 +1,4 means that Git shows 4 lines of each version, from line 1"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#what-is-git-commit---amend",
@@ -2643,7 +2643,7 @@
     "href": "lectures/lecture-07/07-practice.html#what-is-git-stash",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What is git stash?",
-    "text": "What is git stash?\n\n\n\n\ngit stash puts your uncommitted changes aside, leaving a clean working directory. This is very useful!\nThink of it as a clipboard for work in progress\nStashes pile up in a stack, so the last one you saved is the first one back\nRead more: Atlassian’s stash tutorial\n\nUse it when:\n\nAn urgent fix arrives and you are mid-way through something else\nYou want to pull but have local changes in the way\nYou are experimenting and want to park the experiment\nYou started work on the wrong branch\n\n\n\n# 1. On feature-branch, you edit a tracked file\necho \"df = df.dropna()\" &gt;&gt; 01-data-cleaning.py\ngit status   # modified: 01-data-cleaning.py\n\n# 2. A bug report arrives. Park your edit\ngit stash\ngit status   # nothing to commit, working tree clean\n\n# 3. Fix the bug on main\ngit checkout main\necho \"# Fixed typo\" &gt;&gt; README.md\ngit commit -am \"Fix typo in README\"\n\n# 4. Go back and pick up where you left off\ngit checkout feature-branch\ngit stash pop  # your dropna() line is back"
+    "text": "What is git stash?\n\n\n\n\ngit stash puts your uncommitted changes aside, and your files go back to the last commit. This is very useful!\ngit stash pop brings the changes back\n\nUse it when:\n\nYou need to correct something else first\nYou want to pull, but Git says that your changes are in the way\nYou started to work on the wrong branch\n\nBy default, git stash ignores new files that Git does not track. Use git stash -u to include them\nRead more: Atlassian’s stash tutorial\n\n\n# 1. Start a branch, and change a file\ngit checkout -b feature-2\necho \"df = df.dropna()\" &gt;&gt; 01-data-cleaning.py\n\n# 2. There is an error in main! Stash your work\ngit stash\n\n# 3. Correct the error in main\ngit checkout main\necho \"# Fix the model\" &gt;&gt; 03-modelling.py\ngit commit -am \"Fix the model\"\n\n# 4. Go back, and continue your work\ngit checkout feature-2\ngit stash pop\n\n\nAfter step 2, git status says nothing to commit, working tree clean\nAfter step 4, your dropna() line is back"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#basic-git-stash-commands",
@@ -9973,5 +9973,117 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Gists",
     "text": "Gists\n\n\n\n\nGists are small files that you can share with a link\nOn GitHub, click on the + sign in the top right corner, and then on New gist\nPaste your code or text, and save it\nYou can also create a Gist in the terminal:\n\n\ngh gist create coin.py\n\n\nGists are secret by default. Add --public if you want other people to find yours\nAnyone with the link can read a secret Gist, so never put passwords there\nGitHub keeps the old versions of your Gist\nI used this command to create the Gist in the picture"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#correct-your-last-commit---amend",
+    "href": "lectures/lecture-07/07-practice.html#correct-your-last-commit---amend",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Correct your last commit: --amend",
+    "text": "Correct your last commit: --amend\n\n\n\n\ngit commit --amend replaces your last commit with a new one\nTo correct the message:\n\n\ngit commit --amend -m \"correct message\"\n\n\nTo add a file you forgot, and keep the message:\n\n\ngit add forgotten-file.txt\ngit commit --amend --no-edit\n\n\nOnly amend commits you have not pushed. Other people may already have the old commit\n\n\n\n\n\n\nIn the picture, the hash changes from df36314 to bc088e6, because this is a new commit"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#undo-commits-with-git-reset",
+    "href": "lectures/lecture-07/07-practice.html#undo-commits-with-git-reset",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Undo commits with git reset",
+    "text": "Undo commits with git reset\n\n\n\n\ngit reset moves your branch back to an older commit\nHEAD~1 means “one commit before the last one”. Use HEAD~2 to undo two commits, and so on\nThere are three options:\n\n\n\n\n\nCommand\nYour changes\n\n\n\n\ngit reset --soft HEAD~1\nStay in the staging area\n\n\ngit reset HEAD~1\nStay in your files, but not staged\n\n\ngit reset --hard HEAD~1\nAre deleted\n\n\n\n\n\nThe second one is the default, and usually the best choice. You can check your files before you commit again\n\n\n\n\n\n\nIn the picture, I undo the commit correct message. The last commit is now Add feature1.txt, and Git lists the file that is no longer staged\nBe careful with --hard. It also deletes changes that you have not committed, and Git cannot bring them back\nOnly use git reset on commits you have not pushed"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#undo-a-pushed-commit-with-git-revert",
+    "href": "lectures/lecture-07/07-practice.html#undo-a-pushed-commit-with-git-revert",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Undo a pushed commit with git revert",
+    "text": "Undo a pushed commit with git revert\n\n\n\n\ngit revert creates a new commit that does the opposite of an old one\nThe old commit stays in the history, so this is safe for commits you have pushed\nFind the hash, revert the commit, and push:\n\n\n# Find the hash of the commit\ngit log --oneline\n\n# Create a commit that does the opposite\ngit revert --no-edit 7d0491e\n\n# Send the new commit to GitHub\ngit push\n\n\n--no-edit keeps the message that Git writes for you\n\n\n\nAfter the revert, git log --oneline shows both commits:\n\n\nd7e6c0b Revert \"Add wrong result\"\n7d0491e Add wrong result\n71b95b1 Add comments\n\nWhich command should you use?\n\n\n\n\n\n\n\nSituation\nCommand\n\n\n\n\nSmall mistake in the last commit\ngit commit --amend\n\n\nUndo commits you have not pushed\ngit reset\n\n\nUndo a commit you have pushed\ngit revert"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#copy-one-commit-with-git-cherry-pick",
+    "href": "lectures/lecture-07/07-practice.html#copy-one-commit-with-git-cherry-pick",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Copy one commit with git cherry-pick",
+    "text": "Copy one commit with git cherry-pick\n\n\n\n\ngit cherry-pick copies one commit from another branch to the branch you are on\nUse it when you want one commit, but not the whole branch\nIn the picture, new-branch has two commits, hotfix and wrong code. I copy the first one to main (master in the picture):\n\n\n# Find the hash of the commit\ngit log new-branch --oneline\n\n# Go to the branch that needs the copy\ngit checkout main\n\n# Copy the commit\ngit cherry-pick 616ad8d\n\n\nThe copy is a new commit, so it has a new hash. The original stays in new-branch\n\n\n\n\n\n\nIf there is a conflict, solve it, run git add, and then git cherry-pick --continue"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#move-your-commits-with-git-rebase",
+    "href": "lectures/lecture-07/07-practice.html#move-your-commits-with-git-rebase",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Move your commits with git rebase",
+    "text": "Move your commits with git rebase\n\n\n\n\nWhile you work on a branch, main may get new commits\ngit rebase main puts your commits after the newest commit of main:\n\n\n# Go to the branch you want to move\ngit checkout new-branch\n\n# Put its commits after main\ngit rebase main\n\n\nIn the picture, D and E become D' and E'. They have the same changes, but new hashes. The history is now one line\nDo not rebase commits you have pushed\n\n\n\n\n\n\ngit merge also joins the branches, and it does not change old commits. If you are not sure, use merge\nTo cancel, run git rebase --abort\nRead more: Atlassian’s rebase tutorial"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#more-about-git-stash",
+    "href": "lectures/lecture-07/07-practice.html#more-about-git-stash",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "More about git stash",
+    "text": "More about git stash\n\n\n\nYou started to work on main, but you wanted a new branch! 😱 Move your changes with git stash:\n\n# Save your changes\ngit stash\n\n# Create the new branch, and go to it\ngit checkout -b feature-3\n\n# Bring your changes back\ngit stash pop\n\n\nIf the branch already exists, use git checkout feature-3\nIf there is a conflict, solve it as in Lecture 06. Git keeps the stash, so you do not lose your work\n\n\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\ngit stash\nSaves your changes\n\n\ngit stash -u\nAlso saves new files\n\n\ngit stash list\nLists your stashes\n\n\ngit stash show -p\nShows the changes in the last stash\n\n\ngit stash pop\nBrings the last stash back, and deletes it from the list\n\n\ngit stash drop\nDeletes the last stash\n\n\n\n\nYou can have many stashes. pop brings back the last one you saved"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#send-a-folder-to-github-with-one-command",
+    "href": "lectures/lecture-07/07-practice.html#send-a-folder-to-github-with-one-command",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Send a folder to GitHub with one command",
+    "text": "Send a folder to GitHub with one command\n\n\n\n\nIn Lecture 06, we created an empty repository, and then used git remote add and git push\ngh can do the three steps together. First, create a folder with one commit:\n\n\nmkdir new-project\ncd new-project\ngit init\necho \"# New project\" &gt; README.md\ngit add README.md\ngit commit -m \"first commit\"\n\n\nThen create the repository, push, and open it:\n\n\ngh repo create new-project --private \\\n  --source=. --push\ngh repo view --web\n\n\n\n\n\n\n--source=. means “use this folder”, and --push sends your commits\n--private means that only you can see the repository. Use --public to share it\ngh repo view --web opens the page in the picture\nMore information in the GitHub CLI manual\nGoodbye, GitHub Desktop! 👋"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#sec-exercise-01",
+    "href": "lectures/lecture-07/07-practice.html#sec-exercise-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Practice in class: what will Git show?",
+    "text": "Practice in class: what will Git show?\n\nWork in pairs. When there is a question, write your answer on paper before you run the command. Tasks 1 and 2 are about the command line, and tasks 3 to 6 are about Git\n\nCreate a folder called class-practice, and go to it. Create clean.py and plot.py with one command\nUse echo to write a line in clean.py, and then add a second line. When do you need &gt;, and when &gt;&gt;?\nCreate a repository, and commit both files with the message “Initial commit”. What does git status show before and after git add?\nAdd a line to plot.py, and commit it with the message “Add plto”. Correct the message with --amend. How many commits does git log --oneline show?\nAdd another line to plot.py, and run git stash. What will git status show? Bring the line back, and commit it\nSend the folder to a private repository on GitHub with one command, and open it in the browser\n\nAnswer: Appendix 01"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#sec-exercise-02",
+    "href": "lectures/lecture-07/07-practice.html#sec-exercise-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Practice at home: files and commits",
+    "text": "Practice at home: files and commits\n\n\nCreate a folder called git-practice, go to it, and create a repository\nCreate a folder called src. Then create main.py, utils.py, and test.py inside it with one command. Use {}\nUse echo to write print(\"Hello\") in src/main.py, and check it with cat. Commit everything with the message “Initial commit”\nUse echo to replace the text with print(\"Hello, world\"), and run git diff. Commit with the message “Updte greeting”, and then correct the message with --amend\nRename src/test.py to src/test_main.py, check it with ls src, and commit with the message “Rename test file”\n\nCheck your work with git log --oneline and git status\nAnswer: Appendix 02"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#summary",
+    "href": "lectures/lecture-07/07-practice.html#summary",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Summary",
+    "text": "Summary\n\n\ngit diff shows what you changed, and git diff --staged shows what you will commit\ngit commit --amend corrects your last commit\ngit reset undoes commits that are only on your computer. Be careful with --hard, because it deletes your changes\ngit revert undoes a commit that you have already pushed, with a new commit\ngit cherry-pick copies one commit to the branch you are on\ngit rebase main puts your commits after the newest commit of main\ngit stash saves unfinished work for later, and git stash pop brings it back\ngh repo create with --source=. and --push sends a folder to GitHub\nDo not use --amend, reset, or rebase on commits you have pushed"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#next-class",
+    "href": "lectures/lecture-07/07-practice.html#next-class",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Next class",
+    "text": "Next class\n\n\nWe will review Lectures 02 to 07 for Quiz 01\nWe will practise the command line and Git again, and do a short mock quiz on paper\nPlease do the “Practice at home” exercise. It covers most of the Git commands in the course\nBring your questions, and a list of the topics you find difficult 🤓"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#sec-appendix-01",
+    "href": "lectures/lecture-07/07-practice.html#sec-appendix-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 01: Practice in class",
+    "text": "Appendix 01: Practice in class\n\n\n\n# 1. Create the folder and the files\nmkdir class-practice\ncd class-practice\ntouch clean.py plot.py\n\n# 2. Write two lines\necho \"# Clean the data\" &gt; clean.py\necho \"# Remove missing values\" &gt;&gt; clean.py\n\n# 3. Create the repository, and commit\ngit init\ngit status\ngit add .\ngit status\ngit commit -m \"Initial commit\"\n\n\n2: &gt; replaces everything in the file. &gt;&gt; adds the text to the end, so you need it for the second line\n3: Before git add, both files are under Untracked files. After it, they are under Changes to be committed\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#sec-appendix-02",
+    "href": "lectures/lecture-07/07-practice.html#sec-appendix-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 02: Files and commits",
+    "text": "Appendix 02: Files and commits\n\n\n\n# 1. Create the folder and the repository\nmkdir git-practice\ncd git-practice\ngit init\n\n# 2. Create the files\nmkdir src\ntouch src/{main,utils,test}.py\n\n# 3. Write the text, and commit everything\necho 'print(\"Hello\")' &gt; src/main.py\ncat src/main.py\ngit add .\ngit commit -m \"Initial commit\"\n\n# 4. Change the text, and correct the message\necho 'print(\"Hello, world\")' &gt; src/main.py\ngit diff\ngit commit -am \"Updte greeting\"\ngit commit --amend -m \"Update greeting\"\n\n# 5. Rename the file\nmv src/test.py src/test_main.py\nls src\ngit add .\ngit commit -m \"Rename test file\"\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#sec-exercise-03",
+    "href": "lectures/lecture-07/07-practice.html#sec-exercise-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Practice at home: branches and GitHub",
+    "text": "Practice at home: branches and GitHub\n\n\nCreate a branch called hotfix, and go to it. Make two commits:\n\n\nCreate a .gitignore file with the line temp/, and commit it with the message “Add gitignore”\nCreate a file called ideas.txt, and commit it with the message “Add ideas”\n\n\nGo back to main. Use git log hotfix --oneline to find the hash of “Add gitignore”, and copy only that commit with cherry-pick\nAdd the line # TODO to src/utils.py, stash the change, and check that git status is clean\nBring the change back, check it with cat, and commit it with the message “Add TODO”\nUndo your last commit with git revert, and check src/utils.py again\nMerge hotfix into main, and delete the branch. Use ls to check that ideas.txt is there\nCreate a private repository on GitHub from this folder, and open it in the browser\n\nAnswer: Appendix 03"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#appendix-01-practice-in-class-continued",
+    "href": "lectures/lecture-07/07-practice.html#appendix-01-practice-in-class-continued",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 01: Practice in class (continued)",
+    "text": "Appendix 01: Practice in class (continued)\n\n\n\n# 4. Commit, and correct the message\necho \"# Plot the data\" &gt;&gt; plot.py\ngit commit -am \"Add plto\"\ngit commit --amend -m \"Add plot\"\ngit log --oneline\n\n# 5. Stash the change, and bring it back\necho \"# Save the plot\" &gt;&gt; plot.py\ngit stash\ngit status\ngit stash pop\ngit commit -am \"Save plot\"\n\n# 6. Send the folder to GitHub\ngh repo create class-practice --private \\\n  --source=. --push\ngh repo view --web\n\n\n4: Two commits, “Initial commit” and “Add plot”. The corrected commit replaces the wrong one\n5: nothing to commit, working tree clean. Your line is in the stash\n\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-07/07-practice.html#sec-appendix-03",
+    "href": "lectures/lecture-07/07-practice.html#sec-appendix-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 03: Branches and GitHub",
+    "text": "Appendix 03: Branches and GitHub\n\n\n\n# 6. Create the branch and two commits\ngit checkout -b hotfix\necho \"temp/\" &gt; .gitignore\ngit add .gitignore\ngit commit -m \"Add gitignore\"\ntouch ideas.txt\ngit add ideas.txt\ngit commit -m \"Add ideas\"\n\n# 7. Copy the first commit. Use your own hash\ngit checkout main\ngit log hotfix --oneline\ngit cherry-pick ba2b22e\n\n# 8. Stash the change\necho \"# TODO\" &gt;&gt; src/utils.py\ngit stash\ngit status\n\n# 9. Bring it back, and commit it\ngit stash pop\ncat src/utils.py\ngit commit -am \"Add TODO\"\n\n# 10. Undo the commit\ngit revert --no-edit HEAD\ncat src/utils.py\n\n# 11. Merge the branch, and delete it\ngit merge --no-edit hotfix\nls\ngit branch -d hotfix\n\n# 12. Send the folder to GitHub\ngh repo create git-practice --private \\\n  --source=. --push\ngh repo view --web\n\nIf your branch is called master, use that name in step 7. Run git branch to check\n\nBack to the exercise"
   }
 ]

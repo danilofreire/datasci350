@@ -21,28 +21,24 @@ editor:
 
 # Hello, everyone! 😊 {background-color="#1B3A6B"}
 
-# Recap and lecture overview 📚 {background-color="#1B3A6B"}
+# Recap and lecture overview {background-color="#1B3A6B"}
 
 ## Recap of our last lecture
-### In our last class, we covered
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-- How to `push` and `pull` changes to and from remote repositories
-- Using `.gitignore` to avoid tracking certain files
-- Creating and managing branches with `git branch` and `git checkout`
-- The difference between `clone` and `fork` repositories
-- Resolving conflicts when multiple people change the same code
-- Going back to specific commits with `git checkout` and `git reset`
-- Workflow for merging branches back to `master/main`
+- `git push` sends your commits to GitHub, and `git pull` brings new commits to your computer
+- `.gitignore` lists the files that Git should ignore
+- A [merge conflict]{.alert} happens when two commits change the same line
+- `git checkout -b` creates a [branch]{.alert}, and `git merge` joins it to the branch you are on
+- A [clone]{.alert} is a copy on your computer, and a [fork]{.alert} is a copy in your GitHub account
+- In the picture, `feature-1` starts from `main`. After two commits, we merge it into `main`. [`HEAD`]{.alert} shows where you are now
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/git-ref.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/git-ref.png"}
-
-Source: [Lodato (2010)](https://marklodato.github.io/visual-git-guide/index-en.html)
+:::{style="text-align: center; margin-top: 0px;"}
+[![](figures/commits-branches.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/commits-branches.svg"}
 :::
 :::
 :::
@@ -55,14 +51,14 @@ Source: [Lodato (2010)](https://marklodato.github.io/visual-git-guide/index-en.h
 :::{.column width="50%"}
 Today we will cover:
 
-- Understanding changes with `git diff`
-- Amending commits with `git commit --amend`
-- Cherry-picking commits with, well, `git cherry-pick` 😅
-- Understanding `git rebase` and its uses
-- Saving work temporarily with `git stash`
-- Checking your GitHub CLI setup
-- GitHub CLI repository management
-- [Mock-up quiz!]{.alert}
+- Seeing what changed with `git diff`
+- Correcting your last commit with `git commit --amend`
+- Undoing commits with `git reset` and `git revert`
+- Copying one commit with, well, `git cherry-pick` 😅
+- Moving your commits with `git rebase`
+- Saving unfinished work with `git stash`
+- Sending a folder to GitHub with one command
+- [Practice exercises!]{.alert}
 :::
 
 :::{.column width="50%"}
@@ -74,297 +70,276 @@ Today we will cover:
 :::
 :::
 
-## Tweet of the day
-### This is very interesting! 🤯
-
-:::{style="text-align: center; margin-top: 30px; font-size: 22px;"}
-[![](figures/tweet-jev.png){width="30%"}](#){data-modal-type="image" data-modal-url="figures/tweet-jev.png"}
-
-<https://x.com/CompleteSkeptic/status/2099925684256899543>
-
-<https://typesafe.ai/blog/introducing-system-one-models-and-jev>
-:::
-
-# Understanding changes with git diff 🔍 {background-color="#1B3A6B"}
+# Understanding changes with git diff {background-color="#1B3A6B"}
 
 ## What is `git diff`?
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
 - `git diff` shows [what has changed]{.alert}, line by line
-- It compares your working directory, the staging area, commits, or branches
-- Read it before every commit. It is the cheapest way to catch a mistake
-- Let's make a change in `my-project` and look at it
+- Read it before every commit. It helps you find mistakes early
+- Let's change a file in `my-project`:
 
-```bash
-echo "# This is a data cleaning script" >> ./01-data-cleaning.py
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+echo "# This is a data cleaning script" \
+  >> 01-data-cleaning.py
 git diff
-``` 
+```
+:::
+
+- If the output is long, press `q` to leave it
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/diff-01.png){width="80%"}](#){data-modal-type="image" data-modal-url="figures/diff-01.png"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/diff-01.png){width="88%"}](#){data-modal-type="image" data-modal-url="figures/diff-01.png"}
 :::
 
-Reading the output:
+How to read the picture:
 
-- `a/` is the old version, `b/` is the new one
-- `index e69de29..42b9fb1`: short IDs of the file before and after the change
-- `100644` means a regular file ([other file modes](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects#_tree_objects))
-- `@@ -0,0 +1 @@`: old file had 0 lines, new file has 1 line starting at line 1
-- `+` before a line: added
-- `-` before a line: removed
+- `a/` is the old version, and `b/` is the new one
+- `+` is a line you added, and `-` is a line you removed
+- `@@ -0,0 +1 @@` shows where the change is. The old file had no lines, and the new one has 1 line
+- You can ignore the line that starts with `index`. It has the short IDs of the two versions
 :::
 :::
 :::
 
 ## Common `git diff` commands
 
-:::{style="margin-top: 30px; font-size: 21px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
-:::{.column width="50%"}
-**Basic diff commands:**
+:::{.column width="52%"}
+| Command | What it shows |
+| :-------------------------- | :---------------- |
+| `git diff` | Changes you have not staged |
+| `git diff --staged` | Changes you have staged |
+| `git diff HEAD` | All changes since your last commit |
+| [`git diff --name-only`]{style="white-space: nowrap;"} | Only the names of the files |
+| `git diff old..new` | Changes between two commits or branches |
 
-- `git diff`: shows unstaged changes in working directory
-- `git diff --staged`: shows staged changes ready to commit
-- `git diff HEAD`: shows all changes since last commit
-- `git diff --name-only`: shows only filenames that changed
-
-:::{style="margin-top: -20px; text-align: center;"}
-[![](figures/diff-one-line.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/diff-one-line.png"}
-:::
-:::
-
-:::{.column width="50%"}
-**Comparing commits:**
-
-- `git diff commit1..commit2`: compares two specific commits
-- `git diff branch1..branch2`: compares two branches
-- `git diff --stat`: shows summary of changes (files modified, insertions, deletions)
-
-:::{style="margin-top: -20px; text-align: center;"}
-[![](figures/diff-commits.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/diff-commits.png"}
+- After `git add`, `git diff` shows nothing. [Your change is not lost]{.alert}. It is in the staging area, so use `git diff --staged`
 :::
 
-- `@@ -1,4 +1,4 @@` means that in the original file, lines 1 to 4 were present, and in the new file, lines 1 to 4 are also present, but with some changes
+:::{.column width="48%"}
+:::{style="margin-top: -20px;"}
+To compare two commits, copy their hashes from `git log --oneline`. [Write the older one first]{.alert}:
+:::
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git diff e26f18f..6107dd8
+```
+:::
+
+This is part of the output:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+@@ -1,4 +1,4 @@
+ # Some file extensions and ...
+ *.csv
+-datasets/
++data-raw/
+ secrets.txt
+```
+:::
+
+- The new commit has `data-raw/` in place of `datasets/`
+- `-1,4 +1,4` means that Git shows 4 lines of each version, from line 1
 :::
 :::
 :::
 
 # Amending and undoing commits {background-color="#1B3A6B"}
 
-## What is `git commit --amend`?
+## Correct your last commit: `--amend`
 
 :::{style="margin-top: 30px; font-size: 24px;"}
-- `git commit --amend` [rewrites your last commit]{.alert}
-- Use it when you mistyped the message, or forgot to add a file
-- Whatever is staged gets folded into the previous commit
-- [Only amend commits you have not pushed]{.alert}. Rewriting shared history causes trouble for everyone else
-
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/amend-message.png){width="60%"}](#){data-modal-type="image" data-modal-url="figures/amend-message.png"}
-:::
-:::
-
-## How to amend commits
-
-:::{style="margin-top: 30px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-**Amending the commit message:**
-```bash
-git commit --amend -m "New commit message"
-```
+- `git commit --amend` [replaces your last commit]{.alert} with a new one
+- To correct the message:
 
-**Adding forgotten files:**
-```bash
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git commit --amend -m "correct message"
+```
+:::
+
+- To add a file you forgot, and keep the message:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
 git add forgotten-file.txt
 git commit --amend --no-edit
 ```
+:::
 
-**Both together:**
-```bash
-git add new-file.txt
-git commit --amend -m "Updated commit message"
+- [Only amend commits you have not pushed]{.alert}. Other people may already have the old commit
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/amend-message.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/amend-message.png"}
+:::
+
+- In the picture, the hash changes from `df36314` to `bc088e6`, because this is a new commit
+:::
+:::
+:::
+
+## Undo commits with `git reset`
+
+:::{style="margin-top: 30px; font-size: 23px;"}
+:::{.columns}
+:::{.column width="54%"}
+- `git reset` moves your branch back to an older commit
+- `HEAD~1` means "one commit before the last one". Use `HEAD~2` to undo two commits, and so on
+- There are three options:
+
+:::{style="margin: 25px 0px;"}
+| Command | Your changes |
+| :------ | :----------- |
+| `git reset --soft HEAD~1` | Stay in the staging area |
+| `git reset HEAD~1` | Stay in your files, but not staged |
+| `git reset --hard HEAD~1` | [Are deleted]{.alert} |
+:::
+
+- The second one is the default, and [usually the best choice]{.alert}. You can check your files before you commit again
+:::
+
+:::{.column width="46%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/reset-default.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/reset-default.png"}
+:::
+
+- In the picture, I undo the commit `correct message`. The last commit is now `Add feature1.txt`, and Git lists the file that is no longer staged
+- [Be careful with `--hard`]{.alert}. It also deletes changes that you have not committed, and Git cannot bring them back
+- Only use `git reset` on commits you have not pushed
+:::
+:::
+:::
+
+## Undo a pushed commit with `git revert`
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+- `git revert` creates [a new commit that does the opposite]{.alert} of an old one
+- The old commit stays in the history, so this is [safe for commits you have pushed]{.alert}
+- Find the hash, revert the commit, and push:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+# Find the hash of the commit
+git log --oneline
+
+# Create a commit that does the opposite
+git revert --no-edit 7d0491e
+
+# Send the new commit to GitHub
+git push
 ```
 :::
 
-:::{.column width="50%"}
-**Important rules:**
-
-- Only amend [local commits]{.alert}
-- Don't amend commits that have been pushed to a shared repository, as it rewrites history
-- To undo a pushed commit, use `git revert`, which adds a new commit that reverses it
-- Always communicate with your team before amending shared history
-:::
-:::
-:::
-
-## Undoing commits with `git reset`
-
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="50%"}
-- If you made a mistake, git allows you to undo commits
-- `git reset` can move the HEAD pointer to a previous commit
-- `--soft` keeps your changes staged
-- `--mixed` (the default) keeps them, but unstaged. [This is usually what you want]{.alert}, so you can review the files before committing again
-- `--hard` throws them away entirely
-- [Use with caution too!]{.alert} Hard reset will delete uncommitted changes
-
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/undo.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/undo.png"}
-:::
+- `--no-edit` keeps the message that Git writes for you
 :::
 
 :::{.column width="50%"}
 :::{style="margin-top: -20px;"}
-**Undo last commit, keep changes staged:**
+After the revert, `git log --oneline` shows both commits:
+:::
 
-```bash
-git reset --soft HEAD~1
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+d7e6c0b Revert "Add wrong result"
+7d0491e Add wrong result
+71b95b1 Add comments
 ```
-
-**Undo last commit, keep changes unstaged:**
-```bash
-git reset HEAD~1   # same as git reset --mixed HEAD~1
-```
-
-**Undo last commit and discard changes:**
-```bash
-git reset --hard HEAD~1
-```
-
-- You can undo as many commits as needed by changing the number after `HEAD~`, such as `HEAD~2` for the last two commits
 :::
+
+Which command should you use?
+
+| Situation | Command |
+| :------------ | :----------------- |
+| Small mistake in the last commit | [`git commit --amend`]{style="white-space: nowrap;"} |
+| Undo commits you have not pushed | `git reset` |
+| Undo a commit you have pushed | `git revert` |
 :::
 :::
 :::
 
-# Cherry-picking commits {background-color="#1B3A6B"}
+# Copying and moving commits {background-color="#1B3A6B"}
 
-## What is `git cherry-pick`?
+## Copy one commit with `git cherry-pick`
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-- `git cherry-pick` allows you to [pick specific commits]{.alert} from one branch and apply them to another
-- Useful when you want to apply a bug fix or feature from one branch to another
-- Each commit is applied individually with its own commit message
-- Can be used to backport changes to older versions
-- [Creates new commits]{.alert} rather than modifying existing ones
-- More details: [Atlassian's cherry-pick tutorial](https://www.atlassian.com/git/tutorials/cherry-pick)
+- `git cherry-pick` [copies one commit]{.alert} from another branch to the branch you are on
+- Use it when you want one commit, but not the whole branch
+- In the picture, `new-branch` has two commits, `hotfix` and `wrong code`. I copy the first one to `main` (`master` in the picture):
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+# Find the hash of the commit
+git log new-branch --oneline
+
+# Go to the branch that needs the copy
+git checkout main
+
+# Copy the commit
+git cherry-pick 616ad8d
+```
+:::
+
+- The copy is a new commit, so it has a new hash. The original stays in `new-branch`
+
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/cherry-pick.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/cherry-pick.png"}
-:::
-:::
-:::
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/cherry-pick.png){width="82%"}](#){data-modal-type="image" data-modal-url="figures/cherry-pick.png"}
 :::
 
-## Using `git cherry-pick`
-
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="45%"}
-**Basic cherry-pick:**
-```bash
-# Cherry-pick a single commit
-git cherry-pick abc1234
-
-# Cherry-pick multiple commits
-git cherry-pick abc1234 def5678
-
-# Cherry-pick a range of commits (^ includes abc1234 itself)
-git cherry-pick abc1234^..def5678
-```
-
-**After cherry-picking:**
-
-- The commit is applied to your current branch
-- It creates a new commit with the same changes
-- Original commit history is preserved
-:::
-
-:::{.column width="55%"}
-**Handling conflicts:**
-```bash
-# If conflicts occur during cherry-pick
-git cherry-pick --continue  # After resolving conflicts
-git cherry-pick --abort     # Cancel the cherry-pick
-git cherry-pick --skip      # Skip the current commit
-```
-
-**Common use cases:**
-
-- Applying hotfixes to multiple branches
-- Backporting features to release branches
-- Moving specific commits between branches
+- If there is a conflict, solve it, run `git add`, and then `git cherry-pick --continue`
 :::
 :::
 :::
 
-# Understanding git rebase {background-color="#1B3A6B"}
+## Move your commits with `git rebase`
 
-## Understanding `git rebase`
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="40%"}
-- `git rebase` allows you to [move or combine commits]{.alert} to a new base commit
-- Changes the commit history by replaying commits on top of another base
-- Creates a [linear, clean commit history]{.alert}
-- Useful for keeping feature branches up to date with main branch
-- [Rewrites commit history]{.alert} - avoid using it on shared or public branches!
-- More details: [Atlassian's rebase tutorial](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
-:::
-
-:::{.column width="60%"}
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/rebase.png){width="70%"}](#){data-modal-type="image" data-modal-url="figures/rebase.png"}
-:::
-:::
-:::
-:::
-
-## Types of rebasing
-
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-**Interactive rebase:**
-```bash
-# Interactive rebase of last 3 commits
-git rebase -i HEAD~3
+- While you work on a branch, `main` may get new commits
+- `git rebase main` puts your commits [after the newest commit of `main`]{.alert}:
 
-# Interactive rebase of the commits after abc1234
-git rebase -i abc1234
-```
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+# Go to the branch you want to move
+git checkout new-branch
 
-**Rebase onto another branch:**
-```bash
-# Rebase current branch onto main
-git rebase main
-
-# Rebase feature branch onto main
-git checkout feature-branch
+# Put its commits after main
 git rebase main
 ```
 :::
 
-:::{.column width="50%"}
-**During interactive rebase you can:**
+- In the picture, `D` and `E` become `D'` and `E'`. They have the same changes, but new hashes. The history is now one line
+- [Do not rebase commits you have pushed]{.alert}
+:::
 
-- `pick`: use the commit as-is
-- `reword`: change the commit message
-- `edit`: modify the commit contents
-- `squash`: combine with the previous commit
-- `drop`: remove the commit entirely
-- To reorder commits, move the lines themselves
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/rebase-diagram.svg){width="92%"}](#){data-modal-type="image" data-modal-url="figures/rebase-diagram.svg"}
+:::
+
+- `git merge` also joins the branches, and it does not change old commits. [If you are not sure, use `merge`]{.alert}
+- To cancel, run `git rebase --abort`
+- Read more: [Atlassian's rebase tutorial](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
 :::
 :::
 :::
@@ -373,348 +348,382 @@ git rebase main
 
 ## What is `git stash`?
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
-:::{.column width="43%"}
-- `git stash` [puts your uncommitted changes aside]{.alert}, leaving a clean working directory. [This is very useful!]{.alert}
-- Think of it as a clipboard for work in progress
-- Stashes pile up in a stack, so the last one you saved is the first one back
-- Read more: [Atlassian's stash tutorial](https://www.atlassian.com/git/tutorials/saving-changes/git-stash)
+:::{.column width="45%"}
+- `git stash` [puts your uncommitted changes aside]{.alert}, and your files go back to the last commit. [This is very useful!]{.alert}
+- `git stash pop` brings the changes back
 
-**Use it when:**
+Use it when:
 
-- An urgent fix arrives and you are mid-way through something else
-- You want to `pull` but have local changes in the way
-- You are experimenting and want to park the experiment
-- You started work on the wrong branch
+- You need to correct something else first
+- You want to `pull`, but Git says that your changes are in the way
+- You started to work on the wrong branch
+
+By default, `git stash` ignores new files that Git does not track. Use `git stash -u` to [include them]{.alert}
+
+Read more: [Atlassian's stash tutorial](https://www.atlassian.com/git/tutorials/saving-changes/git-stash)
 :::
 
-:::{.column width="57%"}
-:::{style="text-align: center; margin-top: 20px;"}
-```bash
-# 1. On feature-branch, you edit a tracked file
+:::{.column width="55%"}
+:::{style="margin-top: 0px;"}
+```{verbatim}
+# 1. Start a branch, and change a file
+git checkout -b feature-2
 echo "df = df.dropna()" >> 01-data-cleaning.py
-git status   # modified: 01-data-cleaning.py
 
-# 2. A bug report arrives. Park your edit
+# 2. There is an error in main! Stash your work
 git stash
-git status   # nothing to commit, working tree clean
 
-# 3. Fix the bug on main
+# 3. Correct the error in main
 git checkout main
-echo "# Fixed typo" >> README.md
-git commit -am "Fix typo in README"
+echo "# Fix the model" >> 03-modelling.py
+git commit -am "Fix the model"
 
-# 4. Go back and pick up where you left off
-git checkout feature-branch
-git stash pop  # your dropna() line is back
-```
-:::
-:::
-:::
-:::
-
-## Basic `git stash` commands
-
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="50%"}
-**Saving and restoring stashes:**
-```bash
-# Stash current changes (tracked files only)
-git stash
-
-# Stash with a descriptive message
-git stash push -m "WIP: adding user authentication"
-
-# Stash including untracked files
-git stash -u
-
-# Stash including untracked and ignored files
-git stash -a
-
-# Restore most recent stash and remove from stack
-git stash pop
-
-# Restore most recent stash but keep in stack
-git stash apply
-```
-:::
-
-:::{.column width="50%"}
-**Managing multiple stashes:**
-```bash
-# List all stashes
-git stash list
-
-# Apply a specific stash
-git stash apply stash@{2}
-
-# Drop a specific stash
-git stash drop stash@{1}
-
-# Clear all stashes (use with caution!)
-git stash clear
-
-# Show changes in most recent stash
-git stash show
-
-# Show changes in stash with diff
-git stash show -p stash@{0}
-```
-:::
-:::
-:::
-
-## Moving changes to another branch with `git stash`
-
-:::{style="margin-top: 30px; font-size: 20px;"}
-:::{.columns}
-:::{.column width="50%"}
-**A very common scenario:**
-
-You've been coding away, only to realise you're on the [wrong branch]{.alert}! 😱
-
-`git stash` makes it easy to move your uncommitted changes to the correct branch:
-
-```bash
-# You're on main but should be on feature-x
-# First, stash your changes
-git stash push -m "Move to feature-x branch"
-
-# Switch to the correct branch
-git checkout feature-x
-
-# Apply your stashed changes
+# 4. Go back, and continue your work
+git checkout feature-2
 git stash pop
 ```
-
-This technique works for both tracked and untracked files (use `git stash -u` for untracked).
 :::
 
-:::{.column width="50%"}
-**Creating a new branch from stash:**
-
-If the branch doesn't exist yet, you can create it directly from the stash:
-
-```bash
-# Stash your current work
-git stash
-
-# Create new branch with stashed changes
-git stash branch new-feature-branch
-```
-
-This command:
-
-- Creates a new branch from where you stashed
-- Checks out the new branch
-- Applies the stash
-- Drops the stash if applied successfully
-
-[Pro tip:]{.alert} This is the safest way to recover stashed work if you're unsure about conflicts!
+- After step 2, `git status` says `nothing to commit, working tree clean`
+- After step 4, your `dropna()` line is back
 :::
 :::
 :::
 
-# GitHub CLI 🖥️ {background-color="#1B3A6B"}
-
-## Is your GitHub CLI ready?
+## More about `git stash`
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
-- You installed `gh` and logged in during lecture 06. Let's check both
+You started to work on `main`, but you wanted a new branch! 😱 Move your changes with `git stash`:
 
-```bash
-gh --version     # is gh installed?
-gh auth status   # which account is active?
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+# Save your changes
+git stash
+
+# Create the new branch, and go to it
+git checkout -b feature-3
+
+# Bring your changes back
+git stash pop
 ```
+:::
 
-- Command not found? Mac: `brew install gh`. WSL: [Linux instructions](https://github.com/cli/cli/blob/trunk/docs/install_linux.md#debian)
-- Not logged in? Run `gh auth login` (next slide)
-- Today: [pull requests and issues]{.alert} without leaving the terminal
+- If the branch already exists, use `git checkout feature-3`
+- If there is a conflict, solve it as in Lecture 06. Git [keeps the stash]{.alert}, so you do not lose your work
 :::
 
 :::{.column width="50%"}
-:::{style="text-align: center;"}
-[![](figures/gh-cli.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/gh-cli.png"}
-:::
-:::
-:::
-:::
+| Command | What it does |
+| :-------------- | :------------------ |
+| `git stash` | Saves your changes |
+| `git stash -u` | Also saves new files |
+| `git stash list` | Lists your stashes |
+| `git stash show -p` | Shows the changes in the last stash |
+| `git stash pop` | Brings the last stash back, and deletes it from the list |
+| `git stash drop` | Deletes the last stash |
 
-## How to connect your terminal to GitHub
-
-:::{style="margin-top: 30px; font-size: 22px;"}
-**Authenticate with GitHub:**
-```bash
-gh auth login
-```
-- Select GitHub.com
-- Choose HTTPS Git operations
-- Choose `Y` to authenticate Git with your GitHub credentials
-- Choose `Login with a web browser` 
-- Copy the one-time code, then press `Enter` to open the link in your browser
-
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/auth.png){width="90%"}](#){data-modal-type="image" data-modal-url="figures/auth.png"}
-:::
-
-- And you're all set to use GitHub CLI! 🎉
-:::
-
-## Working with repositories, pull requests, and issues
-
-:::{style="margin-top: 30px; font-size: 22px;"}
-:::{.columns}
-:::{.column width="40%"}
-**Repository operations:**
-```bash
-# List your repositories
-gh repo list
-
-# View repository details
-gh repo view --web
-
-# Clone a repository
-gh repo clone owner/repo
-
-# Archive/unarchive a repository
-gh repo archive
-gh repo unarchive
-```
-:::
-
-:::{.column width="60%"}
-**Pull requests and issues:**
-
-```bash
-# Create a new pull request
-gh pr create --title "My PR" --body "Description of my PR"
-
-# List pull requests
-gh pr list
-
-# View pull request details
-gh pr view 123 --web
-
-# Create a new issue
-gh issue create --title "My Issue" --body "Description of my issue"
-
-# List issues
-gh issue list
-
-# View issue details
-gh issue view 456 --web
-```
+- You can have many stashes. `pop` brings back [the last one you saved]{.alert}
 :::
 :::
 :::
 
-# GitHub CLI - Practical Examples 💡 {background-color="#1B3A6B"}
+# GitHub CLI {background-color="#1B3A6B"}
 
-## Real-world GitHub CLI usage
+## Send a folder to GitHub with one command
 
 :::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-```bash
-mkdir new-project && cd new-project
-echo "# New project" > README.md
-git init && git add . && git commit -m "first commit"
-```
+- In Lecture 06, we created an empty repository, and then used `git remote add` and `git push`
+- `gh` can do the three steps together. First, create a folder with one commit:
 
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/repo-create01.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/repo-create01.png"}
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+mkdir new-project
+cd new-project
+git init
+echo "# New project" > README.md
+git add README.md
+git commit -m "first commit"
+```
 :::
 
-- More information: <https://cli.github.com/manual/gh_repo_create>
+- Then create the repository, push, and open it:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+gh repo create new-project --private \
+  --source=. --push
+gh repo view --web
+```
+:::
 :::
 
 :::{.column width="50%"}
-```bash
-gh repo create
-# Follow the prompts
-gh repo view --web
-```
-
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/repo-create02.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/repo-create02.png"}
-:::
-
-- You can even create a new repository and push your local code to it in one command!
-
-```bash
-gh repo create new-project --public --source=. --push
-```
-:::
-:::
-:::
-
-## Goodbye, GitHub Desktop! 👋 
-
-:::{style="margin-top: 30px; font-size: 23px; text-align: center;"}
+:::{style="text-align: center; margin-top: -25px;"}
 [![](figures/gh-repo.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/gh-repo.png"}
 :::
 
-# Practice Time! ⏱️ {background-color="#1B3A6B"}
+- `--source=.` means "use this folder", and `--push` sends your commits
+- `--private` means that only you can see the repository. Use `--public` to share it
+- `gh repo view --web` opens the page in the picture
+- More information in the [GitHub CLI manual](https://cli.github.com/manual/gh_repo_create)
+- [Goodbye, GitHub Desktop!]{.alert} 👋
+:::
+:::
+:::
 
-## Git practice quiz
+# Practice time! ⏱️ {background-color="#1B3A6B"}
 
-:::{style="margin-top: 30px; font-size: 19px;"}
+## Practice in class: what will Git show? {#sec-exercise-01}
+
+:::{style="margin-top: 30px; font-size: 23px;"}
+Work in pairs. When there is a question, write your answer on paper [before you run the command]{.alert}. Tasks 1 and 2 are about the command line, and tasks 3 to 6 are about Git
+
+1. Create a folder called `class-practice`, and go to it. Create `clean.py` and `plot.py` with one command
+2. Use `echo` to write a line in `clean.py`, and then add a second line. [When do you need `>`, and when `>>`?]{.alert}
+3. Create a repository, and commit both files with the message "Initial commit". [What does `git status` show before and after `git add`?]{.alert}
+4. Add a line to `plot.py`, and commit it with the message "Add plto". Correct the message with `--amend`. [How many commits does `git log --oneline` show?]{.alert}
+5. Add another line to `plot.py`, and run `git stash`. [What will `git status` show?]{.alert} Bring the line back, and commit it
+6. Send the folder to a private repository on GitHub with one command, and open it in the browser
+
+[[Answer: Appendix 01]{.button}](#sec-appendix-01)
+:::
+
+## Practice at home: files and commits {#sec-exercise-02}
+
+:::{style="margin-top: 30px; font-size: 25px;"}
+1. Create a folder called `git-practice`, go to it, and create a repository
+2. Create a folder called `src`. Then create `main.py`, `utils.py`, and `test.py` inside it with one command. Use `{}`
+3. Use `echo` to write `print("Hello")` in `src/main.py`, and check it with `cat`. Commit everything with the message "Initial commit"
+4. Use `echo` to replace the text with `print("Hello, world")`, and run `git diff`. Commit with the message "Updte greeting", and then correct the message with `--amend`
+5. Rename `src/test.py` to `src/test_main.py`, check it with `ls src`, and commit with the message "Rename test file"
+
+Check your work with `git log --oneline` and `git status`
+
+[[Answer: Appendix 02]{.button}](#sec-appendix-02)
+:::
+
+## Practice at home: branches and GitHub {#sec-exercise-03}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+6. Create a branch called `hotfix`, and go to it. Make two commits:
+
+- Create a `.gitignore` file with the line `temp/`, and commit it with the message "Add gitignore"
+- Create a file called `ideas.txt`, and commit it with the message "Add ideas"
+
+7. Go back to `main`. Use `git log hotfix --oneline` to find the hash of "Add gitignore", and copy only that commit with `cherry-pick`
+8. Add the line `# TODO` to `src/utils.py`, stash the change, and check that `git status` is clean
+9. Bring the change back, check it with `cat`, and commit it with the message "Add TODO"
+10. Undo your last commit with `git revert`, and check `src/utils.py` again
+11. Merge `hotfix` into `main`, and delete the branch. Use `ls` to check that `ideas.txt` is there
+12. Create a private repository on GitHub from this folder, and open it in the browser
+
+[[Answer: Appendix 03]{.button}](#sec-appendix-03)
+:::
+
+## Summary
+
+:::{style="margin-top: 30px; font-size: 25px;"}
+- `git diff` shows what you changed, and `git diff --staged` shows what you will commit
+- `git commit --amend` corrects your last commit
+- `git reset` undoes commits that are [only on your computer]{.alert}. Be careful with `--hard`, because it deletes your changes
+- `git revert` undoes a commit that you [have already pushed]{.alert}, with a new commit
+- `git cherry-pick` copies one commit to the branch you are on
+- `git rebase main` puts your commits after the newest commit of `main`
+- `git stash` saves unfinished work for later, and `git stash pop` brings it back
+- `gh repo create` with `--source=.` and `--push` sends a folder to GitHub
+- [Do not use `--amend`, `reset`, or `rebase` on commits you have pushed]{.alert}
+:::
+
+## Next class
+
+:::{style="margin-top: 30px; font-size: 26px;"}
+- We will review Lectures 02 to 07 for [Quiz 01]{.alert}
+- We will practise the command line and Git again, and do a short mock quiz on paper
+- Please do the "Practice at home" exercise. It covers most of the Git commands in the course
+- [Bring your questions]{.alert}, and a list of the topics you find difficult 🤓
+:::
+
+# Thank you very much! 😊 {background-color="#1B3A6B"}
+
+# Appendix: answers {background-color="#1B3A6B"}
+
+## Appendix 01: Practice in class {#sec-appendix-01}
+
+:::{style="margin-top: 30px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-[Set up the repository]{.alert}
 
-1. Create a `git-practice` directory, move into it, and initialise a repository
-2. Create a `src` folder, then use brace expansion to create `main.py`, `utils.py` and `test.py` inside it in one command
-3. Use `echo` to write `print("Hello")` into `src/main.py`, and check its contents with `cat`. Commit everything: "Initial commit"
+```{verbatim}
+# 1. Create the folder and the files
+mkdir class-practice
+cd class-practice
+touch clean.py plot.py
 
-[Check and fix]{.alert}
+# 2. Write two lines
+echo "# Clean the data" > clean.py
+echo "# Remove missing values" >> clean.py
 
-4. Use `echo` to replace the text with `print("Hello, world")`, then run `git diff`. Commit with the message "Updte greeting", then fix the typo with `--amend`
-5. Rename `src/test.py` to `src/test_main.py`, check with `ls src`, and commit: "Rename test file"
+# 3. Create the repository, and commit
+git init
+git status
+git add .
+git status
+git commit -m "Initial commit"
+```
+
 :::
 
 :::{.column width="50%"}
-[Branches and stash]{.alert}
+- 2: `>` replaces everything in the file. `>>` adds the text to the end, so you need it for the second line
+- 3: Before `git add`, both files are under `Untracked files`. After it, they are under `Changes to be committed`
 
-6. Create and switch to a branch called `hotfix`. Add a `.gitignore` containing `temp/` and commit: "Add gitignore"
-7. Switch back to your default branch. Use `git log hotfix --oneline` to find the ID of the "Add gitignore" commit, then bring over only that commit with `cherry-pick`
-8. Add `# TODO` to `src/utils.py`, stash the change, and check that `git status` is clean
-9. Bring the change back with `git stash pop`, then use `cat` to confirm `# TODO` is there
-
-[To GitHub]{.alert}
-
-10. Create a private GitHub repository from this folder, and open it in the browser
+[[Back to the exercise]{.button}](#sec-exercise-01)
+:::
 :::
 :::
 
-:::{style="text-align: center;"}
-Check your work with `git log --oneline` and `git status`. Answers are in the appendix at the end of this lecture
+## Appendix 01: Practice in class (continued)
+
+:::{style="margin-top: 30px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+
+```{verbatim}
+# 4. Commit, and correct the message
+echo "# Plot the data" >> plot.py
+git commit -am "Add plto"
+git commit --amend -m "Add plot"
+git log --oneline
+
+# 5. Stash the change, and bring it back
+echo "# Save the plot" >> plot.py
+git stash
+git status
+git stash pop
+git commit -am "Save plot"
+
+# 6. Send the folder to GitHub
+gh repo create class-practice --private \
+  --source=. --push
+gh repo view --web
+```
+
+:::
+
+:::{.column width="50%"}
+- 4: Two commits, "Initial commit" and "Add plot". The corrected commit replaces the wrong one
+- 5: `nothing to commit, working tree clean`. Your line is in the stash
+
+[[Back to the exercise]{.button}](#sec-exercise-01)
 :::
 :::
+:::
 
-# And that's a wrap! 🎉 {background-color="#1B3A6B"}
+## Appendix 02: Files and commits {#sec-appendix-02}
 
-# Appendix: Quiz answers {background-color="#1B3A6B"}
+:::{style="margin-top: 30px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
 
-## Solutions to practice quiz
+```{verbatim}
+# 1. Create the folder and the repository
+mkdir git-practice
+cd git-practice
+git init
 
-:::{style="margin-top: 30px; font-size: 21px;"}
-Here are the answers to the practice quiz. Try to complete the quiz first before checking these answers!
+# 2. Create the files
+mkdir src
+touch src/{main,utils,test}.py
 
-1. `mkdir git-practice && cd git-practice && git init`
-2. `mkdir src && touch src/{main,utils,test}.py`
-3. `echo 'print("Hello")' > src/main.py && cat src/main.py && git add . && git commit -m "Initial commit"`
-4. `echo 'print("Hello, world")' > src/main.py && git diff`, then `git commit -am "Updte greeting"` and `git commit --amend -m "Update greeting"`
-5. `mv src/test.py src/test_main.py && ls src && git add . && git commit -m "Rename test file"`
-    - `git mv src/test.py src/test_main.py` does the same and stages it in one step
-6. `git checkout -b hotfix && echo "temp/" > .gitignore && git add .gitignore && git commit -m "Add gitignore"`
-7. `git checkout main && git log hotfix --oneline`, then `git cherry-pick <commit-id>`
-    - If `git init` gave you a branch called `master`, use that name instead. Check with `git branch`
-8. `echo "# TODO" >> src/utils.py && git stash && git status`
-9. `git stash pop && cat src/utils.py`
-10. `gh repo create git-practice --private --source=. --push && gh repo view --web`
+# 3. Write the text, and commit everything
+echo 'print("Hello")' > src/main.py
+cat src/main.py
+git add .
+git commit -m "Initial commit"
+```
+:::
+
+:::{.column width="50%"}
+
+```{verbatim}
+# 4. Change the text, and correct the message
+echo 'print("Hello, world")' > src/main.py
+git diff
+git commit -am "Updte greeting"
+git commit --amend -m "Update greeting"
+
+# 5. Rename the file
+mv src/test.py src/test_main.py
+ls src
+git add .
+git commit -m "Rename test file"
+```
+
+[[Back to the exercise]{.button}](#sec-exercise-02)
+:::
+:::
+:::
+
+## Appendix 03: Branches and GitHub {#sec-appendix-03}
+
+:::{style="margin-top: 30px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+
+```{verbatim}
+# 6. Create the branch and two commits
+git checkout -b hotfix
+echo "temp/" > .gitignore
+git add .gitignore
+git commit -m "Add gitignore"
+touch ideas.txt
+git add ideas.txt
+git commit -m "Add ideas"
+
+# 7. Copy the first commit. Use your own hash
+git checkout main
+git log hotfix --oneline
+git cherry-pick ba2b22e
+
+# 8. Stash the change
+echo "# TODO" >> src/utils.py
+git stash
+git status
+```
+:::
+
+:::{.column width="50%"}
+
+```{verbatim}
+# 9. Bring it back, and commit it
+git stash pop
+cat src/utils.py
+git commit -am "Add TODO"
+
+# 10. Undo the commit
+git revert --no-edit HEAD
+cat src/utils.py
+
+# 11. Merge the branch, and delete it
+git merge --no-edit hotfix
+ls
+git branch -d hotfix
+
+# 12. Send the folder to GitHub
+gh repo create git-practice --private \
+  --source=. --push
+gh repo view --web
+```
+
+- If your branch is called `master`, use that name in step 7. Run `git branch` to check
+
+[[Back to the exercise]{.button}](#sec-exercise-03)
+:::
+:::
 :::

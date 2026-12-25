@@ -8,9 +8,10 @@ Working with other people: sending your commits to GitHub, pulling theirs back, 
 
 - `git push` and `git pull`, and connecting a local repository to GitHub
 - `.gitignore`, and what should never be committed
+- What to do when GitHub rejects your push
 - Merge conflicts, and how to resolve one by hand
 - Branches: creating, switching, merging, and deleting them
-- Going back to an earlier commit safely
+- Starting a branch from an earlier commit
 - `clone` versus `fork`, and how to keep a fork up to date
 - Issues, pull requests, Gists, GitHub Pages, Actions, and the GitHub CLI
 
@@ -28,6 +29,6 @@ A merge conflict looks alarming and is not. Git marks the disputed section with 
 2. Create a branch, add a file to it, and merge it back.
 3. Add a `.gitignore` file with at least one pattern in it.
 
-Next time: `git diff`, amending and undoing commits, cherry-picking, and rebasing.
+Next time: `git diff`, amending and undoing commits, cherry-picking, rebasing, and `git stash`.
 
 Many thanks to [Davi Moreira](https://davi-moreira.github.io) and [Simon Munzert](https://github.com/intro-to-data-science-21/lectures/tree/main) for sharing their materials, which I used as a basis for this lecture.

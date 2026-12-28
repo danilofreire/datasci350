@@ -2713,7 +2713,7 @@
     "href": "lectures/lecture-08/08-review.html#todays-plan",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Today’s plan",
-    "text": "Today’s plan\n\n\n\nHow today works\n\nSix rounds, one for each part of the course so far\nIn each round I revise the material for a few minutes, then you type for a few minutes, then we check the answers together\nYou will be working for about half of the class. Keep your terminal open next to these slides\nEverything you type goes into one throwaway folder, and we delete it at the end\n\n\n\n\n\nRound\nTopic\nLectures\n\n\n\n\n1\nHow computers store things\n01-02\n\n\n2\nThe shell\n03\n\n\n3\nFiles, wildcards, and text\n04\n\n\n4\nGit on your machine\n05, 07\n\n\n5\nGitHub and collaboration\n06, 07\n\n\n6\nChecklist\nall\n\n\n\n\n\nWhat the quiz looks like\n\nQuiz 01 is next class, in this room, and it is worth 6%\nYou fork a repository that I give you, then clone your own copy\nYou work through a numbered list of shell and Git tasks\nYou record every command you run in a file called commands.txt\nYou push your work, then submit the link to your repository on Canvas\nOpen notes, open slides, open web, AI allowed (but not encouraged). Say which AI you used, and how it helped you\nSome students will be selected at random to explain your solutions. If you cannot explain your own work, you will lose points"
+    "text": "Today’s plan\n\n\n\nThis lecture\n\nWe review the main topics of Lectures 02 to 07\nEach part ends with a few quick questions\nThen we solve a mock quiz together. It is not graded\n\n\n\n\n\nPart\nTopic\nLectures\n\n\n\n\n1\nNumbers, text, and languages\n02\n\n\n2\nThe command line\n03 and 04\n\n\n3\nGit and GitHub\n05 to 07\n\n\n4\nMock quiz\n02 to 07\n\n\n\n\n\nQuiz 01\n\nNext class and on paper\n12.5% of your grade\nNo notes, devices, or AI\nYou get a reference sheet\nBring a pen!"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#set-up-your-sandbox",
@@ -2740,8 +2740,8 @@
     "objectID": "lectures/lecture-08/08-review.html#sec-exercise-01",
     "href": "lectures/lecture-08/08-review.html#sec-exercise-01",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Try it yourself!",
-    "text": "Try it yourself!\nThree questions, three minutes, no terminal needed\n\n\nHow would you write 12 in binary, and how many bits does that take?\nIn ASCII, A is 65. Without looking at the table, what number is D?\nPython and C++: which one is compiled, and which one is interpreted?\n\n\n\nSolutions"
+    "section": "Practice at home: numbers and text",
+    "text": "Practice at home: numbers and text\n\n\nConvert the decimal number 21 to binary\nConvert the binary number 110110 to decimal\nConvert the binary number 1011 0100 to hexadecimal\nConvert the hexadecimal number 6D to binary\nIn ASCII, A is 65. What number is D?\n\n\nSolutions"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#the-shell-and-the-shape-of-a-command",
@@ -2761,8 +2761,8 @@
     "objectID": "lectures/lecture-08/08-review.html#sec-exercise-02",
     "href": "lectures/lecture-08/08-review.html#sec-exercise-02",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Try it yourself!",
-    "text": "Try it yourself!\nThree tasks inside ~/ds350-review\n\n\nWhich shell are you running?\nList everything in your home directory, including hidden files, with readable sizes. One command\nWhich one of these three paths is absolute?\n\n\n./scripts/run.sh\n/Users/danilo/work\n../data/file.csv\n\n\nSolutions"
+    "section": "Practice at home: the command line",
+    "text": "Practice at home: the command line\n\n\nGo to your home folder, create a folder called review, and go to it\nCreate a folder called project with the folders code, data, and text inside it. Use one command\nCreate the file project/text/poem.txt with the line Roses are red\nAdd the line Violets are blue to the file\nShow only the line that contains blue\nCount the words in the file\nSave the names of the folders in project in a file called list.txt\nList the files in project/text with a path that starts with ~\nUse a loop to show the first line of each file in project/text\n\nSolutions"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#creating-copying-moving-deleting",
@@ -2782,8 +2782,8 @@
     "objectID": "lectures/lecture-08/08-review.html#sec-exercise-03",
     "href": "lectures/lecture-08/08-review.html#sec-exercise-03",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Try it yourself!",
-    "text": "Try it yourself!\nMore tasks inside ~/ds350-review\n\nTasks 1 to 4 must each fit on a single line\n\nCreate project/ containing three subdirectories: data, scripts, and docs\nCreate data01.csv through data05.csv inside project/data\nCreate clean.py, analyse.py and plot.py inside project/scripts\nCreate project/backup and copy only the Python files into it, chaining both commands on one line\nRename project/data/data01.csv to project/data/input.csv, then run ls -R project\n\n\nSolutions"
+    "section": "Practice at home: Git",
+    "text": "Practice at home: Git\n\n\nCreate a folder called git-review, go to it, and create a repository\nCreate the file diary.txt with one line, and commit it with the message “Start diary”\nAdd a second line to diary.txt, and use git diff to see the change\nCommit the change with the message “Add secnd line”, and then correct the message\nCheck how many commits you have with git log --oneline\nUndo the last commit with git revert, and look at diary.txt again\nCheck the number of commits again. What is different?\n\nSolutions\n\nFor branches and GitHub, repeat the “Practice at home” exercises of Lecture 07"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#quick-check-which-files-match",
@@ -2887,22 +2887,22 @@
     "objectID": "lectures/lecture-08/08-review.html#sec-solution-01",
     "href": "lectures/lecture-08/08-review.html#sec-solution-01",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Solution 1",
-    "text": "Solution 1\nHow computers store things\n\n\n12 is 1100, because \\(8 + 4 = 12\\). That takes four bits\nD is 68. ASCII is an ordered lookup table, so A is 65, B is 66, C is 67, D is 68\nC++ is compiled, translated into machine code before it runs. Python is interpreted, translated as it runs. The compiled program starts and runs faster, and the interpreted one is quicker to write and runs anywhere the interpreter does\n\n\n\nBack to the exercise"
+    "section": "Solution 1: numbers and text",
+    "text": "Solution 1: numbers and text\n\n\n10101, because 21 = 16 + 4 + 1\n54, because 110110 = 32 + 16 + 4 + 2\nB4. 1011 is 11, which is B, and 0100 is 4\n0110 1101. 6 is 0110, and D is 13, which is 1101\nD is 68, because it is three letters after A\n\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#sec-solution-02",
     "href": "lectures/lecture-08/08-review.html#sec-solution-02",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Solution 2",
-    "text": "Solution 2\nThe shell\n\necho $SHELL    # 1. which shell you are running\n\nls -lah ~      # 2. long format, all files, human-readable sizes\n\nOnly /Users/danilo/work is absolute. The other two are relative, because they start from wherever you happen to be\n\n\nA path like ~/Documents is the interesting case. The shell expands ~ into your home directory before the command ever sees it, so it behaves like an absolute path even though it does not begin with /\n\n\nBack to the exercise"
+    "section": "Solution 2: the command line",
+    "text": "Solution 2: the command line\n\n\n\n# 1. Create the folder, and go to it\ncd ~\nmkdir review\ncd review\n\n# 2. Create the folders\nmkdir -p project/{code,data,text}\n\n# 3. Create the file\necho \"Roses are red\" &gt; \\\n  project/text/poem.txt\n\n# 4. Add a line. With &gt; in place of &gt;&gt;,\n# you lose the first line\necho \"Violets are blue\" &gt;&gt; \\\n  project/text/poem.txt\n\n# 5. You see \"Violets are blue\"\ngrep \"blue\" project/text/poem.txt\n\n# 6. You see 6 and the file name\nwc -w project/text/poem.txt\n\n# 7. The file has code, data, and text\nls project &gt; list.txt\n\n# 8. You see poem.txt\nls ~/review/project/text\n\n# 9. You see \"Roses are red\"\nfor i in project/text/*; do\n  head -n 1 $i\ndone\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#sec-solution-03",
     "href": "lectures/lecture-08/08-review.html#sec-solution-03",
     "title": "DATASCI 350 - Data Science Computing",
-    "section": "Solution 3",
-    "text": "Solution 3\nFiles and wildcards\n\nmkdir -p project/{data,scripts,docs}\ntouch project/data/data0{1..5}.csv\ntouch project/scripts/{clean,analyse,plot}.py\nmkdir project/backup && cp project/scripts/*.py project/backup/\nmv project/data/data01.csv project/data/input.csv\nls -R project\n\nTask 4 needs both ideas at once: * picks out the Python files, and && runs the copy only if the directory was created\nIf project/backup already exists, mkdir fails, && stops, and the copy never happens. That is exactly what && is for\ntree project shows the same structure more clearly, if you have it installed\nBack to the exercise"
+    "section": "Solution 3: Git",
+    "text": "Solution 3: Git\n\n\n\n# 1. Create the folder and repository\nmkdir git-review\ncd git-review\ngit init\n\n# 2. Create the file, and commit it\necho \"Monday: Git class\" &gt; diary.txt\ngit add diary.txt\ngit commit -m \"Start diary\"\n\n# 3. Add a line. You see it with a +\necho \"Tuesday: study\" &gt;&gt; diary.txt\ngit diff\n\n# 4. Commit it with the wrong message\ngit commit -am \"Add secnd line\"\n\n# Correct the message\ngit commit --amend -m \"Add second line\"\n\n# 5. You see two commits\ngit log --oneline\n\n# 6. Undo the last commit\ngit revert --no-edit HEAD\n\n# You see only the first line\ncat diary.txt\n\n# 7. You see three commits. The new one\n# is Revert \"Add second line\"\ngit log --oneline\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-08/08-review.html#sec-solution-04",
@@ -10049,7 +10049,7 @@
     "href": "lectures/lecture-07/07-practice.html#next-class",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Next class",
-    "text": "Next class\n\n\nWe will review Lectures 02 to 07 for Quiz 01\nWe will practise the command line and Git again, and do a short mock quiz on paper\nPlease do the “Practice at home” exercise. It covers most of the Git commands in the course\nBring your questions, and a list of the topics you find difficult 🤓"
+    "text": "Next class\n\n\nWe will review Lectures 02 to 07 for Quiz 01\nWe will practise the command line and Git again, and solve a short mock quiz together\nPlease do the “Practice at home” exercise. It covers most of the Git commands in the course\nBring your questions, and a list of the topics you find difficult 🤓"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#sec-appendix-01",
@@ -10106,5 +10106,236 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 03: Branches and GitHub (end)",
     "text": "Appendix 03: Branches and GitHub (end)\n\n\n\n# 11. Merge the branch into main\n# Git says \"Merge made by...\"\ngit merge --no-edit hotfix\n\n# You see ideas.txt and src\nls\n\n# Delete the branch\n# Git says \"Deleted branch hotfix\"\ngit branch -d hotfix\n\n# 12. Create the private repository,\n# and send your commits\ngh repo create git-practice --private \\\n  --source=. --push\n\n# Open it in the browser\ngh repo view --web\nBack to the exercise"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#binary-decimal-and-hexadecimal",
+    "href": "lectures/lecture-08/08-review.html#binary-decimal-and-hexadecimal",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Binary, decimal, and hexadecimal",
+    "text": "Binary, decimal, and hexadecimal\n\n\n\n\nOne binary digit is a bit, and eight bits are a byte\nIn binary, each position is worth twice the one on its right\nHexadecimal digits go from 0 to 9, and then from A (10) to F (15)\nOne hex digit replaces four bits\n\n\n\n\n\n\n16\n8\n4\n2\n1\n\n\n\n\n1\n0\n0\n1\n1\n\n\n\n\n\nBinary to decimal: 10011 = 16 + 2 + 1 = 19\nDecimal to binary: 18 = 16 + 2, so it is 10010\nBinary to hexadecimal: make groups of four bits, from the right. 1010 0111 is A7\nHexadecimal to binary: write four bits for each digit. A7 is 1010 0111"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#text-and-programming-languages",
+    "href": "lectures/lecture-08/08-review.html#text-and-programming-languages",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Text and programming languages",
+    "text": "Text and programming languages\n\n\n\nText\n\nASCII gives a number to each of 128 characters. A is 65\nUnicode adds accents, other alphabets, and emoji 😉\n\nProgramming languages\n\nLow-level: closer to machine code, like Assembly\nHigh-level: easier to read and write, like Python and C++\nA compiler translates the whole program first\nAn interpreter reads the code and runs it"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#quick-questions-part-1",
+    "href": "lectures/lecture-08/08-review.html#quick-questions-part-1",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: part 1",
+    "text": "Quick questions: part 1\n\n1. What is the largest number you can write with 5 bits?\n\n31, because 11111 = 16 + 8 + 4 + 2 + 1\n\n\n2. In ASCII, A is 65. What number is F?\n\n\nF is 70, because it is five letters after A\n\n\n3. You have one program in C++ and one in Python. Which one do you need to compile before you run it?\n\n\nThe one in C++. Python uses an interpreter"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-questions-01",
+    "href": "lectures/lecture-08/08-review.html#sec-questions-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: part 1",
+    "text": "Quick questions: part 1\n\n\nWhich number is larger, 10000 in binary or F in hexadecimal?\nA computer stores the byte 0100 0001. Is it a number or a letter?\nGive one advantage of compiled languages, and one advantage of interpreted languages\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-answers-01",
+    "href": "lectures/lecture-08/08-review.html#sec-answers-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: quick questions, part 1",
+    "text": "Answers: quick questions, part 1\n\n\n10000 in binary. It is 16, and F is 15\nIt can be both. It is 65 as a number, and A in ASCII. It depends on how the program reads it\nCompiled programs are usually faster. With an interpreted language, you can run your code immediately, because you do not need to compile it first\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#paths-and-folder-names",
+    "href": "lectures/lecture-08/08-review.html#paths-and-folder-names",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Paths and folder names",
+    "text": "Paths and folder names\n\n\n\n\npwd shows the folder you are in, and cd takes you to another one\nAn absolute path is the full address, and it starts with /\nA relative path starts from the folder you are in. It also works on other computers, so use it in your projects\n~ is your home folder, . is the folder you are in, and .. is the folder above\nAvoid spaces in names. Use - or _, such as lecture-03\n\n\n# You are in /Users/danilo/datasci350\n# These three commands list\n# the same folder\n\n# Relative path\nls lectures/figures\n\n# Absolute path\nls /Users/danilo/datasci350/lectures/figures\n\n# Path from your home folder\nls ~/datasci350/lectures/figures"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#files-folders-and-wildcards",
+    "href": "lectures/lecture-08/08-review.html#files-folders-and-wildcards",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Files, folders, and wildcards",
+    "text": "Files, folders, and wildcards\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\nmkdir -p\nCreates folders inside folders\n\n\ntouch\nCreates an empty file\n\n\ncp\nCopies a file\n\n\ncp -r\nCopies a folder\n\n\nmv\nMoves or renames\n\n\nrm\nDeletes a file forever\n\n\nrm -r\nDeletes a folder forever\n\n\n\n\n\n\n* replaces any number of characters\n? replaces exactly one character\n{} writes several names at once\n\n\n# Create project with three folders\nmkdir -p project/{code,data,figures}\n\n# List the .csv files from 2026\nls project/data/2026-*.csv\n\n# Delete the files that end\n# with -draft.txt\nrm *-draft.txt"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#redirects-and-pipes",
+    "href": "lectures/lecture-08/08-review.html#redirects-and-pipes",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Redirects and pipes",
+    "text": "Redirects and pipes\n\n\n\n\n&gt; saves the output in a file, and replaces what was there\n&gt;&gt; adds the output to the end of the file\n| sends the output of one command to the next\n&& runs the next command only if the first one works\ngrep searches for text, sed replaces it, and wc counts lines and words\n\n\n# Save the list of files\nls &gt; files.txt\n\n# Add the files in the data folder\nls data &gt;&gt; files.txt\n\n# Find the files with \"clean\" in the\n# name, and save the list\nls | grep \"clean\" &gt; found.txt\n\n# Go to a folder, and list its files\ncd project && ls"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#loops-and-scripts",
+    "href": "lectures/lecture-08/08-review.html#loops-and-scripts",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Loops and scripts",
+    "text": "Loops and scripts\n\n\n\n\nA for loop repeats commands for each item in a list. $i is the current item\nA shell script is a text file with commands\nThe first line, #!/bin/bash, says which program runs the file\nchmod +x makes the script executable. You only do this once\n\n\nThis script, count.sh, counts the words in each .txt file:\n\n#!/bin/bash\necho \"Words in my files:\"\nfor i in *.txt; do\n  wc -w $i\ndone\n\nMake it executable:\n\nchmod +x count.sh"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-questions-02",
+    "href": "lectures/lecture-08/08-review.html#sec-questions-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: part 2",
+    "text": "Quick questions: part 2\n\n\nWhat is the difference between ls | grep \"data\" and grep \"data\" *.txt?\nYou want to run rm *.txt, but you type rm * .txt, with a space. What happens?\nWhy is it a good idea to run ls *.txt before rm *.txt?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-answers-02",
+    "href": "lectures/lecture-08/08-review.html#sec-answers-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: quick questions, part 2",
+    "text": "Answers: quick questions, part 2\n\n\nThe first command searches the names of the files. The second one searches the text inside the .txt files\nrm deletes all the files in the folder, because * alone matches every file\nls shows which files you are going to delete. This is important because rm deletes them forever\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#saving-your-work-with-git",
+    "href": "lectures/lecture-08/08-review.html#saving-your-work-with-git",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Saving your work with Git",
+    "text": "Saving your work with Git\n\n\n\n\nGit saves the history of your files on your computer. GitHub stores it online\ngit status shows the state of your files\ngit add puts changes in the staging area, and git commit saves them in the repository\ngit diff shows what changed, line by line\ngit log --oneline shows your commits\n.gitignore lists the files that Git should not track, such as large files and passwords"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#branches-and-merging",
+    "href": "lectures/lecture-08/08-review.html#branches-and-merging",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Branches and merging",
+    "text": "Branches and merging\n\n\n\n\nA branch lets you try new ideas without changing main\ngit branch lists your branches, and shows a * next to the one you are on\ngit merge brings another branch into the one you are on\ngit branch -d deletes a branch that you do not need any more\nIn the picture, feature-1 has two commits, and then we merge it into main"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#working-with-other-people",
+    "href": "lectures/lecture-08/08-review.html#working-with-other-people",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Working with other people",
+    "text": "Working with other people\n\n\n\n\nA clone is a copy on your computer, and a fork is a copy in your GitHub account\nYou can push to your fork, but not to another person’s repository without permission\nA pull request asks the owner to accept your changes\nIf Git cannot join two versions of a file, you have a merge conflict, and you need to edit the file\nDo not use git push --force. It can delete your coauthor’s commits"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#correcting-mistakes",
+    "href": "lectures/lecture-08/08-review.html#correcting-mistakes",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Correcting mistakes",
+    "text": "Correcting mistakes\n\n\n\n\ngit commit --amend replaces your last commit\ngit reset moves your branch back to an older commit\nWith --hard, git reset also deletes your changes\ngit revert creates a new commit that does the opposite of an old one\nLecture 07 has a table that helps you choose the right command\n\n\n# You forgot to add a file\n# to your last commit\ngit add forgotten-file.txt\ngit commit --amend --no-edit\n\n# Undo your last commit,\n# and keep the changes in your files\ngit reset HEAD~1"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#stash-cherry-pick-and-rebase",
+    "href": "lectures/lecture-08/08-review.html#stash-cherry-pick-and-rebase",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Stash, cherry-pick, and rebase",
+    "text": "Stash, cherry-pick, and rebase\n\n\n\n\ngit stash puts your uncommitted changes aside, and git stash pop brings them back\ngit cherry-pick copies one commit to the branch you are on\ngit rebase main puts your commits after the newest commit of main\nDo not use rebase on commits you have pushed\n\n\n# Save your changes,\n# including new files\ngit stash -u\n\n# List your stashes\ngit stash list\n\n# See the changes in the last one\ngit stash show -p"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-questions-03",
+    "href": "lectures/lecture-08/08-review.html#sec-questions-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: part 3",
+    "text": "Quick questions: part 3\n\n\nYou find an error in another person’s public project, and you want to correct it. Do you need a clone, a fork, or both?\nYou commit a file with a password. Then you delete the file, and commit again. Is the password safe now?\nYou run git init in your home folder by mistake. What is the problem?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-answers-03",
+    "href": "lectures/lecture-08/08-review.html#sec-answers-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: quick questions, part 3",
+    "text": "Answers: quick questions, part 3\n\n\nBoth. You cannot push to another person’s repository, so you need a fork. Then you clone your fork, correct the error, push, and open a pull request\nNo. Git keeps the old commit, so anyone with the repository can still read the password. You need to change the password\nGit now sees all the files in your home folder as part of one repository. If you run git add ., you add all of them\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#mock-quiz",
+    "href": "lectures/lecture-08/08-review.html#mock-quiz",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz",
+    "text": "Mock quiz\n\n\nThe mock quiz has seven questions, and it is not graded\nTry each question first, with pen and paper. Then we solve it together\nQuiz 01 has different questions, so please review all the lectures\nIf something is not clear, please ask!"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-01",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 1: numbers",
+    "text": "Question 1: numbers\n\n\nHow many bits do you need to write the decimal number 40?\nIn the web colour #2C0000, the red part is 2C. What is this number in decimal?\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-02",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 2: finding files",
+    "text": "Question 2: finding files\n\nYour project has Python files in several folders.\n\nWrite a command that finds all the .py files in the current folder, and in the folders inside it\nWhy is ls *.py not enough?\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-03",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 3: working with text",
+    "text": "Question 3: working with text\n\n\nWhat does sort names.txt &gt; sorted.txt do? Does names.txt change?\nThe file travel.txt has the line Paris in May, but grep \"paris\" travel.txt shows nothing. Why? Correct the command\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-04",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 4: correct the commands",
+    "text": "Question 4: correct the commands\n\nEach command has one mistake. Write the correct version.\n\nList all the files, including the hidden ones: ls -h\nShow the text inside diary.txt: echo diary.txt\nCopy a GitHub repository to your computer:\ngit init https://github.com/ana/menu.git\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-05",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-05",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 5: reading a change",
+    "text": "Question 5: reading a change\n\nYou change one line of menu.txt, and run git diff. This is part of the output:\n\n-Coffee: 3 dollars\n+Coffee: 4 dollars\n\n\nWhat did you change?\nYou run git add menu.txt, and then git diff again. What do you see?\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-06",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-06",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 6: find the mistake",
+    "text": "Question 6: find the mistake\n\nThis script should show the first line of each .csv file, but it shows other files:\n\n#!/bin/bash\nfor i in *.txt; do\n  head -n 1 $i\ndone\n\n\nWhat is the mistake?\nWrite the correct line\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-07",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-07",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Question 7: the last commit",
+    "text": "Question 7: the last commit\n\nThis is your history:\n\n5f3567d Add tae\na0ddf41 Start menu\n\nYou run git commit --amend -m \"Add tea\".\n\nHow many commits does git log --oneline show now?\nThe last commit now has the hash 8c21e7b, and not 5f3567d. Why?\n\n\nAnswer"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-01",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 1",
+    "text": "Mock quiz: answer 1\n\n\nSix bits. 40 = 32 + 8, so it is 101000\n2C is 0010 1100 in binary, so it is 32 + 8 + 4 = 44\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-02",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 2",
+    "text": "Mock quiz: answer 2\n\n\nfind . -name \"*.py\"\nls *.py only looks in the current folder. find also looks in the folders inside it\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-03",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 3",
+    "text": "Mock quiz: answer 3\n\n\nIt saves the sorted lines in sorted.txt. names.txt does not change. For example:\n\n\n\n\nnames.txt\nsorted.txt\n\n\n\n\nCarla\nAna\n\n\nAna\nBruno\n\n\nBruno\nCarla\n\n\n\n\n\nFor grep, P and p are different. grep -i \"paris\" travel.txt ignores this difference\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-04",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 4",
+    "text": "Mock quiz: answer 4\n\n\nls -a. The option -h does not mean “hidden”. With -l, it makes file sizes easier to read\ncat diary.txt. echo only prints the words diary.txt\ngit clone https://github.com/ana/menu.git. git init creates a new repository\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-05",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-05",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 5",
+    "text": "Mock quiz: answer 5\n\n\nThe price of the coffee, from 3 to 4 dollars\nNothing, because git diff only shows changes that are not in the staging area. To see the change now, use git diff --staged\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-06",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-06",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 6",
+    "text": "Mock quiz: answer 6\n\n\nThe loop goes through the .txt files. It should go through the .csv files\nfor i in *.csv; do\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-08/08-review.html#sec-mock-answer-07",
+    "href": "lectures/lecture-08/08-review.html#sec-mock-answer-07",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Mock quiz: answer 7",
+    "text": "Mock quiz: answer 7\n\n\nTwo. Add tea replaces Add tae\n--amend does not edit the old commit. It creates a new one, and each commit has its own hash\n\n\nBack to the question"
   }
 ]

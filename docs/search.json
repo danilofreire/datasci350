@@ -2055,7 +2055,7 @@
     "href": "lectures/lecture-04/04-more-command-line.html#summary",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Summary",
-    "text": "Summary\n\n\nmkdir creates folders and touch creates files\ncp copies, mv moves or renames, and rm and rmdir delete\nWildcards (*, ?) and braces ({}) help you work with many files at once\nThe pipe (|) sends the output of one command to the next\nfind searches for files by name, size, or type\ncat, head, and tail show a file, and wc counts its lines and words\ngrep searches for text, and sed replaces or deletes it\n&gt; saves the output to a file, and &gt;&gt; adds it to the end of a file\nfor loops repeat commands, and a shell script saves them in a file"
+    "text": "Summary\n\n\nmkdir creates folders and touch creates files\ncp copies, mv moves or renames, and rm and rmdir delete\nWildcards (*, ?) and braces ({}) help you work with many files at once\nThe pipe (|) sends the output of one command to the next\nfind searches for files by name or type\ncat, head, and tail show a file, and wc counts its lines and words\ngrep searches for text, and sed replaces it\n&gt; saves the output to a file, and &gt;&gt; adds it to the end of a file\nfor loops repeat commands, and a shell script saves them in a file"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#next-class",
@@ -2560,223 +2560,6 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Next class",
     "text": "Next class\n\n\n\n\nSee what changed in your files with git diff, as in the picture\nUse git commit --amend to correct your last commit\nUndo commits with git reset\nCopy one commit from another branch with git cherry-pick\nMove your commits on top of another branch with git rebase\nSave unfinished work for later with git stash\nPlease bring your my-project repository. We will keep working on it 🤓"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts-in-the-terminal",
-    "href": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts-in-the-terminal",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Using two GitHub accounts in the terminal",
-    "text": "Using two GitHub accounts in the terminal\n\n\n\n\nPersonal and Emory accounts? You can use both\n--global sets defaults for all repositories\nOmit it to set values for one repository only\ngh stores several accounts and switches between them\ngh auth login: log in to an account\ngh auth status: check which account is active\ngh auth switch: change the active account\ngh auth logout: log out of the current account\n\n\n\nLog in to both accounts once:\n\n# First account\ngh auth login\n\n# Second account\ngh auth login\n\n# Let Git use these logins\ngh auth setup-git\n\nIn a repository owned by the second account:\n\ngit config user.name \"Your Name\"\ngit config user.email your@emory.edu\n\n# Change the active account\ngh auth switch\ngit push\n\nRun gh auth switch again before pushing to the other account\nMore information: here and here"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#when-github-rejects-your-push",
-    "href": "lectures/lecture-06/06-more-git-github.html#when-github-rejects-your-push",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "When GitHub rejects your push",
-    "text": "When GitHub rejects your push\n\n\nSometimes you run git push, and GitHub rejects it:\n\n\n ! [rejected]        main -&gt; main (fetch first)\nerror: failed to push some refs to 'https://github.com/danilofreire/my-project.git'\n\n\nThis means that GitHub has commits that you do not have on your computer. Maybe your coauthor pushed first, or you edited a file on the website\nYour work is safe. First pull the new commits, then push again:\n\n\ngit pull\ngit push\n\n\nIf git pull shows an error about “divergent branches”, run git config pull.rebase false, and pull again. We will see why soon\nGit may open a text editor with a message for the merge. Close the editor to continue. In nano, press Ctrl + X. In Vim, type :wq and press Enter\nDo not use git push --force. It can delete your coauthor’s commits"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts",
-    "href": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Using two GitHub accounts",
-    "text": "Using two GitHub accounts\n\n\n\n\nYou may have a personal account and an Emory account. You can use both\nIf you have only one account, you do not need this slide\nTo add the second account, run gh auth login again\ngh auth status shows which account is active\ngh auth switch changes to the other account\nMore information in the GitHub CLI manual\n\n\n\nBefore you work in a repository from the other account:\n\n# Change the active account\ngh auth switch\n\n# Set your name and email for this repository\ngit config user.name \"Your Name\"\ngit config user.email \"your@emory.edu\"\n\nWithout --global, Git uses this name and email only in this repository\nThen use git push as usual\nRun gh auth switch again when you finish"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#push-and-pull",
-    "href": "lectures/lecture-06/06-more-git-github.html#push-and-pull",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Push and pull",
-    "text": "Push and pull\n\n\n\n\nIn Lecture 05, we used git add and git commit. They save your work only on your computer\nTo share your work, you need a remote repository. Ours will be on GitHub\ngit push sends your commits to GitHub\ngit pull brings new commits from GitHub to your computer\nThe picture shows the four commands together"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#create-a-repository-on-github",
-    "href": "lectures/lecture-06/06-more-git-github.html#create-a-repository-on-github",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Create a repository on GitHub",
-    "text": "Create a repository on GitHub\n\n\n\n\nGo to GitHub, and click on the + sign in the top right corner\nSelect New repository\nName it my-project, and choose Public\nDo not add a README, a .gitignore, or a licence. The repository must be empty, because we already have our files\nClick on Create repository\n\nOr create it in the terminal. You can run this command from any folder, because it only creates the empty repository on GitHub:\n\ngh repo create my-project --public"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#send-your-commits-to-github",
-    "href": "lectures/lecture-06/06-more-git-github.html#send-your-commits-to-github",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Send your commits to GitHub",
-    "text": "Send your commits to GitHub\n\nGitHub shows you three commands. Go to your my-project folder, and run them with your own username:\n\ngit remote add origin https://github.com/danilofreire/my-project.git\ngit branch -M main\ngit push -u origin main\n\n\n\n\ngit remote add tells Git the address of your remote repository. origin is the name we give it\ngit branch -M main names your branch main. If it already has this name, nothing changes\ngit push sends your commits to GitHub\n-u connects your main branch to the one on GitHub. Next time, you only need to type git push"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#and-voilà",
-    "href": "lectures/lecture-06/06-more-git-github.html#and-voilà",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "And voilà! 🎉",
-    "text": "And voilà! 🎉\n\nYour files and your four commits are now on GitHub. You can see my repository at https://github.com/danilofreire/my-project"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#get-new-commits-from-github",
-    "href": "lectures/lecture-06/06-more-git-github.html#get-new-commits-from-github",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Get new commits from GitHub",
-    "text": "Get new commits from GitHub\n\n\n\nTo send more commits, repeat the same steps:\n\ngit add file-name\ngit commit -m \"message\"\ngit push\n\n\nIf you always work alone, on one computer, you already know everything you need, and you can go home now 😂\nJust kidding! There is still a lot to learn!\n\n\nIf you work with other people, or use two computers, GitHub may have commits that you do not have. To get them, run:\n\ngit pull\n\n\ngit pull runs two commands for you:\n\ngit fetch downloads the new commits\ngit merge adds them to your branch\n\nLet’s see an example. I will add a file on GitHub, and then pull it"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#add-a-.gitignore-file",
-    "href": "lectures/lecture-06/06-more-git-github.html#add-a-.gitignore-file",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Add a .gitignore file",
-    "text": "Add a .gitignore file\n\n\n\n\n.gitignore is a list of files that Git should never track. You can write:\n\nThe name of a file: secrets.txt\nAll files of one type: *.csv\nA whole folder: data/\n\nUse it for large files, passwords and API keys, and results that your code can create again\nIt does not work on files that Git already tracks. To stop tracking a file, run git rm --cached file-name, and commit\nOn GitHub, I click on Add file, then on Create new file, and commit it\nYou would usually create this file in the terminal. I use GitHub here only to have something to pull 😉"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#pull-the-new-file",
-    "href": "lectures/lecture-06/06-more-git-github.html#pull-the-new-file",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Pull the new file",
-    "text": "Pull the new file\n\n\n\n\nNow GitHub has a commit that my computer does not have\nI run git pull in the my-project folder:\n\n\ngit pull\n\n\nGit downloads the commit, and .gitignore appears in my folder\nFast-forward means that there was nothing to join. Git only added the new commit after mine\nAlways run git pull before you start working. It helps you avoid problems"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#git-finds-the-conflict",
-    "href": "lectures/lecture-06/06-more-git-github.html#git-finds-the-conflict",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Git finds the conflict",
-    "text": "Git finds the conflict\n\n\n\n\nI run git pull, but GitHub and my computer both have new commits. Git asks how to join them\nThe picture shows three options. I choose the first one, which merges the two sides:\n\n\ngit config pull.rebase false\ngit pull\n\n\nYou only need to run git config once in each repository\nThe second option is a rebase. We will see it in Lecture 07\nNow Git says CONFLICT. We need to open .gitignore and solve it"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#solve-the-conflict",
-    "href": "lectures/lecture-06/06-more-git-github.html#solve-the-conflict",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Solve the conflict",
-    "text": "Solve the conflict\n\n\n\n\nOpen the file in a text editor, such as nano. Git added three lines to it:\n\n\n&lt;&lt;&lt;&lt;&lt;&lt;&lt; starts your version\n======= separates the two versions\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; ends the version from GitHub\n\n\nKeep the text you want, and delete the three lines. You can keep one version, or both\nSave the file, and commit it:\n\n\ngit add .gitignore\ngit commit -m \"merge .gitignore\"\ngit push\n\nIf you want to stop and start again, run git merge --abort\n\n\nBefore, with the two versions:\n\n\n\n\nAfter, with the version from my computer:\n\n\n\nYou can also solve conflicts in VS Code or GitHub Desktop, but it is good to know how to do it by hand 😊"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#what-is-a-branch",
-    "href": "lectures/lecture-06/06-more-git-github.html#what-is-a-branch",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "What is a branch?",
-    "text": "What is a branch?\n\n\n\n\nA branch is a separate line of commits in your repository. You can read more about it in the Git book\nYou can try new ideas in a branch without changing main\nIn the picture, Little Feature and Big Feature are branches. They start from main, and have their own commits\nIf you like the result, you can merge the branch, which adds its commits to main\nIf you do not like it, you can delete the branch\nTeams often use one branch for each task, so people do not disturb each other\n\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\ngit branch\nLists your branches\n\n\ngit checkout -b name\nCreates a branch, and goes to it\n\n\ngit checkout name\nGoes to a branch\n\n\ngit branch -d name\nDeletes a branch"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#create-a-branch",
-    "href": "lectures/lecture-06/06-more-git-github.html#create-a-branch",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Create a branch",
-    "text": "Create a branch\n\n\n\n\nCreate a branch called feature-1, and go to it:\n\n\ngit checkout -b feature-1\n\n\nCreate a file, and commit it:\n\n\necho \"This is feature-1\" &gt; feature-1.txt\ngit add feature-1.txt\ngit commit -m \"Add feature-1.txt\"\n\n\nSend the branch to GitHub:\n\n\ngit push -u origin feature-1\n\nGitHub does not know the new branch yet, so we use -u in the first push, as we did with main\n\n\n\n\n\ngit switch is a newer command for branches. git switch -c feature-1 does the same as step 1"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#merge-the-branch",
-    "href": "lectures/lecture-06/06-more-git-github.html#merge-the-branch",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Merge the branch",
-    "text": "Merge the branch\n\n\n\n\nGo back to main. If you run ls, feature-1.txt is not there!\n\n\ngit checkout main\n\n\nMerge the branch into main, and send the result to GitHub:\n\n\ngit merge feature-1\ngit push\n\n\nDelete the branch on your computer, and then on GitHub:\n\n\ngit branch -d feature-1\ngit push origin -d feature-1\n\n\n\n\n\n\ngit merge brings the other branch into the branch you are on, so go to main first\n-d is safe, because Git stops if you could lose commits. -D deletes the branch anyway, so be careful"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#start-a-branch-from-an-old-commit",
-    "href": "lectures/lecture-06/06-more-git-github.html#start-a-branch-from-an-old-commit",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Start a branch from an old commit",
-    "text": "Start a branch from an old commit\n\n\n\n\nIn Lecture 05, we used git checkout and a hash to look at an old commit\nGit said that we were in “detached HEAD”. We were not on a branch, so it is easy to lose new commits there\nIf you want to change something in the old version, start a branch from it:\n\n\ngit log --oneline\ngit checkout -b old-version 470636f\n\n\ngit log --oneline shows the short hashes. Copy yours from there\nYour new commits are now safe in old-version, and main does not change\n\n\n\n\n\n\nTo go back to main, run git checkout main\nIn Lecture 07, we will learn how to undo commits"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#clone-a-repository",
-    "href": "lectures/lecture-06/06-more-git-github.html#clone-a-repository",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Clone a repository",
-    "text": "Clone a repository\n\n\n\n\nTo clone a repository means to copy it from GitHub to your computer, with all its files and history\nUse git clone and the address of the repository:\n\n\ngit clone https://github.com/danilofreire/my-project.git\n\n\nOr use gh, which only needs the username and the name:\n\n\ngh repo clone danilofreire/my-project\n\n\nBoth commands create a folder called my-project\n\n\n\n\n\n\nI use another folder here, because I already have a my-project folder\nYou can clone any public repository. This is a good way to get someone else’s code\nBut you cannot push to it, unless the owner gives you permission\nYou only need to clone a repository once. After that, use git pull to get new commits"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#fork-a-repository",
-    "href": "lectures/lecture-06/06-more-git-github.html#fork-a-repository",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Fork a repository",
-    "text": "Fork a repository\n\n\n\n\nTo fork a repository means to copy it to your GitHub account\nThe fork is yours, so you can push to it\nYou can use it to start your own version of a project, or to suggest changes to the owner\n\nIn the picture:\n\nUpstream is the original repository\nOrigin is your fork\nLocal is the clone on your computer\nA pull request asks the owner to accept your changes. We will see it soon"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#how-to-fork",
-    "href": "lectures/lecture-06/06-more-git-github.html#how-to-fork",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "How to fork",
-    "text": "How to fork\n\n\n\nLet’s fork the code of the Apollo 11 mission! 🚀\nhttps://github.com/chrislgarry/Apollo-11\n\nOpen the repository on GitHub, and click on Fork in the top right corner\nClick on Create fork. The copy is now in your account\nClone your fork, with your own username:\n\n\ngh repo clone your-username/Apollo-11\n\nYou can also fork and clone with one command:\n\ngh repo fork chrislgarry/Apollo-11 --clone\n\nThere is no git fork command, because forks are part of GitHub, and not of Git"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#update-your-fork",
-    "href": "lectures/lecture-06/06-more-git-github.html#update-your-fork",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Update your fork",
-    "text": "Update your fork\n\n\n\n\nThe original repository may get new commits, but your fork does not update itself\nOn GitHub, open your fork, click on Sync fork, and then on Update branch\nOr do it in the terminal:\n\n\ngh repo sync your-username/Apollo-11\n\n\nBoth ways update your fork on GitHub. To update your computer too, go to the folder and run:\n\n\ngit pull\n\n\n\n\n\n\nIn the picture, the fork is 4,891 commits behind the original!\nYou can also do this with Git only. The GitHub documentation shows the steps"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#issues",
-    "href": "lectures/lecture-06/06-more-git-github.html#issues",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Issues",
-    "text": "Issues\n\n\n\n\nAn issue is a message about a repository. You can use it to report an error, suggest an idea, or make a list of tasks\nIssues do not change any files\nOn GitHub, click on the Issues tab, and then on New issue\nOr run this command inside the repository:\n\n\ngh issue create --title \"Plot is empty\" \\\n  --body \"The plot has no data\"\n\n\nThe \\ at the end of the line means that the command continues on the next line"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#gists",
-    "href": "lectures/lecture-06/06-more-git-github.html#gists",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Gists",
-    "text": "Gists\n\n\n\n\nGists are small files that you can share with a link\nOn GitHub, click on the + sign in the top right corner, and then on New gist\nPaste your code or text, and save it\nYou can also create a Gist in the terminal:\n\n\ngh gist create coin.py\n\n\nGists are secret by default. Add --public if you want other people to find yours\nAnyone with the link can read a secret Gist, so never put passwords there\nGitHub keeps the old versions of your Gist\nI used this command to create the Gist in the picture"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-questions-01",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-questions-01",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Quick questions: conflicts",
-    "text": "Quick questions: conflicts\n\n\nA file has 100 lines. You change line 1, and your coauthor changes line 90. You both commit, and they push first. You run git pull. Is there a conflict?\nWhat can you and your coauthor do to have fewer conflicts?\n\n\nAnswers"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-questions-02",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-questions-02",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Quick questions: branches",
-    "text": "Quick questions: branches\n\n\nYou are on the branch feature-1, and you run this command. Which branch changes, main or feature-1?\n\n\ngit merge main\n\n\nYou create the branch new-plot, and make two commits there, but you do not run git push. Can your coauthor see the branch on GitHub?\n\n\nAnswers"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-extra",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-extra",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "More topics in the appendix",
-    "text": "More topics in the appendix\n\nThese topics are useful, but we do not have time for them in class. You can read about them at home:\n\nUsing two GitHub accounts, for example a personal account and an Emory account\nStarting a branch from an old commit, to change an old version of your project\nGists, to share small files with a link\nGitHub Actions, to run code on GitHub’s computers\n\nClick on a topic to go to its slide"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-answers-01",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-answers-01",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Answers: conflicts",
-    "text": "Answers: conflicts\n\n\nNo. The two lines are far from each other, so Git joins the changes. The file now has your line 1 and your coauthor’s line 90\nThere are many good answers. For example:\n\n\nRun git pull before you start working\nCommit and push often, so your coauthor gets your changes early\nWork on different files, or on different parts of the same file\nTell each other what you are working on\n\n\nBack to the questions"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-answers-02",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-answers-02",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Answers: branches",
-    "text": "Answers: branches\n\n\nfeature-1. Git always brings the other branch into the branch you are on, and main does not change. This is useful when main has new commits that you need in your branch\nNo. The branch and its commits are only on your computer. To send them to GitHub, you need to push the branch:\n\n\ngit push -u origin new-plot\n\n\nBack to the questions"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-accounts",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-accounts",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Using two GitHub accounts",
-    "text": "Using two GitHub accounts\n\n\n\n\nYou may have a personal account and an Emory account. You can use both\nIf you have only one account, you do not need this slide\nTo add the second account, run gh auth login again\ngh auth status shows which account is active\ngh auth switch changes to the other account\nMore information in the GitHub CLI manual\n\n\n\nBefore you work in a repository from the other account:\n\n# Change the active account\ngh auth switch\n\n# Set your name and email for this repository\ngit config user.name \"Your Name\"\ngit config user.email \"your@emory.edu\"\n\nWithout --global, Git uses this name and email only in this repository\nThen use git push as usual\nRun gh auth switch again when you finish\n\n\nBack to the list of topics"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-old-commit",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-old-commit",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Start a branch from an old commit",
-    "text": "Start a branch from an old commit\n\n\n\n\nIn Lecture 05, we used git checkout and a hash to look at an old commit\nGit said that we were in “detached HEAD”. We were not on a branch, so it is easy to lose new commits there\nIf you want to change something in the old version, start a branch from it:\n\n\ngit log --oneline\ngit checkout -b old-version 470636f\n\n\ngit log --oneline shows the short hashes. Copy yours from there\nYour new commits are now safe in old-version, and main does not change\n\n\n\n\n\n\nTo go back to main, run git checkout main\nIn Lecture 07, we will learn how to undo commits\n\n\nBack to the list of topics"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-gists",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-gists",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "Gists",
-    "text": "Gists\n\n\n\n\nGists are small files that you can share with a link\nOn GitHub, click on the + sign in the top right corner, and then on New gist\nPaste your code or text, and save it\nYou can also create a Gist in the terminal:\n\n\ngh gist create coin.py\n\n\nGists are secret by default. Add --public if you want other people to find yours\nAnyone with the link can read a secret Gist, so never put passwords there\nGitHub keeps the old versions of your Gist\nI used this command to create the Gist in the picture\n\n\n\n\n\n\nBack to the list of topics"
-  },
-  {
-    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-actions",
-    "href": "lectures/lecture-06/06-more-git-github.html#sec-actions",
-    "title": "DATASCI 350 - Data Science Computing",
-    "section": "GitHub Actions",
-    "text": "GitHub Actions\n\n\n\n\nGitHub Actions runs code for you on GitHub’s computers\nYou write the steps in a .yml file, inside the folder .github/workflows/\nGitHub can run them after every push, or at a certain time\nPeople use it to test code, update websites, and download new data\nIt is free for public repositories\nThe picture shows one of my files. Every day, it updates a list of the repositories I like\n\n\n\n\n\n\nBack to the list of topics"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#recap-of-our-last-lecture",
@@ -6909,6 +6692,13 @@
     "text": "Adding and removing files from the repo\n\n\n\n\nIn the directory, let’s delete the 04-visualisation.py file and check the status:\n\nrm -f 04-visualisation.py\ngit status"
   },
   {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts-in-the-terminal",
+    "href": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts-in-the-terminal",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Using two GitHub accounts in the terminal",
+    "text": "Using two GitHub accounts in the terminal\n\n\n\n\nPersonal and Emory accounts? You can use both\n--global sets defaults for all repositories\nOmit it to set values for one repository only\ngh stores several accounts and switches between them\ngh auth login: log in to an account\ngh auth status: check which account is active\ngh auth switch: change the active account\ngh auth logout: log out of the current account\n\n\n\nLog in to both accounts once:\n\n# First account\ngh auth login\n\n# Second account\ngh auth login\n\n# Let Git use these logins\ngh auth setup-git\n\nIn a repository owned by the second account:\n\ngit config user.name \"Your Name\"\ngit config user.email your@emory.edu\n\n# Change the active account\ngh auth switch\ngit push\n\nRun gh auth switch again before pushing to the other account\nMore information: here and here"
+  },
+  {
     "objectID": "lectures/lecture-22/22-sql-revision.html#describe-and-summarize",
     "href": "lectures/lecture-22/22-sql-revision.html#describe-and-summarize",
     "title": "DATASCI 350 - Data Science Computing",
@@ -9860,14 +9650,14 @@
     "href": "lectures/lecture-04/04-more-command-line.html#example-run-a-shell-script",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Example: run a shell script",
-    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 25 00:53 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 25 00:53 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 25 00:53 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts"
+    "text": "Example: run a shell script\n\n\nMake the script executable with chmod +x. You only do this once\nThen run it with ./ before the name\nYou need the ./ because the shell does not search the current directory for commands\n\n\n## Make the script executable\nchmod +x create_project.sh\n\n## Run the script\n./create_project.sh\n\ntotal 0\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 31 01:05 .\ndrwxr-xr-x@ 13 dafreir  staff   416B Dec 31 01:05 ..\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 31 01:05 data\ndrwxr-xr-x@  4 dafreir  staff   128B Dec 31 01:05 docs\ndrwxr-xr-x@  5 dafreir  staff   160B Dec 31 01:05 scripts"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
     "href": "lectures/lecture-04/04-more-command-line.html#appendix-01-delete-and-list",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Delete and list",
-    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 25 00:53 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 25 00:53 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 scripts\n\n\nBack to the exercise"
+    "text": "Appendix 01: Delete and list\n\n\n# 4. Delete notes.txt from the docs folder\nrm project/docs/notes.txt\n\n# 5. List the folders in long and human-readable format\nls -lh project\n\n# 6. Delete everything\nrm -r project\n\ntotal 0\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 31 01:05 backup\ndrwxr-xr-x@ 4 dafreir  staff   128B Dec 31 01:05 data\ndrwxr-xr-x@ 3 dafreir  staff    96B Dec 31 01:05 docs\ndrwxr-xr-x@ 5 dafreir  staff   160B Dec 31 01:05 scripts\n\n\nBack to the exercise"
   },
   {
     "objectID": "lectures/lecture-04/04-more-command-line.html#appendix-02-tricky-questions",
@@ -10036,6 +9826,153 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Next class",
     "text": "Next class\n\n\nPhew! That was a lot of work! 😅\nIn Lecture 06, we will send my-project to GitHub, so please keep the folder\nWe will also create branches, merge them, and solve conflicts\nIf you want to practise at home, edit some files in my-project and make a few more commits\nPlease check that you can log in to your GitHub account before class\nQuestions?"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#when-github-rejects-your-push",
+    "href": "lectures/lecture-06/06-more-git-github.html#when-github-rejects-your-push",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "When GitHub rejects your push",
+    "text": "When GitHub rejects your push\n\n\nSometimes you run git push, and GitHub rejects it:\n\n\n ! [rejected]        main -&gt; main (fetch first)\nerror: failed to push some refs to 'https://github.com/danilofreire/my-project.git'\n\n\nThis means that GitHub has commits that you do not have on your computer. Maybe your coauthor pushed first, or you edited a file on the website\nYour work is safe. First pull the new commits, then push again:\n\n\ngit pull\ngit push\n\n\nIf git pull shows an error about “divergent branches”, run git config pull.rebase false, and pull again. We will see why soon\nGit may open a text editor with a message for the merge. Close the editor to continue. In nano, press Ctrl + X. In Vim, type :wq and press Enter\nDo not use git push --force. It can delete your coauthor’s commits"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts",
+    "href": "lectures/lecture-06/06-more-git-github.html#using-two-github-accounts",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Using two GitHub accounts",
+    "text": "Using two GitHub accounts\n\n\n\n\nYou may have a personal account and an Emory account. You can use both\nIf you have only one account, you do not need this slide\nTo add the second account, run gh auth login again\ngh auth status shows which account is active\ngh auth switch changes to the other account\nMore information in the GitHub CLI manual\n\n\n\nBefore you work in a repository from the other account:\n\n# Change the active account\ngh auth switch\n\n# Set your name and email for this repository\ngit config user.name \"Your Name\"\ngit config user.email \"your@emory.edu\"\n\nWithout --global, Git uses this name and email only in this repository\nThen use git push as usual\nRun gh auth switch again when you finish"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#push-and-pull",
+    "href": "lectures/lecture-06/06-more-git-github.html#push-and-pull",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Push and pull",
+    "text": "Push and pull\n\n\n\n\nIn Lecture 05, we used git add and git commit. They save your work only on your computer\nTo share your work, you need a remote repository. Ours will be on GitHub\ngit push sends your commits to GitHub\ngit pull brings new commits from GitHub to your computer\nThe picture shows the four commands together"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#create-a-repository-on-github",
+    "href": "lectures/lecture-06/06-more-git-github.html#create-a-repository-on-github",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Create a repository on GitHub",
+    "text": "Create a repository on GitHub\n\n\n\n\nGo to GitHub, and click on the + sign in the top right corner\nSelect New repository\nName it my-project, and choose Public\nDo not add a README, a .gitignore, or a licence. The repository must be empty, because we already have our files\nClick on Create repository\n\nOr create it in the terminal. You can run this command from any folder, because it only creates the empty repository on GitHub:\n\ngh repo create my-project --public"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#send-your-commits-to-github",
+    "href": "lectures/lecture-06/06-more-git-github.html#send-your-commits-to-github",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Send your commits to GitHub",
+    "text": "Send your commits to GitHub\n\nGitHub shows you three commands. Go to your my-project folder, and run them with your own username:\n\ngit remote add origin https://github.com/danilofreire/my-project.git\ngit branch -M main\ngit push -u origin main\n\n\n\n\ngit remote add tells Git the address of your remote repository. origin is the name we give it\ngit branch -M main names your branch main. If it already has this name, nothing changes\ngit push sends your commits to GitHub\n-u connects your main branch to the one on GitHub. Next time, you only need to type git push"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#and-voilà",
+    "href": "lectures/lecture-06/06-more-git-github.html#and-voilà",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "And voilà! 🎉",
+    "text": "And voilà! 🎉\n\nYour files and your four commits are now on GitHub. You can see my repository at https://github.com/danilofreire/my-project"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#get-new-commits-from-github",
+    "href": "lectures/lecture-06/06-more-git-github.html#get-new-commits-from-github",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Get new commits from GitHub",
+    "text": "Get new commits from GitHub\n\n\n\nTo send more commits, repeat the same steps:\n\ngit add file-name\ngit commit -m \"message\"\ngit push\n\n\nIf you always work alone, on one computer, you already know everything you need, and you can go home now 😂\nJust kidding! There is still a lot to learn!\n\n\nIf you work with other people, or use two computers, GitHub may have commits that you do not have. To get them, run:\n\ngit pull\n\n\ngit pull runs two commands for you:\n\ngit fetch downloads the new commits\ngit merge adds them to your branch\n\nLet’s see an example. I will add a file on GitHub, and then pull it"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#add-a-.gitignore-file",
+    "href": "lectures/lecture-06/06-more-git-github.html#add-a-.gitignore-file",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Add a .gitignore file",
+    "text": "Add a .gitignore file\n\n\n\n\n.gitignore is a list of files that Git should never track. You can write:\n\nThe name of a file: secrets.txt\nAll files of one type: *.csv\nA whole folder: data/\n\nUse it for large files, passwords and API keys, and results that your code can create again\nIt does not work on files that Git already tracks. To stop tracking a file, run git rm --cached file-name, and commit\nOn GitHub, I click on Add file, then on Create new file, and commit it\nYou would usually create this file in the terminal. I use GitHub here only to have something to pull 😉"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#pull-the-new-file",
+    "href": "lectures/lecture-06/06-more-git-github.html#pull-the-new-file",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Pull the new file",
+    "text": "Pull the new file\n\n\n\n\nNow GitHub has a commit that my computer does not have\nI run git pull in the my-project folder:\n\n\ngit pull\n\n\nGit downloads the commit, and .gitignore appears in my folder\nFast-forward means that there was nothing to join. Git only added the new commit after mine\nAlways run git pull before you start working. It helps you avoid problems"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#git-finds-the-conflict",
+    "href": "lectures/lecture-06/06-more-git-github.html#git-finds-the-conflict",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Git finds the conflict",
+    "text": "Git finds the conflict\n\n\n\n\nI run git pull, but GitHub and my computer both have new commits. Git asks how to join them\nThe picture shows three options. I choose the first one, which merges the two sides:\n\n\ngit config pull.rebase false\ngit pull\n\n\nYou only need to run git config once in each repository\nThe second option is a rebase. We will see it in Lecture 07\nNow Git says CONFLICT. We need to open .gitignore and solve it"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#solve-the-conflict",
+    "href": "lectures/lecture-06/06-more-git-github.html#solve-the-conflict",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Solve the conflict",
+    "text": "Solve the conflict\n\n\n\n\nOpen the file in a text editor, such as nano. Git added three lines to it:\n\n\n&lt;&lt;&lt;&lt;&lt;&lt;&lt; starts your version\n======= separates the two versions\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; ends the version from GitHub\n\n\nKeep the text you want, and delete the three lines. You can keep one version, or both\nSave the file, and commit it:\n\n\ngit add .gitignore\ngit commit -m \"merge .gitignore\"\ngit push\n\nIf you want to stop and start again, run git merge --abort\n\n\nBefore, with the two versions:\n\n\n\n\nAfter, with the version from my computer:\n\n\n\nYou can also solve conflicts in VS Code or GitHub Desktop, but it is good to know how to do it by hand 😊"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#what-is-a-branch",
+    "href": "lectures/lecture-06/06-more-git-github.html#what-is-a-branch",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "What is a branch?",
+    "text": "What is a branch?\n\n\n\n\nA branch is a separate line of commits in your repository. You can read more about it in the Git book\nYou can try new ideas in a branch without changing main\nIn the picture, Little Feature and Big Feature are branches. They start from main, and have their own commits\nIf you like the result, you can merge the branch, which adds its commits to main\nIf you do not like it, you can delete the branch\nTeams often use one branch for each task, so people do not disturb each other\n\n\n\n\n\n\n\n\nCommand\nWhat it does\n\n\n\n\ngit branch\nLists your branches\n\n\ngit checkout -b name\nCreates a branch, and goes to it\n\n\ngit checkout name\nGoes to a branch\n\n\ngit branch -d name\nDeletes a branch"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#create-a-branch",
+    "href": "lectures/lecture-06/06-more-git-github.html#create-a-branch",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Create a branch",
+    "text": "Create a branch\n\n\n\n\nCreate a branch called feature-1, and go to it:\n\n\ngit checkout -b feature-1\n\n\nCreate a file, and commit it:\n\n\necho \"This is feature-1\" &gt; feature-1.txt\ngit add feature-1.txt\ngit commit -m \"Add feature-1.txt\"\n\n\nSend the branch to GitHub:\n\n\ngit push -u origin feature-1\n\nGitHub does not know the new branch yet, so we use -u in the first push, as we did with main\n\n\n\n\n\ngit switch is a newer command for branches. git switch -c feature-1 does the same as step 1"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#merge-the-branch",
+    "href": "lectures/lecture-06/06-more-git-github.html#merge-the-branch",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Merge the branch",
+    "text": "Merge the branch\n\n\n\n\nGo back to main. If you run ls, feature-1.txt is not there!\n\n\ngit checkout main\n\n\nMerge the branch into main, and send the result to GitHub:\n\n\ngit merge feature-1\ngit push\n\n\nDelete the branch on your computer, and then on GitHub:\n\n\ngit branch -d feature-1\ngit push origin -d feature-1\n\n\n\n\n\n\ngit merge brings the other branch into the branch you are on, so go to main first\n-d is safe, because Git stops if you could lose commits. -D deletes the branch anyway, so be careful"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#start-a-branch-from-an-old-commit",
+    "href": "lectures/lecture-06/06-more-git-github.html#start-a-branch-from-an-old-commit",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Start a branch from an old commit",
+    "text": "Start a branch from an old commit\n\n\n\n\nIn Lecture 05, we used git checkout and a hash to look at an old commit\nGit said that we were in “detached HEAD”. We were not on a branch, so it is easy to lose new commits there\nIf you want to change something in the old version, start a branch from it:\n\n\ngit log --oneline\ngit checkout -b old-version 470636f\n\n\ngit log --oneline shows the short hashes. Copy yours from there\nYour new commits are now safe in old-version, and main does not change\n\n\n\n\n\n\nTo go back to main, run git checkout main\nIn Lecture 07, we will learn how to undo commits"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#clone-a-repository",
+    "href": "lectures/lecture-06/06-more-git-github.html#clone-a-repository",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Clone a repository",
+    "text": "Clone a repository\n\n\n\n\nTo clone a repository means to copy it from GitHub to your computer, with all its files and history\nUse git clone and the address of the repository:\n\n\ngit clone https://github.com/danilofreire/my-project.git\n\n\nOr use gh, which only needs the username and the name:\n\n\ngh repo clone danilofreire/my-project\n\n\nBoth commands create a folder called my-project\n\n\n\n\n\n\nI use another folder here, because I already have a my-project folder\nYou can clone any public repository. This is a good way to get someone else’s code\nBut you cannot push to it, unless the owner gives you permission\nYou only need to clone a repository once. After that, use git pull to get new commits"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#fork-a-repository",
+    "href": "lectures/lecture-06/06-more-git-github.html#fork-a-repository",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Fork a repository",
+    "text": "Fork a repository\n\n\n\n\nTo fork a repository means to copy it to your GitHub account\nThe fork is yours, so you can push to it\nYou can use it to start your own version of a project, or to suggest changes to the owner\n\nIn the picture:\n\nUpstream is the original repository\nOrigin is your fork\nLocal is the clone on your computer\nA pull request asks the owner to accept your changes. We will see it soon"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#how-to-fork",
+    "href": "lectures/lecture-06/06-more-git-github.html#how-to-fork",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "How to fork",
+    "text": "How to fork\n\n\n\nLet’s fork the code of the Apollo 11 mission! 🚀\nhttps://github.com/chrislgarry/Apollo-11\n\nOpen the repository on GitHub, and click on Fork in the top right corner\nClick on Create fork. The copy is now in your account\nClone your fork, with your own username:\n\n\ngh repo clone your-username/Apollo-11\n\nYou can also fork and clone with one command:\n\ngh repo fork chrislgarry/Apollo-11 --clone\n\nThere is no git fork command, because forks are part of GitHub, and not of Git"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#update-your-fork",
+    "href": "lectures/lecture-06/06-more-git-github.html#update-your-fork",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Update your fork",
+    "text": "Update your fork\n\n\n\n\nThe original repository may get new commits, but your fork does not update itself\nOn GitHub, open your fork, click on Sync fork, and then on Update branch\nOr do it in the terminal:\n\n\ngh repo sync your-username/Apollo-11\n\n\nBoth ways update your fork on GitHub. To update your computer too, go to the folder and run:\n\n\ngit pull\n\n\n\n\n\n\nIn the picture, the fork is 4,891 commits behind the original!\nYou can also do this with Git only. The GitHub documentation shows the steps"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#issues",
+    "href": "lectures/lecture-06/06-more-git-github.html#issues",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Issues",
+    "text": "Issues\n\n\n\n\nAn issue is a message about a repository. You can use it to report an error, suggest an idea, or make a list of tasks\nIssues do not change any files\nOn GitHub, click on the Issues tab, and then on New issue\nOr run this command inside the repository:\n\n\ngh issue create --title \"Plot is empty\" \\\n  --body \"The plot has no data\"\n\n\nThe \\ at the end of the line means that the command continues on the next line"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#gists",
+    "href": "lectures/lecture-06/06-more-git-github.html#gists",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Gists",
+    "text": "Gists\n\n\n\n\nGists are small files that you can share with a link\nOn GitHub, click on the + sign in the top right corner, and then on New gist\nPaste your code or text, and save it\nYou can also create a Gist in the terminal:\n\n\ngh gist create coin.py\n\n\nGists are secret by default. Add --public if you want other people to find yours\nAnyone with the link can read a secret Gist, so never put passwords there\nGitHub keeps the old versions of your Gist\nI used this command to create the Gist in the picture"
   },
   {
     "objectID": "lectures/lecture-07/07-practice.html#correct-your-last-commit---amend",
@@ -10400,5 +10337,180 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Mock quiz: answer 7",
     "text": "Mock quiz: answer 7\n\n\nTwo. Add tea replaces Add tae\n--amend does not edit the old commit. It creates a new one, and each commit has its own hash\n\n\nBack to the question"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-questions-01",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-questions-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: conflicts",
+    "text": "Quick questions: conflicts\n\n\nA file has 100 lines. You change line 1, and your coauthor changes line 90. You both commit, and they push first. You run git pull. Is there a conflict?\nWhat can you and your coauthor do to have fewer conflicts?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-questions-02",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-questions-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: branches",
+    "text": "Quick questions: branches\n\n\nYou are on the branch feature-1, and you run this command. Which branch changes, main or feature-1?\n\n\ngit merge main\n\n\nYou create the branch new-plot, and make two commits there, but you do not run git push. Can your coauthor see the branch on GitHub?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-extra",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-extra",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "More topics in the appendix",
+    "text": "More topics in the appendix\n\nThese topics are useful, but we do not have time for them in class. You can read about them at home:\n\nUsing two GitHub accounts, for example a personal account and an Emory account\nStarting a branch from an old commit, to change an old version of your project\nGists, to share small files with a link\nGitHub Actions, to run code on GitHub’s computers\n\nClick on a topic to go to its slide"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-answers-01",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-answers-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: conflicts",
+    "text": "Answers: conflicts\n\n\nNo. The two lines are far from each other, so Git joins the changes. The file now has your line 1 and your coauthor’s line 90\nThere are many good answers. For example:\n\n\nRun git pull before you start working\nCommit and push often, so your coauthor gets your changes early\nWork on different files, or on different parts of the same file\nTell each other what you are working on\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-answers-02",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-answers-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: branches",
+    "text": "Answers: branches\n\n\nfeature-1. Git always brings the other branch into the branch you are on, and main does not change. This is useful when main has new commits that you need in your branch\nNo. The branch and its commits are only on your computer. To send them to GitHub, you need to push the branch:\n\n\ngit push -u origin new-plot\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-accounts",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-accounts",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Using two GitHub accounts",
+    "text": "Using two GitHub accounts\n\n\n\n\nYou may have a personal account and an Emory account. You can use both\nIf you have only one account, you do not need this slide\nTo add the second account, run gh auth login again\ngh auth status shows which account is active\ngh auth switch changes to the other account\nMore information in the GitHub CLI manual\n\n\n\nBefore you work in a repository from the other account:\n\n# Change the active account\ngh auth switch\n\n# Set your name and email for this repository\ngit config user.name \"Your Name\"\ngit config user.email \"your@emory.edu\"\n\nWithout --global, Git uses this name and email only in this repository\nThen use git push as usual\nRun gh auth switch again when you finish\n\n\nBack to the list of topics"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-old-commit",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-old-commit",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Start a branch from an old commit",
+    "text": "Start a branch from an old commit\n\n\n\n\nIn Lecture 05, we used git checkout and a hash to look at an old commit\nGit said that we were in “detached HEAD”. We were not on a branch, so it is easy to lose new commits there\nIf you want to change something in the old version, start a branch from it:\n\n\ngit log --oneline\ngit checkout -b old-version 470636f\n\n\ngit log --oneline shows the short hashes. Copy yours from there\nYour new commits are now safe in old-version, and main does not change\n\n\n\n\n\n\nTo go back to main, run git checkout main\nIn Lecture 07, we will learn how to undo commits\n\n\nBack to the list of topics"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-gists",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-gists",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Gists",
+    "text": "Gists\n\n\n\n\nGists are small files that you can share with a link\nOn GitHub, click on the + sign in the top right corner, and then on New gist\nPaste your code or text, and save it\nYou can also create a Gist in the terminal:\n\n\ngh gist create coin.py\n\n\nGists are secret by default. Add --public if you want other people to find yours\nAnyone with the link can read a secret Gist, so never put passwords there\nGitHub keeps the old versions of your Gist\nI used this command to create the Gist in the picture\n\n\n\n\n\n\nBack to the list of topics"
+  },
+  {
+    "objectID": "lectures/lecture-06/06-more-git-github.html#sec-actions",
+    "href": "lectures/lecture-06/06-more-git-github.html#sec-actions",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "GitHub Actions",
+    "text": "GitHub Actions\n\n\n\n\nGitHub Actions runs code for you on GitHub’s computers\nYou write the steps in a .yml file, inside the folder .github/workflows/\nGitHub can run them after every push, or at a certain time\nPeople use it to test code, update websites, and download new data\nIt is free for public repositories\nThe picture shows one of my files. Every day, it updates a list of the repositories I like\n\n\n\n\n\n\nBack to the list of topics"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-recap",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-recap",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Brief recap",
+    "text": "Brief recap\n\n\n\n\nA terminal is the text window you type into. A shell is the program inside it that reads your commands and runs them\nThe command line gives you speed, power, reproducibility, and portability\nEvery command has the same shape: command options arguments\nOptions start with a dash, and they combine: ls -lah\npwd says where you are, ls shows what is there, cd moves you\n~ is home, . is here, .. is one level up\nman and cht.sh help you when you get stuck. If man does not work on WSL, see how to fix it"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-find",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-find",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Find files: find",
+    "text": "Find files: find\n\n\nfind searches for files and folders. It also looks in the folders inside them\nSyntax: find path(s) -options expression\n-name searches by name. Put the name in quotes:\n\n\n# \".\" is the current directory. macOS needs a path, Linux assumes \".\"\nfind . -name \"*.txt\"\n\n./sonnets.txt\n./testing/test1.txt\n./testing/test2.txt\n./survive.txt\n\n\n\n-type searches by type: f for files and d for directories\nIf you write two conditions, find uses both. This finds directories that start with “me”:\n\n\nfind . -type d -name \"me*\"\n\n./meals\n\n\nMore ways to use find"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-questions-01",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-questions-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: files",
+    "text": "Quick questions: files\n\n\nnotes.txt has two pages of text. You run touch notes.txt. Is the text still there?\nA folder has one file, report.txt, and two folders, code and figures. What does find . -type d show?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-grep",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-grep",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Search: grep",
+    "text": "Search: grep\n\n\n\n\ngrep finds lines that match a pattern\n-n (“number”) also reports the line number\nHere is the opening of Shakespeare’s Sonnet 18:\n\n\ngrep -n \"Shall I compare thee\" sonnets.txt\n\n336:  Shall I compare thee to a summer's day?\n\n\n\n-v (“invert match”) does the opposite, showing lines that do not match:\n\n\ngrep -v \"afraid\" survive.txt\n\n'Kept thinking I could never live without you by my side\n\n\n\n\n-i ignores capitals, so “AFRAID” also finds “afraid”:\n\n\ngrep -i \"AFRAID\" survive.txt\n\nAt first, I was afraid, I was petrified\n\n\n\n-c counts the lines that match:\n\n\ngrep -c \"time\" sonnets.txt\n\n57\n\n\n\nCareful: this also finds “times” and “sometimes”\n-w finds only the whole word:\n\n\ngrep -c -w \"time\" sonnets.txt\n\n41\n\n\n\nman grep lists many more options\n\nPatterns Search many files"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-sed",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-sed",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Replace text: sed",
+    "text": "Replace text: sed\n\n\nsed changes text, line by line\ns/old/new/g replaces old with new. The s means “substitute”\nThe g (“global”) replaces every match on the line, and not only the first one\nsed shows the result, but it does not change the file:\n\n\nsed 's/Project Gutenberg/Project Googleberg/g' sonnets.txt | head -n 3\n\n﻿The Project Googleberg EBook of Shakespeare's Sonnets, by William Shakespeare\n\nThis eBook is for the use of anyone anywhere at no cost and with\n\n\n\nWarning: -i edits the file in place and overwrites the original. The command is different on macOS, which needs empty quotes after -i:\n\n\n# Linux and WSL\nsed -i 's/Project Gutenberg/Project Googleberg/g' sonnets.txt\n\n# macOS\nsed -i '' 's/Project Gutenberg/Project Googleberg/g' sonnets.txt\n\nDelete and print lines"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-questions-02",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-questions-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: text",
+    "text": "Quick questions: text\n\n\nA file has three lines: Modern art, Start here, and My garden. What does grep \"art\" file.txt show?\npets.txt has one line, I have a cat. You run sed 's/cat/dog/g' pets.txt, and then cat pets.txt. Does cat show “cat” or “dog”?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-more",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-more",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "More in the appendix",
+    "text": "More in the appendix\n\n\n\nThere are more slides after the end of the lecture. You can read them at home:\n\nHow to fix man on WSL\nMore ways to use find\nPatterns with grep\nSearch many files with grep -r\nDelete and print lines with sed\nTopics that we did not cover\nBooks, tutorials, and tools\n\nThe answers to the questions and exercises are there too"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-answers-01",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-answers-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: quick questions about files",
+    "text": "Answers: quick questions about files\n\n\nYes. If the file already exists, touch does not change its contents\nIt shows ., ./code, and ./figures, in any order. -type d finds only directories, so report.txt is not there. The . is the current directory\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-answers-02",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-answers-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: quick questions about text",
+    "text": "Answers: quick questions about text\n\n\nModern art and Start here, because “Start” contains “art”. To find only the whole word, use grep -w \"art\" file.txt\nIt shows “cat”. sed shows the new text on the screen, but it does not change the file. To save the result, use &gt; and a new file name\n\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-fix-man",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-fix-man",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "How to fix man on WSL",
+    "text": "How to fix man on WSL\n\n\nOn WSL, the man command sometimes does not work\nSome Ubuntu installations leave out the manual pages to save space\n\nIf you see man: command not found, install the manual:\nsudo apt update\nsudo apt install man-db manpages\nIf you see No manual entry for ls, or a message about a “minimized” system, restore the missing pages. This takes a few minutes:\nsudo apt install unminimize\nsudo unminimize\n\nThen test it with man ls. Press q to close the manual\n\nBack to the recap"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-more-find",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-more-find",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "More ways to use find",
+    "text": "More ways to use find\n\n\n\n\n-iname ignores capitals. You can also search in more than one directory:\n\n\nfind ./ ../lecture-03/ -iname \"*.QMD\"\n\n./04-more-command-line.qmd\n../lecture-03/03-command-line.qmd\n\n\n\n-size searches by size, in k, M, or G. This finds files larger than 500 KB:\n\n\nfind . -size +500k | sort\n\n./figures/automation.gif\n./figures/bookshelf.gif\n./figures/course-repo.png\n./figures/evil-laugh.gif\n./figures/pipe.gif\n\n\n\n\nUse -or between two conditions if only one needs to be true:\n\n\nfind . -name \"*.txt\" -or -name \"*.qmd\"\n\n./sonnets.txt\n./testing/test1.txt\n./testing/test2.txt\n./04-more-command-line.qmd\n./survive.txt\n\n\n\nUse -not to exclude files:\n\n\nfind . -name \"*.txt\" -not -name \"test*\"\n\n./sonnets.txt\n./survive.txt\n\n\n\nBack to find"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-patterns",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-patterns",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Patterns with grep",
+    "text": "Patterns with grep\n\n\n\n\n[ ] finds one of the characters inside the brackets. [,.?] finds a comma, a full stop, or a question mark\n[a-z] finds any small letter, and [0-9] finds any digit\nYou can put them together: [a-zA-Z0-9] finds any letter or digit\n[^a-z] finds any character that is not a small letter\nOutside the brackets, ^ means the start of the line, and $ means the end of the line\n\n\n\nLines with no comma, full stop, or question mark, limited to the first 5:\n\n\ngrep -v \"[,.?]\" sonnets.txt | head -n 5\n\n\nThis eBook is for the use of anyone anywhere at no cost and with\nre-use it under the terms of the Project Gutenberg License included\n\n\n\nLines that start with “Title”:\n\n\ngrep \"^Title\" sonnets.txt\n\nTitle: Shakespeare's Sonnets\n\n\n\nLines that end with “day?”:\n\n\ngrep \"day?$\" sonnets.txt\n\n  Shall I compare thee to a summer's day?\n  And swear that brightness doth not grace the day?\n\n\n\nBack to grep"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-grep-r",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-grep-r",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Search many files with grep -r",
+    "text": "Search many files with grep -r\n\n\n\n\ngrep can search many files at once\nThis is how you find which file defines a function you are looking for\n\n\n## To visualise the tree structure\ntree meals\n\nmeals\n├── friday.csv\n├── mealplan.csv\n├── monday.csv\n├── saturday.csv\n├── sunday.csv\n├── thursday.csv\n├── tuesday.csv\n└── wednesday.csv\n\n1 directory, 8 files\n\n\n\n\n-r (recursive) searches a directory and everything under it. Here, every line mentioning “pasta”:\n\n\ngrep -r \"pasta\" ./meals/\n\n./meals/mealplan.csv:monday,muesli,sandwich,pasta\n./meals/monday.csv:monday,muesli,sandwich,pasta\n\n\n\n-l lists only the file names, not the matching lines:\n\n\ngrep -rl \"pasta\" ./meals/\n\n./meals/mealplan.csv\n./meals/monday.csv\n\n\n\nBack to grep"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-sed-lines",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-sed-lines",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Delete and print lines with sed",
+    "text": "Delete and print lines with sed\n\n\nsed does more than substitute. It can delete, insert, and rearrange lines\nd deletes every line that matches:\n\n\nsed '/Project Gutenberg/d' sonnets.txt\n\n\nYou can also use a line number. This deletes line 2:\n\n\nsed '2d' sonnets.txt\n\n\n-n with p prints only the lines you ask for. Here, lines 80 to 85:\n\n\nsed -n '80,85p' sonnets.txt\n\n  Look in thy glass and tell the face thou viewest\n  Now is the time that face should form another;\n  Whose fresh repair if now thou not renewest,\n  Thou dost beguile the world, unbless some mother.\n  For where is she so fair whose unear'd womb\n  Disdains the tillage of thy husbandry?\n\n\n\nTo read more about sed, check out the GNU documentation\n\nBack to sed"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-topics",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-topics",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Topics that we did not cover",
+    "text": "Topics that we did not cover\n\n\nFile permissions and the other uses of chmod. You need them when you share a computer\nEnvironment variables and SSH. We will use them in Lectures 14 and 16\nSee what your computer is doing with top and htop\nRun commands in parallel with GNU parallel. We will talk about this in Lecture 21\nAutomation: try this overview, or Code and Data for the Social Sciences\n\nBack to the list"
+  },
+  {
+    "objectID": "lectures/lecture-04/04-more-command-line.html#sec-materials",
+    "href": "lectures/lecture-04/04-more-command-line.html#sec-materials",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Books, tutorials, and tools",
+    "text": "Books, tutorials, and tools\n\nIf you want to learn more, I recommend:\n\nThe Unix Shell (Software Carpentry)\nThe Unix Workbench (Sean Kross)\nData Science at the Command Line (Jeroen Janssens)\nEffective Shell (Dave Kerr)\nUsing AWK and R to parse 25tb (Nick Strayer)\n./jq\nawk\nneovim\n\nBack to the list"
   }
 ]

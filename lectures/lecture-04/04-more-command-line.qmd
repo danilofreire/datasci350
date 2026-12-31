@@ -21,7 +21,7 @@ editor:
 
 # Recap 📚 {background-color="#1B3A6B"}
 
-## Brief recap
+## Brief recap {#sec-recap}
 
 :::{style="margin-top: 30px; font-size: 25px;"}
 
@@ -33,7 +33,7 @@ editor:
 - [Options start with a dash,]{.alert} and they combine: `ls -lah`
 - `pwd` says where you are, `ls` shows what is there, `cd` moves you
 - `~` is home, `.` is here, `..` is one level up
-- `man` and `cht.sh` help you when you get stuck
+- `man` and `cht.sh` help you when you get stuck. If `man` does not work on WSL, [see how to fix it](#sec-fix-man)
 :::
 
 :::{.column width="50%"}
@@ -43,29 +43,6 @@ editor:
 :::
 :::
 :::
-:::
-
-## WSL users: how to fix `man`
-
-:::{style="margin-top: 50px; font-size: 25px;"}
-- On [WSL](https://learn.microsoft.com/en-us/windows/wsl/about), the `man` command sometimes does not work
-- Some Ubuntu installations leave out the manual pages to save space
-
-[If you see `man: command not found`]{.alert}, install the manual:
-
-```bash
-sudo apt update
-sudo apt install man-db manpages
-```
-
-[If you see `No manual entry for ls`, or a message about a "minimized" system]{.alert}, restore the missing pages. This takes a few minutes:
-
-```bash
-sudo apt install unminimize
-sudo unminimize
-```
-
-- Then test it with `man ls`. Press `q` to close the manual
 :::
 
 ## Installing software: Homebrew
@@ -279,58 +256,38 @@ ls figures | sort -r | head -n 3
 - Each command does one job, and the data goes from left to right
 :::
 
-## Find files by name: `find`
+## Find files: `find` {#sec-find}
 
 :::{style="margin-top: 30px; font-size: 25px;"}
-- `find` locates files and directories by name, size, type, and more
+- `find` searches for files and folders. It also looks in the folders inside them
 - Syntax: `find path(s) -options expression`
-- `-name` matches a name. Put the name in quotes:
+- `-name` searches by name. Put the name in quotes:
 
 ```{bash, echo=TRUE}
 # "." is the current directory. macOS needs a path, Linux assumes "."
 find . -name "*.txt"
 ```
 
-- `-iname` does the same, but ignores capitals (case `i`nsensitive). You can also search in more than one directory:
-
-```{bash, echo=TRUE}
-find ./ ../lecture-03/ -iname "*.QMD"
-```
-:::
-
-## Other ways to search with `find`
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- `-type` searches by type: `f` for files and `d` for directories:
+- `-type` searches by type: `f` for files and `d` for directories
+- If you write two conditions, `find` uses [both]{.alert}. This finds directories that start with "me":
 
 ```{bash, echo=TRUE}
 find . -type d -name "me*"
 ```
 
-- `-size` searches by size, in `k`, `M`, or `G`. This finds files larger than 500 KB:
-
-```{bash, echo=TRUE}
-find . -size +500k | sort
-```
+[[More ways to use find]{.button}](#sec-more-find)
 :::
 
-:::{.column width="50%"}
-- If you write two conditions, `find` uses [both]{.alert}, as in the first example
-- Use `-or` if only one condition needs to be true:
+## Quick questions: files {#sec-questions-01}
 
-```{bash, echo=TRUE}
-find . -name "*.txt" -or -name "*.qmd"
-```
+:::{style="margin-top: 70px; font-size: 30px;"}
+1. `notes.txt` has two pages of text. You run `touch notes.txt`. Is the text still there?
 
-- Use `-not` to exclude files:
+2. A folder has one file, `report.txt`, and two folders, `code` and `figures`. What does `find . -type d` show?
 
-```{bash, echo=TRUE}
-find . -name "*.txt" -not -name "test*"
-```
-:::
-:::
+<br>
+
+[[Answers]{.button}](#sec-answers-01)
 :::
 
 ## File management exercise {#sec-exercise-01}
@@ -499,9 +456,9 @@ tail -n +3027 sonnets.txt
 :::
 :::
 
-## Search: `grep`
+## Search: `grep` {#sec-grep}
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
 - `grep` finds lines that match a pattern
@@ -540,70 +497,8 @@ grep -c -w "time" sonnets.txt
 ```
 
 - `man grep` lists many more options
-:::
-:::
-:::
 
-## Search for patterns with `grep`
-
-:::{style="margin-top: 30px; font-size: 23px;"}
-:::{.columns}
-:::{.column width="50%"}
-- `[ ]` finds [one]{.alert} of the characters inside the brackets. `[,.?]` finds a comma, a full stop, or a question mark
-- `[a-z]` finds any small letter, and `[0-9]` finds any digit
-- You can put them together: `[a-zA-Z0-9]` finds any letter or digit
-- `[^a-z]` finds any character that is [not]{.alert} a small letter
-- Outside the brackets, `^` means the [start of the line]{.alert}, and `$` means the [end of the line]{.alert}
-:::
-
-:::{.column width="50%"}
-- Lines with no comma, full stop, or question mark, limited to the first 5:
-
-```{bash, echo=TRUE}
-grep -v "[,.?]" sonnets.txt | head -n 5
-```
-
-- Lines that start with "Title":
-
-```{bash, echo=TRUE}
-grep "^Title" sonnets.txt
-```
-
-- Lines that end with "day?":
-
-```{bash, echo=TRUE}
-grep "day?$" sonnets.txt
-```
-:::
-:::
-:::
-
-## Search many files with `grep -r`
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- `grep` can search many files at once
-- This is how you find which file defines a function you are looking for
-
-```{bash, echo=TRUE}
-## To visualise the tree structure
-tree meals
-```
-:::
-
-:::{.column width="50%"}
-- `-r` (recursive) searches a directory and everything under it. Here, every line mentioning "pasta":
-
-```{bash, echo=TRUE}
-grep -r "pasta" ./meals/
-```
-
-- `-l` lists only the file names, not the matching lines:
-
-```{bash, echo=TRUE}
-grep -rl "pasta" ./meals/
-```
+[[Patterns]{.button}](#sec-patterns) [[Search many files]{.button}](#sec-grep-r)
 :::
 :::
 :::
@@ -623,16 +518,16 @@ grep -rl "pasta" ./meals/
 [[Answer: Appendix 02]{.button}](#sec-appendix-02)
 :::
 
-## Replace text: `sed`
+## Replace text: `sed` {#sec-sed}
 
 :::{style="margin-top: 30px; font-size: 24px;"}
 - `sed` changes text, line by line
 - `s/old/new/g` replaces `old` with `new`. The `s` means "substitute"
-- The `g` means "global": it replaces every match on the line. Without it, `sed` replaces only the first one
+- The `g` ("global") replaces every match on the line, and not only the first one
 - `sed` shows the result, but it [does not change the file]{.alert}:
 
 ```{bash, echo=TRUE}
-sed 's/Project Gutenberg/Project Googleberg/g' sonnets.txt | head -n 5
+sed 's/Project Gutenberg/Project Googleberg/g' sonnets.txt | head -n 3
 ```
 
 - [Warning]{.alert}: `-i` edits the file in place and [overwrites the original]{.alert}. The command is different on macOS, which needs empty quotes after `-i`:
@@ -644,31 +539,8 @@ sed -i 's/Project Gutenberg/Project Googleberg/g' sonnets.txt
 # macOS
 sed -i '' 's/Project Gutenberg/Project Googleberg/g' sonnets.txt
 ```
-:::
 
-## Delete and print lines with `sed`
-
-:::{style="margin-top: 30px; font-size: 25px;"}
-- `sed` does more than substitute. It can delete, insert, and rearrange lines
-- `d` deletes every line that matches:
-
-```{bash, echo=TRUE, eval=FALSE}
-sed '/Project Gutenberg/d' sonnets.txt
-```
-
-- You can also use a line number. This deletes line 2:
-
-```{bash, echo=TRUE, eval=FALSE}
-sed '2d' sonnets.txt
-```
-
-- `-n` with `p` prints only the lines you ask for. Here, lines 80 to 85:
-
-```{bash, echo=TRUE}
-sed -n '80,85p' sonnets.txt
-```
-
-- To read more about `sed`, check out the [GNU documentation](https://www.gnu.org/software/sed/manual/sed.html)
+[[Delete and print lines]{.button}](#sec-sed-lines)
 :::
 
 ## Do you want to know more about `sed`?
@@ -692,6 +564,18 @@ sed -n '80,85p' sonnets.txt
 [![](figures/evil-laugh.gif){width="150%"}](#){data-modal-type="image" data-modal-url="figures/evil-laugh.gif"}
 :::
 :::
+:::
+
+## Quick questions: text {#sec-questions-02}
+
+:::{style="margin-top: 70px; font-size: 30px;"}
+1. A file has three lines: `Modern art`, `Start here`, and `My garden`. What does `grep "art" file.txt` show?
+
+2. `pets.txt` has one line, `I have a cat`. You run `sed 's/cat/dog/g' pets.txt`, and then `cat pets.txt`. Does `cat` show "cat" or "dog"?
+
+<br>
+
+[[Answers]{.button}](#sec-answers-02)
 :::
 
 ## Edit files in the terminal: `nano`
@@ -848,41 +732,28 @@ chmod +x create_project.sh
 
 # Next steps 🚀 {background-color="#1B3A6B"}
 
-## Things we didn't cover here
+## More in the appendix {#sec-more}
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 30px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-The goal today was to [demystify the shell]{.alert}, so it does not intimidate you when it turns up again later in the course
+There are more slides after the end of the lecture. You can read them at home:
 
-Things we left out:
+- [How to fix `man` on WSL](#sec-fix-man)
+- [More ways to use `find`](#sec-more-find)
+- [Patterns with `grep`](#sec-patterns)
+- [Search many files with `grep -r`](#sec-grep-r)
+- [Delete and print lines with `sed`](#sec-sed-lines)
+- [Topics that we did not cover](#sec-topics)
+- [Books, tutorials, and tools](#sec-materials)
 
-- [File permissions](https://www.redhat.com/en/blog/linux-file-permissions-explained) and the other uses of [`chmod`](https://ss64.com/bash/chmod.html), which matter the moment you share a machine
-- [Environment variables](https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux) and [SSH](https://www.ssh.com/academy/ssh). We will use them in Lectures 14 and 16
-- Watching what your machine is doing, with [top](https://ss64.com/bash/top.html) and [htop](https://htop.dev/)
-- Running commands in parallel with [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html). We return to parallelism in Lecture 21
-- Automation: try this [overview](https://stat545.com/automation-overview.html), or [Code and Data for the Social Sciences](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf)
+The answers to the questions and exercises are there too
 :::
 
 :::{.column width="50%"}
 [![](figures/next.jpg){width="80%"}](#){data-modal-type="image" data-modal-url="figures/next.jpg"}
 :::
 :::
-:::
-
-## Additional materials
-
-:::{style="margin-top: 30px; font-size: 26px;"}
-If you want to dig deeper, check out
-
-- [The Unix Shell](https://swcarpentry.github.io/shell-novice/) (Software Carpentry)
-- [The Unix Workbench](https://seankross.com/the-unix-workbench/) (Sean Kross)
-- [Data Science at the Command Line](https://www.datascienceatthecommandline.com/) (Jeroen Janssens)
-- [Effective Shell](https://effective-shell.com/) (Dave Kerr)
-- [Using AWK and R to parse 25tb](https://livefreeordichotomize.com/posts/2019-06-04-using-awk-and-r-to-parse-25tb/) (Nick Strayer)
-- [`./jq`](https://jqlang.org/)
-- [`awk`](https://en.wikipedia.org/wiki/AWK)
-- [`neovim`](https://neovim.io/)
 :::
 
 ## Summary
@@ -892,9 +763,9 @@ If you want to dig deeper, check out
 - `cp` copies, `mv` moves or renames, and `rm` and `rmdir` delete
 - Wildcards (`*`, `?`) and braces (`{}`) help you work with many files at once
 - The pipe (`|`) sends the output of one command to the next
-- `find` searches for files by name, size, or type
+- `find` searches for files by name or type
 - `cat`, `head`, and `tail` show a file, and `wc` counts its lines and words
-- `grep` searches for text, and `sed` replaces or deletes it
+- `grep` searches for text, and `sed` replaces it
 - `>` saves the output to a file, and `>>` adds it to the end of a file
 - `for` loops repeat commands, and a [shell script]{.alert} saves them in a file
 :::
@@ -923,6 +794,30 @@ If you want to dig deeper, check out
 # Thank you very much! 😊 {background-color="#1B3A6B"}
 
 # Appendix: answers {background-color="#1B3A6B"}
+
+## Answers: quick questions about files {#sec-answers-01}
+
+:::{style="margin-top: 70px; font-size: 28px;"}
+1. Yes. If the file already exists, `touch` does not change its contents
+
+2. It shows `.`, `./code`, and `./figures`, in any order. `-type d` finds only directories, so `report.txt` is not there. The `.` is the current directory
+
+<br>
+
+[[Back to the questions]{.button}](#sec-questions-01)
+:::
+
+## Answers: quick questions about text {#sec-answers-02}
+
+:::{style="margin-top: 70px; font-size: 28px;"}
+1. `Modern art` and `Start here`, because "Start" contains "art". To find only the whole word, use `grep -w "art" file.txt`
+
+2. It shows "cat". `sed` shows the new text on the screen, but it does not change the file. To save the result, use `>` and a new file name
+
+<br>
+
+[[Back to the questions]{.button}](#sec-questions-02)
+:::
 
 ## Appendix 01: Create, rename, and copy {#sec-appendix-01}
 
@@ -992,4 +887,191 @@ grep -i -w "love" sonnets.txt | wc -l
 ```
 
 [[Back to the exercise]{.button}](#sec-exercise-02)
+:::
+
+# Appendix: more commands {background-color="#1B3A6B"}
+
+## How to fix `man` on WSL {#sec-fix-man}
+
+:::{style="margin-top: 50px; font-size: 25px;"}
+- On [WSL](https://learn.microsoft.com/en-us/windows/wsl/about), the `man` command sometimes does not work
+- Some Ubuntu installations leave out the manual pages to save space
+
+[If you see `man: command not found`]{.alert}, install the manual:
+
+```bash
+sudo apt update
+sudo apt install man-db manpages
+```
+
+[If you see `No manual entry for ls`, or a message about a "minimized" system]{.alert}, restore the missing pages. This takes a few minutes:
+
+```bash
+sudo apt install unminimize
+sudo unminimize
+```
+
+- Then test it with `man ls`. Press `q` to close the manual
+
+[[Back to the recap]{.button}](#sec-recap)
+:::
+
+## More ways to use `find` {#sec-more-find}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+- `-iname` ignores capitals. You can also search in more than one directory:
+
+```{bash, echo=TRUE}
+find ./ ../lecture-03/ -iname "*.QMD"
+```
+
+- `-size` searches by size, in `k`, `M`, or `G`. This finds files larger than 500 KB:
+
+```{bash, echo=TRUE}
+find . -size +500k | sort
+```
+:::
+
+:::{.column width="50%"}
+- Use `-or` between two conditions if only one needs to be true:
+
+```{bash, echo=TRUE}
+find . -name "*.txt" -or -name "*.qmd"
+```
+
+- Use `-not` to exclude files:
+
+```{bash, echo=TRUE}
+find . -name "*.txt" -not -name "test*"
+```
+:::
+:::
+
+[[Back to find]{.button}](#sec-find)
+:::
+
+## Patterns with `grep` {#sec-patterns}
+
+:::{style="margin-top: 30px; font-size: 23px;"}
+:::{.columns}
+:::{.column width="50%"}
+- `[ ]` finds [one]{.alert} of the characters inside the brackets. `[,.?]` finds a comma, a full stop, or a question mark
+- `[a-z]` finds any small letter, and `[0-9]` finds any digit
+- You can put them together: `[a-zA-Z0-9]` finds any letter or digit
+- `[^a-z]` finds any character that is [not]{.alert} a small letter
+- Outside the brackets, `^` means the [start of the line]{.alert}, and `$` means the [end of the line]{.alert}
+:::
+
+:::{.column width="50%"}
+- Lines with no comma, full stop, or question mark, limited to the first 5:
+
+```{bash, echo=TRUE}
+grep -v "[,.?]" sonnets.txt | head -n 5
+```
+
+- Lines that start with "Title":
+
+```{bash, echo=TRUE}
+grep "^Title" sonnets.txt
+```
+
+- Lines that end with "day?":
+
+```{bash, echo=TRUE}
+grep "day?$" sonnets.txt
+```
+:::
+:::
+
+[[Back to grep]{.button}](#sec-grep)
+:::
+
+## Search many files with `grep -r` {#sec-grep-r}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+- `grep` can search many files at once
+- This is how you find which file defines a function you are looking for
+
+```{bash, echo=TRUE}
+## To visualise the tree structure
+tree meals
+```
+:::
+
+:::{.column width="50%"}
+- `-r` (recursive) searches a directory and everything under it. Here, every line mentioning "pasta":
+
+```{bash, echo=TRUE}
+grep -r "pasta" ./meals/
+```
+
+- `-l` lists only the file names, not the matching lines:
+
+```{bash, echo=TRUE}
+grep -rl "pasta" ./meals/
+```
+:::
+:::
+
+[[Back to grep]{.button}](#sec-grep)
+:::
+
+## Delete and print lines with `sed` {#sec-sed-lines}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+- `sed` does more than substitute. It can delete, insert, and rearrange lines
+- `d` deletes every line that matches:
+
+```{bash, echo=TRUE, eval=FALSE}
+sed '/Project Gutenberg/d' sonnets.txt
+```
+
+- You can also use a line number. This deletes line 2:
+
+```{bash, echo=TRUE, eval=FALSE}
+sed '2d' sonnets.txt
+```
+
+- `-n` with `p` prints only the lines you ask for. Here, lines 80 to 85:
+
+```{bash, echo=TRUE}
+sed -n '80,85p' sonnets.txt
+```
+
+- To read more about `sed`, check out the [GNU documentation](https://www.gnu.org/software/sed/manual/sed.html)
+
+[[Back to sed]{.button}](#sec-sed)
+:::
+
+## Topics that we did not cover {#sec-topics}
+
+:::{style="margin-top: 70px; font-size: 27px;"}
+- [File permissions](https://www.redhat.com/en/blog/linux-file-permissions-explained) and the other uses of [`chmod`](https://ss64.com/bash/chmod.html). You need them when you share a computer
+- [Environment variables](https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux) and [SSH](https://www.ssh.com/academy/ssh). We will use them in Lectures 14 and 16
+- See what your computer is doing with [top](https://ss64.com/bash/top.html) and [htop](https://htop.dev/)
+- Run commands in parallel with [GNU parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html). We will talk about this in Lecture 21
+- Automation: try this [overview](https://stat545.com/automation-overview.html), or [Code and Data for the Social Sciences](https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf)
+
+[[Back to the list]{.button}](#sec-more)
+:::
+
+## Books, tutorials, and tools {#sec-materials}
+
+:::{style="margin-top: 30px; font-size: 26px;"}
+If you want to learn more, I recommend:
+
+- [The Unix Shell](https://swcarpentry.github.io/shell-novice/) (Software Carpentry)
+- [The Unix Workbench](https://seankross.com/the-unix-workbench/) (Sean Kross)
+- [Data Science at the Command Line](https://www.datascienceatthecommandline.com/) (Jeroen Janssens)
+- [Effective Shell](https://effective-shell.com/) (Dave Kerr)
+- [Using AWK and R to parse 25tb](https://livefreeordichotomize.com/posts/2019-06-04-using-awk-and-r-to-parse-25tb/) (Nick Strayer)
+- [`./jq`](https://jqlang.org/)
+- [`awk`](https://en.wikipedia.org/wiki/AWK)
+- [`neovim`](https://neovim.io/)
+
+[[Back to the list]{.button}](#sec-more)
 :::

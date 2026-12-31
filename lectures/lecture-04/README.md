@@ -10,19 +10,21 @@ Everything you can do to files, text, and repetitive work without ever touching 
 - Managing files: `mkdir`, `touch`, `rm`, `rmdir`, `cp`, and `mv`
 - Acting on many files at once with wildcards (`*`, `?`) and braces (`{}`)
 - Combining commands with pipes (`|`)
-- Finding files with `find`, by name, size, or type
+- Finding files with `find`, by name or type
 - Reading text with `cat`, `head`, `tail`, and `wc`
-- Searching with `grep`, including simple patterns, and editing with `sed`
+- Searching text with `grep` and replacing it with `sed`
 - `nano`, for quick edits inside the terminal
 - Redirects (`>`, `>>`), `for` loops, and your first shell script
 
 ## Files in this folder
 
-`sonnets.txt` holds Shakespeare's sonnets and feeds all the text examples. `create_project.sh` is the example script, and `meals/` is used to demonstrate `grep -r`.
+`sonnets.txt` holds Shakespeare's sonnets and feeds all the text examples. `create_project.sh` is the example script, and `meals/` is used to demonstrate `grep -r` in the appendix.
 
 ## Practice
 
-Two exercises: one builds and reorganises a small project, the other works on `sonnets.txt`. Solutions are in the appendix slides.
+Two exercises: one builds and reorganises a small project, the other works on `sonnets.txt`. There are also two slides with quick questions to discuss in class. All the answers are in the appendix slides.
+
+The appendix also has extra material to read at home: how to fix `man` on WSL, more ways to use `find`, `grep`, and `sed`, and a list of books and tools.
 
 Be careful with `rm -r`, `rm -rf`, and `sed -i`. All three change or delete things immediately, with no undo and no Trash. Read the path before you press Enter.
 

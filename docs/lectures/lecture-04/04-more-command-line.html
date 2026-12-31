@@ -221,7 +221,7 @@ Danilo Freire
 <h1>Recap 📚</h1>
 
 </section>
-<section id="brief-recap" class="slide level2">
+<section id="sec-recap" class="slide level2">
 <h2>Brief recap</h2>
 <div style="margin-top: 30px; font-size: 25px;">
 <div class="columns">
@@ -233,31 +233,13 @@ Danilo Freire
 <li><span class="alert">Options start with a dash,</span> and they combine: <code>ls -lah</code></li>
 <li><code>pwd</code> says where you are, <code>ls</code> shows what is there, <code>cd</code> moves you</li>
 <li><code>~</code> is home, <code>.</code> is here, <code>..</code> is one level up</li>
-<li><code>man</code> and <code>cht.sh</code> help you when you get stuck</li>
+<li><code>man</code> and <code>cht.sh</code> help you when you get stuck. If <code>man</code> does not work on WSL, <a href="#/sec-fix-man">see how to fix it</a></li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center; margin-top: -70px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/bash.png"><img data-src="figures/bash.png" style="width:60.0%"></a> <a href="#/" data-modal-type="image" data-modal-url="figures/linux-bash.png"><img data-src="figures/linux-bash.png" style="width:100.0%"></a></p>
 </div>
 </div></div>
-</div>
-</section>
-<section id="wsl-users-how-to-fix-man" class="slide level2">
-<h2>WSL users: how to fix <code>man</code></h2>
-<div style="margin-top: 50px; font-size: 25px;">
-<ul>
-<li>On <a href="https://learn.microsoft.com/en-us/windows/wsl/about">WSL</a>, the <code>man</code> command sometimes does not work</li>
-<li>Some Ubuntu installations leave out the manual pages to save space</li>
-</ul>
-<p><span class="alert">If you see <code>man: command not found</code></span>, install the manual:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="fu">sudo</span> apt update</span>
-<span id="cb1-2"><a></a><span class="fu">sudo</span> apt install man-db manpages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><span class="alert">If you see <code>No manual entry for ls</code>, or a message about a “minimized” system</span>, restore the missing pages. This takes a few minutes:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="fu">sudo</span> apt install unminimize</span>
-<span id="cb2-2"><a></a><span class="fu">sudo</span> unminimize</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Then test it with <code>man ls</code>. Press <code>q</code> to close the manual</li>
-</ul>
 </div>
 </section>
 <section id="installing-software-homebrew" class="slide level2">
@@ -269,10 +251,10 @@ Danilo Freire
 <li>Website: <a href="https://brew.sh/" class="uri">https://brew.sh/</a></li>
 </ul>
 <p><span class="alert">1. Paste this command into your terminal.</span> It may ask for your computer password. You will not see the letters when you type, and that is normal:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">/bin/bash</span> <span class="at">-c</span> <span class="st">"</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="va">)</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="ex">/bin/bash</span> <span class="at">-c</span> <span class="st">"</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-fsSL</span> https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="va">)</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><span class="alert">2. Do not close the terminal!</span> Copy and run the commands that appear under “Next steps”, so that your shell can find <code>brew</code></p>
 <p><span class="alert">3. Test it.</span> Install <code>tree</code>, a small tool that we will use later in this lecture:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a></a><span class="ex">brew</span> install tree</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="ex">brew</span> install tree</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section></section>
 <section>
@@ -308,25 +290,25 @@ Danilo Freire
 <li><code>mkdir</code> creates a folder:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a></a><span class="fu">mkdir</span> testing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="fu">mkdir</span> testing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>-p</code> also creates the parent folder, <code>testing02</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> testing02/subdir</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> testing02/subdir</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>touch</code> creates empty files. If a file already exists, its <span class="alert">contents do not change</span>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a></a><span class="fu">touch</span> testing/test1.txt testing/test2.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a></a><span class="fu">touch</span> testing/test1.txt testing/test2.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Check that it worked:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a></a><span class="fu">ls</span> testing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a></a><span class="fu">ls</span> testing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>test1.txt
 test2.txt</code></pre>
@@ -337,20 +319,20 @@ test2.txt</code></pre>
 <li><code>rm</code> deletes files:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a></a><span class="fu">rm</span> testing/test1.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a></a><span class="fu">rm</span> testing/test1.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>rmdir</code> deletes a folder, but only if it is <span class="alert">empty</span>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a></a><span class="fu">rmdir</span> testing</span>
-<span id="cb11-2"><a></a><span class="ex">rmdir:</span> testing: Directory not empty</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a></a><span class="fu">rmdir</span> testing</span>
+<span id="cb9-2"><a></a><span class="ex">rmdir:</span> testing: Directory not empty</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>rm -r</code> (<span class="alert">recursive</span>) deletes a folder and everything inside it:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a></a><span class="fu">rm</span> <span class="at">-r</span> testing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a></a><span class="fu">rm</span> <span class="at">-r</span> testing</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>rm -rf</code> (<span class="alert">force</span>) does the same, but never asks for confirmation. Check the path first!</li>
@@ -367,20 +349,20 @@ test2.txt</code></pre>
 <li><code>cp</code> copies a file. Without a new name, the copy keeps the <span class="alert">original name</span>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="fu">mkdir</span> copies</span>
-<span id="cb13-2"><a></a><span class="fu">cp</span> sonnets.txt copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a></a><span class="fu">mkdir</span> copies</span>
+<span id="cb11-2"><a></a><span class="fu">cp</span> sonnets.txt copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>You can also give the copy a <span class="alert">new name</span>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a></a><span class="fu">cp</span> sonnets.txt copies/poems.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a></a><span class="fu">cp</span> sonnets.txt copies/poems.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>To copy a folder and everything inside it, add <code>-r</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="fu">cp</span> <span class="at">-r</span> figures copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="fu">cp</span> <span class="at">-r</span> figures copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>The <code>/</code> at the end shows that <code>copies/</code> is a <span class="alert">folder</span>. If the folder does not exist, you get an error</li>
@@ -390,19 +372,19 @@ test2.txt</code></pre>
 <li><code>mv</code> moves a file to another folder:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a></a><span class="fu">mv</span> test.txt copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a></a><span class="fu">mv</span> test.txt copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>mv</code> also <span class="alert">renames</span> a file:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a></a><span class="fu">mv</span> copies/test.txt copies/test-b.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="fu">mv</span> copies/test.txt copies/test-b.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Check the result:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="fu">ls</span> copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a></a><span class="fu">ls</span> copies/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>figures
 poems.txt
@@ -424,7 +406,7 @@ test-b.txt</code></pre>
 <li><code>*</code> replaces <span class="alert">any number</span> of characters. This finds all files that end with <code>.png</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a></a><span class="fu">ls</span> figures/<span class="pp">*</span>.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="fu">ls</span> figures/<span class="pp">*</span>.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>figures/bash.png
 figures/course-repo.png
@@ -438,7 +420,7 @@ figures/nano.png</code></pre>
 <li><code>?</code> replaces <span class="alert">exactly one</span> character:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a></a><span class="fu">ls</span> figures/tim<span class="pp">?</span>.jpg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a></a><span class="fu">ls</span> figures/tim<span class="pp">?</span>.jpg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>figures/time.jpg</code></pre>
 </div>
@@ -447,7 +429,7 @@ figures/nano.png</code></pre>
 <li>Two <code>?</code> replace exactly two characters:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a></a><span class="fu">ls</span> figures/tim<span class="pp">??</span>.jpg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a></a><span class="fu">ls</span> figures/tim<span class="pp">??</span>.jpg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>figures/time2.jpg</code></pre>
 </div>
@@ -465,8 +447,8 @@ figures/nano.png</code></pre>
 <li>In Lecture 03, we used <code>ls | wc -l</code> to count files. <code>ls</code> gives one file name per line, and <code>wc -l</code> counts the lines:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a></a><span class="co"># How many files are in the "figures" directory?</span></span>
-<span id="cb26-2"><a></a><span class="fu">ls</span> figures <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a></a><span class="co"># How many files are in the "figures" directory?</span></span>
+<span id="cb24-2"><a></a><span class="fu">ls</span> figures <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      13</code></pre>
 </div>
@@ -477,8 +459,8 @@ figures/nano.png</code></pre>
 <li>You can use more than one pipe in the same line:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a></a><span class="co"># List the files, reverse the order, and keep the first three</span></span>
-<span id="cb28-2"><a></a><span class="fu">ls</span> figures <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-r</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a></a><span class="co"># List the files, reverse the order, and keep the first three</span></span>
+<span id="cb26-2"><a></a><span class="fu">ls</span> figures <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-r</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>time2.jpg
 time.jpg
@@ -490,17 +472,17 @@ pipe.gif</code></pre>
 </ul>
 </div>
 </section>
-<section id="find-files-by-name-find" class="slide level2">
-<h2>Find files by name: <code>find</code></h2>
+<section id="sec-find" class="slide level2">
+<h2>Find files: <code>find</code></h2>
 <div style="margin-top: 30px; font-size: 25px;">
 <ul>
-<li><code>find</code> locates files and directories by name, size, type, and more</li>
+<li><code>find</code> searches for files and folders. It also looks in the folders inside them</li>
 <li>Syntax: <code>find path(s) -options expression</code></li>
-<li><code>-name</code> matches a name. Put the name in quotes:</li>
+<li><code>-name</code> searches by name. Put the name in quotes:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a></a><span class="co"># "." is the current directory. macOS needs a path, Linux assumes "."</span></span>
-<span id="cb30-2"><a></a><span class="fu">find</span> . <span class="at">-name</span> <span class="st">"*.txt"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a></a><span class="co"># "." is the current directory. macOS needs a path, Linux assumes "."</span></span>
+<span id="cb28-2"><a></a><span class="fu">find</span> . <span class="at">-name</span> <span class="st">"*.txt"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>./sonnets.txt
 ./testing/test1.txt
@@ -509,70 +491,27 @@ pipe.gif</code></pre>
 </div>
 </div>
 <ul>
-<li><code>-iname</code> does the same, but ignores capitals (case <code>i</code>nsensitive). You can also search in more than one directory:</li>
+<li><code>-type</code> searches by type: <code>f</code> for files and <code>d</code> for directories</li>
+<li>If you write two conditions, <code>find</code> uses <span class="alert">both</span>. This finds directories that start with “me”:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a></a><span class="fu">find</span> ./ ../lecture-03/ <span class="at">-iname</span> <span class="st">"*.QMD"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>./04-more-command-line.qmd
-../lecture-03/03-command-line.qmd</code></pre>
-</div>
-</div>
-</div>
-</section>
-<section id="other-ways-to-search-with-find" class="slide level2">
-<h2>Other ways to search with <code>find</code></h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li><code>-type</code> searches by type: <code>f</code> for files and <code>d</code> for directories:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a></a><span class="fu">find</span> . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">"me*"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a></a><span class="fu">find</span> . <span class="at">-type</span> d <span class="at">-name</span> <span class="st">"me*"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>./meals</code></pre>
 </div>
 </div>
-<ul>
-<li><code>-size</code> searches by size, in <code>k</code>, <code>M</code>, or <code>G</code>. This finds files larger than 500 KB:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb36-1"><a></a><span class="fu">find</span> . <span class="at">-size</span> +500k <span class="kw">|</span> <span class="fu">sort</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>./figures/automation.gif
-./figures/bookshelf.gif
-./figures/course-repo.png
-./figures/evil-laugh.gif
-./figures/pipe.gif</code></pre>
+<p><a href="#/sec-more-find"><span class="button">More ways to use find</span></a></p>
 </div>
-</div>
-</div><div class="column" style="width:50%;">
-<ul>
-<li>If you write two conditions, <code>find</code> uses <span class="alert">both</span>, as in the first example</li>
-<li>Use <code>-or</code> if only one condition needs to be true:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb38-1"><a></a><span class="fu">find</span> . <span class="at">-name</span> <span class="st">"*.txt"</span> <span class="at">-or</span> <span class="at">-name</span> <span class="st">"*.qmd"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>./sonnets.txt
-./testing/test1.txt
-./testing/test2.txt
-./04-more-command-line.qmd
-./survive.txt</code></pre>
-</div>
-</div>
-<ul>
-<li>Use <code>-not</code> to exclude files:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb40-1"><a></a><span class="fu">find</span> . <span class="at">-name</span> <span class="st">"*.txt"</span> <span class="at">-not</span> <span class="at">-name</span> <span class="st">"test*"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>./sonnets.txt
-./survive.txt</code></pre>
-</div>
-</div>
-</div></div>
+</section>
+<section id="sec-questions-01" class="slide level2 scrollable">
+<h2>Quick questions: files</h2>
+<div style="margin-top: 70px; font-size: 30px;">
+<ol type="1">
+<li><p><code>notes.txt</code> has two pages of text. You run <code>touch notes.txt</code>. Is the text still there?</p></li>
+<li><p>A folder has one file, <code>report.txt</code>, and two folders, <code>code</code> and <code>figures</code>. What does <code>find . -type d</code> show?</p></li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-answers-01"><span class="button">Answers</span></a></p>
 </div>
 </section>
 <section id="sec-exercise-01" class="slide level2 scrollable">
@@ -584,20 +523,20 @@ pipe.gif</code></pre>
 <ul>
 <li>Imagine that you are a data analyst working in a new project. The project should have the following structure:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode numberSource default number-lines code-with-copy"><code class="sourceCode default"><span id="cb42-1"><a></a>project/</span>
-<span id="cb42-2"><a></a>│</span>
-<span id="cb42-3"><a></a>├── scripts/</span>
-<span id="cb42-4"><a></a>│   ├── preprocessing.py</span>
-<span id="cb42-5"><a></a>│   ├── analysis.py</span>
-<span id="cb42-6"><a></a>│   └── visualization.py</span>
-<span id="cb42-7"><a></a>│</span>
-<span id="cb42-8"><a></a>├── data/</span>
-<span id="cb42-9"><a></a>│   ├── raw_data.csv</span>
-<span id="cb42-10"><a></a>│   └── processed_data.csv</span>
-<span id="cb42-11"><a></a>│</span>
-<span id="cb42-12"><a></a>└── docs/</span>
-<span id="cb42-13"><a></a>    ├── readme.txt</span>
-<span id="cb42-14"><a></a>    └── notes.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource default number-lines code-with-copy"><code class="sourceCode default"><span id="cb32-1"><a></a>project/</span>
+<span id="cb32-2"><a></a>│</span>
+<span id="cb32-3"><a></a>├── scripts/</span>
+<span id="cb32-4"><a></a>│   ├── preprocessing.py</span>
+<span id="cb32-5"><a></a>│   ├── analysis.py</span>
+<span id="cb32-6"><a></a>│   └── visualization.py</span>
+<span id="cb32-7"><a></a>│</span>
+<span id="cb32-8"><a></a>├── data/</span>
+<span id="cb32-9"><a></a>│   ├── raw_data.csv</span>
+<span id="cb32-10"><a></a>│   └── processed_data.csv</span>
+<span id="cb32-11"><a></a>│</span>
+<span id="cb32-12"><a></a>└── docs/</span>
+<span id="cb32-13"><a></a>    ├── readme.txt</span>
+<span id="cb32-14"><a></a>    └── notes.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
 <p>Your tasks:</p>
 <ol type="1">
@@ -628,11 +567,11 @@ pipe.gif</code></pre>
 <li>For example:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb43-1"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> project/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">docs}</span></span>
-<span id="cb43-2"><a></a><span class="fu">touch</span> project/scripts/<span class="dt">{clean</span><span class="op">,</span><span class="dt">analysis</span><span class="op">,</span><span class="dt">plot}</span>.py</span>
-<span id="cb43-3"><a></a><span class="fu">touch</span> project/data/data{1..5}.csv</span>
-<span id="cb43-4"><a></a><span class="fu">touch</span> project/docs/<span class="dt">{readme.txt</span><span class="op">,</span><span class="dt">notes.txt}</span></span>
-<span id="cb43-5"><a></a><span class="fu">ls</span> project/data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> project/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">docs}</span></span>
+<span id="cb33-2"><a></a><span class="fu">touch</span> project/scripts/<span class="dt">{clean</span><span class="op">,</span><span class="dt">analysis</span><span class="op">,</span><span class="dt">plot}</span>.py</span>
+<span id="cb33-3"><a></a><span class="fu">touch</span> project/data/data{1..5}.csv</span>
+<span id="cb33-4"><a></a><span class="fu">touch</span> project/docs/<span class="dt">{readme.txt</span><span class="op">,</span><span class="dt">notes.txt}</span></span>
+<span id="cb33-5"><a></a><span class="fu">ls</span> project/data</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>data1.csv
 data2.csv
@@ -642,7 +581,7 @@ data5.csv</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb45-1"><a></a><span class="fu">ls</span> project/scripts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a></a><span class="fu">ls</span> project/scripts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>analysis.py
 clean.py
@@ -650,7 +589,7 @@ plot.py</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb47-1"><a></a><span class="fu">ls</span> project/docs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb37-1"><a></a><span class="fu">ls</span> project/docs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>notes.txt
 readme.txt</code></pre>
@@ -684,8 +623,8 @@ readme.txt</code></pre>
 <li>You installed <a href="https://github.com/Old-Man-Programmer/tree"><code>tree</code></a> with Homebrew. On Ubuntu and WSL, <code>sudo apt install tree</code> also works</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb49-1"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> book/<span class="dt">{code</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">text}</span>/chapter-{1..3} <span class="dt">\</span></span>
-<span id="cb49-2"><a></a><span class="kw">&amp;&amp;</span> <span class="ex">tree</span> book</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb39-1"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> book/<span class="dt">{code</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">text}</span>/chapter-{1..3} <span class="dt">\</span></span>
+<span id="cb39-2"><a></a><span class="kw">&amp;&amp;</span> <span class="ex">tree</span> book</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>book
 ├── code
@@ -721,14 +660,14 @@ readme.txt</code></pre>
 <li>First, download the file with <code>curl</code>. The <code>-o</code> option gives the file a name, and the <code>\</code> means that the command continues on the next line:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb51-1"><a></a><span class="ex">curl</span> <span class="at">-o</span> sonnets.txt <span class="dt">\</span></span>
-<span id="cb51-2"><a></a>https://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a></a><span class="ex">curl</span> <span class="at">-o</span> sonnets.txt <span class="dt">\</span></span>
+<span id="cb41-2"><a></a>https://raw.githubusercontent.com/danilofreire/datasci350/main/lectures/lecture-04/sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Then count:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a></a><span class="fu">wc</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb42-1"><a></a><span class="fu">wc</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    3029   20701  119751 sonnets.txt</code></pre>
 </div>
@@ -749,7 +688,7 @@ readme.txt</code></pre>
 <li><code>cat</code> shows the <span class="alert">whole</span> file, and <code>-n</code> adds line numbers:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb54-1"><a></a><span class="fu">cat</span> <span class="at">-n</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a></a><span class="fu">cat</span> <span class="at">-n</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     1  At first, I was afraid, I was petrified
      2  'Kept thinking I could never live without you by my side</code></pre>
@@ -760,7 +699,7 @@ readme.txt</code></pre>
 <li><code>head</code> shows the <span class="alert">first</span> lines. It shows 10 lines, but you can change this with <code>-n</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb56-1"><a></a><span class="fu">head</span> <span class="at">-n</span> 3 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb46-1"><a></a><span class="fu">head</span> <span class="at">-n</span> 3 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>﻿The Project Gutenberg EBook of Shakespeare's Sonnets, by William Shakespeare
 
@@ -772,7 +711,7 @@ This eBook is for the use of anyone anywhere at no cost and with</code></pre>
 <li><code>tail</code> shows the <span class="alert">last</span> lines. It also shows 10 lines, and <code>-n</code> works in the same way:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a></a><span class="fu">tail</span> <span class="at">-n</span> 1 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb48-1"><a></a><span class="fu">tail</span> <span class="at">-n</span> 1 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>subscribe to our email newsletter to hear about new eBooks.</code></pre>
 </div>
@@ -781,7 +720,7 @@ This eBook is for the use of anyone anywhere at no cost and with</code></pre>
 <li>With a <code>+</code>, <code>tail</code> starts at that line and goes to the end of the file. This starts at line 3027:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb60-1"><a></a><span class="fu">tail</span> <span class="at">-n</span> +3027 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb50-1"><a></a><span class="fu">tail</span> <span class="at">-n</span> +3027 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>including how to make donations to the Project Gutenberg Literary
 Archive Foundation, how to help produce our new eBooks, and how to
@@ -791,9 +730,9 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 </div></div>
 </div>
 </section>
-<section id="search-grep" class="slide level2">
+<section id="sec-grep" class="slide level2">
 <h2>Search: <code>grep</code></h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 30px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
@@ -802,7 +741,7 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 <li>Here is the opening of Shakespeare’s <a href="https://en.wikipedia.org/wiki/Sonnet_18">Sonnet 18</a>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb62-1"><a></a><span class="fu">grep</span> <span class="at">-n</span> <span class="st">"Shall I compare thee"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb52-1"><a></a><span class="fu">grep</span> <span class="at">-n</span> <span class="st">"Shall I compare thee"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>336:  Shall I compare thee to a summer's day?</code></pre>
 </div>
@@ -811,7 +750,7 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 <li><code>-v</code> (“invert match”) does the opposite, showing lines that do <em>not</em> match:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb64-1"><a></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"afraid"</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb54-1"><a></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"afraid"</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'Kept thinking I could never live without you by my side</code></pre>
 </div>
@@ -821,7 +760,7 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 <li><code>-i</code> ignores capitals, so “AFRAID” also finds “afraid”:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb66-1"><a></a><span class="fu">grep</span> <span class="at">-i</span> <span class="st">"AFRAID"</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb56-1"><a></a><span class="fu">grep</span> <span class="at">-i</span> <span class="st">"AFRAID"</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>At first, I was afraid, I was petrified</code></pre>
 </div>
@@ -830,7 +769,7 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 <li><code>-c</code> counts the lines that match:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb68-1"><a></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"time"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb58-1"><a></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"time"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>57</code></pre>
 </div>
@@ -840,7 +779,7 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 <li><code>-w</code> finds only the whole word:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb70-1"><a></a><span class="fu">grep</span> <span class="at">-c</span> <span class="at">-w</span> <span class="st">"time"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb60-1"><a></a><span class="fu">grep</span> <span class="at">-c</span> <span class="at">-w</span> <span class="st">"time"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>41</code></pre>
 </div>
@@ -848,102 +787,7 @@ subscribe to our email newsletter to hear about new eBooks.</code></pre>
 <ul>
 <li><code>man grep</code> lists many more options</li>
 </ul>
-</div></div>
-</div>
-</section>
-<section id="search-for-patterns-with-grep" class="slide level2">
-<h2>Search for patterns with <code>grep</code></h2>
-<div style="margin-top: 30px; font-size: 23px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li><code>[ ]</code> finds <span class="alert">one</span> of the characters inside the brackets. <code>[,.?]</code> finds a comma, a full stop, or a question mark</li>
-<li><code>[a-z]</code> finds any small letter, and <code>[0-9]</code> finds any digit</li>
-<li>You can put them together: <code>[a-zA-Z0-9]</code> finds any letter or digit</li>
-<li><code>[^a-z]</code> finds any character that is <span class="alert">not</span> a small letter</li>
-<li>Outside the brackets, <code>^</code> means the <span class="alert">start of the line</span>, and <code>$</code> means the <span class="alert">end of the line</span></li>
-</ul>
-</div><div class="column" style="width:50%;">
-<ul>
-<li>Lines with no comma, full stop, or question mark, limited to the first 5:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb72-1"><a></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"[,.?]"</span> sonnets.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-This eBook is for the use of anyone anywhere at no cost and with
-re-use it under the terms of the Project Gutenberg License included</code></pre>
-</div>
-</div>
-<ul>
-<li>Lines that start with “Title”:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb74-1"><a></a><span class="fu">grep</span> <span class="st">"^Title"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Title: Shakespeare's Sonnets</code></pre>
-</div>
-</div>
-<ul>
-<li>Lines that end with “day?”:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb76-1"><a></a><span class="fu">grep</span> <span class="st">"day?$"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Shall I compare thee to a summer's day?
-  And swear that brightness doth not grace the day?</code></pre>
-</div>
-</div>
-</div></div>
-</div>
-</section>
-<section id="search-many-files-with-grep--r" class="slide level2">
-<h2>Search many files with <code>grep -r</code></h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li><code>grep</code> can search many files at once</li>
-<li>This is how you find which file defines a function you are looking for</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb78-1"><a></a><span class="co">## To visualise the tree structure</span></span>
-<span id="cb78-2"><a></a><span class="ex">tree</span> meals</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>meals
-├── friday.csv
-├── mealplan.csv
-├── monday.csv
-├── saturday.csv
-├── sunday.csv
-├── thursday.csv
-├── tuesday.csv
-└── wednesday.csv
-
-1 directory, 8 files</code></pre>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<ul>
-<li><code>-r</code> (recursive) searches a directory and everything under it. Here, every line mentioning “pasta”:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb80-1"><a></a><span class="fu">grep</span> <span class="at">-r</span> <span class="st">"pasta"</span> ./meals/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>./meals/mealplan.csv:monday,muesli,sandwich,pasta
-./meals/monday.csv:monday,muesli,sandwich,pasta</code></pre>
-</div>
-</div>
-<ul>
-<li><code>-l</code> lists only the file names, not the matching lines:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb82-1"><a></a><span class="fu">grep</span> <span class="at">-rl</span> <span class="st">"pasta"</span> ./meals/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>./meals/mealplan.csv
-./meals/monday.csv</code></pre>
-</div>
-</div>
+<p><a href="#/sec-patterns"><span class="button">Patterns</span></a> <a href="#/sec-grep-r"><span class="button">Search many files</span></a></p>
 </div></div>
 </div>
 </section>
@@ -965,70 +809,34 @@ re-use it under the terms of the Project Gutenberg License included</code></pre>
 <p><a href="#/sec-appendix-02"><span class="button">Answer: Appendix 02</span></a></p>
 </div>
 </section>
-<section id="replace-text-sed" class="slide level2">
+<section id="sec-sed" class="slide level2">
 <h2>Replace text: <code>sed</code></h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <ul>
 <li><code>sed</code> changes text, line by line</li>
 <li><code>s/old/new/g</code> replaces <code>old</code> with <code>new</code>. The <code>s</code> means “substitute”</li>
-<li>The <code>g</code> means “global”: it replaces every match on the line. Without it, <code>sed</code> replaces only the first one</li>
+<li>The <code>g</code> (“global”) replaces every match on the line, and not only the first one</li>
 <li><code>sed</code> shows the result, but it <span class="alert">does not change the file</span>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb84-1"><a></a><span class="fu">sed</span> <span class="st">'s/Project Gutenberg/Project Googleberg/g'</span> sonnets.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb62-1"><a></a><span class="fu">sed</span> <span class="st">'s/Project Gutenberg/Project Googleberg/g'</span> sonnets.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>﻿The Project Googleberg EBook of Shakespeare's Sonnets, by William Shakespeare
 
-This eBook is for the use of anyone anywhere at no cost and with
-almost no restrictions whatsoever.  You may copy it, give it away or
-re-use it under the terms of the Project Googleberg License included</code></pre>
+This eBook is for the use of anyone anywhere at no cost and with</code></pre>
 </div>
 </div>
 <ul>
 <li><span class="alert">Warning</span>: <code>-i</code> edits the file in place and <span class="alert">overwrites the original</span>. The command is different on macOS, which needs empty quotes after <code>-i</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb86-1"><a></a><span class="co"># Linux and WSL</span></span>
-<span id="cb86-2"><a></a><span class="fu">sed</span> <span class="at">-i</span> <span class="st">'s/Project Gutenberg/Project Googleberg/g'</span> sonnets.txt</span>
-<span id="cb86-3"><a></a></span>
-<span id="cb86-4"><a></a><span class="co"># macOS</span></span>
-<span id="cb86-5"><a></a><span class="fu">sed</span> <span class="at">-i</span> <span class="st">''</span> <span class="st">'s/Project Gutenberg/Project Googleberg/g'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb64-1"><a></a><span class="co"># Linux and WSL</span></span>
+<span id="cb64-2"><a></a><span class="fu">sed</span> <span class="at">-i</span> <span class="st">'s/Project Gutenberg/Project Googleberg/g'</span> sonnets.txt</span>
+<span id="cb64-3"><a></a></span>
+<span id="cb64-4"><a></a><span class="co"># macOS</span></span>
+<span id="cb64-5"><a></a><span class="fu">sed</span> <span class="at">-i</span> <span class="st">''</span> <span class="st">'s/Project Gutenberg/Project Googleberg/g'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-</section>
-<section id="delete-and-print-lines-with-sed" class="slide level2">
-<h2>Delete and print lines with <code>sed</code></h2>
-<div style="margin-top: 30px; font-size: 25px;">
-<ul>
-<li><code>sed</code> does more than substitute. It can delete, insert, and rearrange lines</li>
-<li><code>d</code> deletes every line that matches:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb87-1"><a></a><span class="fu">sed</span> <span class="st">'/Project Gutenberg/d'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>You can also use a line number. This deletes line 2:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb88-1"><a></a><span class="fu">sed</span> <span class="st">'2d'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li><code>-n</code> with <code>p</code> prints only the lines you ask for. Here, lines 80 to 85:</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb89-1"><a></a><span class="fu">sed</span> <span class="at">-n</span> <span class="st">'80,85p'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  Look in thy glass and tell the face thou viewest
-  Now is the time that face should form another;
-  Whose fresh repair if now thou not renewest,
-  Thou dost beguile the world, unbless some mother.
-  For where is she so fair whose unear'd womb
-  Disdains the tillage of thy husbandry?</code></pre>
-</div>
-</div>
-<ul>
-<li>To read more about <code>sed</code>, check out the <a href="https://www.gnu.org/software/sed/manual/sed.html">GNU documentation</a></li>
-</ul>
+<p><a href="#/sec-sed-lines"><span class="button">Delete and print lines</span></a></p>
 </div>
 </section>
 <section id="do-you-want-to-know-more-about-sed" class="slide level2">
@@ -1047,6 +855,17 @@ re-use it under the terms of the Project Googleberg License included</code></pre
 </div><div class="column" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/evil-laugh.gif"><img data-src="figures/evil-laugh.gif" style="width:150.0%"></a></p>
 </div></div>
+</div>
+</section>
+<section id="sec-questions-02" class="slide level2 scrollable">
+<h2>Quick questions: text</h2>
+<div style="margin-top: 70px; font-size: 30px;">
+<ol type="1">
+<li><p>A file has three lines: <code>Modern art</code>, <code>Start here</code>, and <code>My garden</code>. What does <code>grep "art" file.txt</code> show?</p></li>
+<li><p><code>pets.txt</code> has one line, <code>I have a cat</code>. You run <code>sed 's/cat/dog/g' pets.txt</code>, and then <code>cat pets.txt</code>. Does <code>cat</code> show “cat” or “dog”?</p></li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-answers-02"><span class="button">Answers</span></a></p>
 </div>
 </section>
 <section id="edit-files-in-the-terminal-nano" class="slide level2">
@@ -1085,8 +904,8 @@ re-use it under the terms of the Project Googleberg License included</code></pre
 <li><code>echo</code> shows a message on the screen. To save the message, add <code>&gt;</code> and a file name:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb91-1"><a></a><span class="bu">echo</span> <span class="st">"At first, I was afraid, I was petrified"</span> <span class="op">&gt;</span> survive.txt</span>
-<span id="cb91-2"><a></a><span class="fu">find</span> survive.txt <span class="co">## Show that it now exists</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb65-1"><a></a><span class="bu">echo</span> <span class="st">"At first, I was afraid, I was petrified"</span> <span class="op">&gt;</span> survive.txt</span>
+<span id="cb65-2"><a></a><span class="fu">find</span> survive.txt <span class="co">## Show that it now exists</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -1098,8 +917,8 @@ re-use it under the terms of the Project Googleberg License included</code></pre
 <li>Mixing the two up is a common way to lose work</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb93-1"><a></a><span class="bu">echo</span> <span class="st">"'Kept thinking I could never live without you by my side"</span> <span class="op">&gt;&gt;</span> survive.txt</span>
-<span id="cb93-2"><a></a><span class="fu">cat</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb67-1"><a></a><span class="bu">echo</span> <span class="st">"'Kept thinking I could never live without you by my side"</span> <span class="op">&gt;&gt;</span> survive.txt</span>
+<span id="cb67-2"><a></a><span class="fu">cat</span> survive.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
@@ -1111,7 +930,7 @@ re-use it under the terms of the Project Googleberg License included</code></pre
 <li>You can also save the result of <code>grep</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb95-1"><a></a><span class="fu">grep</span> <span class="at">-w</span> <span class="st">"love"</span> sonnets.txt <span class="op">&gt;</span> love.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb69-1"><a></a><span class="fu">grep</span> <span class="at">-w</span> <span class="st">"love"</span> sonnets.txt <span class="op">&gt;</span> love.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1125,25 +944,25 @@ re-use it under the terms of the Project Googleberg License included</code></pre
 <li>The basic form is:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb96-1"><a></a><span class="cf">for</span> i <span class="kw">in</span> LIST</span>
-<span id="cb96-2"><a></a><span class="cf">do</span></span>
-<span id="cb96-3"><a></a>  <span class="ex">COMMAND</span> <span class="va">$i</span></span>
-<span id="cb96-4"><a></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb70-1"><a></a><span class="cf">for</span> i <span class="kw">in</span> LIST</span>
+<span id="cb70-2"><a></a><span class="cf">do</span></span>
+<span id="cb70-3"><a></a>  <span class="ex">COMMAND</span> <span class="va">$i</span></span>
+<span id="cb70-4"><a></a><span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>i</code> is a <span class="alert">variable</span>, and <code>$i</code> is its value</li>
 <li>You can write the loop on one line, with <code>;</code> between the parts:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb97-1"><a></a><span class="cf">for</span> i <span class="kw">in</span> LIST<span class="kw">;</span> <span class="cf">do</span> <span class="ex">COMMAND</span> <span class="va">$i</span><span class="kw">;</span> <span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb71-1"><a></a><span class="cf">for</span> i <span class="kw">in</span> LIST<span class="kw">;</span> <span class="cf">do</span> <span class="ex">COMMAND</span> <span class="va">$i</span><span class="kw">;</span> <span class="cf">done</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 <ul>
 <li>This loop creates four folders, from <code>dir1</code> to <code>dir4</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb98-1"><a></a><span class="cf">for</span> i <span class="kw">in</span> <span class="dt">{</span><span class="dv">1</span><span class="dt">..</span><span class="dv">4</span><span class="dt">}</span><span class="kw">;</span> <span class="cf">do</span> <span class="fu">mkdir</span> dir<span class="va">$i</span><span class="kw">;</span> <span class="cf">done</span></span>
-<span id="cb98-2"><a></a><span class="fu">ls</span> <span class="at">-d</span> dir<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb72-1"><a></a><span class="cf">for</span> i <span class="kw">in</span> <span class="dt">{</span><span class="dv">1</span><span class="dt">..</span><span class="dv">4</span><span class="dt">}</span><span class="kw">;</span> <span class="cf">do</span> <span class="fu">mkdir</span> dir<span class="va">$i</span><span class="kw">;</span> <span class="cf">done</span></span>
+<span id="cb72-2"><a></a><span class="fu">ls</span> <span class="at">-d</span> dir<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>dir1
 dir2
@@ -1157,7 +976,7 @@ dir4</code></pre>
 <li>Then delete the folders:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb100-1"><a></a><span class="fu">rm</span> <span class="at">-r</span> dir<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb74-1"><a></a><span class="fu">rm</span> <span class="at">-r</span> dir<span class="pp">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
 </div>
@@ -1191,13 +1010,13 @@ dir4</code></pre>
 <li>Paste this code into a text editor and save it as <code>create_project.sh</code>:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb101-1"><a></a><span class="co">#!/bin/bash</span></span>
-<span id="cb101-2"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> project/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">docs}</span></span>
-<span id="cb101-3"><a></a><span class="fu">touch</span> project/scripts/<span class="dt">{preprocessing</span><span class="op">,</span><span class="dt">analysis</span><span class="op">,</span><span class="dt">visualization}</span>.py</span>
-<span id="cb101-4"><a></a><span class="fu">touch</span> project/data/<span class="dt">{raw_data</span><span class="op">,</span><span class="dt">processed_data}</span>.csv</span>
-<span id="cb101-5"><a></a><span class="fu">touch</span> project/docs/<span class="dt">{readme.txt</span><span class="op">,</span><span class="dt">notes.txt}</span></span>
-<span id="cb101-6"><a></a><span class="fu">ls</span> <span class="at">-alh</span> project</span>
-<span id="cb101-7"><a></a><span class="fu">rm</span> <span class="at">-r</span> project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb75-1"><a></a><span class="co">#!/bin/bash</span></span>
+<span id="cb75-2"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> project/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">docs}</span></span>
+<span id="cb75-3"><a></a><span class="fu">touch</span> project/scripts/<span class="dt">{preprocessing</span><span class="op">,</span><span class="dt">analysis</span><span class="op">,</span><span class="dt">visualization}</span>.py</span>
+<span id="cb75-4"><a></a><span class="fu">touch</span> project/data/<span class="dt">{raw_data</span><span class="op">,</span><span class="dt">processed_data}</span>.csv</span>
+<span id="cb75-5"><a></a><span class="fu">touch</span> project/docs/<span class="dt">{readme.txt</span><span class="op">,</span><span class="dt">notes.txt}</span></span>
+<span id="cb75-6"><a></a><span class="fu">ls</span> <span class="at">-alh</span> project</span>
+<span id="cb75-7"><a></a><span class="fu">rm</span> <span class="at">-r</span> project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>The first line, <code>#!/bin/bash</code>, is the <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)">shebang</a>. It tells the system which interpreter should run the file</li>
@@ -1217,18 +1036,18 @@ dir4</code></pre>
 <li>You need the <code>./</code> because the shell does not search the current directory for commands</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb102-1"><a></a><span class="co">## Make the script executable</span></span>
-<span id="cb102-2"><a></a><span class="fu">chmod</span> +x create_project.sh</span>
-<span id="cb102-3"><a></a></span>
-<span id="cb102-4"><a></a><span class="co">## Run the script</span></span>
-<span id="cb102-5"><a></a><span class="ex">./create_project.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb76-1"><a></a><span class="co">## Make the script executable</span></span>
+<span id="cb76-2"><a></a><span class="fu">chmod</span> +x create_project.sh</span>
+<span id="cb76-3"><a></a></span>
+<span id="cb76-4"><a></a><span class="co">## Run the script</span></span>
+<span id="cb76-5"><a></a><span class="ex">./create_project.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>total 0
-drwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 .
-drwxr-xr-x@ 13 dafreir  staff   416B Dec 25 00:53 ..
-drwxr-xr-x@  4 dafreir  staff   128B Dec 25 00:53 data
-drwxr-xr-x@  4 dafreir  staff   128B Dec 25 00:53 docs
-drwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
+drwxr-xr-x@  5 dafreir  staff   160B Dec 31 01:05 .
+drwxr-xr-x@ 13 dafreir  staff   416B Dec 31 01:05 ..
+drwxr-xr-x@  4 dafreir  staff   128B Dec 31 01:05 data
+drwxr-xr-x@  4 dafreir  staff   128B Dec 31 01:05 docs
+drwxr-xr-x@  5 dafreir  staff   160B Dec 31 01:05 scripts</code></pre>
 </div>
 </div>
 </div>
@@ -1238,39 +1057,25 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <h1>Next steps 🚀</h1>
 
 </section>
-<section id="things-we-didnt-cover-here" class="slide level2">
-<h2>Things we didn’t cover here</h2>
-<div style="margin-top: 30px; font-size: 23px;">
+<section id="sec-more" class="slide level2">
+<h2>More in the appendix</h2>
+<div style="margin-top: 30px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>The goal today was to <span class="alert">demystify the shell</span>, so it does not intimidate you when it turns up again later in the course</p>
-<p>Things we left out:</p>
+<p>There are more slides after the end of the lecture. You can read them at home:</p>
 <ul>
-<li><a href="https://www.redhat.com/en/blog/linux-file-permissions-explained">File permissions</a> and the other uses of <a href="https://ss64.com/bash/chmod.html"><code>chmod</code></a>, which matter the moment you share a machine</li>
-<li><a href="https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux">Environment variables</a> and <a href="https://www.ssh.com/academy/ssh">SSH</a>. We will use them in Lectures 14 and 16</li>
-<li>Watching what your machine is doing, with <a href="https://ss64.com/bash/top.html">top</a> and <a href="https://htop.dev/">htop</a></li>
-<li>Running commands in parallel with <a href="https://www.gnu.org/software/parallel/parallel_tutorial.html">GNU parallel</a>. We return to parallelism in Lecture 21</li>
-<li>Automation: try this <a href="https://stat545.com/automation-overview.html">overview</a>, or <a href="https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf">Code and Data for the Social Sciences</a></li>
+<li><a href="#/sec-fix-man">How to fix <code>man</code> on WSL</a></li>
+<li><a href="#/sec-more-find">More ways to use <code>find</code></a></li>
+<li><a href="#/sec-patterns">Patterns with <code>grep</code></a></li>
+<li><a href="#/sec-grep-r">Search many files with <code>grep -r</code></a></li>
+<li><a href="#/sec-sed-lines">Delete and print lines with <code>sed</code></a></li>
+<li><a href="#/sec-topics">Topics that we did not cover</a></li>
+<li><a href="#/sec-materials">Books, tutorials, and tools</a></li>
 </ul>
+<p>The answers to the questions and exercises are there too</p>
 </div><div class="column" style="width:50%;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/next.jpg"><img data-src="figures/next.jpg" style="width:80.0%"></a></p>
 </div></div>
-</div>
-</section>
-<section id="additional-materials" class="slide level2">
-<h2>Additional materials</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<p>If you want to dig deeper, check out</p>
-<ul>
-<li><a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a> (Software Carpentry)</li>
-<li><a href="https://seankross.com/the-unix-workbench/">The Unix Workbench</a> (Sean Kross)</li>
-<li><a href="https://www.datascienceatthecommandline.com/">Data Science at the Command Line</a> (Jeroen Janssens)</li>
-<li><a href="https://effective-shell.com/">Effective Shell</a> (Dave Kerr)</li>
-<li><a href="https://livefreeordichotomize.com/posts/2019-06-04-using-awk-and-r-to-parse-25tb/">Using AWK and R to parse 25tb</a> (Nick Strayer)</li>
-<li><a href="https://jqlang.org/"><code>./jq</code></a></li>
-<li><a href="https://en.wikipedia.org/wiki/AWK"><code>awk</code></a></li>
-<li><a href="https://neovim.io/"><code>neovim</code></a></li>
-</ul>
 </div>
 </section>
 <section id="summary" class="slide level2">
@@ -1281,9 +1086,9 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <li><code>cp</code> copies, <code>mv</code> moves or renames, and <code>rm</code> and <code>rmdir</code> delete</li>
 <li>Wildcards (<code>*</code>, <code>?</code>) and braces (<code>{}</code>) help you work with many files at once</li>
 <li>The pipe (<code>|</code>) sends the output of one command to the next</li>
-<li><code>find</code> searches for files by name, size, or type</li>
+<li><code>find</code> searches for files by name or type</li>
 <li><code>cat</code>, <code>head</code>, and <code>tail</code> show a file, and <code>wc</code> counts its lines and words</li>
-<li><code>grep</code> searches for text, and <code>sed</code> replaces or deletes it</li>
+<li><code>grep</code> searches for text, and <code>sed</code> replaces it</li>
 <li><code>&gt;</code> saves the output to a file, and <code>&gt;&gt;</code> adds it to the end of a file</li>
 <li><code>for</code> loops repeat commands, and a <span class="alert">shell script</span> saves them in a file</li>
 </ul>
@@ -1324,22 +1129,44 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <h1>Appendix: answers</h1>
 
 </section>
+<section id="sec-answers-01" class="slide level2 scrollable">
+<h2>Answers: quick questions about files</h2>
+<div style="margin-top: 70px; font-size: 28px;">
+<ol type="1">
+<li><p>Yes. If the file already exists, <code>touch</code> does not change its contents</p></li>
+<li><p>It shows <code>.</code>, <code>./code</code>, and <code>./figures</code>, in any order. <code>-type d</code> finds only directories, so <code>report.txt</code> is not there. The <code>.</code> is the current directory</p></li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-questions-01"><span class="button">Back to the questions</span></a></p>
+</div>
+</section>
+<section id="sec-answers-02" class="slide level2 scrollable">
+<h2>Answers: quick questions about text</h2>
+<div style="margin-top: 70px; font-size: 28px;">
+<ol type="1">
+<li><p><code>Modern art</code> and <code>Start here</code>, because “Start” contains “art”. To find only the whole word, use <code>grep -w "art" file.txt</code></p></li>
+<li><p>It shows “cat”. <code>sed</code> shows the new text on the screen, but it does not change the file. To save the result, use <code>&gt;</code> and a new file name</p></li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-questions-02"><span class="button">Back to the questions</span></a></p>
+</div>
+</section>
 <section id="sec-appendix-01" class="slide level2">
 <h2>Appendix 01: Create, rename, and copy</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb104-1"><a></a><span class="co"># 1. Create the folders and the files</span></span>
-<span id="cb104-2"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> project/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">docs}</span></span>
-<span id="cb104-3"><a></a><span class="fu">touch</span> project/scripts/<span class="dt">{preprocessing</span><span class="op">,</span><span class="dt">analysis</span><span class="op">,</span><span class="dt">visualization}</span>.py</span>
-<span id="cb104-4"><a></a><span class="fu">touch</span> project/data/<span class="dt">{raw_data</span><span class="op">,</span><span class="dt">processed_data}</span>.csv</span>
-<span id="cb104-5"><a></a><span class="fu">touch</span> project/docs/<span class="dt">{readme.txt</span><span class="op">,</span><span class="dt">notes.txt}</span></span>
-<span id="cb104-6"><a></a></span>
-<span id="cb104-7"><a></a><span class="co"># 2. Rename raw_data.csv to input_data.csv</span></span>
-<span id="cb104-8"><a></a><span class="fu">mv</span> project/data/raw_data.csv project/data/input_data.csv</span>
-<span id="cb104-9"><a></a></span>
-<span id="cb104-10"><a></a><span class="co"># 3. Copy the Python files into a new backup folder</span></span>
-<span id="cb104-11"><a></a><span class="fu">mkdir</span> project/backup</span>
-<span id="cb104-12"><a></a><span class="fu">cp</span> project/scripts/<span class="pp">*</span>.py project/backup/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb78-1"><a></a><span class="co"># 1. Create the folders and the files</span></span>
+<span id="cb78-2"><a></a><span class="fu">mkdir</span> <span class="at">-p</span> project/<span class="dt">{scripts</span><span class="op">,</span><span class="dt">data</span><span class="op">,</span><span class="dt">docs}</span></span>
+<span id="cb78-3"><a></a><span class="fu">touch</span> project/scripts/<span class="dt">{preprocessing</span><span class="op">,</span><span class="dt">analysis</span><span class="op">,</span><span class="dt">visualization}</span>.py</span>
+<span id="cb78-4"><a></a><span class="fu">touch</span> project/data/<span class="dt">{raw_data</span><span class="op">,</span><span class="dt">processed_data}</span>.csv</span>
+<span id="cb78-5"><a></a><span class="fu">touch</span> project/docs/<span class="dt">{readme.txt</span><span class="op">,</span><span class="dt">notes.txt}</span></span>
+<span id="cb78-6"><a></a></span>
+<span id="cb78-7"><a></a><span class="co"># 2. Rename raw_data.csv to input_data.csv</span></span>
+<span id="cb78-8"><a></a><span class="fu">mv</span> project/data/raw_data.csv project/data/input_data.csv</span>
+<span id="cb78-9"><a></a></span>
+<span id="cb78-10"><a></a><span class="co"># 3. Copy the Python files into a new backup folder</span></span>
+<span id="cb78-11"><a></a><span class="fu">mkdir</span> project/backup</span>
+<span id="cb78-12"><a></a><span class="fu">cp</span> project/scripts/<span class="pp">*</span>.py project/backup/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>
 </div>
@@ -1348,20 +1175,20 @@ drwxr-xr-x@  5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <h2>Appendix 01: Delete and list</h2>
 <div style="margin-top: 30px; font-size: 24px;">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb105-1"><a></a><span class="co"># 4. Delete notes.txt from the docs folder</span></span>
-<span id="cb105-2"><a></a><span class="fu">rm</span> project/docs/notes.txt</span>
-<span id="cb105-3"><a></a></span>
-<span id="cb105-4"><a></a><span class="co"># 5. List the folders in long and human-readable format</span></span>
-<span id="cb105-5"><a></a><span class="fu">ls</span> <span class="at">-lh</span> project</span>
-<span id="cb105-6"><a></a></span>
-<span id="cb105-7"><a></a><span class="co"># 6. Delete everything</span></span>
-<span id="cb105-8"><a></a><span class="fu">rm</span> <span class="at">-r</span> project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb79-1"><a></a><span class="co"># 4. Delete notes.txt from the docs folder</span></span>
+<span id="cb79-2"><a></a><span class="fu">rm</span> project/docs/notes.txt</span>
+<span id="cb79-3"><a></a></span>
+<span id="cb79-4"><a></a><span class="co"># 5. List the folders in long and human-readable format</span></span>
+<span id="cb79-5"><a></a><span class="fu">ls</span> <span class="at">-lh</span> project</span>
+<span id="cb79-6"><a></a></span>
+<span id="cb79-7"><a></a><span class="co"># 6. Delete everything</span></span>
+<span id="cb79-8"><a></a><span class="fu">rm</span> <span class="at">-r</span> project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>total 0
-drwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 backup
-drwxr-xr-x@ 4 dafreir  staff   128B Dec 25 00:53 data
-drwxr-xr-x@ 3 dafreir  staff    96B Dec 25 00:53 docs
-drwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
+drwxr-xr-x@ 5 dafreir  staff   160B Dec 31 01:05 backup
+drwxr-xr-x@ 4 dafreir  staff   128B Dec 31 01:05 data
+drwxr-xr-x@ 3 dafreir  staff    96B Dec 31 01:05 docs
+drwxr-xr-x@ 5 dafreir  staff   160B Dec 31 01:05 scripts</code></pre>
 </div>
 </div>
 <p><a href="#/sec-exercise-01"><span class="button">Back to the exercise</span></a></p>
@@ -1374,7 +1201,7 @@ drwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <li>The word “time” is in 41 lines. Here are the first 5:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb107-1"><a></a><span class="fu">grep</span> <span class="at">-w</span> <span class="st">"time"</span> sonnets.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb81-1"><a></a><span class="fu">grep</span> <span class="at">-w</span> <span class="st">"time"</span> sonnets.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  But as the riper should by time decease,
   Now is the time that face should form another;
@@ -1387,13 +1214,13 @@ drwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <li>View the last 20 lines. The output is long, so it is not on this slide:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb109-1"><a></a><span class="fu">tail</span> <span class="at">-n</span> 20 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb83-1"><a></a><span class="fu">tail</span> <span class="at">-n</span> 20 sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Count the lines and the words:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb110-1"><a></a><span class="fu">wc</span> <span class="at">-lw</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb84-1"><a></a><span class="fu">wc</span> <span class="at">-lw</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    3029   20701 sonnets.txt</code></pre>
 </div>
@@ -1402,12 +1229,256 @@ drwxr-xr-x@ 5 dafreir  staff   160B Dec 25 00:53 scripts</code></pre>
 <li><span class="alert">Bonus</span>: count the lines with the word “love”, with or without capitals:</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb112-1"><a></a><span class="fu">grep</span> <span class="at">-i</span> <span class="at">-w</span> <span class="st">"love"</span> sonnets.txt <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb86-1"><a></a><span class="fu">grep</span> <span class="at">-i</span> <span class="at">-w</span> <span class="st">"love"</span> sonnets.txt <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     181</code></pre>
 </div>
 </div>
 <p><a href="#/sec-exercise-02"><span class="button">Back to the exercise</span></a></p>
+</div>
+</section></section>
+<section>
+<section id="appendix-more-commands" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Appendix: more commands</h1>
+
+</section>
+<section id="sec-fix-man" class="slide level2">
+<h2>How to fix <code>man</code> on WSL</h2>
+<div style="margin-top: 50px; font-size: 25px;">
+<ul>
+<li>On <a href="https://learn.microsoft.com/en-us/windows/wsl/about">WSL</a>, the <code>man</code> command sometimes does not work</li>
+<li>Some Ubuntu installations leave out the manual pages to save space</li>
+</ul>
+<p><span class="alert">If you see <code>man: command not found</code></span>, install the manual:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb88-1"><a></a><span class="fu">sudo</span> apt update</span>
+<span id="cb88-2"><a></a><span class="fu">sudo</span> apt install man-db manpages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="alert">If you see <code>No manual entry for ls</code>, or a message about a “minimized” system</span>, restore the missing pages. This takes a few minutes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb89-1"><a></a><span class="fu">sudo</span> apt install unminimize</span>
+<span id="cb89-2"><a></a><span class="fu">sudo</span> unminimize</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Then test it with <code>man ls</code>. Press <code>q</code> to close the manual</li>
+</ul>
+<p><a href="#/sec-recap"><span class="button">Back to the recap</span></a></p>
+</div>
+</section>
+<section id="sec-more-find" class="slide level2">
+<h2>More ways to use <code>find</code></h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><code>-iname</code> ignores capitals. You can also search in more than one directory:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb90-1"><a></a><span class="fu">find</span> ./ ../lecture-03/ <span class="at">-iname</span> <span class="st">"*.QMD"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>./04-more-command-line.qmd
+../lecture-03/03-command-line.qmd</code></pre>
+</div>
+</div>
+<ul>
+<li><code>-size</code> searches by size, in <code>k</code>, <code>M</code>, or <code>G</code>. This finds files larger than 500 KB:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb92-1"><a></a><span class="fu">find</span> . <span class="at">-size</span> +500k <span class="kw">|</span> <span class="fu">sort</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>./figures/automation.gif
+./figures/bookshelf.gif
+./figures/course-repo.png
+./figures/evil-laugh.gif
+./figures/pipe.gif</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Use <code>-or</code> between two conditions if only one needs to be true:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb94-1"><a></a><span class="fu">find</span> . <span class="at">-name</span> <span class="st">"*.txt"</span> <span class="at">-or</span> <span class="at">-name</span> <span class="st">"*.qmd"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>./sonnets.txt
+./testing/test1.txt
+./testing/test2.txt
+./04-more-command-line.qmd
+./survive.txt</code></pre>
+</div>
+</div>
+<ul>
+<li>Use <code>-not</code> to exclude files:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb96-1"><a></a><span class="fu">find</span> . <span class="at">-name</span> <span class="st">"*.txt"</span> <span class="at">-not</span> <span class="at">-name</span> <span class="st">"test*"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>./sonnets.txt
+./survive.txt</code></pre>
+</div>
+</div>
+</div></div>
+<p><a href="#/sec-find"><span class="button">Back to find</span></a></p>
+</div>
+</section>
+<section id="sec-patterns" class="slide level2">
+<h2>Patterns with <code>grep</code></h2>
+<div style="margin-top: 30px; font-size: 23px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><code>[ ]</code> finds <span class="alert">one</span> of the characters inside the brackets. <code>[,.?]</code> finds a comma, a full stop, or a question mark</li>
+<li><code>[a-z]</code> finds any small letter, and <code>[0-9]</code> finds any digit</li>
+<li>You can put them together: <code>[a-zA-Z0-9]</code> finds any letter or digit</li>
+<li><code>[^a-z]</code> finds any character that is <span class="alert">not</span> a small letter</li>
+<li>Outside the brackets, <code>^</code> means the <span class="alert">start of the line</span>, and <code>$</code> means the <span class="alert">end of the line</span></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Lines with no comma, full stop, or question mark, limited to the first 5:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb98-1"><a></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"[,.?]"</span> sonnets.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 5</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+This eBook is for the use of anyone anywhere at no cost and with
+re-use it under the terms of the Project Gutenberg License included</code></pre>
+</div>
+</div>
+<ul>
+<li>Lines that start with “Title”:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb100-1"><a></a><span class="fu">grep</span> <span class="st">"^Title"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Title: Shakespeare's Sonnets</code></pre>
+</div>
+</div>
+<ul>
+<li>Lines that end with “day?”:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb102-1"><a></a><span class="fu">grep</span> <span class="st">"day?$"</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Shall I compare thee to a summer's day?
+  And swear that brightness doth not grace the day?</code></pre>
+</div>
+</div>
+</div></div>
+<p><a href="#/sec-grep"><span class="button">Back to grep</span></a></p>
+</div>
+</section>
+<section id="sec-grep-r" class="slide level2">
+<h2>Search many files with <code>grep -r</code></h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><code>grep</code> can search many files at once</li>
+<li>This is how you find which file defines a function you are looking for</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb104-1"><a></a><span class="co">## To visualise the tree structure</span></span>
+<span id="cb104-2"><a></a><span class="ex">tree</span> meals</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>meals
+├── friday.csv
+├── mealplan.csv
+├── monday.csv
+├── saturday.csv
+├── sunday.csv
+├── thursday.csv
+├── tuesday.csv
+└── wednesday.csv
+
+1 directory, 8 files</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><code>-r</code> (recursive) searches a directory and everything under it. Here, every line mentioning “pasta”:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb106-1"><a></a><span class="fu">grep</span> <span class="at">-r</span> <span class="st">"pasta"</span> ./meals/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>./meals/mealplan.csv:monday,muesli,sandwich,pasta
+./meals/monday.csv:monday,muesli,sandwich,pasta</code></pre>
+</div>
+</div>
+<ul>
+<li><code>-l</code> lists only the file names, not the matching lines:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb108-1"><a></a><span class="fu">grep</span> <span class="at">-rl</span> <span class="st">"pasta"</span> ./meals/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>./meals/mealplan.csv
+./meals/monday.csv</code></pre>
+</div>
+</div>
+</div></div>
+<p><a href="#/sec-grep"><span class="button">Back to grep</span></a></p>
+</div>
+</section>
+<section id="sec-sed-lines" class="slide level2">
+<h2>Delete and print lines with <code>sed</code></h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<ul>
+<li><code>sed</code> does more than substitute. It can delete, insert, and rearrange lines</li>
+<li><code>d</code> deletes every line that matches:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb110-1"><a></a><span class="fu">sed</span> <span class="st">'/Project Gutenberg/d'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>You can also use a line number. This deletes line 2:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb111-1"><a></a><span class="fu">sed</span> <span class="st">'2d'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>-n</code> with <code>p</code> prints only the lines you ask for. Here, lines 80 to 85:</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb112-1"><a></a><span class="fu">sed</span> <span class="at">-n</span> <span class="st">'80,85p'</span> sonnets.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Look in thy glass and tell the face thou viewest
+  Now is the time that face should form another;
+  Whose fresh repair if now thou not renewest,
+  Thou dost beguile the world, unbless some mother.
+  For where is she so fair whose unear'd womb
+  Disdains the tillage of thy husbandry?</code></pre>
+</div>
+</div>
+<ul>
+<li>To read more about <code>sed</code>, check out the <a href="https://www.gnu.org/software/sed/manual/sed.html">GNU documentation</a></li>
+</ul>
+<p><a href="#/sec-sed"><span class="button">Back to sed</span></a></p>
+</div>
+</section>
+<section id="sec-topics" class="slide level2">
+<h2>Topics that we did not cover</h2>
+<div style="margin-top: 70px; font-size: 27px;">
+<ul>
+<li><a href="https://www.redhat.com/en/blog/linux-file-permissions-explained">File permissions</a> and the other uses of <a href="https://ss64.com/bash/chmod.html"><code>chmod</code></a>. You need them when you share a computer</li>
+<li><a href="https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-linux">Environment variables</a> and <a href="https://www.ssh.com/academy/ssh">SSH</a>. We will use them in Lectures 14 and 16</li>
+<li>See what your computer is doing with <a href="https://ss64.com/bash/top.html">top</a> and <a href="https://htop.dev/">htop</a></li>
+<li>Run commands in parallel with <a href="https://www.gnu.org/software/parallel/parallel_tutorial.html">GNU parallel</a>. We will talk about this in Lecture 21</li>
+<li>Automation: try this <a href="https://stat545.com/automation-overview.html">overview</a>, or <a href="https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf">Code and Data for the Social Sciences</a></li>
+</ul>
+<p><a href="#/sec-more"><span class="button">Back to the list</span></a></p>
+</div>
+</section>
+<section id="sec-materials" class="slide level2">
+<h2>Books, tutorials, and tools</h2>
+<div style="margin-top: 30px; font-size: 26px;">
+<p>If you want to learn more, I recommend:</p>
+<ul>
+<li><a href="https://swcarpentry.github.io/shell-novice/">The Unix Shell</a> (Software Carpentry)</li>
+<li><a href="https://seankross.com/the-unix-workbench/">The Unix Workbench</a> (Sean Kross)</li>
+<li><a href="https://www.datascienceatthecommandline.com/">Data Science at the Command Line</a> (Jeroen Janssens)</li>
+<li><a href="https://effective-shell.com/">Effective Shell</a> (Dave Kerr)</li>
+<li><a href="https://livefreeordichotomize.com/posts/2019-06-04-using-awk-and-r-to-parse-25tb/">Using AWK and R to parse 25tb</a> (Nick Strayer)</li>
+<li><a href="https://jqlang.org/"><code>./jq</code></a></li>
+<li><a href="https://en.wikipedia.org/wiki/AWK"><code>awk</code></a></li>
+<li><a href="https://neovim.io/"><code>neovim</code></a></li>
+</ul>
+<p><a href="#/sec-more"><span class="button">Back to the list</span></a></p>
 </div>
 
 

@@ -349,10 +349,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#the-two-file-systems" id="toc-the-two-file-systems" class="nav-link" data-scroll-target="#the-two-file-systems">The two file systems</a></li>
   <li><a href="#using-wsl-with-vs-code" id="toc-using-wsl-with-vs-code" class="nav-link" data-scroll-target="#using-wsl-with-vs-code">Using WSL with VS Code</a></li>
-  <li><a href="#installing-python-in-ubuntu" id="toc-installing-python-in-ubuntu" class="nav-link" data-scroll-target="#installing-python-in-ubuntu">Installing Python in Ubuntu</a>
-  <ul class="collapse">
+  <li><a href="#installing-python-in-ubuntu" id="toc-installing-python-in-ubuntu" class="nav-link" data-scroll-target="#installing-python-in-ubuntu">Installing Python in Ubuntu</a></li>
   <li><a href="#git-and-quarto" id="toc-git-and-quarto" class="nav-link" data-scroll-target="#git-and-quarto">Git and Quarto</a></li>
-  </ul></li>
   <li><a href="#everyday-commands" id="toc-everyday-commands" class="nav-link" data-scroll-target="#everyday-commands">Everyday commands</a></li>
   <li><a href="#when-something-goes-wrong" id="toc-when-something-goes-wrong" class="nav-link" data-scroll-target="#when-something-goes-wrong">When something goes wrong</a></li>
   <li><a href="#going-further" id="toc-going-further" class="nav-link" data-scroll-target="#going-further">Going further</a></li>
@@ -502,29 +500,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Install the packages the course uses:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> install pandas matplotlib jupyter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="git-and-quarto" class="level2">
-<h2 class="anchored" data-anchor-id="git-and-quarto">Git and Quarto</h2>
+</section>
+<section id="git-and-quarto" class="level1">
+<h1>Git and Quarto</h1>
 <p>Ubuntu ships with Git. Confirm it and set your identity, using the same details as your GitHub account:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">"Your Name"</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">"your.email@emory.edu"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Quarto needs a few more steps. Do not download it with your Windows browser: the file lands in your Windows Downloads folder, and you then have to find it from Linux. Copy the link instead, and let Ubuntu do the downloading. The file then arrives in the folder you are already standing in.</p>
-<p>Open <a href="https://quarto.org/docs/get-started/" class="uri">https://quarto.org/docs/get-started/</a> in your browser. Find the download button for Ubuntu.</p>
-<p>Right-click that button. Select “Copy link address”. Do not click it.</p>
-<p>Return to the Ubuntu terminal. Move to your home directory:</p>
+<p>Install Quarto inside Ubuntu, and not with the Windows installer, so that it works together with Git and your Linux files.</p>
+<p>First, go to your home directory:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Type <code>wget</code>, then paste the link. In most terminals you paste with a right-click, or with <code>Ctrl+Shift+V</code>. The command will look like the one below, with a different version number:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://github.com/quarto-dev/quarto-cli/releases/download/v1.10.18/quarto-1.10.18-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Press Enter. Ubuntu downloads the file into your home directory.</p>
-<p>Check the exact file name that arrived:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="pp">*</span>.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Install it, using the name <code>ls</code> just reported:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dpkg <span class="at">-i</span> quarto-1.10.18-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Confirm the installation:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>curl -LO</code> does the same job as <code>wget</code> if <code>wget</code> is missing. The <code>-L</code> follows redirects and the <code>-O</code> keeps the original file name.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LO</span> https://github.com/quarto-dev/quarto-cli/releases/download/v1.10.18/quarto-1.10.18-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
+<p>Then download the latest version of Quarto and install it. These are the same commands that you will see in Lecture 10:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://quarto.org/download/latest/quarto-linux-amd64.deb</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./quarto-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ubuntu will ask for your Linux password. Do not forget the <code>./</code> before the file name, because it tells <code>apt</code> that the file is in the current folder.</p>
+<p>Check that Quarto works:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can now delete the file that you downloaded:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> quarto-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To update Quarto in the future, run the same <code>wget</code> and <code>apt</code> commands again.</p>
+<p>If Ubuntu says that <code>wget</code> is not installed, run <code>sudo apt install wget</code> and try again.</p>
 </section>
 <section id="everyday-commands" class="level1">
 <h1>Everyday commands</h1>

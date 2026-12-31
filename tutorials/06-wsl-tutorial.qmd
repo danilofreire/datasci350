@@ -206,7 +206,7 @@ Install the packages the course uses:
 conda install pandas matplotlib jupyter
 ```
 
-## Git and Quarto
+# Git and Quarto
 
 Ubuntu ships with Git. Confirm it and set your identity, using the same details as your GitHub account:
 
@@ -216,49 +216,38 @@ git config --global user.name "Your Name"
 git config --global user.email "your.email@emory.edu"
 ```
 
-Quarto needs a few more steps. Do not download it with your Windows browser: the file lands in your Windows Downloads folder, and you then have to find it from Linux. Copy the link instead, and let Ubuntu do the downloading. The file then arrives in the folder you are already standing in.
+Install Quarto inside Ubuntu, and not with the Windows installer, so that it works together with Git and your Linux files.
 
-Open <https://quarto.org/docs/get-started/> in your browser. Find the download button for Ubuntu.
-
-Right-click that button. Select "Copy link address". Do not click it.
-
-Return to the Ubuntu terminal. Move to your home directory:
+First, go to your home directory:
 
 ```bash
 cd ~
 ```
 
-Type `wget `, then paste the link. In most terminals you paste with a right-click, or with `Ctrl+Shift+V`. The command will look like the one below, with a different version number:
+Then download the latest version of Quarto and install it. These are the same commands that you will see in Lecture 10:
 
 ```bash
-wget https://github.com/quarto-dev/quarto-cli/releases/download/v1.10.18/quarto-1.10.18-linux-amd64.deb
+wget https://quarto.org/download/latest/quarto-linux-amd64.deb
+sudo apt install ./quarto-linux-amd64.deb
 ```
 
-Press Enter. Ubuntu downloads the file into your home directory.
+Ubuntu will ask for your Linux password. Do not forget the `./` before the file name, because it tells `apt` that the file is in the current folder.
 
-Check the exact file name that arrived:
+Check that Quarto works:
 
 ```bash
-ls *.deb
+quarto check
 ```
 
-Install it, using the name `ls` just reported:
+You can now delete the file that you downloaded:
 
 ```bash
-sudo dpkg -i quarto-1.10.18-linux-amd64.deb
+rm quarto-linux-amd64.deb
 ```
 
-Confirm the installation:
+To update Quarto in the future, run the same `wget` and `apt` commands again.
 
-```bash
-quarto --version
-```
-
-`curl -LO` does the same job as `wget` if `wget` is missing. The `-L` follows redirects and the `-O` keeps the original file name.
-
-```bash
-curl -LO https://github.com/quarto-dev/quarto-cli/releases/download/v1.10.18/quarto-1.10.18-linux-amd64.deb
-```
+If Ubuntu says that `wget` is not installed, run `sudo apt install wget` and try again.
 
 # Everyday commands
 

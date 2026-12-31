@@ -259,9 +259,9 @@ git pull
   - All files of one type: `*.csv`
   - A whole folder: `data/`
 - Use it for large files, passwords and API keys, and results that your code can create again
-- It does not work on files that [Git already tracks]{.alert}. To stop tracking a file, run `git rm --cached file-name`, and commit
-- On GitHub, I click on `Add file`, then on `Create new file`, and commit it
-- You would usually create this file [in the terminal]{.alert}. I use GitHub here only to have something to `pull` 😉
+- It does not work on files that [Git already tracks]{.alert}. If you committed `data.csv` yesterday, and you add it to `.gitignore` today, Git still tracks it
+- To stop this, run `git rm --cached data.csv`, and commit
+- You would usually create this file [in the terminal]{.alert}. Here, I use `Add file` on GitHub, only to have something to `pull` 😉
 :::
 
 :::{.column width="50%"}

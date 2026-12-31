@@ -9881,7 +9881,7 @@
     "href": "lectures/lecture-06/06-more-git-github.html#add-a-.gitignore-file",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Add a .gitignore file",
-    "text": "Add a .gitignore file\n\n\n\n\n.gitignore is a list of files that Git should never track. You can write:\n\nThe name of a file: secrets.txt\nAll files of one type: *.csv\nA whole folder: data/\n\nUse it for large files, passwords and API keys, and results that your code can create again\nIt does not work on files that Git already tracks. To stop tracking a file, run git rm --cached file-name, and commit\nOn GitHub, I click on Add file, then on Create new file, and commit it\nYou would usually create this file in the terminal. I use GitHub here only to have something to pull 😉"
+    "text": "Add a .gitignore file\n\n\n\n\n.gitignore is a list of files that Git should never track. You can write:\n\nThe name of a file: secrets.txt\nAll files of one type: *.csv\nA whole folder: data/\n\nUse it for large files, passwords and API keys, and results that your code can create again\nIt does not work on files that Git already tracks. If you committed data.csv yesterday, and you add it to .gitignore today, Git still tracks it\nTo stop this, run git rm --cached data.csv, and commit\nYou would usually create this file in the terminal. Here, I use Add file on GitHub, only to have something to pull 😉"
   },
   {
     "objectID": "lectures/lecture-06/06-more-git-github.html#pull-the-new-file",

@@ -438,9 +438,9 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <li>A whole folder: <code>data/</code></li>
 </ul></li>
 <li>Use it for large files, passwords and API keys, and results that your code can create again</li>
-<li>It does not work on files that <span class="alert">Git already tracks</span>. To stop tracking a file, run <code>git rm --cached file-name</code>, and commit</li>
-<li>On GitHub, I click on <code>Add file</code>, then on <code>Create new file</code>, and commit it</li>
-<li>You would usually create this file <span class="alert">in the terminal</span>. I use GitHub here only to have something to <code>pull</code> 😉</li>
+<li>It does not work on files that <span class="alert">Git already tracks</span>. If you committed <code>data.csv</code> yesterday, and you add it to <code>.gitignore</code> today, Git still tracks it</li>
+<li>To stop this, run <code>git rm --cached data.csv</code>, and commit</li>
+<li>You would usually create this file <span class="alert">in the terminal</span>. Here, I use <code>Add file</code> on GitHub, only to have something to <code>pull</code> 😉</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center; margin-top: -25px;">

@@ -68,14 +68,15 @@ git config --global init.defaultBranch main
 :::{.column width="50%"}
 Today we will cover
 
-- The [GitHub CLI](https://cli.github.com/) (`gh`), and using two GitHub accounts
+- The [GitHub CLI](https://cli.github.com/) (`gh`)
 - How to `push` and `pull` changes
 - How to use `.gitignore` to avoid tracking certain files
 - How to solve a merge conflict
 - Creating and managing branches
 - How to `clone` and `fork` repositories
 - How to create `issues` and `pull requests`
-- Other cool GitHub features, such as [Gists](https://gist.github.com), [Pages](https://pages.github.com), and [Actions](https://github.com/features/actions)
+- How to create a website with [GitHub Pages](https://pages.github.com)
+- Where to find [more topics](#sec-extra) to read at home
 :::
 
 :::{.column width="50%"}
@@ -117,40 +118,6 @@ gh auth login
 :::{style="text-align: center; margin-top: -10px;"}
 [![](figures/gh-auth-login.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/gh-auth-login.png"}
 :::
-:::
-:::
-:::
-
-## Using two GitHub accounts
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- You may have a personal account and an Emory account. You can use both
-- [If you have only one account, you do not need this slide]{.alert}
-- To add the second account, run `gh auth login` again
-- `gh auth status` shows which account is active
-- `gh auth switch` changes to the other account
-- More information in the [GitHub CLI manual](https://cli.github.com/manual/gh_auth_switch)
-:::
-
-:::{.column width="50%"}
-:::{style="margin-top: -20px;"}
-Before you work in a repository from the other account:
-:::
-
-```{verbatim}
-# Change the active account
-gh auth switch
-
-# Set your name and email for this repository
-git config user.name "Your Name"
-git config user.email "your@emory.edu"
-```
-
-- Without `--global`, Git uses this name and email [only in this repository]{.alert}
-- Then use `git push` as usual
-- Run `gh auth switch` again when you finish
 :::
 :::
 :::
@@ -403,11 +370,18 @@ On GitHub:
 :::{style="margin-top: 30px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-- I run `git pull`, and Git asks how to join the two histories. There are three options:
-  - `git config pull.rebase false` [merges]{.alert} them. This is the safest choice
-  - `git config pull.rebase true` puts your commits after the ones from GitHub. This is a [rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing), and we will see it in Lecture 07
-  - `git config pull.ff only` stops if both sides have new commits
-- I choose the first option, and run `git pull` again
+- I run `git pull`, but GitHub and my computer both have new commits. Git asks how to join them
+- The picture shows three options. I choose the first one, which [merges]{.alert} the two sides:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git config pull.rebase false
+git pull
+```
+:::
+
+- You only need to run `git config` once in each repository
+- The second option is a [rebase](https://git-scm.com/book/en/v2/Git-Branching-Rebasing). We will see it in Lecture 07
 - Now Git says `CONFLICT`. We need to open `.gitignore` and solve it
 :::
 
@@ -462,6 +436,18 @@ After, with the version from my computer:
 You can also solve conflicts in [VS Code](https://code.visualstudio.com/docs/sourcecontrol/overview) or [GitHub Desktop](https://desktop.github.com), but it is good to know how to do it by hand 😊
 :::
 :::
+:::
+
+## Quick questions: conflicts {#sec-questions-01}
+
+:::{style="margin-top: 70px; font-size: 28px;"}
+1. A file has 100 lines. You change line 1, and your coauthor changes line 90. You both commit, and they push first. You run `git pull`. Is there a conflict?
+
+2. What can you and your coauthor do to have fewer conflicts?
+
+<br>
+
+[[Answers]{.button}](#sec-answers-01)
 :::
 
 # Branches 🌿 {background-color="#1B3A6B"}
@@ -575,41 +561,28 @@ git push origin -d feature-1
 [![](figures/merge-branch.png){width="80%"}](#){data-modal-type="image" data-modal-url="figures/merge-branch.png"}
 :::
 
-- `git merge` brings the other branch into [the branch you are on]{.alert}, so always go to `main` first
+- `git merge` brings the other branch into [the branch you are on]{.alert}, so go to `main` first
 - `-d` is safe, because Git stops if you could lose commits. `-D` deletes the branch anyway, so [be careful]{.alert}
 :::
 :::
 :::
 
-## Start a branch from an old commit
+## Quick questions: branches {#sec-questions-02}
 
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- In Lecture 05, we used `git checkout` and a hash to look at an old commit
-- Git said that we were in ["detached HEAD"]{.alert}. We were not on a branch, so it is easy to lose new commits there
-- If you want to [change something]{.alert} in the old version, start a branch from it:
+:::{style="margin-top: 70px; font-size: 28px;"}
+1. You are on the branch `feature-1`, and you run this command. Which branch changes, `main` or `feature-1`?
 
 :::{style="margin: 18px 0px;"}
 ```{verbatim}
-git log --oneline
-git checkout -b old-version 470636f
+git merge main
 ```
 :::
 
-- `git log --oneline` shows the short hashes. Copy yours from there
-- Your new commits are now safe in `old-version`, and `main` does not change
-:::
+2. You create the branch `new-plot`, and make two commits there, but you do not run `git push`. Can your coauthor see the branch on GitHub?
 
-:::{.column width="50%"}
-:::{style="text-align: center; margin-top: -25px;"}
-[![](figures/git-checkout.png){width="88%"}](#){data-modal-type="image" data-modal-url="figures/git-checkout.png"}
-:::
+<br>
 
-- To go back to `main`, run `git checkout main`
-- In Lecture 07, we will learn how to undo commits
-:::
-:::
+[[Answers]{.button}](#sec-answers-02)
 :::
 
 # Fork and clone 🍴 {background-color="#1B3A6B"}
@@ -810,38 +783,6 @@ gh pr create --title "Fix the plot" \
 :::
 :::
 
-# Other cool GitHub features 🌟🐙 {background-color="#1B3A6B"}
-
-## Gists
-
-:::{style="margin-top: 30px; font-size: 23px;"}
-:::{.columns}
-:::{.column width="50%"}
-- [Gists](https://gist.github.com) are small files that you can share with a link
-- On GitHub, click on the `+` sign in the top right corner, and then on `New gist`
-- Paste your code or text, and save it
-- You can also create a Gist in the terminal:
-
-:::{style="margin: 18px 0px;"}
-```{verbatim}
-gh gist create coin.py
-```
-:::
-
-- Gists are [secret]{.alert} by default. Add `--public` if you want other people to find yours
-- [Anyone with the link can read a secret Gist]{.alert}, so never put passwords there
-- GitHub keeps the old versions of your Gist
-- I used this command to create [the Gist in the picture](https://gist.github.com/danilofreire/40645b22810548a274b7fc63ae0524bb)
-:::
-
-:::{.column width="50%"}
-:::{style="text-align: center; margin-top: -25px;"}
-[![](figures/gist-coin.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/gist-coin.png"}
-:::
-:::
-:::
-:::
-
 ## GitHub Pages
 
 :::{style="margin-top: 30px; font-size: 23px;"}
@@ -868,25 +809,17 @@ GitHub has [ready-made themes](https://pages.github.com/themes), such as this on
 :::
 :::
 
-## GitHub Actions
+## More topics in the appendix {#sec-extra}
 
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="45%"}
-- [GitHub Actions](https://github.com/features/actions) runs code for you on GitHub's computers
-- You write the steps in a `.yml` file, inside the folder `.github/workflows/`
-- GitHub can run them after every push, or at a certain time
-- People use it to test code, update websites, and download new data
-- It is [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
-- The picture shows one of my files. Every day, it updates [a list of the repositories I like](https://github.com/danilofreire/awesome-stars)
-:::
+:::{style="margin-top: 70px; font-size: 26px;"}
+These topics are useful, but we do not have time for them in class. You can read about them at home:
 
-:::{.column width="55%"}
-:::{style="text-align: center; margin-top: -25px;"}
-[![](figures/actions2.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/actions2.png"}
-:::
-:::
-:::
+- [Using two GitHub accounts](#sec-accounts), for example a personal account and an Emory account
+- [Starting a branch from an old commit](#sec-old-commit), to change an old version of your project
+- [Gists](#sec-gists), to share small files with a link
+- [GitHub Actions](#sec-actions), to run code on GitHub's computers
+
+Click on a topic to go to its slide
 :::
 
 ## Summary
@@ -896,12 +829,12 @@ GitHub has [ready-made themes](https://pages.github.com/themes), such as this on
 - If GitHub rejects your push, run `git pull` first, and then push again
 - `.gitignore` lists the files that Git should ignore
 - A [merge conflict]{.alert} happens when two commits change the same line. You choose what to keep
-- `git checkout -b` creates a [branch]{.alert} and moves you to it. Add a commit hash to start from an old commit
+- `git checkout -b` creates a [branch]{.alert} and moves you to it
 - `git merge` brings the commits of another branch into the branch you are on
 - A [clone]{.alert} is a copy on your computer. A [fork]{.alert} is a copy in your GitHub account
 - An [issue]{.alert} describes a problem or an idea. A [pull request]{.alert} asks the owner to accept your changes
 - `gh` lets you use GitHub from the terminal
-- Gists share small files, Pages publishes websites, and Actions runs code for you
+- GitHub Pages turns a repository into a website
 :::
 
 ## Next class
@@ -927,3 +860,172 @@ GitHub has [ready-made themes](https://pages.github.com/themes), such as this on
 :::
 
 # Thank you very much! 😊 {background-color="#1B3A6B"}
+
+# Appendix {background-color="#1B3A6B"}
+
+## Answers: conflicts {#sec-answers-01}
+
+:::{style="margin-top: 70px; font-size: 26px;"}
+1. No. The two lines are far from each other, so Git joins the changes. The file now has your line 1 and your coauthor's line 90
+
+2. There are many good answers. For example:
+
+- Run `git pull` before you start working
+- Commit and push often, so your coauthor gets your changes early
+- Work on different files, or on different parts of the same file
+- Tell each other what you are working on
+
+<br>
+
+[[Back to the questions]{.button}](#sec-questions-01)
+:::
+
+## Answers: branches {#sec-answers-02}
+
+:::{style="margin-top: 70px; font-size: 26px;"}
+1. `feature-1`. Git always brings the other branch into the branch you are on, and `main` does not change. This is useful when `main` has new commits that you need in your branch
+
+2. No. The branch and its commits are only on your computer. To send them to GitHub, you need to push the branch:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git push -u origin new-plot
+```
+:::
+
+<br>
+
+[[Back to the questions]{.button}](#sec-questions-02)
+:::
+
+## Using two GitHub accounts {#sec-accounts}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+- You may have a personal account and an Emory account. You can use both
+- [If you have only one account, you do not need this slide]{.alert}
+- To add the second account, run `gh auth login` again
+- `gh auth status` shows which account is active
+- `gh auth switch` changes to the other account
+- More information in the [GitHub CLI manual](https://cli.github.com/manual/gh_auth_switch)
+:::
+
+:::{.column width="50%"}
+:::{style="margin-top: -20px;"}
+Before you work in a repository from the other account:
+:::
+
+```{verbatim}
+# Change the active account
+gh auth switch
+
+# Set your name and email for this repository
+git config user.name "Your Name"
+git config user.email "your@emory.edu"
+```
+
+- Without `--global`, Git uses this name and email [only in this repository]{.alert}
+- Then use `git push` as usual
+- Run `gh auth switch` again when you finish
+
+:::{style="margin-top: 25px;"}
+[[Back to the list of topics]{.button}](#sec-extra)
+:::
+:::
+:::
+:::
+
+## Start a branch from an old commit {#sec-old-commit}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="50%"}
+- In Lecture 05, we used `git checkout` and a hash to look at an old commit
+- Git said that we were in ["detached HEAD"]{.alert}. We were not on a branch, so it is easy to lose new commits there
+- If you want to [change something]{.alert} in the old version, start a branch from it:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+git log --oneline
+git checkout -b old-version 470636f
+```
+:::
+
+- `git log --oneline` shows the short hashes. Copy yours from there
+- Your new commits are now safe in `old-version`, and `main` does not change
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/git-checkout.png){width="66%"}](#){data-modal-type="image" data-modal-url="figures/git-checkout.png"}
+:::
+
+- To go back to `main`, run `git checkout main`
+- In Lecture 07, we will learn how to undo commits
+
+:::{style="margin-top: 25px;"}
+[[Back to the list of topics]{.button}](#sec-extra)
+:::
+:::
+:::
+:::
+
+## Gists {#sec-gists}
+
+:::{style="margin-top: 30px; font-size: 23px;"}
+:::{.columns}
+:::{.column width="50%"}
+- [Gists](https://gist.github.com) are small files that you can share with a link
+- On GitHub, click on the `+` sign in the top right corner, and then on `New gist`
+- Paste your code or text, and save it
+- You can also create a Gist in the terminal:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+gh gist create coin.py
+```
+:::
+
+- Gists are [secret]{.alert} by default. Add `--public` if you want other people to find yours
+- [Anyone with the link can read a secret Gist]{.alert}, so never put passwords there
+- GitHub keeps the old versions of your Gist
+- I used this command to create [the Gist in the picture](https://gist.github.com/danilofreire/40645b22810548a274b7fc63ae0524bb)
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/gist-coin.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/gist-coin.png"}
+:::
+
+:::{style="margin-top: 25px;"}
+[[Back to the list of topics]{.button}](#sec-extra)
+:::
+:::
+:::
+:::
+
+## GitHub Actions {#sec-actions}
+
+:::{style="margin-top: 30px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="45%"}
+- [GitHub Actions](https://github.com/features/actions) runs code for you on GitHub's computers
+- You write the steps in a `.yml` file, inside the folder `.github/workflows/`
+- GitHub can run them after every push, or at a certain time
+- People use it to test code, update websites, and download new data
+- It is [free for public repositories](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- The picture shows one of my files. Every day, it updates [a list of the repositories I like](https://github.com/danilofreire/awesome-stars)
+:::
+
+:::{.column width="55%"}
+:::{style="text-align: center; margin-top: -25px;"}
+[![](figures/actions2.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/actions2.png"}
+:::
+
+:::{style="margin-top: 25px;"}
+[[Back to the list of topics]{.button}](#sec-extra)
+:::
+:::
+:::
+:::

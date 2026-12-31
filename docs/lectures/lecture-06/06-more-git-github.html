@@ -265,14 +265,15 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <div class="column" style="width:50%;">
 <p>Today we will cover</p>
 <ul>
-<li>The <a href="https://cli.github.com/">GitHub CLI</a> (<code>gh</code>), and using two GitHub accounts</li>
+<li>The <a href="https://cli.github.com/">GitHub CLI</a> (<code>gh</code>)</li>
 <li>How to <code>push</code> and <code>pull</code> changes</li>
 <li>How to use <code>.gitignore</code> to avoid tracking certain files</li>
 <li>How to solve a merge conflict</li>
 <li>Creating and managing branches</li>
 <li>How to <code>clone</code> and <code>fork</code> repositories</li>
 <li>How to create <code>issues</code> and <code>pull requests</code></li>
-<li>Other cool GitHub features, such as <a href="https://gist.github.com">Gists</a>, <a href="https://pages.github.com">Pages</a>, and <a href="https://github.com/features/actions">Actions</a></li>
+<li>How to create a website with <a href="https://pages.github.com">GitHub Pages</a></li>
+<li>Where to find <a href="#/sec-extra">more topics</a> to read at home</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
@@ -308,37 +309,6 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <div style="text-align: center; margin-top: -10px;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/gh-auth-login.png"><img data-src="figures/gh-auth-login.png" style="width:100.0%"></a></p>
 </div>
-</div></div>
-</div>
-</section>
-<section id="using-two-github-accounts" class="slide level2">
-<h2>Using two GitHub accounts</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>You may have a personal account and an Emory account. You can use both</li>
-<li><span class="alert">If you have only one account, you do not need this slide</span></li>
-<li>To add the second account, run <code>gh auth login</code> again</li>
-<li><code>gh auth status</code> shows which account is active</li>
-<li><code>gh auth switch</code> changes to the other account</li>
-<li>More information in the <a href="https://cli.github.com/manual/gh_auth_switch">GitHub CLI manual</a></li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div style="margin-top: -20px;">
-<p>Before you work in a repository from the other account:</p>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a></a># Change the active account</span>
-<span id="cb3-2"><a></a>gh auth switch</span>
-<span id="cb3-3"><a></a></span>
-<span id="cb3-4"><a></a># Set your name and email for this repository</span>
-<span id="cb3-5"><a></a>git config user.name "Your Name"</span>
-<span id="cb3-6"><a></a>git config user.email "your@emory.edu"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Without <code>--global</code>, Git uses this name and email <span class="alert">only in this repository</span></li>
-<li>Then use <code>git push</code> as usual</li>
-<li>Run <code>gh auth switch</code> again when you finish</li>
-</ul>
 </div></div>
 </div>
 </section></section>
@@ -380,7 +350,7 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </ol>
 <p>Or create it in the terminal. You can run this command <span class="alert">from any folder</span>, because it only creates the empty repository on GitHub:</p>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a></a>gh repo create my-project --public</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a></a>gh repo create my-project --public</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center; margin-top: -25px;">
@@ -398,9 +368,9 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <div style="margin-top: 30px; font-size: 23px;">
 <p>GitHub shows you three commands. Go to your <code>my-project</code> folder, and run them <span class="alert">with your own username</span>:</p>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a></a>git remote add origin https://github.com/danilofreire/my-project.git</span>
-<span id="cb5-2"><a></a>git branch -M main</span>
-<span id="cb5-3"><a></a>git push -u origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a></a>git remote add origin https://github.com/danilofreire/my-project.git</span>
+<span id="cb4-2"><a></a>git branch -M main</span>
+<span id="cb4-3"><a></a>git push -u origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -431,9 +401,9 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <div class="column" style="width:50%;">
 <p>To send more commits, repeat the same steps:</p>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a></a>git add file-name</span>
-<span id="cb6-2"><a></a>git commit -m "message"</span>
-<span id="cb6-3"><a></a>git push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a></a>git add file-name</span>
+<span id="cb5-2"><a></a>git commit -m "message"</span>
+<span id="cb5-3"><a></a>git push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>If you always work alone, on one computer, <span class="alert">you already know everything you need</span>, and you can go home now 😂</li>
@@ -442,7 +412,7 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </div><div class="column" style="width:50%;">
 <p>If you work with other people, or use two computers, GitHub may have commits that you do not have. To get them, run:</p>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a></a>git pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a></a>git pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>git pull</code> runs two commands for you:
@@ -490,7 +460,7 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <li>I run <code>git pull</code> in the <code>my-project</code> folder:</li>
 </ul>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a></a>git pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a></a>git pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>Git downloads the commit, and <code>.gitignore</code> appears in my folder</li>
@@ -511,16 +481,16 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <li>Sometimes you run <code>git push</code>, and GitHub <span class="alert">rejects it</span>:</li>
 </ul>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a></a> ! [rejected]        main -&gt; main (fetch first)</span>
-<span id="cb9-2"><a></a>error: failed to push some refs to 'https://github.com/danilofreire/my-project.git'</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a></a> ! [rejected]        main -&gt; main (fetch first)</span>
+<span id="cb8-2"><a></a>error: failed to push some refs to 'https://github.com/danilofreire/my-project.git'</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>This means that GitHub has commits that <span class="alert">you do not have on your computer</span>. Maybe your coauthor pushed first, or you edited a file on the website</li>
 <li><span class="alert">Your work is safe</span>. First <code>pull</code> the new commits, then <code>push</code> again:</li>
 </ul>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a></a>git pull</span>
-<span id="cb10-2"><a></a>git push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a></a>git pull</span>
+<span id="cb9-2"><a></a>git push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>If <code>git pull</code> shows an error about “divergent branches”, run <code>git config pull.rebase false</code>, and <code>pull</code> again. We will see why soon</li>
@@ -567,13 +537,16 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>I run <code>git pull</code>, and Git asks how to join the two histories. There are three options:
+<li>I run <code>git pull</code>, but GitHub and my computer both have new commits. Git asks how to join them</li>
+<li>The picture shows three options. I choose the first one, which <span class="alert">merges</span> the two sides:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a></a>git config pull.rebase false</span>
+<span id="cb10-2"><a></a>git pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
-<li><code>git config pull.rebase false</code> <span class="alert">merges</span> them. This is the safest choice</li>
-<li><code>git config pull.rebase true</code> puts your commits after the ones from GitHub. This is a <a href="https://git-scm.com/book/en/v2/Git-Branching-Rebasing">rebase</a>, and we will see it in Lecture 07</li>
-<li><code>git config pull.ff only</code> stops if both sides have new commits</li>
-</ul></li>
-<li>I choose the first option, and run <code>git pull</code> again</li>
+<li>You only need to run <code>git config</code> once in each repository</li>
+<li>The second option is a <a href="https://git-scm.com/book/en/v2/Git-Branching-Rebasing">rebase</a>. We will see it in Lecture 07</li>
 <li>Now Git says <code>CONFLICT</code>. We need to open <code>.gitignore</code> and solve it</li>
 </ul>
 </div><div class="column" style="width:50%;">
@@ -619,6 +592,17 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </div>
 <p>You can also solve conflicts in <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">VS Code</a> or <a href="https://desktop.github.com">GitHub Desktop</a>, but it is good to know how to do it by hand 😊</p>
 </div></div>
+</div>
+</section>
+<section id="sec-questions-01" class="slide level2 scrollable">
+<h2>Quick questions: conflicts</h2>
+<div style="margin-top: 70px; font-size: 28px;">
+<ol type="1">
+<li><p>A file has 100 lines. You change line 1, and your coauthor changes line 90. You both commit, and they push first. You run <code>git pull</code>. Is there a conflict?</p></li>
+<li><p>What can you and your coauthor do to have fewer conflicts?</p></li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-answers-01"><span class="button">Answers</span></a></p>
 </div>
 </section></section>
 <section>
@@ -738,39 +722,26 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/merge-branch.png"><img data-src="figures/merge-branch.png" style="width:80.0%"></a></p>
 </div>
 <ul>
-<li><code>git merge</code> brings the other branch into <span class="alert">the branch you are on</span>, so always go to <code>main</code> first</li>
+<li><code>git merge</code> brings the other branch into <span class="alert">the branch you are on</span>, so go to <code>main</code> first</li>
 <li><code>-d</code> is safe, because Git stops if you could lose commits. <code>-D</code> deletes the branch anyway, so <span class="alert">be careful</span></li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="start-a-branch-from-an-old-commit" class="slide level2">
-<h2>Start a branch from an old commit</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>In Lecture 05, we used <code>git checkout</code> and a hash to look at an old commit</li>
-<li>Git said that we were in <span class="alert">“detached HEAD”</span>. We were not on a branch, so it is easy to lose new commits there</li>
-<li>If you want to <span class="alert">change something</span> in the old version, start a branch from it:</li>
-</ul>
+<section id="sec-questions-02" class="slide level2 scrollable">
+<h2>Quick questions: branches</h2>
+<div style="margin-top: 70px; font-size: 28px;">
+<ol type="1">
+<li>You are on the branch <code>feature-1</code>, and you run this command. Which branch changes, <code>main</code> or <code>feature-1</code>?</li>
+</ol>
 <div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a></a>git log --oneline</span>
-<span id="cb18-2"><a></a>git checkout -b old-version 470636f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a></a>git merge main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<ul>
-<li><code>git log --oneline</code> shows the short hashes. Copy yours from there</li>
-<li>Your new commits are now safe in <code>old-version</code>, and <code>main</code> does not change</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center; margin-top: -25px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/git-checkout.png"><img data-src="figures/git-checkout.png" style="width:88.0%"></a></p>
-</div>
-<ul>
-<li>To go back to <code>main</code>, run <code>git checkout main</code></li>
-<li>In Lecture 07, we will learn how to undo commits</li>
-</ul>
-</div></div>
+<ol start="2" type="1">
+<li>You create the branch <code>new-plot</code>, and make two commits there, but you do not run <code>git push</code>. Can your coauthor see the branch on GitHub?</li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-answers-02"><span class="button">Answers</span></a></p>
 </div>
 </section></section>
 <section>
@@ -949,38 +920,6 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </div>
 </div></div>
 </div>
-</section></section>
-<section>
-<section id="other-cool-github-features" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Other cool GitHub features 🌟🐙</h1>
-
-</section>
-<section id="gists" class="slide level2">
-<h2>Gists</h2>
-<div style="margin-top: 30px; font-size: 23px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li><a href="https://gist.github.com">Gists</a> are small files that you can share with a link</li>
-<li>On GitHub, click on the <code>+</code> sign in the top right corner, and then on <code>New gist</code></li>
-<li>Paste your code or text, and save it</li>
-<li>You can also create a Gist in the terminal:</li>
-</ul>
-<div style="margin: 18px 0px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a></a>gh gist create coin.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ul>
-<li>Gists are <span class="alert">secret</span> by default. Add <code>--public</code> if you want other people to find yours</li>
-<li><span class="alert">Anyone with the link can read a secret Gist</span>, so never put passwords there</li>
-<li>GitHub keeps the old versions of your Gist</li>
-<li>I used this command to create <a href="https://gist.github.com/danilofreire/40645b22810548a274b7fc63ae0524bb">the Gist in the picture</a></li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center; margin-top: -25px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/gist-coin.png"><img data-src="figures/gist-coin.png" style="width:100.0%"></a></p>
-</div>
-</div></div>
-</div>
 </section>
 <section id="github-pages" class="slide level2 scrollable">
 <h2>GitHub Pages</h2>
@@ -1006,24 +945,17 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 </div></div>
 </div>
 </section>
-<section id="github-actions" class="slide level2">
-<h2>GitHub Actions</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:45%;">
+<section id="sec-extra" class="slide level2">
+<h2>More topics in the appendix</h2>
+<div style="margin-top: 70px; font-size: 26px;">
+<p>These topics are useful, but we do not have time for them in class. You can read about them at home:</p>
 <ul>
-<li><a href="https://github.com/features/actions">GitHub Actions</a> runs code for you on GitHub’s computers</li>
-<li>You write the steps in a <code>.yml</code> file, inside the folder <code>.github/workflows/</code></li>
-<li>GitHub can run them after every push, or at a certain time</li>
-<li>People use it to test code, update websites, and download new data</li>
-<li>It is <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">free for public repositories</a></li>
-<li>The picture shows one of my files. Every day, it updates <a href="https://github.com/danilofreire/awesome-stars">a list of the repositories I like</a></li>
+<li><a href="#/sec-accounts">Using two GitHub accounts</a>, for example a personal account and an Emory account</li>
+<li><a href="#/sec-old-commit">Starting a branch from an old commit</a>, to change an old version of your project</li>
+<li><a href="#/sec-gists">Gists</a>, to share small files with a link</li>
+<li><a href="#/sec-actions">GitHub Actions</a>, to run code on GitHub’s computers</li>
 </ul>
-</div><div class="column" style="width:55%;">
-<div style="text-align: center; margin-top: -25px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/actions2.png"><img data-src="figures/actions2.png" style="width:100.0%"></a></p>
-</div>
-</div></div>
+<p>Click on a topic to go to its slide</p>
 </div>
 </section>
 <section id="summary" class="slide level2">
@@ -1034,12 +966,12 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <li>If GitHub rejects your push, run <code>git pull</code> first, and then push again</li>
 <li><code>.gitignore</code> lists the files that Git should ignore</li>
 <li>A <span class="alert">merge conflict</span> happens when two commits change the same line. You choose what to keep</li>
-<li><code>git checkout -b</code> creates a <span class="alert">branch</span> and moves you to it. Add a commit hash to start from an old commit</li>
+<li><code>git checkout -b</code> creates a <span class="alert">branch</span> and moves you to it</li>
 <li><code>git merge</code> brings the commits of another branch into the branch you are on</li>
 <li>A <span class="alert">clone</span> is a copy on your computer. A <span class="alert">fork</span> is a copy in your GitHub account</li>
 <li>An <span class="alert">issue</span> describes a problem or an idea. A <span class="alert">pull request</span> asks the owner to accept your changes</li>
 <li><code>gh</code> lets you use GitHub from the terminal</li>
-<li>Gists share small files, Pages publishes websites, and Actions runs code for you</li>
+<li>GitHub Pages turns a repository into a website</li>
 </ul>
 </div>
 </section>
@@ -1067,8 +999,165 @@ Danilo Freire <a href="https://orcid.org/0000-0002-4712-6810" class="quarto-titl
 <section id="thank-you-very-much" class="title-slide slide level1 center" data-background-color="#1B3A6B">
 <h1>Thank you very much! 😊</h1>
 
+</section>
+
+<section>
+<section id="appendix" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Appendix</h1>
 
 </section>
+<section id="sec-answers-01" class="slide level2 scrollable">
+<h2>Answers: conflicts</h2>
+<div style="margin-top: 70px; font-size: 26px;">
+<ol type="1">
+<li><p>No.&nbsp;The two lines are far from each other, so Git joins the changes. The file now has your line 1 and your coauthor’s line 90</p></li>
+<li><p>There are many good answers. For example:</p></li>
+</ol>
+<ul>
+<li>Run <code>git pull</code> before you start working</li>
+<li>Commit and push often, so your coauthor gets your changes early</li>
+<li>Work on different files, or on different parts of the same file</li>
+<li>Tell each other what you are working on</li>
+</ul>
+<p><br></p>
+<p><a href="#/sec-questions-01"><span class="button">Back to the questions</span></a></p>
+</div>
+</section>
+<section id="sec-answers-02" class="slide level2 scrollable">
+<h2>Answers: branches</h2>
+<div style="margin-top: 70px; font-size: 26px;">
+<ol type="1">
+<li><p><code>feature-1</code>. Git always brings the other branch into the branch you are on, and <code>main</code> does not change. This is useful when <code>main</code> has new commits that you need in your branch</p></li>
+<li><p>No.&nbsp;The branch and its commits are only on your computer. To send them to GitHub, you need to push the branch:</p></li>
+</ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a></a>git push -u origin new-plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><br></p>
+<p><a href="#/sec-questions-02"><span class="button">Back to the questions</span></a></p>
+</div>
+</section>
+<section id="sec-accounts" class="slide level2">
+<h2>Using two GitHub accounts</h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>You may have a personal account and an Emory account. You can use both</li>
+<li><span class="alert">If you have only one account, you do not need this slide</span></li>
+<li>To add the second account, run <code>gh auth login</code> again</li>
+<li><code>gh auth status</code> shows which account is active</li>
+<li><code>gh auth switch</code> changes to the other account</li>
+<li>More information in the <a href="https://cli.github.com/manual/gh_auth_switch">GitHub CLI manual</a></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div style="margin-top: -20px;">
+<p>Before you work in a repository from the other account:</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb28-1"><a></a># Change the active account</span>
+<span id="cb28-2"><a></a>gh auth switch</span>
+<span id="cb28-3"><a></a></span>
+<span id="cb28-4"><a></a># Set your name and email for this repository</span>
+<span id="cb28-5"><a></a>git config user.name "Your Name"</span>
+<span id="cb28-6"><a></a>git config user.email "your@emory.edu"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Without <code>--global</code>, Git uses this name and email <span class="alert">only in this repository</span></li>
+<li>Then use <code>git push</code> as usual</li>
+<li>Run <code>gh auth switch</code> again when you finish</li>
+</ul>
+<div style="margin-top: 25px;">
+<p><a href="#/sec-extra"><span class="button">Back to the list of topics</span></a></p>
+</div>
+</div></div>
+</div>
+</section>
+<section id="sec-old-commit" class="slide level2">
+<h2>Start a branch from an old commit</h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>In Lecture 05, we used <code>git checkout</code> and a hash to look at an old commit</li>
+<li>Git said that we were in <span class="alert">“detached HEAD”</span>. We were not on a branch, so it is easy to lose new commits there</li>
+<li>If you want to <span class="alert">change something</span> in the old version, start a branch from it:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb29-1"><a></a>git log --oneline</span>
+<span id="cb29-2"><a></a>git checkout -b old-version 470636f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li><code>git log --oneline</code> shows the short hashes. Copy yours from there</li>
+<li>Your new commits are now safe in <code>old-version</code>, and <code>main</code> does not change</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/git-checkout.png"><img data-src="figures/git-checkout.png" style="width:66.0%"></a></p>
+</div>
+<ul>
+<li>To go back to <code>main</code>, run <code>git checkout main</code></li>
+<li>In Lecture 07, we will learn how to undo commits</li>
+</ul>
+<div style="margin-top: 25px;">
+<p><a href="#/sec-extra"><span class="button">Back to the list of topics</span></a></p>
+</div>
+</div></div>
+</div>
+</section>
+<section id="sec-gists" class="slide level2">
+<h2>Gists</h2>
+<div style="margin-top: 30px; font-size: 23px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li><a href="https://gist.github.com">Gists</a> are small files that you can share with a link</li>
+<li>On GitHub, click on the <code>+</code> sign in the top right corner, and then on <code>New gist</code></li>
+<li>Paste your code or text, and save it</li>
+<li>You can also create a Gist in the terminal:</li>
+</ul>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb30-1"><a></a>gh gist create coin.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>Gists are <span class="alert">secret</span> by default. Add <code>--public</code> if you want other people to find yours</li>
+<li><span class="alert">Anyone with the link can read a secret Gist</span>, so never put passwords there</li>
+<li>GitHub keeps the old versions of your Gist</li>
+<li>I used this command to create <a href="https://gist.github.com/danilofreire/40645b22810548a274b7fc63ae0524bb">the Gist in the picture</a></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/gist-coin.png"><img data-src="figures/gist-coin.png" style="width:100.0%"></a></p>
+</div>
+<div style="margin-top: 25px;">
+<p><a href="#/sec-extra"><span class="button">Back to the list of topics</span></a></p>
+</div>
+</div></div>
+</div>
+</section>
+<section id="sec-actions" class="slide level2">
+<h2>GitHub Actions</h2>
+<div style="margin-top: 30px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li><a href="https://github.com/features/actions">GitHub Actions</a> runs code for you on GitHub’s computers</li>
+<li>You write the steps in a <code>.yml</code> file, inside the folder <code>.github/workflows/</code></li>
+<li>GitHub can run them after every push, or at a certain time</li>
+<li>People use it to test code, update websites, and download new data</li>
+<li>It is <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">free for public repositories</a></li>
+<li>The picture shows one of my files. Every day, it updates <a href="https://github.com/danilofreire/awesome-stars">a list of the repositories I like</a></li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div style="text-align: center; margin-top: -25px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/actions2.png"><img data-src="figures/actions2.png" style="width:100.0%"></a></p>
+</div>
+<div style="margin-top: 25px;">
+<p><a href="#/sec-extra"><span class="button">Back to the list of topics</span></a></p>
+</div>
+</div></div>
+</div>
+
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

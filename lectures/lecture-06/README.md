@@ -11,9 +11,10 @@ Working with other people: sending your commits to GitHub, pulling theirs back, 
 - What to do when GitHub rejects your push
 - Merge conflicts, and how to resolve one by hand
 - Branches: creating, switching, merging, and deleting them
-- Starting a branch from an earlier commit
 - `clone` versus `fork`, and how to keep a fork up to date
-- Issues, pull requests, Gists, GitHub Pages, Actions, and the GitHub CLI
+- Issues, pull requests, GitHub Pages, and the GitHub CLI
+
+The appendix has more topics to read at home: using two GitHub accounts, starting a branch from an old commit, Gists, and GitHub Actions. It also has the answers to the quick questions.
 
 ## Follow along
 

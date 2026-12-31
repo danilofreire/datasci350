@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380" role="img" aria-label="Four steps, from easier to harder: re-runnable, reproducible, reusable and replicable">
+<text x="55" y="28" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">Easier</text>
+<line x1="55" y1="44" x2="55" y2="326" stroke="#1B3A6B" stroke-width="4" stroke-linecap="round"/>
+<polygon points="43,322 67,322 55,344" fill="#1B3A6B"/>
+<text x="55" y="370" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">Harder</text>
+<rect x="125" y="10" width="425" height="75" rx="10" fill="#C3CFDE"/>
+<text x="337.5" y="56" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="25" fill="#1B3A6B" text-anchor="middle">Re-runnable</text>
+<rect x="125" y="105" width="425" height="75" rx="10" fill="#4F6F9C"/>
+<text x="337.5" y="151" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="25" fill="#FFFFFF" text-anchor="middle">Reproducible</text>
+<rect x="125" y="200" width="425" height="75" rx="10" fill="#345686"/>
+<text x="337.5" y="246" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="25" fill="#FFFFFF" text-anchor="middle">Reusable</text>
+<rect x="125" y="295" width="425" height="75" rx="10" fill="#1B3A6B"/>
+<text x="337.5" y="341" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="25" fill="#FFFFFF" text-anchor="middle">Replicable</text>
+</svg>

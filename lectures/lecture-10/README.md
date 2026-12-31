@@ -1,38 +1,35 @@
 # Lecture 10 - Reproducible Research and Literate Programming
 
-Why so much published research falls apart when someone tries to re-run it, what to do differently, and the tool we will use for the rest of the course.
+In this lecture, we see why it is often hard to get the same results as a published study, how to organise a project so that other people can run your code, and how to write your first document with Quarto.
 
 [View the slides](https://danilofreire.github.io/datasci350/lectures/lecture-10/10-quarto.html)
 
-## What we cover
+## Before this class
 
-- The reproducibility crisis, and why most computational results fail for a mundane reason: the code does not run
-- The ladder: re-runnable, reproducible, replicable, reusable. This course gets you to the second step
-- The four ingredients that must travel together: code, data, environment, documentation
-- Project structure, and why `data/raw/` is read-only
-- Relative paths, random seeds, and recording your package versions
-- Literate programming: text, code, and results in one file
-- Quarto: installing it, the YAML header, code chunks, and your first document
+1. Install Quarto from [quarto.org/docs/download](https://quarto.org/docs/download/)
+2. Run `quarto check` in the terminal. If you see an error, please let me know
+3. Install the Quarto extension for VS Code
 
-## Two stories worth remembering
+## Topics
 
-Reinhart and Rogoff (2010) found that growth turns negative above 90% debt-to-GDP, and the paper became the standard citation for austerity. In 2013 a graduate student could not reproduce it: one spreadsheet formula averaged rows 30 to 44 instead of 30 to 49. Corrected, growth was +2.2%, not -0.1%.
+- The reproducibility crisis, and why shared code often fails on other computers
+- The reproducibility ladder: re-runnable, reproducible, reusable and replicable
+- What other people need to reproduce your results: code, data, environment and documentation
+- Project structure and README files. The files in `data/raw/` should never change
+- Relative paths, random seeds and package versions
+- Literate programming: text, code and results in the same file
+- Quarto: installation, the VS Code extension, the YAML header, code chunks and chunk options
 
-Trisovic et al. (2022) tried to run 2,109 R files from Harvard Dataverse. 74% failed on the first attempt.
+## Two studies from the slides
 
-## The habits
+Reinhart and Rogoff (2010) wrote that economies shrink when public debt is above 90% of GDP, and many politicians used the paper to defend cuts in public spending. In 2013, a graduate student could not reproduce the results. The student and two co-authors found three problems. One spreadsheet formula used rows 30 to 44 instead of 30 to 49, some data were left out, and the weights were unusual. After the corrections, average growth was 2.2%, not -0.1%.
 
-Never edit raw data by hand. Never write an absolute path. Set a seed for anything random. Write down your package versions. Keep a README that says how to rebuild the project.
+Trisovic et al. (2022) ran 9,078 R files that researchers had shared on Harvard Dataverse. 74% of them failed the first time.
 
-## Practice
+## Exercise
 
-Build a `weather.qmd` from scratch: YAML header, heading, table, and a bar chart with its code hidden. The solution is in the appendix slide. If Quarto misbehaves, `quarto check` diagnoses the installation first.
+Create a file called `weather.qmd` with a YAML header, a heading, a table, and a bar chart with its code hidden. The solution is in the appendix of the slides, with the answers to the quick questions.
 
-## Before the next class
+## Next class
 
-1. Install Quarto from [quarto.org/docs/download](https://quarto.org/docs/download/).
-2. Run `quarto check` and make sure it passes.
-3. Install the Quarto extension for VS Code.
-4. Complete the exercise. It is the real installation test.
-
-Next time: Markdown in depth, PDFs and citations, `freeze`, websites, and parameterised reports.
+We will learn more about Markdown, PDFs, citations, `freeze`, slides, websites and parameterised reports.

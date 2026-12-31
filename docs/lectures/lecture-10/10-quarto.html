@@ -192,9 +192,6 @@
       margin-right: 0; 
     }
   </style>
-  <script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
-  <script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
-  <link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -224,25 +221,26 @@ Danilo Freire
 <h1>Nice to see you all again! 😊</h1>
 
 </section>
-<section id="recap-of-our-last-lectures" class="slide level2">
+<section id="sec-recap" class="slide level2">
 <h2>Recap of our last lectures</h2>
 <h3 id="before-the-quiz-we-covered">Before the quiz, we covered</h3>
-<div style="margin-top: 30px; font-size: 26px;">
+<div style="margin-top: 40px; font-size: 26px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
 <li>The <span class="alert">command line</span>: navigation, file management, text tools, pipes, and scripts</li>
 <li><span class="alert">Git</span>: repositories, staging, commits, branches, and merges</li>
 <li><span class="alert">GitHub</span>: remotes, forks, pull requests, issues, and the <code>gh</code> CLI</li>
-<li>Last class you put all of it to work in <span class="alert">quiz 01</span></li>
-<li>Congratulations, that was the hardest setup work of the course 🎉</li>
+<li>Last class, you had <span class="alert">Quiz 01</span> on these topics</li>
+<li>Congratulations on finishing the first part of the course! 🎉</li>
 </ul>
+<p><a href="#/sec-appendix-02"><span class="button">Keep your fork of the course up to date: Appendix 02</span></a></p>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/quiz-01.png"><img data-src="figures/quiz-01.png" style="width:90.0%"></a></p>
-<figcaption>I hope the image doesn’t bring back bad memories! :)</figcaption>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/commits-branches.svg"><img data-src="figures/commits-branches.svg" style="width:90.0%"></a></p>
+<figcaption>I hope the branches don’t bring back bad memories! :)</figcaption>
 </figure>
 </div>
 </div>
@@ -251,16 +249,15 @@ Danilo Freire
 </section>
 <section id="todays-lecture" class="slide level2">
 <h2>Today’s lecture</h2>
-<div style="margin-top: 30px; font-size: 25px;">
+<div style="margin-top: 40px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>A new module starts today: <span class="alert">can anyone check your work?</span></p>
+<p>Today we start a new part of the course, about <span class="alert">reproducible research</span>. We will see:</p>
 <ul>
-<li>The <span class="alert">reproducibility crisis</span>: why published research often fails when re-run</li>
-<li>Habits that prevent it: project structure, raw data, paths, seeds, environments</li>
-<li><span class="alert">Literate programming</span>: text, code and results in one file</li>
-<li><a href="https://quarto.org/">Quarto</a>: installing it and writing your first document</li>
-<li>Next class: PDFs, citations, websites and parameterised reports</li>
+<li>Why it is often hard to get the same results as a published study</li>
+<li>How to organise a project so that other people can run your code</li>
+<li>How to keep text, code and results in the same file, which is called <span class="alert">literate programming</span></li>
+<li>How to install <a href="https://quarto.org/">Quarto</a> and write your first document</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center;">
@@ -269,106 +266,36 @@ Danilo Freire
 </div>
 </div></div>
 </div>
-</section>
-<section id="keep-your-copy-of-the-course-up-to-date" class="slide level2">
-<h2>Keep your copy of the course up to date</h2>
-<div style="margin-top: 40px; font-size: 25px;">
-<div class="columns">
-<div class="column" style="width:55%;">
-<ul>
-<li>Did you <span class="alert">fork</span> the course repository? Your fork does not update by itself</li>
-<li>Please <span class="alert">sync it often!</span> 🤓</li>
-<li>On GitHub: open your fork, click <span class="alert">Sync fork</span>, then <span class="alert">Update branch</span></li>
-<li>Then, in your terminal, inside your local copy: <code>git pull</code></li>
-<li>Did you clone the repository directly? Then <code>git pull</code> is enough</li>
-<li>Keep your own work in a separate folder, so a sync never clashes with it</li>
-</ul>
-</div><div class="column" style="width:45%;">
-<p>The same from the terminal, with the <code>gh</code> CLI:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="co"># Update your fork on GitHub</span></span>
-<span id="cb1-2"><a></a><span class="ex">gh</span> repo sync your-username/datasci350</span>
-<span id="cb1-3"><a></a></span>
-<span id="cb1-4"><a></a><span class="co"># Update the copy on your laptop</span></span>
-<span id="cb1-5"><a></a><span class="bu">cd</span> datasci350</span>
-<span id="cb1-6"><a></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></div>
-</div>
-</section>
-<section id="tweets-of-the-day" class="slide level2">
-<h2>Tweets of the day</h2>
-<div style="margin-top: 30px; font-size: 22px; text-align: center;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/tweet-voxium.png"><img data-src="figures/tweet-voxium.png" style="width:100.0%"></a></p>
-<p><a href="https://x.com/v0xium/status/2101526107128529120" class="uri">https://x.com/v0xium/status/2101526107128529120</a></p>
-</div><div class="column" style="width:50%;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/tweet-mitchellh.png"><img data-src="figures/tweet-mitchellh.png" style="width:100.0%"></a></p>
-<p><a href="https://x.com/mitchellh/status/2100249348345057389" class="uri">https://x.com/mitchellh/status/2100249348345057389</a></p>
-</div></div>
-</div>
-</section>
-<section id="what-mathematicians-think-about-ai-in-academia" class="slide level2">
-<h2>What mathematicians think about AI in academia</h2>
-<div style="margin-top: 30px; font-size: 22px; text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/ai-math-phd-summit.png"><img data-src="figures/ai-math-phd-summit.png" height="480"></a></p>
-<p>Recommendations from the <a href="https://cmsa.fas.harvard.edu/aimathphd_summit/">AI and Mathematics PhD Summit</a> (Harvard CMSA)</p>
-</div>
 </section></section>
 <section>
 <section id="why-is-reproducible-research-so-important" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Why is reproducible research so important? 🤔</h1>
+<h1>Why is reproducible research so important?</h1>
 
 </section>
 <section id="the-reproducibility-crisis" class="slide level2">
 <h2>The reproducibility crisis</h2>
-<div style="margin-top: 30px; font-size: 26px;">
+<div style="margin-top: 40px; font-size: 25px;">
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:60%;">
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Reproducibility">Reproducibility</a>: someone using your data and code gets your results</li>
-<li>A low bar, yet <span class="alert">many published findings fail it</span></li>
-<li>The <a href="https://en.wikipedia.org/wiki/Replication_crisis">reproducibility crisis</a> hit psychology, medicine and economics hardest. No empirical field escaped</li>
-<li>Causes: small samples, p-hacking, selective reporting, unshared code</li>
-<li>This course focuses on <span class="alert">code and data</span>. Most computational results fail for a mundane reason</li>
+<li>A study is <span class="alert">reproducible</span> if the same data and code give the same results</li>
+<li>It is <span class="alert">replicable</span> if a new study, with new data, finds the same thing</li>
+<li>Many published studies fail one of these tests. This is called the <a href="https://en.wikipedia.org/wiki/Replication_crisis">reproducibility crisis</a></li>
+<li>In 2015, over 270 researchers <a href="https://www.science.org/doi/10.1126/science.aac4716">repeated 100 psychology studies</a>. 97% of the original studies had significant results, but only <span class="alert">36%</span> of the new ones did</li>
+<li>Small samples are one cause. Another is that studies with no significant result are often not published</li>
+<li>In this course, we will work on <span class="alert">code and data</span></li>
 </ul>
-</div><div class="column" style="width:50%;">
+</div><div class="column" style="width:40%;">
 <div style="text-align: center; font-size: 18px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/power-posing.jpg"><img data-src="figures/power-posing.jpg" style="width:50.0%"></a></p>
-<p>Amy Cuddy’s “power posing”: 78 million TED views, <a href="https://doi.org/10.1177/0956797614553946">but its hormone effects failed to replicate</a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/power-posing.jpg"><img data-src="figures/power-posing.jpg" style="width:62.0%"></a></p>
+<p>Amy Cuddy’s “power posing”: 78 million TED views, <a href="https://doi.org/10.1177/0956797614553946">but its hormone effects did not replicate</a></p>
 </div>
-</div></div>
-</div>
-</section>
-<section id="how-bad-is-it-two-famous-papers" class="slide level2">
-<h2>How bad is it? Two famous papers</h2>
-<div style="margin-top: 30px; font-size: 20px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Medicine</strong></p>
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/ioannidis.png"><img data-src="figures/ioannidis.png" style="width:65.0%"></a></p>
-</div>
-<ul>
-<li><a href="https://doi.org/10.1371/journal.pmed.0020124">Ioannidis (2005)</a>, one of the most cited papers in medicine</li>
-<li>For most study designs, a positive finding is <span class="alert">more likely false than true</span></li>
-<li>Causes: small samples, flexible analyses, financial interests, many teams chasing one question</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<p><strong>Psychology</strong></p>
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/science.png"><img data-src="figures/science.png" style="width:80.0%"></a></p>
-</div>
-<ul>
-<li><a href="https://www.science.org/doi/10.1126/science.aac4716">Open Science Collaboration (2015)</a>: 270 researchers re-ran 100 psychology experiments</li>
-<li>Replications: <span class="alert">36%</span> significant, <span class="alert">39%</span> rated as replicated</li>
-<li>Journals responded with <a href="https://doi.org/10.1073/pnas.1708274114">pre-registration</a>, <a href="https://en.wikipedia.org/wiki/Open_data">open data</a> and <a href="https://doi.org/10.1038/s41562-021-01193-7">registered reports</a></li>
-</ul>
 </div></div>
 </div>
 </section>
 <section id="we-all-write-code-so-we-are-fine-right" class="slide level2">
 <h2>We all write code, so we are fine, right?</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:45%;">
 <div style="text-align: center; font-size: 16px;">
@@ -378,30 +305,14 @@ Danilo Freire
 </div><div class="column" style="width:55%;">
 <div style="margin-top: 30px;">
 <ul>
-<li><a href="https://www.nature.com/articles/s41597-022-01143-6">Trisovic et al.&nbsp;(2022)</a> re-ran 9,078 <code>R</code> files from 2,109 replication packages on Harvard Dataverse</li>
-<li><span class="alert">74% failed</span> on the first run. 56% still failed after automated fixes</li>
-<li>Common causes: missing packages, hardcoded paths, changed functions, missing data</li>
-<li>Authors <span class="alert">chose to deposit</span> these files with their papers</li>
-<li>Imagine the code they did not publish 😅</li>
+<li><a href="https://www.nature.com/articles/s41597-022-01143-6">Trisovic et al.&nbsp;(2022)</a> ran 9,078 <code>R</code> files that researchers had shared with their papers</li>
+<li><span class="alert">74%</span> of the files failed the first time. After some automatic corrections, 56% still failed</li>
+<li>Common causes were missing packages, missing data and paths that only work on one computer</li>
+<li>These are the files that people chose to share. Imagine the others 😅</li>
+<li><span class="alert">Reproducible work also helps you</span>. If your data change, you can run everything again and update your results</li>
 </ul>
 </div>
 </div></div>
-</div>
-</section>
-<section id="five-selfish-reasons-to-work-reproducibly" class="slide level2 scrollable">
-<h2>Five selfish reasons to work reproducibly</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<p><a href="https://doi.org/10.1186/s13059-015-0850-7">Markowetz (2015)</a> argues reproducibility helps you, too:</p>
-<ol type="1">
-<li><span class="alert">Avoid disaster</span>: catch your errors before a reviewer, a retraction or a job interview does</li>
-<li><span class="alert">Easier writing</span>: when the data change, every number and figure updates</li>
-<li><span class="alert">Reviewers see it your way</span>: they run your analysis instead of guessing</li>
-<li><span class="alert">Continuity</span>: a new collaborator, or future-you, can pick it up tomorrow</li>
-<li><span class="alert">Reputation</span>: working, shared code shows you know what you are doing</li>
-</ol>
-<div class="fragment" style="margin-top: 15px;">
-<p>Reason 2 will save you hours in this course. Reason 1 returns in a few slides, with two famous economists</p>
-</div>
 </div>
 </section></section>
 <section>
@@ -411,253 +322,201 @@ Danilo Freire
 </section>
 <section id="the-reproducibility-ladder" class="slide level2">
 <h2>The reproducibility ladder</h2>
-<div style="margin-top: 30px; font-size: 25px;">
+<div style="margin-top: 40px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:52%;">
+<p>These words mean different things:</p>
 <ul>
-<li>These words mean different things:</li>
-</ul>
-<ul>
-<li class="fragment"><span class="alert">Re-runnable</span>: the code runs again on your machine, today</li>
-<li class="fragment"><span class="alert">Reproducible</span>: same code and data give the same results, on any machine</li>
-<li class="fragment"><span class="alert">Reusable</span>: others can apply your work to new questions</li>
-<li class="fragment"><span class="alert">Replicable</span>: new, independent data give the same finding</li>
-<li class="fragment">Each step is harder than the one below it</li>
-<li class="fragment">Replicability needs data you may never get, so it is mostly outside your control</li>
+<li class="fragment"><span class="alert">Re-runnable</span>: your code runs again on your computer</li>
+<li class="fragment"><span class="alert">Reproducible</span>: other people run your code with the same data, and get the same results</li>
+<li class="fragment"><span class="alert">Reusable</span>: other people can use your code to answer a different question</li>
+<li class="fragment"><span class="alert">Replicable</span>: a new study, with new data, finds the same thing</li>
 </ul>
 <div class="fragment" style="margin-top: 15px;">
-<p><span class="alert">Reproducibility is fully in your control</span>, so this course grades you on it</p>
+<p>You cannot control if a study is replicable, but <span class="alert">you can make your work reproducible</span>. Your final project must be reproducible too</p>
 </div>
 </div><div class="column" style="width:48%;">
-<div style="display: flex; align-items: stretch; gap: 14px; margin-top: 10px;">
-<div style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-size: 17px; color: #555; padding: 6px 0;">
-<p>Easier</p>
-<p>│</p>
-<p>│</p>
-<p>▼</p>
-<p>Harder</p>
-</div>
-<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; text-align: center; font-size: 19px;">
-<p><span style="background:#C3CFDE; color:#1B3A6B; padding:9px; border-radius:6px; display:block;">Re-runnable</span></p>
-<p><span style="background:#6E8AB0; color:#fff; padding:9px; border-radius:6px; display:block;">Reproducible</span></p>
-<p><span style="background:#3A5B8C; color:#fff; padding:9px; border-radius:6px; display:block;">Reusable</span></p>
-<p><span style="background:#1B3A6B; color:#fff; padding:9px; border-radius:6px; display:block;">Replicable</span></p>
-</div>
-</div>
-<div style="font-size: 18px; margin-top: 15px; text-align: center;">
-<p>In one large study, most deposited R files did not clear the first step</p>
+<div style="text-align: center; margin-top: 40px;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/reproducibility-ladder.svg"><img data-src="figures/reproducibility-ladder.svg" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
 <section id="what-a-reproducible-project-needs" class="slide level2 scrollable">
 <h2>What a reproducible project needs</h2>
-<div style="margin-top: 30px; font-size: 26px;">
-<p>A result is reproducible only if others can get <span class="alert">all four of these</span>:</p>
+<div style="margin-top: 40px; font-size: 26px;">
+<p>Other people need <span class="alert">four things</span> to reproduce your results:</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <ol type="1">
-<li><span class="alert">Code</span>: every step from raw data to final number, runnable</li>
-<li><span class="alert">Data</span>: the raw inputs, or a script that fetches them</li>
+<li><span class="alert">Code</span>: all the steps, from the raw data to the final results</li>
+<li><span class="alert">Data</span>: the raw files, or a script that downloads them</li>
 </ol>
 </div><div class="column" style="width:50%;">
 <ol start="3" type="1">
-<li><span class="alert">Environment</span>: the language and package versions</li>
-<li><span class="alert">Documentation</span>: what the project does and the run order</li>
+<li><span class="alert">Environment</span>: the versions of Python and of the packages</li>
+<li><span class="alert">Documentation</span>: what the project does, and which script to run first</li>
 </ol>
 </div></div>
 <div style="margin-top: 25px;">
-<p><span class="alert">Leave one out and it fails</span>:</p>
+<p><span class="alert">What happens if one of them is missing?</span></p>
+<div class="fragment">
 <ul>
-<li>No data: readers cannot check your code</li>
-<li>No environment: it runs today and breaks next year</li>
-<li>No documentation: nobody knows which script runs first</li>
+<li>Without the data, nobody can check your code</li>
+<li>Without the versions, your code may stop working in the future</li>
+<li>Without the documentation, nobody knows where to start</li>
 </ul>
+</div>
 </div>
 </div>
 </section>
 <section id="project-structure" class="slide level2">
 <h2>Project structure</h2>
-<div style="margin-top: 30px; font-size: 23px;">
+<div style="margin-top: 40px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:48%;">
 <ul>
-<li><span class="alert">One folder per project</span>, with the same layout every time</li>
-<li>We use it for the rest of the course, and <span class="alert">the final project requires it</span></li>
+<li>Keep each project in <span class="alert">its own folder</span>, and use the same layout every time</li>
+<li><span class="alert">Your final project</span> also needs <code>data/raw/</code> and <code>scripts/</code></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a></a>my-project/</span>
-<span id="cb2-2"><a></a>├── data/</span>
-<span id="cb2-3"><a></a>│   ├── raw/          # never edited by hand</span>
-<span id="cb2-4"><a></a>│   └── clean/        # built by scripts</span>
-<span id="cb2-5"><a></a>├── scripts/          # the code, in run order</span>
-<span id="cb2-6"><a></a>├── output/           # figures and tables</span>
-<span id="cb2-7"><a></a>└── README.md         # what and how</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a></a>my-project/</span>
+<span id="cb1-2"><a></a>├── data/</span>
+<span id="cb1-3"><a></a>│   ├── raw/          # original files</span>
+<span id="cb1-4"><a></a>│   └── clean/        # clean files</span>
+<span id="cb1-5"><a></a>├── scripts/          # your code</span>
+<span id="cb1-6"><a></a>├── output/           # figures and tables</span>
+<span id="cb1-7"><a></a>└── README.md         # how to run it</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:52%;">
 <ul>
-<li><code>data/raw/</code> holds your <span class="alert">inputs</span>. Everything else can be rebuilt from it</li>
-<li><code>data/raw/</code> is <span class="alert">read-only</span>: download once, never edit</li>
-<li>Numbered scripts (<code>01-clean.py</code>, <code>02-analyse.py</code>) show the run order</li>
-<li><code>data/clean/</code> and <code>output/</code> are disposable: the scripts rebuild them</li>
-<li>Put them in <code>.gitignore</code> and commit only sources</li>
-<li><code>README.md</code> explains the project to the next person, usually you in six months</li>
+<li><code>data/raw/</code> has the original files. <span class="alert">Do not edit them</span></li>
+<li><code>scripts/</code> has your code. Numbers in the file names, such as <code>01-clean.py</code>, show the order</li>
+<li><code>data/clean/</code> and <code>output/</code> have the files that your scripts create. Add them to <code>.gitignore</code></li>
+<li><code>README.md</code> explains the project to other people, and to you in six months</li>
 </ul>
 <div style="margin-top: 15px;">
-<p><span class="alert">Delete everything except <code>data/raw/</code> and <code>scripts/</code>. Can you rebuild the project?</span></p>
+<p><span class="alert">Try this test</span>: delete <code>data/clean/</code> and <code>output/</code>, and run your scripts again. Do you get the same files back?</p>
 </div>
 </div></div>
 </div>
 </section>
 <section id="every-project-needs-a-readme" class="slide level2">
 <h2>Every project needs a README</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:45%;">
 <ul>
-<li>GitHub shows a <code>README.md</code> on <span class="alert">every repository page</span></li>
-<li>It answers <span class="alert">what is this</span>, <span class="alert">how do I rebuild it</span> and <span class="alert">in what order</span></li>
-<li>List each data source and its download date, so stale data is easy to spot</li>
-<li>List the rebuild commands in run order, ready to paste</li>
-<li>Note the language and package versions (more in a minute)</li>
-<li>Ten lines are enough. Start early and keep it current</li>
+<li>GitHub shows your <code>README.md</code> on the <span class="alert">main page of the repository</span></li>
+<li>It should say <span class="alert">what the project is about</span>, and <span class="alert">how to run it</span></li>
+<li>List your data sources, and the date you downloaded each file. Online data can change</li>
+<li>Write the commands in the order that people should run them</li>
+<li>Include the versions of Python and of the packages. We will soon see how to find them</li>
+<li>Ten lines are enough. Update the file when the project changes</li>
 </ul>
 </div><div class="column" style="width:55%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a></a># Rainfall and crop yields in Brazil</span>
-<span id="cb3-2"><a></a></span>
-<span id="cb3-3"><a></a>Analysis of rainfall and maize yields, 2000-2024.</span>
-<span id="cb3-4"><a></a></span>
-<span id="cb3-5"><a></a>## Data</span>
-<span id="cb3-6"><a></a>- data/raw/rainfall.csv: INMET, downloaded 12 Sep 2026</span>
-<span id="cb3-7"><a></a>- data/raw/yields.csv: IBGE, downloaded 12 Sep 2026</span>
-<span id="cb3-8"><a></a></span>
-<span id="cb3-9"><a></a>## How to rebuild</span>
-<span id="cb3-10"><a></a>Run the scripts in order:</span>
-<span id="cb3-11"><a></a></span>
-<span id="cb3-12"><a></a>    python scripts/01-clean.py</span>
-<span id="cb3-13"><a></a>    python scripts/02-analyse.py</span>
-<span id="cb3-14"><a></a>    quarto render report.qmd</span>
-<span id="cb3-15"><a></a></span>
-<span id="cb3-16"><a></a>## Environment</span>
-<span id="cb3-17"><a></a>Python 3.13, pandas 3.0, matplotlib 3.10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a></a># Rainfall and crop yields in Brazil</span>
+<span id="cb2-2"><a></a></span>
+<span id="cb2-3"><a></a>Analysis of rainfall and maize yields, 2000-2024.</span>
+<span id="cb2-4"><a></a></span>
+<span id="cb2-5"><a></a>## Data (with download dates)</span>
+<span id="cb2-6"><a></a>- data/raw/rainfall.csv: INMET, 8 Feb 2027</span>
+<span id="cb2-7"><a></a>- data/raw/yields.csv: IBGE, 8 Feb 2027</span>
+<span id="cb2-8"><a></a></span>
+<span id="cb2-9"><a></a>## How to rebuild</span>
+<span id="cb2-10"><a></a>Run the scripts in order:</span>
+<span id="cb2-11"><a></a></span>
+<span id="cb2-12"><a></a>    python scripts/01-clean.py</span>
+<span id="cb2-13"><a></a>    python scripts/02-analyse.py</span>
+<span id="cb2-14"><a></a>    quarto render report.qmd</span>
+<span id="cb2-15"><a></a></span>
+<span id="cb2-16"><a></a>## Environment</span>
+<span id="cb2-17"><a></a>Python 3.13, pandas 3.0, matplotlib 3.10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 </div>
 </section>
 <section id="the-most-famous-spreadsheet-error-in-economics" class="slide level2">
 <h2>The most famous spreadsheet error in economics</h2>
-<div style="margin-top: 30px; font-size: 23px;">
+<div style="margin-top: 40px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:55%;">
 <ul>
-<li><a href="https://www.aeaweb.org/articles?id=10.1257/aer.100.2.573">Reinhart and Rogoff (2010)</a>, “Growth in a Time of Debt”: above <span class="alert">90% debt-to-GDP</span>, growth turns negative</li>
-<li>After 2008, it became the standard citation for <span class="alert">austerity</span></li>
-<li>In 2013, graduate student Thomas Herndon could not reproduce it and asked for the spreadsheet</li>
-<li>One formula <span class="alert">averaged rows 30 to 44, not 30 to 49</span>, dropping five countries</li>
-<li>With two other fixes (excluded data, odd weighting), growth above 90% was <a href="https://doi.org/10.1093/cje/bet075">+2.2%, not -0.1%</a></li>
-<li>The analysis sat in a <span class="alert">private spreadsheet</span>, so three years of policy debate passed before anyone noticed</li>
-<li>A public script and dataset would have caught it in an afternoon</li>
+<li><a href="https://www.aeaweb.org/articles?id=10.1257/aer.100.2.573">Reinhart and Rogoff (2010)</a> wrote that economies shrink when public debt is above <span class="alert">90% of GDP</span></li>
+<li>Many politicians used the paper to defend cuts in public spending</li>
+<li>In 2013, a graduate student, Thomas Herndon, could not reproduce the results. He asked the authors for their spreadsheet</li>
+<li>One formula <span class="alert">stopped five rows too early</span>, so five countries were not in the average</li>
+<li>With this and two other corrections, average growth was <a href="https://doi.org/10.1093/cje/bet075">2.2%, not -0.1%</a></li>
+<li>The spreadsheet was not public, so it took three years to find the error</li>
 </ul>
 </div><div class="column" style="width:45%;">
 <div style="text-align: center; margin-top: 30px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/reinhart-rogoff-error.png"><img data-src="figures/reinhart-rogoff-error.png" style="width:100.0%"></a></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/reinhart-rogoff-rows.svg"><img data-src="figures/reinhart-rogoff-rows.svg" style="width:100.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
-<section id="the-absolute-path-problem" class="slide level2">
-<h2>The absolute path problem</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<section id="use-relative-paths" class="slide level2">
+<h2>Use relative paths</h2>
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:52%;">
-<p>A top reason code fails on another machine:</p>
+<p>This code only works on Bob’s computer:</p>
 <div style="font-size: 18px;">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>analysis.py</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="analysis.py"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb4-2"><a></a></span>
-<span id="cb4-3"><a></a>df <span class="op">=</span> pd.read_csv(<span class="st">"/Users/bob/Desktop/project/data/raw/rainfall.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="analysis.py"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a>df <span class="op">=</span> pd.read_csv(<span class="st">"/Users/bob/project/data/raw/rainfall.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<p>Anyone else who runs it gets:</p>
+<p>Other people see this error:</p>
 <div style="font-size: 22px;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a></a>FileNotFoundError: [Errno 2] No such file</span>
-<span id="cb5-2"><a></a>or directory:</span>
-<span id="cb5-3"><a></a>'/Users/bob/Desktop/project/data/raw/rainfall.csv'</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a></a>FileNotFoundError: [Errno 2] No such file</span>
+<span id="cb4-2"><a></a>or directory:</span>
+<span id="cb4-3"><a></a>'/Users/bob/project/data/raw/rainfall.csv'</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div><div class="column" style="width:48%;">
-<ul>
-<li>An <span class="alert">absolute path</span> starts at <code>/</code> and names one spot on one machine</li>
-<li>Only Bob has <code>/Users/bob</code>, so the script fails everywhere else</li>
-<li>A <span class="alert">relative path</span> starts from the <span class="alert">working directory</span>, like <code>pwd</code> in the shell</li>
-<li>A program inherits it from where you launch it, so “it works for me” proves little</li>
-<li>Hardcoded paths were a top cause of failure in the <a href="https://www.nature.com/articles/s41597-022-01143-6">Trisovic study</a></li>
-</ul>
-</div></div>
-</div>
-</section>
-<section id="relative-paths-fix-it" class="slide level2">
-<h2>Relative paths fix it</h2>
-<div style="margin-top: 30px; font-size: 21px;">
-<div class="columns">
-<div class="column" style="width:52%;">
-<p>Write paths <span class="alert">relative to the project folder</span>:</p>
+<p>This code works for everyone who has the project:</p>
+<div style="font-size: 22px;">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>analysis.py</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="analysis.py"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb6-2"><a></a></span>
-<span id="cb6-3"><a></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/raw/rainfall.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="analysis.py"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/raw/rainfall.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Or build them with <code>pathlib</code>:</p>
-<div class="code-with-filename">
-<div class="code-with-filename-file">
-<pre><strong>analysis.py</strong></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="analysis.py"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb7-2"><a></a></span>
-<span id="cb7-3"><a></a>raw <span class="op">=</span> Path(<span class="st">"data"</span>) <span class="op">/</span> <span class="st">"raw"</span> <span class="op">/</span> <span class="st">"rainfall.csv"</span></span>
-<span id="cb7-4"><a></a>df <span class="op">=</span> pd.read_csv(raw)</span>
-<span id="cb7-5"><a></a></span>
-<span id="cb7-6"><a></a><span class="bu">print</span>(raw.exists())  <span class="co"># True</span></span>
-<span id="cb7-7"><a></a><span class="bu">print</span>(raw.parent)    <span class="co"># data/raw</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:48%;">
 <ul>
-<li><span class="alert"><code>pathlib</code></span> joins parts with <code>/</code> and uses the right separator on macOS, Linux and Windows</li>
-<li>A <code>Path</code> is more than text: it can answer questions about the file, like <code>raw.exists()</code> (is it there?) and <code>raw.parent</code> (which folder is it in?)</li>
-<li>Read more in the <a href="https://docs.python.org/3/library/pathlib.html"><code>pathlib</code> documentation</a></li>
-<li>Quarto runs each document from <span class="alert">the folder holding the <code>.qmd</code> file</span></li>
-<li><span class="alert"><code>os.chdir()</code></span> moves the working directory for the whole session, so every later relative path silently points elsewhere</li>
-<li>Run <code>os.chdir("data")</code> twice in a notebook and the second run fails</li>
-<li>Prefer paths built from the project root, and never move around</li>
+<li>An <span class="alert">absolute path</span> starts at <code>/</code>, and only works on one computer. Nobody else has the folder <code>/Users/bob</code></li>
+<li>A <span class="alert">relative path</span> starts from the folder where you run the code. In the terminal, <code>pwd</code> shows you this folder</li>
+<li>Run your scripts from the <span class="alert">main folder of the project</span></li>
+<li>Quarto is different. It runs the code from the folder where the <code>.qmd</code> file is</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="randomness-needs-a-seed" class="slide level2">
 <h2>Randomness needs a seed</h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<p>Without a seed, every run gives new numbers:</p>
-<div id="e1104e2a" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb8-2"><a></a></span>
-<span id="cb8-3"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb8-4"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Without a seed, you get new numbers every time:</p>
+<div id="9037007c" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-2"><a></a></span>
+<span id="cb6-3"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb6-4"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[ 1.58  -0.215  0.891]
-[-1.156 -0.567 -0.523]</code></pre>
+<pre><code>[-0.35  -0.599  1.465]
+[-0.867  0.469  0.385]</code></pre>
 </div>
 </div>
-<p>With a seed, everyone gets the same sequence:</p>
-<div id="8a717d63" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a></a>np.random.seed(<span class="dv">350</span>)</span>
-<span id="cb10-2"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb10-3"><a></a></span>
-<span id="cb10-4"><a></a>np.random.seed(<span class="dv">350</span>)</span>
-<span id="cb10-5"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With a seed, will the two lines be the same?</p>
+<div id="06563e5d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a></a>np.random.seed(<span class="dv">350</span>)</span>
+<span id="cb8-2"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb8-3"><a></a></span>
+<span id="cb8-4"><a></a>np.random.seed(<span class="dv">350</span>)</span>
+<span id="cb8-5"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell fragment" data-execution_count="2">
 <div class="cell-output cell-output-stdout">
 <pre><code>[ 1.697 -0.533 -0.311]
 [ 1.697 -0.533 -0.311]</code></pre>
@@ -665,37 +524,35 @@ Danilo Freire
 </div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li><code>np.random</code> is not truly random. It is a <span class="alert">pseudorandom generator</span>: a formula that walks a fixed sequence</li>
-<li>The <span class="alert">seed</span> sets the starting point, which fixes the whole sequence</li>
-<li>Newer code uses a generator object:</li>
+<li>NumPy uses a formula to create “random” numbers. The <span class="alert">seed</span> tells the formula where to start</li>
+<li>With the same seed, you get <span class="alert">the same numbers every time</span></li>
+<li>You can use any whole number as the seed. I used 350, like our course 😄</li>
+<li>Newer code often uses a different command. The idea is the same, but the numbers are different:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">350</span>)</span>
-<span id="cb12-2"><a></a>rng.normal(size<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">350</span>)</span>
+<span id="cb10-2"><a></a>rng.normal(size<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Python’s <code>random</code> has its own generator. scikit-learn needs <code>random_state=</code></li>
-<li>Randomness hides in sampling, train-test splits and model starting weights</li>
-<li><span class="alert">Seed every random draw</span></li>
+<li><span class="alert">Set a seed</span> every time your code uses random numbers, for example to take a sample</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="record-your-environment" class="slide level2">
 <h2>Record your environment</h2>
-<div style="margin-top: 30px; font-size: 23px;">
+<div style="margin-top: 40px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>Packages change: new arguments, flipped defaults, removed methods</li>
-<li>Code from 2024 may give different numbers in 2026, or not run. This is <span class="alert">version drift</span></li>
-<li>Record your versions so others can match them</li>
+<li>Packages change over time. A function may work in a different way, or disappear</li>
+<li>Code from 2024 may not run in 2027, or may give different results</li>
+<li>Write the <span class="alert">versions you used</span> in your README:</li>
 </ul>
-<p>At minimum, note them in your README:</p>
-<div id="50a28458" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a></a><span class="im">import</span> sys, numpy, pandas</span>
-<span id="cb13-2"><a></a></span>
-<span id="cb13-3"><a></a><span class="bu">print</span>(<span class="st">"python:"</span>, sys.version.split()[<span class="dv">0</span>])</span>
-<span id="cb13-4"><a></a><span class="bu">print</span>(<span class="st">"numpy :"</span>, numpy.__version__)</span>
-<span id="cb13-5"><a></a><span class="bu">print</span>(<span class="st">"pandas:"</span>, pandas.__version__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="bd536c6c" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a></a><span class="im">import</span> sys, numpy, pandas</span>
+<span id="cb11-2"><a></a></span>
+<span id="cb11-3"><a></a><span class="bu">print</span>(<span class="st">"python:"</span>, sys.version.split()[<span class="dv">0</span>])</span>
+<span id="cb11-4"><a></a><span class="bu">print</span>(<span class="st">"numpy :"</span>, numpy.__version__)</span>
+<span id="cb11-5"><a></a><span class="bu">print</span>(<span class="st">"pandas:"</span>, pandas.__version__)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>python: 3.13.13
 numpy : 2.4.3
@@ -703,87 +560,78 @@ pandas: 3.0.2</code></pre>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<p><code>pip</code> lists every package. <code>python -m</code> uses the Python you actually run:</p>
+<p>To see all your packages, run this command in the terminal:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>Terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="ex">python</span> <span class="at">-m</span> pip list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="ex">python</span> <span class="at">-m</span> pip list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a></a>Package         Version</span>
-<span id="cb16-2"><a></a>--------------- -------</span>
-<span id="cb16-3"><a></a>jupyter_client  8.6.3</span>
-<span id="cb16-4"><a></a>matplotlib      3.10.8</span>
-<span id="cb16-5"><a></a>numpy           2.4.3</span>
-<span id="cb16-6"><a></a>pandas          3.0.2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a></a>Package         Version</span>
+<span id="cb14-2"><a></a>--------------- -------</span>
+<span id="cb14-3"><a></a>jupyter_client  8.6.3</span>
+<span id="cb14-4"><a></a>matplotlib      3.10.8</span>
+<span id="cb14-5"><a></a>numpy           2.4.3</span>
+<span id="cb14-6"><a></a>pandas          3.0.2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div style="margin-top: 30px;">
-<p>A version list helps diagnose failures. <span class="alert">Module 08 adds tools that prevent them</span>: virtual environments, <code>uv</code> and containers</p>
+<p>In Lectures 24 and 25, we will use <span class="alert"><code>uv</code> and Docker</span> to install the same versions on any computer</p>
 </div>
 </div></div>
+</div>
+</section>
+<section id="sec-questions-01" class="slide level2 scrollable">
+<h2>Quick questions: reproducibility</h2>
+<div style="margin-top: 70px; font-size: 26px;">
+<ol type="1">
+<li><p>Another team collects new data and finds the same result as your study. Is your study reproducible, replicable, or both?</p></li>
+<li><p>You run the code of a famous paper with its original data, and you get exactly the same numbers. Can the result still be wrong?</p></li>
+<li><p>This script sets the seed once. Are the two printed lines the same? What if you run the whole script again tomorrow?</p></li>
+</ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a></a>np.random.seed(<span class="dv">350</span>)</span>
+<span id="cb15-2"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb15-3"><a></a><span class="bu">print</span>(np.random.normal(size<span class="op">=</span><span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><a href="#/sec-answers-01"><span class="button">Answers</span></a></p>
 </div>
 </section></section>
 <section>
-<section id="literate-programming" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Literate programming</h1>
+<section id="literate-programming-and-quarto" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Literate programming and Quarto</h1>
 
 </section>
-<section id="literate-programming-1" class="slide level2">
+<section id="literate-programming" class="slide level2">
 <h2>Literate programming</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:60%;">
 <ul>
-<li>Now a tool for the biggest habit: <span class="alert">text, code and results in one file</span></li>
-<li><a href="https://en.wikipedia.org/wiki/Donald_Knuth">Donald Knuth</a> coined <span class="alert">literate programming</span> in 1984: write for humans first, machines second</li>
-<li>Two operations split the file:
-<ul>
-<li><span class="alert">Weaving</span>: the readable document (HTML, PDF)</li>
-<li><span class="alert">Tangling</span>: the executable code</li>
-</ul></li>
-<li>Explaining your steps catches bad logic early</li>
-<li>Numbers come from the code, so <span class="alert">they cannot go stale</span></li>
+<li>In <a href="https://en.wikipedia.org/wiki/Literate_programming">literate programming</a>, text, code and results are in the same file</li>
+<li><a href="https://en.wikipedia.org/wiki/Donald_Knuth">Donald Knuth</a> created the term in 1984. He wanted programs that people could read like a book</li>
+<li>If your data change, you render the file again and the numbers and plots are updated</li>
+<li>You already know one example: <a href="https://jupyter.org/">Jupyter notebooks</a></li>
+<li>In this course, we will use <a href="https://quarto.org/">Quarto</a>. It works with Python, R and other languages</li>
+<li>You write one text file, and Quarto can turn it into a web page, a PDF, a Word document or slides</li>
+<li>I used Quarto to make these slides and the course website 🤓</li>
 </ul>
-</div><div class="column" style="width:50%;">
+</div><div class="column" style="width:40%;">
 <div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/book.jpg"><img data-src="figures/book.jpg" style="width:60.0%"></a></p>
-</div>
-</div></div>
-</div>
-</section>
-<section id="from-latex-to-quarto" class="slide level2">
-<h2>From LaTeX to Quarto</h2>
-<div style="margin-top: 30px; font-size: 21px;">
-<div class="columns">
-<div class="column" style="width:55%;">
-<ul>
-<li><a href="https://www.latex-project.org/">LaTeX</a> came first: beautiful output, verbose syntax, steep learning curve (I’ve been there 😅)</li>
-<li><a href="https://en.wikipedia.org/wiki/Markdown">Markdown</a> kept the ideas with a simpler syntax: <code>**bold**</code>, <code>- list</code>, <code>[link](url)</code></li>
-<li><a href="https://rmarkdown.rstudio.com/">R Markdown</a> added R chunks, and <a href="https://jupyter.org/">Jupyter</a> did the same for Python</li>
-<li>Both struggle with <span class="alert">mixed languages or output formats</span></li>
-<li><a href="https://quarto.org/">Quarto</a> (2022, Posit) rebuilt R Markdown for <span class="alert">any language</span>: Python, R, Julia, Observable JS</li>
-<li>One <code>.qmd</code> renders to HTML, PDF, Word, slides, websites, books and dashboards</li>
-<li><a href="https://pandoc.org/">Pandoc</a> does the final conversion</li>
-<li>These slides, the course website and every course PDF use Quarto</li>
-</ul>
-</div><div class="column" style="width:45%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/latex.png"><img data-src="figures/latex.png" style="width:100.0%"></a></p>
-<p><span style="font-size: 18px;">Part of a <a href="https://github.com/danilofreire/quarto-templates/blob/main/article/article-template.latex">LaTeX template</a>. You can find more here: <a href="https://github.com/danilofreire/quarto-templates" class="uri">https://github.com/danilofreire/quarto-templates</a></span></p>
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/book.jpg"><img data-src="figures/book.jpg" style="width:75.0%"></a></p>
 </div>
 </div></div>
 </div>
 </section>
 <section id="what-quarto-can-produce" class="slide level2">
 <h2>What Quarto can produce</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 35.5%;justify-content: center;">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/report.png"><img data-src="figures/report.png"></a></p>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 64.5%;justify-content: center;">
+<div class="quarto-layout-cell" style="flex-basis: 66.7%;justify-content: center;">
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/dashboard.png"><img data-src="figures/dashboard.png"></a></p>
 </div>
 </div>
@@ -798,70 +646,40 @@ pandas: 3.0.2</code></pre>
 </div>
 </div><div class="column" style="width:40%;">
 <ul>
-<li>Clockwise from top left: a company report, an <a href="https://jjallaire.github.io/gapminder-dashboard/">interactive dashboard</a>, a website, and a book</li>
-<li>All four are plain text, so they <span class="alert">work well with Git</span></li>
-<li>Only the <code>format:</code> line changes</li>
-<li>Click any image to zoom in</li>
+<li>These four examples were made with Quarto: a company report, an <a href="https://jjallaire.github.io/gapminder-dashboard/">interactive dashboard</a>, a website and a book</li>
+<li>The source files are plain text, so they <span class="alert">work well with Git</span></li>
+<li>To change the format of a document, you change the <code>format:</code> line</li>
+<li>Websites and books also need a file called <code>_quarto.yml</code>. We will see it next class</li>
+<li>Click on an image to see it larger</li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="how-does-quarto-work" class="slide level2">
 <h2>How does Quarto work?</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
-<div class="column" style="width:50%;">
-<div class="cell" data-reveal="true" data-fig-width="10" data-fig-height="9" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class=""><p></p>
-<div>
-<pre class="mermaid mermaid-js">%%{
-  init: {
-    "theme": "dark",
-    "themeCSS": ".label foreignObject, .cluster-label foreignObject { font-size: 90%; overflow: visible; }"
-  }
-}%%
-flowchart LR
-  A1[qmd] --&gt; C{"knitr&lt;br&gt;(R)"}
-  A1[qmd] --&gt; B{"Jupyter&lt;br&gt;(Python)"}
-  A2[ipynb] --&gt; B{"Jupyter&lt;br&gt;(Python)"}
-  B --&gt; D[md]
-  C --&gt; D[md]
-  D --&gt; E{Pandoc}
-  E --&gt; F[pdf]
-  E --&gt; G[docx]
-  E --&gt; H[html]
-  E --&gt; I[...]
-
-  subgraph engine [Engine]
-  B
-  C
-  end
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
+<div class="column" style="width:48%;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/how-quarto-works.svg"><img data-src="figures/how-quarto-works.svg" style="width:100.0%"></a></p>
+</div><div class="column" style="width:52%;">
 <ul>
-<li>Quarto reads <code>.qmd</code> files and Jupyter notebooks (<code>.ipynb</code>). A <a href="https://quarto.org/docs/tools/jupyter-lab.html">YAML cell</a> on top is optional</li>
-<li>Pipeline: <code>.qmd</code> → engine (Jupyter or knitr) → <code>.md</code> → <a href="https://pandoc.org/">Pandoc</a> → output</li>
-<li>Pandoc turns Markdown into HTML, PDF, Word and <a href="https://pandoc.org/MANUAL.html">dozens of other formats</a></li>
-<li>Quarto calls Pandoc for you, with the options from your YAML header</li>
+<li>Quarto reads <code>.qmd</code> files and Jupyter notebooks (<code>.ipynb</code>)</li>
+<li>Quarto does not run the code itself. It sends the code to an <span class="alert">engine</span>: Jupyter for Python, or knitr for R. We will use Jupyter</li>
+<li>The engine runs <span class="alert">all the code from top to bottom</span>, in a new session, and saves the results in a Markdown file (<code>.md</code>)</li>
+<li>Then <a href="https://pandoc.org/">Pandoc</a> converts that file to HTML, PDF, Word or <a href="https://pandoc.org/MANUAL.html">another format</a></li>
+<li>If your document renders, you know that all the code works in the right order. In a notebook, you can run the cells in any order and miss an error</li>
 </ul>
 </div></div>
 </div>
 </section></section>
 <section>
 <section id="getting-quarto-running" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Getting Quarto running 🛠️</h1>
+<h1>Getting Quarto running</h1>
 
 </section>
 <section id="installing-quarto" class="slide level2">
 <h2>Installing Quarto</h2>
-<div style="margin-top: 30px; font-size: 23px;">
+<div style="margin-top: 40px; font-size: 23px;">
 <ul>
 <li>Download the installer from the <a href="https://quarto.org/docs/download/">Quarto website</a>, or use a package manager</li>
 <li>On macOS, with <a href="https://formulae.brew.sh/cask/quarto#default">Homebrew</a>:</li>
@@ -870,111 +688,108 @@ flowchart LR
 <div class="code-with-filename-file">
 <pre><strong>Terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a></a><span class="ex">brew</span> install <span class="at">--cask</span> quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a></a><span class="ex">brew</span> install <span class="at">--cask</span> quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>On Windows, install Quarto <a href="https://quarto.org/docs/download/">inside WSL</a>, next to your shell and Git:</li>
+<li><p>Is your macOS version 13 or older? Install <a href="https://github.com/quarto-dev/quarto-cli/releases/tag/v1.9.38">Quarto 1.9.38</a>. The current version <a href="https://github.com/quarto-dev/quarto-cli/blob/main/news/changelog-1.12.md">needs macOS 14</a></p></li>
+<li><p>On Windows, install Quarto <a href="https://quarto.org/docs/download/">inside WSL</a>, where you also have Git:</p></li>
 </ul>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>WSL terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="WSL terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="fu">wget</span> https://quarto.org/download/latest/quarto-linux-amd64.deb</span>
-<span id="cb18-2"><a></a><span class="fu">sudo</span> apt install ./quarto-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="WSL terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a></a><span class="fu">wget</span> https://quarto.org/download/latest/quarto-linux-amd64.deb</span>
+<span id="cb17-2"><a></a><span class="fu">sudo</span> apt install ./quarto-linux-amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li>PDFs also need LaTeX. Install the lightweight <a href="https://yihui.org/tinytex/">TinyTeX</a>:</li>
+<li>To create PDFs, you also need LaTeX. <a href="https://yihui.org/tinytex/">TinyTeX</a> is a small version of it:</li>
 </ul>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>Terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a></a><span class="ex">quarto</span> install tinytex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="ex">quarto</span> install tinytex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
-<section id="did-it-work-run-quarto-check" class="slide level2">
-<h2>Did it work? Run <code>quarto check</code></h2>
-<div style="margin-top: 30px; font-size: 22px;">
+<section id="sec-check" class="slide level2">
+<h2>Check your installation: <code>quarto check</code></h2>
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>Terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a></a><span class="ex">quarto</span> check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a></a><span class="ex">quarto</span> check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb21-1"><a></a>Quarto 1.10.18</span>
-<span id="cb21-2"><a></a>[✓] Checking environment information...</span>
-<span id="cb21-3"><a></a>[✓] Checking versions of quarto binary dependencies...</span>
-<span id="cb21-4"><a></a>      Pandoc version 3.10: OK</span>
-<span id="cb21-5"><a></a>      Dart Sass version 1.101.0: OK</span>
-<span id="cb21-6"><a></a>[✓] Checking Quarto installation......OK</span>
-<span id="cb21-7"><a></a>      Version: 1.10.18</span>
-<span id="cb21-8"><a></a>[✓] Checking tools....................OK</span>
-<span id="cb21-9"><a></a>      TinyTeX: v2026.04</span>
-<span id="cb21-10"><a></a>[✓] Checking LaTeX....................OK</span>
-<span id="cb21-11"><a></a>[✓] Checking basic markdown render....OK</span>
-<span id="cb21-12"><a></a>[✓] Checking Python 3 installation....OK</span>
-<span id="cb21-13"><a></a>      Version: 3.13.13</span>
-<span id="cb21-14"><a></a>      Jupyter: 5.9.1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run this first when something breaks. Your versions may differ from mine</p>
-</div>
-</section>
-<section id="write-in-whatever-editor-you-like" class="slide level2">
-<h2>Write in whatever editor you like</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>A <code>.qmd</code> file is <span class="alert">plain text</span>: VS Code, RStudio, Jupyter Lab, Neovim, even Notepad work</li>
-<li>We use <a href="https://marketplace.visualstudio.com/items?itemName=quarto.quarto">VS Code with the Quarto extension</a>: highlighting, completion, a render button and live preview</li>
-<li>Install it from the <span class="alert">Extensions marketplace</span></li>
-<li>Its <a href="https://quarto.org/docs/visual-editor/vscode/">visual editor</a> renders Markdown as you type. Try both modes</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<div style="text-align: center; margin-top: -20px;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/quarto-vscode.png"><img data-src="figures/quarto-vscode.png" style="width:100.0%"></a></p>
-<div style="font-size: 16px;">
-<p><a href="https://marketplace.visualstudio.com/items?itemName=quarto.quarto">Quarto extension for VS Code</a></p>
-</div>
-</div>
-</div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a></a>Quarto 1.11.10</span>
+<span id="cb20-2"><a></a>[✓] Checking environment information...</span>
+<span id="cb20-3"><a></a>[✓] Checking versions of quarto binary dependencies...</span>
+<span id="cb20-4"><a></a>      Pandoc version 3.10.0: OK</span>
+<span id="cb20-5"><a></a>      Dart Sass version 1.101.0: OK</span>
+<span id="cb20-6"><a></a>[✓] Checking Quarto installation......OK</span>
+<span id="cb20-7"><a></a>      Version: 1.11.10</span>
+<span id="cb20-8"><a></a>[✓] Checking tools....................OK</span>
+<span id="cb20-9"><a></a>      TinyTeX: v2026.04</span>
+<span id="cb20-10"><a></a>[✓] Checking LaTeX....................OK</span>
+<span id="cb20-11"><a></a>[✓] Checking basic markdown render....OK</span>
+<span id="cb20-12"><a></a>[✓] Checking Python 3 installation....OK</span>
+<span id="cb20-13"><a></a>      Version: 3.13.13</span>
+<span id="cb20-14"><a></a>      Jupyter: 5.9.1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is part of the output, and your version numbers may be different. If Quarto stops working, run this command first</p>
 </div>
 </section>
 <section id="rendering-from-the-terminal" class="slide level2">
 <h2>Rendering from the terminal</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<p><code>quarto --help</code> lists every command. These do most of the work:</p>
+<div style="margin-top: 40px; font-size: 24px;">
+<p>These are the commands you will use most. To see all of them, run <code>quarto --help</code>:</p>
 <div style="font-size: 0.75em;">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>Terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a></a><span class="co">## Render a file to its default format</span></span>
-<span id="cb22-2"><a></a><span class="ex">quarto</span> render report.qmd</span>
-<span id="cb22-3"><a></a></span>
-<span id="cb22-4"><a></a><span class="co">## Render to a specific format</span></span>
-<span id="cb22-5"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> pdf</span>
-<span id="cb22-6"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> html</span>
-<span id="cb22-7"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> docx</span>
-<span id="cb22-8"><a></a></span>
-<span id="cb22-9"><a></a><span class="co">## Render to slides</span></span>
-<span id="cb22-10"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> revealjs</span>
-<span id="cb22-11"><a></a></span>
-<span id="cb22-12"><a></a><span class="co">## Convert a Jupyter notebook to .qmd (and back)</span></span>
-<span id="cb22-13"><a></a><span class="ex">quarto</span> convert notebook.ipynb</span>
-<span id="cb22-14"><a></a><span class="ex">quarto</span> convert report.qmd</span>
-<span id="cb22-15"><a></a></span>
-<span id="cb22-16"><a></a><span class="co">## Render, open in the browser, and re-render on every save</span></span>
-<span id="cb22-17"><a></a><span class="ex">quarto</span> preview report.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a></a><span class="co">## Render a file to its default format</span></span>
+<span id="cb21-2"><a></a><span class="ex">quarto</span> render report.qmd</span>
+<span id="cb21-3"><a></a></span>
+<span id="cb21-4"><a></a><span class="co">## Render to a specific format</span></span>
+<span id="cb21-5"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> pdf</span>
+<span id="cb21-6"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> html</span>
+<span id="cb21-7"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> docx</span>
+<span id="cb21-8"><a></a></span>
+<span id="cb21-9"><a></a><span class="co">## Render to slides</span></span>
+<span id="cb21-10"><a></a><span class="ex">quarto</span> render report.qmd <span class="at">--to</span> revealjs</span>
+<span id="cb21-11"><a></a></span>
+<span id="cb21-12"><a></a><span class="co">## Convert a Jupyter notebook to .qmd (and back)</span></span>
+<span id="cb21-13"><a></a><span class="ex">quarto</span> convert notebook.ipynb</span>
+<span id="cb21-14"><a></a><span class="ex">quarto</span> convert report.qmd</span>
+<span id="cb21-15"><a></a></span>
+<span id="cb21-16"><a></a><span class="co">## Render, open in the browser, and re-render on every save</span></span>
+<span id="cb21-17"><a></a><span class="ex">quarto</span> preview report.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div style="margin-top: 30px;">
 <ul>
-<li><span class="alert"><code>render</code></span> builds the document once, when you are done</li>
-<li><span class="alert"><code>preview</code></span> keeps a live version open while you write</li>
-<li>Output lands next to the source (<code>report.qmd</code> → <code>report.html</code>), unless a project sets <code>output-dir</code></li>
+<li>Use <span class="alert"><code>preview</code></span> while you write, and <span class="alert"><code>render</code></span> when you finish</li>
+<li>Quarto saves the new file in the same folder: <code>report.qmd</code> creates <code>report.html</code></li>
 </ul>
 </div>
+</div>
+</section>
+<section id="quarto-in-vs-code" class="slide level2">
+<h2>Quarto in VS Code</h2>
+<div style="margin-top: 40px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:52%;">
+<ul>
+<li>The <a href="https://marketplace.visualstudio.com/items?itemName=quarto.quarto">Quarto extension</a> helps you write and render <code>.qmd</code> files in VS Code</li>
+<li>To install it, open the <span class="alert">Extensions</span> tab, search for “Quarto” and click on Install</li>
+<li>On Windows, first run <code>code .</code> in the WSL terminal to open your folder, then install the extension</li>
+<li>To see your document next to the code, click on <span class="alert">Preview</span> at the top right, or press <code>Ctrl+Shift+K</code> (<code>Cmd+Shift+K</code> on a Mac)</li>
+<li>The extension also suggests YAML options while you type</li>
+<li><code>.qmd</code> files are plain text, so you can use another editor if you prefer</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/quarto-vscode.png"><img data-src="figures/quarto-vscode.png" style="width:100.0%"></a></p>
+</div></div>
 </div>
 </section></section>
 <section>
@@ -984,10 +799,10 @@ flowchart LR
 </section>
 <section id="anatomy-of-a-quarto-document" class="slide level2">
 <h2>Anatomy of a Quarto document</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <ul>
-<li>A Quarto document has a <span class="alert">YAML header</span>, <span class="alert">code chunks</span> and <span class="alert">Markdown text</span></li>
-<li>We look at each in turn. Markdown in depth comes next lecture</li>
+<li>A Quarto document has three parts: a <span class="alert">YAML header</span>, <span class="alert">code chunks</span> and <span class="alert">Markdown text</span></li>
+<li>Today we will see the first two. We will learn more about Markdown in the next lecture</li>
 </ul>
 <div class="quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
@@ -1006,64 +821,65 @@ flowchart LR
 </section>
 <section id="the-yaml-header" class="slide level2">
 <h2>The YAML header</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 23px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb23-1"><a></a><span class="pp">---</span></span>
-<span id="cb23-2"><a></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Rainfall report"</span></span>
-<span id="cb23-3"><a></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your name"</span></span>
-<span id="cb23-4"><a></a><span class="fu">date</span><span class="kw">:</span><span class="at"> 2026-10-06</span></span>
-<span id="cb23-5"><a></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb23-6"><a></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb23-7"><a></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb23-8"><a></a><span class="at">    </span><span class="fu">code-fold</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb23-9"><a></a><span class="fu">execute</span><span class="kw">:</span></span>
-<span id="cb23-10"><a></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb23-11"><a></a><span class="fu">jupyter</span><span class="kw">:</span><span class="at"> python3</span></span>
-<span id="cb23-12"><a></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb22-1"><a></a><span class="pp">---</span></span>
+<span id="cb22-2"><a></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Rainfall report"</span></span>
+<span id="cb22-3"><a></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your name"</span></span>
+<span id="cb22-4"><a></a><span class="fu">date</span><span class="kw">:</span><span class="at"> 2027-02-15</span></span>
+<span id="cb22-5"><a></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb22-6"><a></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb22-7"><a></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb22-8"><a></a><span class="at">    </span><span class="fu">code-fold</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb22-9"><a></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb22-10"><a></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb22-11"><a></a><span class="fu">jupyter</span><span class="kw">:</span><span class="at"> python3</span></span>
+<span id="cb22-12"><a></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/YAML">YAML</a> stands for “YAML Ain’t Markup Language” (a recursive joke). It holds the document’s <span class="alert">metadata</span> and settings</li>
-<li>It sits at the top, between two <code>---</code> lines</li>
-<li><code>key: value</code> pairs, where <span class="alert">indentation creates nesting</span>. Use spaces: tabs are illegal for indentation</li>
-<li><code>format: html</code> is the short form. Indent under it to add options</li>
-<li><code>execute:</code> sets defaults for <span class="alert">every chunk</span></li>
-<li>Quote values that contain a colon: <code>title: "Quarto: a first look"</code></li>
-<li><code>_quarto.yml</code>, GitHub Actions and Docker Compose use the same syntax</li>
+<li>The <a href="https://en.wikipedia.org/wiki/YAML">YAML</a> header has the title, the author and the <span class="alert">settings</span> of your document. It goes at the top of the file, between two <code>---</code> lines</li>
+<li>Each line has a name and a value, with a space after the colon</li>
+<li><span class="alert">Indentation</span> shows what belongs together. Here, <code>toc</code> belongs to <code>html</code>. Use spaces, because YAML does not accept tabs</li>
+<li><code>toc: true</code> adds a table of contents, and <code>code-fold: true</code> hides the code until the reader clicks on it</li>
+<li><code>execute:</code> has the options for all the chunks</li>
+<li><code>jupyter: python3</code> tells Quarto to run your code with Python</li>
+<li>If a title has a colon, use quotes: <code>title: "Quarto: a first look"</code></li>
 </ul>
 </div></div>
 </div>
 </section>
 <section id="code-chunks" class="slide level2">
 <h2>Code chunks</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a></a><span class="in">```{python}</span></span>
-<span id="cb24-2"><a></a><span class="co">#| label: fig-rainfall</span></span>
-<span id="cb24-3"><a></a><span class="co">#| echo: false</span></span>
-<span id="cb24-4"><a></a><span class="co">#| warning: false</span></span>
-<span id="cb24-5"><a></a></span>
-<span id="cb24-6"><a></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb24-7"><a></a></span>
-<span id="cb24-8"><a></a>plt.bar(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>])</span>
-<span id="cb24-9"><a></a>plt.ylabel(<span class="st">"Rainfall (mm)"</span>)</span>
-<span id="cb24-10"><a></a>plt.show()</span>
-<span id="cb24-11"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a></a><span class="in">```{python}</span></span>
+<span id="cb23-2"><a></a><span class="co">#| label: fig-rainfall</span></span>
+<span id="cb23-3"><a></a><span class="co">#| echo: false</span></span>
+<span id="cb23-4"><a></a><span class="co">#| warning: false</span></span>
+<span id="cb23-5"><a></a></span>
+<span id="cb23-6"><a></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb23-7"><a></a></span>
+<span id="cb23-8"><a></a>plt.bar(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>])</span>
+<span id="cb23-9"><a></a>plt.ylabel(<span class="st">"Rainfall (mm)"</span>)</span>
+<span id="cb23-10"><a></a>plt.show()</span>
+<span id="cb23-11"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
 <ul>
-<li><span class="alert">Three backticks</span> and <code>{python}</code> open a chunk, and <span class="alert">three backticks</span> close it</li>
-<li>On render, the chunk <span class="alert">runs</span> and its output goes into the document</li>
-<li><code>#|</code> lines are <span class="alert">chunk options</span>, in YAML syntax</li>
-<li>Here they label the figure and hide the code and warnings</li>
-<li><a href="https://quarto.org/docs/computations/execution-options.html">More here</a></li>
+<li>A <span class="alert">code chunk</span> starts with three backticks and <code>{python}</code>, and ends with three backticks</li>
+<li>You can use other languages too. For example, write <code>{r}</code> for R or <code>{julia}</code> for Julia</li>
+<li>When you render the file, Quarto runs the code and puts the results in the document</li>
+<li>Lines that start with <code>#|</code> are <span class="alert">chunk options</span>. They go at the top of the chunk</li>
+<li>Here, <code>label</code> gives the plot a name, <code>echo: false</code> hides the code, and <code>warning: false</code> hides the warnings</li>
+<li>You can see all the options in the <a href="https://quarto.org/docs/computations/execution-options.html">Quarto documentation</a></li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="the-chunk-options-you-will-use-most" class="slide level2">
-<h2>The chunk options you will use most</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<section id="common-chunk-options" class="slide level2">
+<h2>Common chunk options</h2>
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:55%;">
 <div style="text-align: center;">
@@ -1077,7 +893,7 @@ flowchart LR
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>echo: false</code></td>
-<td style="text-align: left;">hide the code, keep the output</td>
+<td style="text-align: left;">hide the code, show the results</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>eval: false</code></td>
@@ -1093,7 +909,7 @@ flowchart LR
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>label: fig-rain</code></td>
-<td style="text-align: left;">name the chunk for cross-references</td>
+<td style="text-align: left;">give the chunk a name</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>fig-cap: "..."</code></td>
@@ -1101,47 +917,47 @@ flowchart LR
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>layout-ncol: 2</code></td>
-<td style="text-align: left;">arrange the outputs in columns</td>
+<td style="text-align: left;">show two plots side by side</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div><div class="column" style="width:45%;">
 <ul>
-<li><code>#|</code> options apply to <span class="alert">one chunk</span></li>
-<li><span class="alert">Document-wide</span> defaults go in the YAML header:</li>
+<li>To change one chunk, write the option inside it, after <code>#|</code></li>
+<li>To change <span class="alert">all the chunks</span>, write the option in the YAML header:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb25-1"><a></a><span class="fu">execute</span><span class="kw">:</span></span>
-<span id="cb25-2"><a></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
-<span id="cb25-3"><a></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb24-1"><a></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb24-2"><a></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span>
+<span id="cb24-3"><a></a><span class="at">  </span><span class="fu">warning</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Chunk options override these, so you can hide all code but show one chunk</li>
-<li>Cross-references need a <span class="alert">prefixed label</span>: <code>fig-</code> (figures), <code>tbl-</code> (tables), <code>eq-</code> (equations), <code>sec-</code> (sections), <code>lst-</code> (code listings)</li>
-<li><code>@fig-rain</code> then prints “Figure 1”, numbered for you</li>
-<li>Full list in the <a href="https://quarto.org/docs/computations/execution-options.html">Quarto documentation</a></li>
+<li>If the two are different, Quarto uses the option in the chunk</li>
+<li>To mention a plot or a table in your text, start its label with <code>fig-</code> or <code>tbl-</code>. We will practise this next class</li>
 </ul>
 </div></div>
 </div>
 </section>
-<section id="chunk-options-in-action" class="slide level2">
-<h2>Chunk options in action</h2>
-<div style="margin-top: 30px; font-size: 24px;">
+<section id="sec-options" class="slide level2">
+<h2>Chunk options: an example</h2>
+<div style="margin-top: 40px; font-size: 24px;">
 <div class="columns">
 <div class="column" style="width:46%;">
-<p><code>layout-ncol: 2</code> puts two plots side by side, and <code>echo: false</code> hides the code:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a></a><span class="in">```{python}</span></span>
-<span id="cb26-2"><a></a><span class="co">#| echo: false</span></span>
-<span id="cb26-3"><a></a><span class="co">#| layout-ncol: 2</span></span>
-<span id="cb26-4"><a></a></span>
-<span id="cb26-5"><a></a>plt.bar(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>])</span>
-<span id="cb26-6"><a></a>plt.show()</span>
-<span id="cb26-7"><a></a></span>
-<span id="cb26-8"><a></a>plt.plot(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>])</span>
-<span id="cb26-9"><a></a>plt.show()</span>
-<span id="cb26-10"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>echo: false</code> hides the code, and <code>layout-ncol: 2</code> puts the two plots side by side:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a></a><span class="in">```{python}</span></span>
+<span id="cb25-2"><a></a><span class="co">#| echo: false</span></span>
+<span id="cb25-3"><a></a><span class="co">#| layout-ncol: 2</span></span>
+<span id="cb25-4"><a></a></span>
+<span id="cb25-5"><a></a>plt.bar(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>])</span>
+<span id="cb25-6"><a></a>plt.ylabel(<span class="st">"Rainfall (mm)"</span>)</span>
+<span id="cb25-7"><a></a>plt.show()</span>
+<span id="cb25-8"><a></a></span>
+<span id="cb25-9"><a></a>plt.plot(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>])</span>
+<span id="cb25-10"><a></a>plt.ylabel(<span class="st">"Rainfall (mm)"</span>)</span>
+<span id="cb25-11"><a></a>plt.show()</span>
+<span id="cb25-12"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:54%;">
-<p>What the reader sees:</p>
-<div id="aa6c31f9" class="cell quarto-layout-panel" data-layout-ncol="2" data-execution_count="4">
+<p>The reader sees only the plots:</p>
+<div id="319bf10c" class="cell quarto-layout-panel" data-execution_count="4" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <p><img data-src="10-quarto_files/figure-revealjs/cell-5-output-1.png" width="373"></p>
@@ -1151,224 +967,147 @@ flowchart LR
 </div>
 </div>
 </div>
-<p>Both figures come from the code at render time. <span class="alert">Change the data and they update</span></p>
+<p>If the data change, render the file again and <span class="alert">the plots will change too</span></p>
+<p><a href="#/sec-appendix-03"><span class="button">A complete document to try at home: Appendix 03</span></a></p>
 </div></div>
 </div>
 </section>
-<section id="engines-what-actually-runs-your-code" class="slide level2">
-<h2>Engines: what actually runs your code</h2>
-<div style="margin-top: 30px; font-size: 23px;">
-<div class="columns">
-<div class="column" style="width:55%;">
-<ul>
-<li>Quarto runs no code itself. It hands chunks to an <span class="alert">engine</span></li>
-<li><span class="alert">Jupyter</span> runs Python and any language with a Jupyter kernel. <span class="alert">knitr</span> runs R</li>
-<li><span class="alert">This course uses Jupyter</span>. These slides render with <code>jupyter: python3</code></li>
-<li>Each render starts <span class="alert">one fresh session</span> and runs the chunks top to bottom</li>
-<li>Chunks share state like notebook cells: a variable from chunk one exists in chunk ten</li>
-<li>So every render is a <span class="alert">restart-and-run-all</span> test</li>
-<li>A document that renders has just run its analysis from scratch</li>
-</ul>
-</div><div class="column" style="width:45%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb27-1"><a></a><span class="pp">---</span></span>
-<span id="cb27-2"><a></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"My report"</span></span>
-<span id="cb27-3"><a></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
-<span id="cb27-4"><a></a><span class="fu">jupyter</span><span class="kw">:</span><span class="at"> python3</span></span>
-<span id="cb27-5"><a></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div style="margin-top: 30px;">
-<p>Quarto can usually detect the engine. Declaring it tells readers what to install.</p>
-<p>To use R, write <code>{r}</code> chunks and Quarto picks knitr</p>
-</div>
-</div></div>
-</div>
-</section>
-<section id="a-minimal-python-document" class="slide level2">
-<h2>A minimal Python document</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:50%;">
-<div style="font-size: 0.8em;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource markdown {verbatim} number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb28-1"><a></a><span class="co">---</span></span>
-<span id="cb28-2"><a></a><span class="an">title:</span><span class="co"> "Palmer Penguins Demo"</span></span>
-<span id="cb28-3"><a></a><span class="an">format:</span></span>
-<span id="cb28-4"><a></a><span class="co">  html:</span></span>
-<span id="cb28-5"><a></a><span class="co">    code-fold: true</span></span>
-<span id="cb28-6"><a></a><span class="an">jupyter:</span><span class="co"> python3</span></span>
-<span id="cb28-7"><a></a><span class="co">---</span></span>
-<span id="cb28-8"><a></a></span>
-<span id="cb28-9"><a></a><span class="fu">## Meet Quarto {#sec-introduction}</span></span>
-<span id="cb28-10"><a></a></span>
-<span id="cb28-11"><a></a>Quarto enables you to weave together content and</span>
-<span id="cb28-12"><a></a>executable code into a finished document. To learn</span>
-<span id="cb28-13"><a></a>more about Quarto see <span class="ot">&lt;https://quarto.org&gt;</span>.</span>
-<span id="cb28-14"><a></a></span>
-<span id="cb28-15"><a></a><span class="in">```{python}</span></span>
-<span id="cb28-16"><a></a><span class="co">#| echo: false</span></span>
-<span id="cb28-17"><a></a></span>
-<span id="cb28-18"><a></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb28-19"><a></a><span class="im">from</span> palmerpenguins <span class="im">import</span> load_penguins</span>
-<span id="cb28-20"><a></a>sns.set_style(<span class="st">'whitegrid'</span>)</span>
-<span id="cb28-21"><a></a></span>
-<span id="cb28-22"><a></a>penguins <span class="op">=</span> load_penguins()</span>
-<span id="cb28-23"><a></a></span>
-<span id="cb28-24"><a></a>g <span class="op">=</span> sns.lmplot(x<span class="op">=</span><span class="st">"flipper_length_mm"</span>,</span>
-<span id="cb28-25"><a></a>               y<span class="op">=</span><span class="st">"body_mass_g"</span>,</span>
-<span id="cb28-26"><a></a>               hue<span class="op">=</span><span class="st">"species"</span>,</span>
-<span id="cb28-27"><a></a>               height<span class="op">=</span><span class="dv">7</span>,</span>
-<span id="cb28-28"><a></a>               data<span class="op">=</span>penguins,</span>
-<span id="cb28-29"><a></a>               palette<span class="op">=</span>[<span class="st">'#FF8C00'</span>,<span class="st">'#159090'</span>,<span class="st">'#A034F0'</span>])</span>
-<span id="cb28-30"><a></a>g.set_xlabels(<span class="st">'Flipper Length'</span>)</span>
-<span id="cb28-31"><a></a>g.set_ylabels(<span class="st">'Body Mass'</span>)</span>
-<span id="cb28-32"><a></a><span class="in">```</span></span>
-<span id="cb28-33"><a></a></span>
-<span id="cb28-34"><a></a>The chunk in @sec-introduction plots body mass</span>
-<span id="cb28-35"><a></a>against flipper length.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div><div class="column" style="width:45%;">
-<ul>
-<li>Under forty lines, with everything from today’s lecture</li>
-<li>The <span class="alert">YAML header</span> sets the title, format and engine</li>
-<li><code>code-fold: true</code> hides code behind a toggle, but <code>echo: false</code> removes this chunk’s code</li>
-<li>The prose is <span class="alert">Markdown</span>. <code>{#sec-introduction}</code> labels a heading and <code>@sec-introduction</code> cites it</li>
-<li>One <span class="alert">chunk</span> loads penguin data and draws a figure (needs <code>pip install palmerpenguins</code>)</li>
-<li>The next slide shows the result</li>
-</ul>
-</div></div>
-</div>
-</section>
-<section id="the-rendered-page" class="slide level2">
-<h2>The rendered page</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<div class="columns">
-<div class="column" style="width:55%;">
-<div style="text-align: center;">
-<p><a href="#/" data-modal-type="image" data-modal-url="figures/jupyter-plot-full.png"><img data-src="figures/jupyter-plot-full.png" style="width:85.0%"></a></p>
-</div>
-</div><div class="column" style="width:45%;">
-<div style="margin-top: 30px;">
-<ul>
-<li>Title from the YAML, heading and prose from the Markdown, figure from the chunk</li>
-<li><code>echo: false</code> wins over <code>code-fold: true</code>: only the figure shows</li>
-<li><code>@sec-introduction</code> became a <span class="alert">link</span> reading “Section 1”, which jumps to the heading</li>
-<li>Change the data and render again: <span class="alert">the figure and numbers follow</span></li>
-<li>The page can only show figures its own code produced</li>
-</ul>
-</div>
-</div></div>
+<section id="sec-questions-02" class="slide level2 scrollable">
+<h2>Quick questions: Quarto</h2>
+<div style="margin-top: 70px; font-size: 28px;">
+<ol type="1">
+<li><p>Your report has ten chunks. Your manager wants to see the plots, but not the code. What do you write, and where?</p></li>
+<li><p>The first chunk creates <code>rain</code> and has <code>eval: false</code>. The second chunk makes a plot with <code>rain</code>. What happens when you render the file?</p></li>
+</ol>
+<p><br></p>
+<p><a href="#/sec-answers-02"><span class="button">Answers</span></a></p>
 </div>
 </section>
 <section id="sec-exercise-01" class="slide level2 scrollable">
 <h2>Try it yourself!</h2>
-<div style="margin-top: 30px; font-size: 21px;">
+<div style="margin-top: 40px; font-size: 21px;">
 <div class="columns">
 <div class="column" style="width:52%;">
-<p>Create a Quarto document from scratch and render it to HTML.</p>
+<p>Create your first Quarto document:</p>
 <ol type="1">
-<li>Make a new file called <code>weather.qmd</code></li>
-<li>Start it with this YAML header:</li>
+<li>Create a file called <code>weather.qmd</code></li>
+<li>Start with this YAML header:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb29-1"><a></a><span class="pp">---</span></span>
-<span id="cb29-2"><a></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Rainfall report"</span></span>
-<span id="cb29-3"><a></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your name"</span></span>
-<span id="cb29-4"><a></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
-<span id="cb29-5"><a></a><span class="fu">jupyter</span><span class="kw">:</span><span class="at"> python3</span></span>
-<span id="cb29-6"><a></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb26-1"><a></a><span class="pp">---</span></span>
+<span id="cb26-2"><a></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Rainfall report"</span></span>
+<span id="cb26-3"><a></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your name"</span></span>
+<span id="cb26-4"><a></a><span class="fu">format</span><span class="kw">:</span><span class="at"> html</span></span>
+<span id="cb26-5"><a></a><span class="fu">jupyter</span><span class="kw">:</span><span class="at"> python3</span></span>
+<span id="cb26-6"><a></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="3" type="1">
-<li>Add a <code>##</code> heading and a short paragraph</li>
-<li>Add a chunk that builds the table below and prints it</li>
-<li>Add a <span class="alert">second</span> chunk that draws a bar chart, with its code hidden</li>
-<li>Render the file and open the result</li>
+<li>Add a heading with <code>##</code> and a short paragraph</li>
+<li>Add a chunk that creates the table on the right and shows it</li>
+<li>Add a <span class="alert">second</span> chunk with a bar chart, and hide its code</li>
+<li>Render the file and open <code>weather.html</code></li>
 </ol>
 </div><div class="column" style="width:48%;">
-<p>Use this data so everyone gets the same answer:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb30-2"><a></a></span>
-<span id="cb30-3"><a></a>rain <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb30-4"><a></a>    <span class="st">"month"</span>: [<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>, <span class="st">"Apr"</span>],</span>
-<span id="cb30-5"><a></a>    <span class="st">"mm"</span>: [<span class="dv">241</span>, <span class="dv">215</span>, <span class="dv">180</span>, <span class="dv">96</span>]</span>
-<span id="cb30-6"><a></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use these data for your table:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb27-2"><a></a></span>
+<span id="cb27-3"><a></a>rain <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb27-4"><a></a>    <span class="st">"month"</span>: [<span class="st">"Jan"</span>, <span class="st">"Feb"</span>, <span class="st">"Mar"</span>, <span class="st">"Apr"</span>],</span>
+<span id="cb27-5"><a></a>    <span class="st">"mm"</span>: [<span class="dv">241</span>, <span class="dv">215</span>, <span class="dv">180</span>, <span class="dv">96</span>]</span>
+<span id="cb27-6"><a></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div style="margin-top: 15px;">
-<p>Stuck? See the chunk options slide. <code>quarto check</code> diagnoses a broken installation</p>
+<p>If you need help, look at the slide “Common chunk options”. If Quarto does not work, run <code>quarto check</code></p>
 </div>
 <p><a href="#/sec-appendix-01"><span class="button">Answer: Appendix 01</span></a></p>
 </div></div>
 </div>
-</section></section>
-<section>
-<section id="summary" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Summary</h1>
-
 </section>
-<section id="summary-1" class="slide level2">
+<section id="sec-summary" class="slide level2">
 <h2>Summary</h2>
-<div style="margin-top: 30px; font-size: 26px;">
+<div style="margin-top: 40px; font-size: 26px;">
 <ul>
-<li>The reproducibility crisis is real. Most computational results fail because <span class="alert">the code does not run</span></li>
-<li>The ladder: re-runnable → reproducible → reusable → replicable. This course gets you to step two</li>
-<li><span class="alert">Code, data, environment and documentation</span> must all be shared</li>
-<li>Habits: untouched raw data, cleaning in code, relative paths, seeds, recorded versions, a README</li>
-<li><span class="alert">Literate programming</span> keeps text, code and results in one file</li>
-<li><span class="alert">Quarto</span> is our tool: one plain-text <code>.qmd</code>, one <code>render</code> command, many formats</li>
+<li>Many studies are hard to reproduce. When researchers ran 9,078 <code>R</code> files, <span class="alert">74% failed</span> the first time</li>
+<li>A study is <span class="alert">reproducible</span> if the same data and code give the same results. It is <span class="alert">replicable</span> if a new study, with new data, finds the same thing</li>
+<li>Other people need your <span class="alert">code, data, environment and documentation</span> to reproduce your results</li>
+<li>Do not change the raw data by hand. Use relative paths, set a seed, and write your package versions in the README</li>
+<li>In <span class="alert">literate programming</span>, text, code and results are in the same file</li>
+<li><span class="alert">Quarto</span> runs the code in a <code>.qmd</code> file and creates a web page, a PDF, a Word document or slides</li>
 </ul>
+<p><a href="#/sec-appendix-04"><span class="button">Videos and guides: Appendix 04</span></a></p>
 </div>
 </section>
 <section id="next-class" class="slide level2">
 <h2>Next class</h2>
-<div style="margin-top: 30px; font-size: 25px;">
+<div style="margin-top: 40px; font-size: 25px;">
 <div class="columns">
 <div class="column" style="width:50%;">
 <ul>
-<li>Quarto <span class="alert">in practice</span>: Markdown, PDFs and automatic citations</li>
-<li><code>freeze</code>: rendering <span class="alert">without re-running everything</span></li>
-<li>Slides (like these) and <span class="alert">websites</span>, published from GitHub</li>
-<li><span class="alert">Parameterised reports</span>: one file, one report per country</li>
-<li>Please bring a working Quarto installation. If something doesn’t work, let me know 🤓</li>
+<li>We will learn more about <span class="alert">Markdown</span>, create PDFs and add citations</li>
+<li>We will use <code>freeze</code> to save the results, so Quarto does not run all the code again</li>
+<li>We will also make slides and a <span class="alert">website</span>, and publish them on GitHub</li>
+<li>With <span class="alert">parameterised reports</span>, one file can create a different report for each country</li>
+<li>Please make sure that Quarto works on your computer. If something doesn’t work, let me know 🤓</li>
 </ul>
 </div><div class="column" style="width:50%;">
 <div style="text-align: center; margin-top: 30px;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><a href="#/" data-modal-type="image" data-modal-url="figures/website.png"><img data-src="figures/website.png" style="width:100.0%"></a></p>
-<figcaption>Next class: websites like this one, built with Quarto</figcaption>
+<figcaption>This website was made with Quarto</figcaption>
 </figure>
 </div>
 </div>
 </div></div>
 </div>
-</section>
-<section id="additional-materials" class="slide level2">
-<h2>Additional materials</h2>
-<div style="margin-top: 30px; font-size: 24px;">
-<ul>
-<li><a href="https://quarto.org/docs/guide/">Quarto documentation</a></li>
-<li><a href="https://quarto.org/docs/gallery/">Quarto gallery</a>, full example documents with their source code</li>
-<li><a href="https://github.com/mcanouil/awesome-quarto#readme">Awesome Quarto</a>, a curated list of examples and extensions</li>
-<li><a href="https://youtu.be/_f3latmOhew?si=18Gdq9HVK-j_G0eM">Introduction to Quarto (video)</a></li>
-<li><a href="https://youtu.be/EbAAmrB0luA?si=7sgRwILesUKHPbiG">Quarto for academics (video)</a></li>
-<li><a href="https://www.youtube.com/live/hbf7Ai3jnxY?si=3LDtD38oFj8NCu21">Beautiful reports and presentations with Quarto (video - worth watching)</a></li>
-<li><a href="https://book.the-turing-way.org/">The Turing Way</a>, a community handbook on reproducible data science</li>
-<li><a href="https://doi.org/10.1371/journal.pcbi.1003285">Sandve et al.&nbsp;(2013), “Ten Simple Rules for Reproducible Computational Research”</a>, still true a decade later</li>
-<li><a href="https://doi.org/10.1186/s13059-015-0850-7">Markowetz (2015), “Five selfish reasons to work reproducibly”</a></li>
-<li><a href="https://www.bbc.com/news/magazine-22223190">“The student who caught out the profs” (BBC)</a>, the Reinhart and Rogoff story</li>
-</ul>
-</div>
 </section></section>
-<section id="and-thats-all-for-today" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>And that’s all for today! 🥳</h1>
+<section id="thank-you-very-much" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Thank you very much! 😊</h1>
 
 </section>
 
 <section>
-<section id="thank-you-very-much-and-see-you-soon" class="title-slide slide level1 center" data-background-color="#1B3A6B">
-<h1>Thank you very much and see you soon! 😊 🙏🏼</h1>
+<section id="appendix" class="title-slide slide level1 center" data-background-color="#1B3A6B">
+<h1>Appendix</h1>
 
+</section>
+<section id="sec-answers-01" class="slide level2 scrollable">
+<h2>Answers: reproducibility</h2>
+<div style="margin-top: 70px; font-size: 24px;">
+<ol type="1">
+<li><p>It is replicable, because a new study with new data found the same result. We do not know if it is reproducible, because nobody ran your code with your data</p></li>
+<li><p>Yes. If the code has an error, everyone who runs it gets the same wrong numbers. If you run the spreadsheet of Reinhart and Rogoff again, the five countries are still missing</p></li>
+<li><p>The two lines are different, because the second one continues from where the first one stopped. If you run the whole script again, you get the same two lines as before:</p></li>
+</ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb28-1"><a></a>[ 1.697 -0.533 -0.311]</span>
+<span id="cb28-2"><a></a>[ 0.567 -0.359  0.094]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><a href="#/sec-questions-01"><span class="button">Back to the questions</span></a></p>
+</div>
+</section>
+<section id="sec-answers-02" class="slide level2 scrollable">
+<h2>Answers: Quarto</h2>
+<div style="margin-top: 70px; font-size: 24px;">
+<ol type="1">
+<li>Write <code>echo: false</code> in the YAML header, under <code>execute:</code>. It works for all ten chunks, so you do not have to write it ten times:</li>
+</ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb29-1"><a></a><span class="fu">execute</span><span class="kw">:</span></span>
+<span id="cb29-2"><a></a><span class="at">  </span><span class="fu">echo</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ol start="2" type="1">
+<li>Quarto shows an error and does not create the document. With <code>eval: false</code>, the first chunk does not run, so <code>rain</code> does not exist when the second chunk needs it:</li>
+</ol>
+<div style="margin: 18px 0px;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource {verbatim} number-lines code-with-copy"><code class="sourceCode"><span id="cb30-1"><a></a>NameError: name 'rain' is not defined</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><a href="#/sec-questions-02"><span class="button">Back to the questions</span></a></p>
+</div>
 </section>
 <section id="sec-appendix-01" class="slide level2">
 <h2>Appendix 01: Solution to the exercise</h2>
-<div style="margin-top: 30px; font-size: 18px;">
+<div style="margin-top: 40px; font-size: 22px;">
 <div class="columns">
-<div class="column" style="width:55%;">
-<p>The complete <code>weather.qmd</code>:</p>
+<div class="column" style="width:58%;">
+<p>The first part of <code>weather.qmd</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource markdown {verbatim} number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a></a><span class="co">---</span></span>
 <span id="cb31-2"><a></a><span class="an">title:</span><span class="co"> "Rainfall report"</span></span>
 <span id="cb31-3"><a></a><span class="an">author:</span><span class="co"> "Your name"</span></span>
@@ -1378,8 +1117,8 @@ flowchart LR
 <span id="cb31-7"><a></a></span>
 <span id="cb31-8"><a></a><span class="fu">## Rainfall in the first four months</span></span>
 <span id="cb31-9"><a></a></span>
-<span id="cb31-10"><a></a>Rainfall fell steadily from January to April, with April</span>
-<span id="cb31-11"><a></a>receiving less than half of January's total.</span>
+<span id="cb31-10"><a></a>Rainfall decreased every month from January to April.</span>
+<span id="cb31-11"><a></a>In April, it was less than half of the January value.</span>
 <span id="cb31-12"><a></a></span>
 <span id="cb31-13"><a></a><span class="in">```{python}</span></span>
 <span id="cb31-14"><a></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1390,28 +1129,46 @@ flowchart LR
 <span id="cb31-19"><a></a>})</span>
 <span id="cb31-20"><a></a></span>
 <span id="cb31-21"><a></a>rain</span>
-<span id="cb31-22"><a></a><span class="in">```</span></span>
-<span id="cb31-23"><a></a></span>
-<span id="cb31-24"><a></a><span class="in">```{python}</span></span>
-<span id="cb31-25"><a></a><span class="co">#| echo: false</span></span>
-<span id="cb31-26"><a></a></span>
-<span id="cb31-27"><a></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb31-28"><a></a></span>
-<span id="cb31-29"><a></a>plt.bar(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>], color<span class="op">=</span><span class="st">"#1B3A6B"</span>)</span>
-<span id="cb31-30"><a></a>plt.ylabel(<span class="st">"Rainfall (mm)"</span>)</span>
-<span id="cb31-31"><a></a>plt.show()</span>
-<span id="cb31-32"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Then render it:</p>
+<span id="cb31-22"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:42%;">
+<ul>
+<li>Tasks 1 to 3: the file, the YAML header, a heading and a paragraph</li>
+<li>Task 4: the first chunk creates the table. The last line, <code>rain</code>, shows it</li>
+<li>This chunk has no <code>echo: false</code>, so readers see the code and the table</li>
+</ul>
+<p><a href="#/sec-exercise-01"><span class="button">Back to the main text</span></a></p>
+</div></div>
+</div>
+</section>
+<section id="appendix-01-solution-to-the-exercise-continued" class="slide level2">
+<h2>Appendix 01: Solution to the exercise (continued)</h2>
+<div style="margin-top: 40px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>The second chunk, at the end of the same file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource markdown {verbatim} number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb32-1"><a></a><span class="in">```{python}</span></span>
+<span id="cb32-2"><a></a><span class="co">#| echo: false</span></span>
+<span id="cb32-3"><a></a></span>
+<span id="cb32-4"><a></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb32-5"><a></a></span>
+<span id="cb32-6"><a></a>plt.bar(rain[<span class="st">"month"</span>], rain[<span class="st">"mm"</span>], color<span class="op">=</span><span class="st">"#1B3A6B"</span>)</span>
+<span id="cb32-7"><a></a>plt.ylabel(<span class="st">"Rainfall (mm)"</span>)</span>
+<span id="cb32-8"><a></a>plt.show()</span>
+<span id="cb32-9"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then render the file:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>Terminal</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a></a><span class="ex">quarto</span> render weather.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33" data-filename="Terminal"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a></a><span class="ex">quarto</span> render weather.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<ul>
+<li>Task 5: <code>#| echo: false</code> hides the code and shows the chart</li>
+<li>Task 6: open <code>weather.html</code> in your browser</li>
+</ul>
 </div><div class="column" style="width:45%;">
-<p><code>#| echo: false</code> hides the code and keeps the output, as task 5 asked.</p>
-<p>The chart your second chunk produces:</p>
-<div id="3e938c78" class="cell" data-execution_count="5">
+<p>Your second chunk creates this chart:</p>
+<div id="c084fc97" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1422,6 +1179,120 @@ flowchart LR
 </div>
 <p><a href="#/sec-exercise-01"><span class="button">Back to the main text</span></a></p>
 </div></div>
+</div>
+</section>
+<section id="sec-appendix-02" class="slide level2">
+<h2>Appendix 02: Update your copy of the course</h2>
+<div style="margin-top: 40px; font-size: 25px;">
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>If you have a <span class="alert">fork</span> of the course repository, it does not update by itself</li>
+<li>Please <span class="alert">sync it often!</span> 🤓</li>
+<li>On GitHub: open your fork, click <span class="alert">Sync fork</span>, then <span class="alert">Update branch</span></li>
+<li>Then, in your terminal, inside your local copy: <code>git pull</code></li>
+<li>If you cloned the course repository directly, <code>git pull</code> is enough</li>
+<li>Keep your own work in a separate folder, so you do not have conflicts when you update</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<p>You can also do this in the terminal, with the <code>gh</code> CLI:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a></a><span class="co"># Update your fork on GitHub</span></span>
+<span id="cb34-2"><a></a><span class="ex">gh</span> repo sync your-username/datasci350</span>
+<span id="cb34-3"><a></a></span>
+<span id="cb34-4"><a></a><span class="co"># Update the copy on your laptop</span></span>
+<span id="cb34-5"><a></a><span class="bu">cd</span> datasci350</span>
+<span id="cb34-6"><a></a><span class="fu">git</span> pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<p><a href="#/sec-recap"><span class="button">Back to the main text</span></a></p>
+</div>
+</section>
+<section id="sec-appendix-03" class="slide level2">
+<h2>Appendix 03: A complete Quarto document</h2>
+<style>.reveal .full-code pre code { max-height: 520px !important; }</style>
+<div style="margin-top: 40px; font-size: 22px;">
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="full-code" style="font-size: 0.78em;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode numberSource markdown {verbatim} number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb35-1"><a></a><span class="co">---</span></span>
+<span id="cb35-2"><a></a><span class="an">title:</span><span class="co"> "Palmer Penguins Demo"</span></span>
+<span id="cb35-3"><a></a><span class="an">format:</span></span>
+<span id="cb35-4"><a></a><span class="co">  html:</span></span>
+<span id="cb35-5"><a></a><span class="co">    code-fold: true</span></span>
+<span id="cb35-6"><a></a><span class="an">jupyter:</span><span class="co"> python3</span></span>
+<span id="cb35-7"><a></a><span class="co">---</span></span>
+<span id="cb35-8"><a></a></span>
+<span id="cb35-9"><a></a><span class="fu">## Meet Quarto {#sec-introduction}</span></span>
+<span id="cb35-10"><a></a></span>
+<span id="cb35-11"><a></a>Quarto enables you to weave together content and</span>
+<span id="cb35-12"><a></a>executable code into a finished document. To learn</span>
+<span id="cb35-13"><a></a>more about Quarto see <span class="ot">&lt;https://quarto.org&gt;</span>.</span>
+<span id="cb35-14"><a></a></span>
+<span id="cb35-15"><a></a><span class="in">```{python}</span></span>
+<span id="cb35-16"><a></a><span class="co">#| echo: false</span></span>
+<span id="cb35-17"><a></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb35-18"><a></a><span class="im">from</span> palmerpenguins <span class="im">import</span> load_penguins</span>
+<span id="cb35-19"><a></a>sns.set_style(<span class="st">"whitegrid"</span>)</span>
+<span id="cb35-20"><a></a>g <span class="op">=</span> sns.lmplot(data<span class="op">=</span>load_penguins(),</span>
+<span id="cb35-21"><a></a>               x<span class="op">=</span><span class="st">"flipper_length_mm"</span>, y<span class="op">=</span><span class="st">"body_mass_g"</span>,</span>
+<span id="cb35-22"><a></a>               hue<span class="op">=</span><span class="st">"species"</span>, height<span class="op">=</span><span class="dv">7</span>,</span>
+<span id="cb35-23"><a></a>               palette<span class="op">=</span>[<span class="st">"#FF8C00"</span>, <span class="st">"#159090"</span>, <span class="st">"#A034F0"</span>])</span>
+<span id="cb35-24"><a></a>g.set_axis_labels(<span class="st">"Flipper Length"</span>, <span class="st">"Body Mass"</span>)</span>
+<span id="cb35-25"><a></a><span class="in">```</span></span>
+<span id="cb35-26"><a></a></span>
+<span id="cb35-27"><a></a>The chunk in @sec-introduction plots body mass</span>
+<span id="cb35-28"><a></a>against flipper length.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li>The <span class="alert">YAML header</span> has the title, the format and the engine</li>
+<li><code>code-fold: true</code> hides the code until the reader clicks on it, but <code>echo: false</code> removes it from the page</li>
+<li>The text is in <span class="alert">Markdown</span>. <code>{#sec-introduction}</code> gives the heading a name, and <code>@sec-introduction</code> creates a link to it</li>
+<li>The <span class="alert">chunk</span> makes a plot with data about penguins. To run it, install two packages: <code>pip install palmerpenguins seaborn</code></li>
+<li>The next slide shows the result</li>
+</ul>
+</div></div>
+<p><a href="#/sec-options"><span class="button">Back to the main text</span></a></p>
+</div>
+</section>
+<section id="appendix-03-the-rendered-page" class="slide level2">
+<h2>Appendix 03: The rendered page</h2>
+<div style="margin-top: 40px; font-size: 24px;">
+<div class="columns">
+<div class="column" style="width:55%;">
+<div style="text-align: center;">
+<p><a href="#/" data-modal-type="image" data-modal-url="figures/jupyter-plot-full.png"><img data-src="figures/jupyter-plot-full.png" style="width:70.0%"></a></p>
+</div>
+</div><div class="column" style="width:45%;">
+<div style="margin-top: 30px;">
+<ul>
+<li>The title comes from the YAML header, the text from the Markdown, and the plot from the chunk</li>
+<li>The reader sees only the plot, because the chunk has <code>echo: false</code></li>
+<li><code>@sec-introduction</code> is now a <span class="alert">link</span> called “Section 1”. Click on it to go to the heading</li>
+<li>If the data change, render the file again and <span class="alert">the plot will change too</span></li>
+<li>The code is in the <code>.qmd</code> file, so other people can check how you made the plot</li>
+</ul>
+</div>
+</div></div>
+<p><a href="#/sec-options"><span class="button">Back to the main text</span></a></p>
+</div>
+</section>
+<section id="sec-appendix-04" class="slide level2">
+<h2>Appendix 04: Additional materials</h2>
+<div style="margin-top: 40px; font-size: 22px;">
+<ul>
+<li><a href="https://quarto.org/docs/guide/">Quarto documentation</a></li>
+<li><a href="https://quarto.org/docs/gallery/">Quarto gallery</a>, full example documents with their source code</li>
+<li><a href="https://github.com/mcanouil/awesome-quarto#readme">Awesome Quarto</a>, a list of examples and extensions</li>
+<li><a href="https://github.com/danilofreire/quarto-templates">My Quarto templates</a>, including one for articles that uses LaTeX</li>
+<li><a href="https://youtu.be/_f3latmOhew?si=18Gdq9HVK-j_G0eM">Introduction to Quarto (video)</a></li>
+<li><a href="https://youtu.be/EbAAmrB0luA?si=7sgRwILesUKHPbiG">Quarto for academics (video)</a></li>
+<li><a href="https://www.youtube.com/live/hbf7Ai3jnxY?si=3LDtD38oFj8NCu21">Beautiful reports and presentations with Quarto (video - worth watching)</a></li>
+<li><a href="https://book.the-turing-way.org/">The Turing Way</a>, a free online book about reproducible data science</li>
+<li><a href="https://doi.org/10.1371/journal.pcbi.1003285">Sandve et al.&nbsp;(2013), “Ten Simple Rules for Reproducible Computational Research”</a>, still useful today</li>
+<li><a href="https://doi.org/10.1186/s13059-015-0850-7">Markowetz (2015), “Five selfish reasons to work reproducibly”</a></li>
+<li><a href="https://www.bbc.com/news/magazine-22223190">“The student who caught out the profs” (BBC)</a>, about the Reinhart and Rogoff error</li>
+</ul>
+<p><a href="#/sec-summary"><span class="button">Back to the main text</span></a></p>
 </div>
 
 

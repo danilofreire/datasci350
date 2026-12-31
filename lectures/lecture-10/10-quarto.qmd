@@ -21,22 +21,24 @@ editor:
 
 # Nice to see you all again! 😊 {background-color="#1B3A6B"}
 
-## Recap of our last lectures
+## Recap of our last lectures {#sec-recap}
 ### Before the quiz, we covered
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+:::{style="margin-top: 40px; font-size: 26px;"}
 :::{.columns}
 :::{.column width="50%"}
 - The [command line]{.alert}: navigation, file management, text tools, pipes, and scripts
 - [Git]{.alert}: repositories, staging, commits, branches, and merges
 - [GitHub]{.alert}: remotes, forks, pull requests, issues, and the `gh` CLI
-- Last class you put all of it to work in [quiz 01]{.alert}
-- Congratulations, that was the hardest setup work of the course 🎉
+- Last class, you had [Quiz 01]{.alert} on these topics
+- Congratulations on finishing the first part of the course! 🎉
+
+[[Keep your fork of the course up to date: Appendix 02]{.button}](#sec-appendix-02)
 :::
 
 :::{.column width="50%"}
 :::{style="text-align: center;"}
-[![I hope the image doesn't bring back bad memories! :)](figures/quiz-01.png){width="90%"}](#){data-modal-type="image" data-modal-url="figures/quiz-01.png"}
+[![I hope the branches don't bring back bad memories! :)](figures/commits-branches.svg){width="90%"}](#){data-modal-type="image" data-modal-url="figures/commits-branches.svg"}
 :::
 :::
 :::
@@ -44,16 +46,15 @@ editor:
 
 ## Today's lecture
 
-:::{style="margin-top: 30px; font-size: 25px;"}
+:::{style="margin-top: 40px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-A new module starts today: [can anyone check your work?]{.alert}
+Today we start a new part of the course, about [reproducible research]{.alert}. We will see:
 
-- The [reproducibility crisis]{.alert}: why published research often fails when re-run
-- Habits that prevent it: project structure, raw data, paths, seeds, environments
-- [Literate programming]{.alert}: text, code and results in one file
-- [Quarto](https://quarto.org/): installing it and writing your first document
-- Next class: PDFs, citations, websites and parameterised reports
+- Why it is often hard to get the same results as a published study
+- How to organise a project so that other people can run your code
+- How to keep text, code and results in the same file, which is called [literate programming]{.alert}
+- How to install [Quarto](https://quarto.org/) and write your first document
 :::
 
 :::{.column width="50%"}
@@ -66,117 +67,34 @@ A new module starts today: [can anyone check your work?]{.alert}
 :::
 :::
 
-## Keep your copy of the course up to date
-
-:::{style="margin-top: 40px; font-size: 25px;"}
-:::{.columns}
-:::{.column width="55%"}
-- Did you [fork]{.alert} the course repository? Your fork does not update by itself
-- Please [sync it often!]{.alert} 🤓
-- On GitHub: open your fork, click [Sync fork]{.alert}, then [Update branch]{.alert}
-- Then, in your terminal, inside your local copy: `git pull`
-- Did you clone the repository directly? Then `git pull` is enough
-- Keep your own work in a separate folder, so a sync never clashes with it
-:::
-
-:::{.column width="45%"}
-The same from the terminal, with the `gh` CLI:
-
-```bash
-# Update your fork on GitHub
-gh repo sync your-username/datasci350
-
-# Update the copy on your laptop
-cd datasci350
-git pull
-```
-:::
-:::
-:::
-
-## Tweets of the day
-
-:::{style="margin-top: 30px; font-size: 22px; text-align: center;"}
-:::{.columns}
-:::{.column width="50%"}
-[![](figures/tweet-voxium.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/tweet-voxium.png"}
-
-<https://x.com/v0xium/status/2101526107128529120>
-:::
-
-:::{.column width="50%"}
-[![](figures/tweet-mitchellh.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/tweet-mitchellh.png"}
-
-<https://x.com/mitchellh/status/2100249348345057389>
-:::
-:::
-:::
-
-## What mathematicians think about AI in academia
-
-:::{style="margin-top: 30px; font-size: 22px; text-align: center;"}
-[![](figures/ai-math-phd-summit.png){height="480px"}](#){data-modal-type="image" data-modal-url="figures/ai-math-phd-summit.png"}
-
-Recommendations from the [AI and Mathematics PhD Summit](https://cmsa.fas.harvard.edu/aimathphd_summit/) (Harvard CMSA)
-:::
-
-# Why is reproducible research so important? 🤔 {background-color="#1B3A6B"}
+# Why is reproducible research so important? {background-color="#1B3A6B"}
 
 ## The reproducibility crisis
 
-:::{style="margin-top: 30px; font-size: 26px;"}
+:::{style="margin-top: 40px; font-size: 25px;"}
 :::{.columns}
-:::{.column width="50%"}
-- [Reproducibility](https://en.wikipedia.org/wiki/Reproducibility): someone using your data and code gets your results
-- A low bar, yet [many published findings fail it]{.alert}
-- The [reproducibility crisis](https://en.wikipedia.org/wiki/Replication_crisis) hit psychology, medicine and economics hardest. No empirical field escaped
-- Causes: small samples, p-hacking, selective reporting, unshared code
-- This course focuses on [code and data]{.alert}. Most computational results fail for a mundane reason
+:::{.column width="60%"}
+- A study is [reproducible]{.alert} if the same data and code give the same results
+- It is [replicable]{.alert} if a new study, with new data, finds the same thing
+- Many published studies fail one of these tests. This is called the [reproducibility crisis](https://en.wikipedia.org/wiki/Replication_crisis)
+- In 2015, over 270 researchers [repeated 100 psychology studies](https://www.science.org/doi/10.1126/science.aac4716). 97% of the original studies had significant results, but only [36%]{.alert} of the new ones did
+- Small samples are one cause. Another is that studies with no significant result are often not published
+- In this course, we will work on [code and data]{.alert}
 :::
 
-:::{.column width="50%"}
+:::{.column width="40%"}
 :::{style="text-align: center; font-size: 18px;"}
-[![](figures/power-posing.jpg){width="50%"}](#){data-modal-type="image" data-modal-url="figures/power-posing.jpg"}
+[![](figures/power-posing.jpg){width="62%"}](#){data-modal-type="image" data-modal-url="figures/power-posing.jpg"}
 
-Amy Cuddy's "power posing": 78 million TED views, [but its hormone effects failed to replicate](https://doi.org/10.1177/0956797614553946)
+Amy Cuddy's "power posing": 78 million TED views, [but its hormone effects did not replicate](https://doi.org/10.1177/0956797614553946)
 :::
-:::
-:::
-:::
-
-## How bad is it? Two famous papers
-
-:::{style="margin-top: 30px; font-size: 20px;"}
-:::{.columns}
-:::{.column width="50%"}
-**Medicine**
-
-:::{style="text-align: center;"}
-[![](figures/ioannidis.png){width="65%"}](#){data-modal-type="image" data-modal-url="figures/ioannidis.png"}
-:::
-
-- [Ioannidis (2005)](https://doi.org/10.1371/journal.pmed.0020124), one of the most cited papers in medicine
-- For most study designs, a positive finding is [more likely false than true]{.alert}
-- Causes: small samples, flexible analyses, financial interests, many teams chasing one question
-:::
-
-:::{.column width="50%"}
-**Psychology**
-
-:::{style="text-align: center;"}
-[![](figures/science.png){width="80%"}](#){data-modal-type="image" data-modal-url="figures/science.png"}
-:::
-
-- [Open Science Collaboration (2015)](https://www.science.org/doi/10.1126/science.aac4716): 270 researchers re-ran 100 psychology experiments
-- Replications: [36%]{.alert} significant, [39%]{.alert} rated as replicated
-- Journals responded with [pre-registration](https://doi.org/10.1073/pnas.1708274114), [open data](https://en.wikipedia.org/wiki/Open_data) and [registered reports](https://doi.org/10.1038/s41562-021-01193-7)
 :::
 :::
 :::
 
 ## We all write code, so we are fine, right?
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="45%"}
 :::{style="text-align: center; font-size: 16px;"}
@@ -188,29 +106,13 @@ Amy Cuddy's "power posing": 78 million TED views, [but its hormone effects faile
 
 :::{.column width="55%"}
 :::{style="margin-top: 30px;"}
-- [Trisovic et al. (2022)](https://www.nature.com/articles/s41597-022-01143-6) re-ran 9,078 `R` files from 2,109 replication packages on Harvard Dataverse
-- [74% failed]{.alert} on the first run. 56% still failed after automated fixes
-- Common causes: missing packages, hardcoded paths, changed functions, missing data
-- Authors [chose to deposit]{.alert} these files with their papers
-- Imagine the code they did not publish 😅
+- [Trisovic et al. (2022)](https://www.nature.com/articles/s41597-022-01143-6) ran 9,078 `R` files that researchers had shared with their papers
+- [74%]{.alert} of the files failed the first time. After some automatic corrections, 56% still failed
+- Common causes were missing packages, missing data and paths that only work on one computer
+- These are the files that people chose to share. Imagine the others 😅
+- [Reproducible work also helps you]{.alert}. If your data change, you can run everything again and update your results
 :::
 :::
-:::
-:::
-
-## Five selfish reasons to work reproducibly
-
-:::{style="margin-top: 30px; font-size: 26px;"}
-[Markowetz (2015)](https://doi.org/10.1186/s13059-015-0850-7) argues reproducibility helps you, too:
-
-1. [Avoid disaster]{.alert}: catch your errors before a reviewer, a retraction or a job interview does
-2. [Easier writing]{.alert}: when the data change, every number and figure updates
-3. [Reviewers see it your way]{.alert}: they run your analysis instead of guessing
-4. [Continuity]{.alert}: a new collaborator, or future-you, can pick it up tomorrow
-5. [Reputation]{.alert}: working, shared code shows you know what you are doing
-
-:::{.fragment style="margin-top: 15px;"}
-Reason 2 will save you hours in this course. Reason 1 returns in a few slides, with two famous economists
 :::
 :::
 
@@ -218,52 +120,26 @@ Reason 2 will save you hours in this course. Reason 1 returns in a few slides, w
 
 ## The reproducibility ladder
 
-:::{style="margin-top: 30px; font-size: 25px;"}
+:::{style="margin-top: 40px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="52%"}
-- These words mean different things:
+These words mean different things:
 
 :::{.incremental}
-- [Re-runnable]{.alert}: the code runs again on your machine, today
-- [Reproducible]{.alert}: same code and data give the same results, on any machine
-- [Reusable]{.alert}: others can apply your work to new questions
-- [Replicable]{.alert}: new, independent data give the same finding
-- Each step is harder than the one below it
-- Replicability needs data you may never get, so it is mostly outside your control
+- [Re-runnable]{.alert}: your code runs again on your computer
+- [Reproducible]{.alert}: other people run your code with the same data, and get the same results
+- [Reusable]{.alert}: other people can use your code to answer a different question
+- [Replicable]{.alert}: a new study, with new data, finds the same thing
 :::
 
 :::{.fragment style="margin-top: 15px;"}
-[Reproducibility is fully in your control]{.alert}, so this course grades you on it
+You cannot control if a study is replicable, but [you can make your work reproducible]{.alert}. Your final project must be reproducible too
 :::
 :::
 
 :::{.column width="48%"}
-:::{style="display: flex; align-items: stretch; gap: 14px; margin-top: 10px;"}
-:::{style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-size: 17px; color: #555; padding: 6px 0;"}
-Easier
-
-│
-
-│
-
-▼
-
-Harder
-:::
-
-:::{style="flex: 1; display: flex; flex-direction: column; gap: 8px; text-align: center; font-size: 19px;"}
-[Re-runnable]{style="background:#C3CFDE; color:#1B3A6B; padding:9px; border-radius:6px; display:block;"}
-
-[Reproducible]{style="background:#6E8AB0; color:#fff; padding:9px; border-radius:6px; display:block;"}
-
-[Reusable]{style="background:#3A5B8C; color:#fff; padding:9px; border-radius:6px; display:block;"}
-
-[Replicable]{style="background:#1B3A6B; color:#fff; padding:9px; border-radius:6px; display:block;"}
-:::
-:::
-
-:::{style="font-size: 18px; margin-top: 15px; text-align: center;"}
-In one large study, most deposited R files did not clear the first step
+:::{style="text-align: center; margin-top: 40px;"}
+[![](figures/reproducibility-ladder.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/reproducibility-ladder.svg"}
 :::
 :::
 :::
@@ -271,59 +147,59 @@ In one large study, most deposited R files did not clear the first step
 
 ## What a reproducible project needs
 
-:::{style="margin-top: 30px; font-size: 26px;"}
-A result is reproducible only if others can get [all four of these]{.alert}:
+:::{style="margin-top: 40px; font-size: 26px;"}
+Other people need [four things]{.alert} to reproduce your results:
 
 :::{.columns}
 :::{.column width="50%"}
-1. [Code]{.alert}: every step from raw data to final number, runnable
-2. [Data]{.alert}: the raw inputs, or a script that fetches them
+1. [Code]{.alert}: all the steps, from the raw data to the final results
+2. [Data]{.alert}: the raw files, or a script that downloads them
 :::
 
 :::{.column width="50%"}
-3. [Environment]{.alert}: the language and package versions
-4. [Documentation]{.alert}: what the project does and the run order
+3. [Environment]{.alert}: the versions of Python and of the packages
+4. [Documentation]{.alert}: what the project does, and which script to run first
 :::
 :::
 
 :::{style="margin-top: 25px;"}
-[Leave one out and it fails]{.alert}:
+[What happens if one of them is missing?]{.alert}
 
-- No data: readers cannot check your code
-- No environment: it runs today and breaks next year
-- No documentation: nobody knows which script runs first
+:::{.fragment}
+- Without the data, nobody can check your code
+- Without the versions, your code may stop working in the future
+- Without the documentation, nobody knows where to start
+:::
 :::
 :::
 
 ## Project structure
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="48%"}
-- [One folder per project]{.alert}, with the same layout every time
-- We use it for the rest of the course, and [the final project requires it]{.alert}
+- Keep each project in [its own folder]{.alert}, and use the same layout every time
+- [Your final project]{.alert} also needs `data/raw/` and `scripts/`
 
 ```{verbatim}
 my-project/
 ├── data/
-│   ├── raw/          # never edited by hand
-│   └── clean/        # built by scripts
-├── scripts/          # the code, in run order
+│   ├── raw/          # original files
+│   └── clean/        # clean files
+├── scripts/          # your code
 ├── output/           # figures and tables
-└── README.md         # what and how
+└── README.md         # how to run it
 ```
 :::
 
 :::{.column width="52%"}
-- `data/raw/` holds your [inputs]{.alert}. Everything else can be rebuilt from it
-- `data/raw/` is [read-only]{.alert}: download once, never edit
-- Numbered scripts (`01-clean.py`, `02-analyse.py`) show the run order
-- `data/clean/` and `output/` are disposable: the scripts rebuild them
-- Put them in `.gitignore` and commit only sources
-- `README.md` explains the project to the next person, usually you in six months
+- `data/raw/` has the original files. [Do not edit them]{.alert}
+- `scripts/` has your code. Numbers in the file names, such as `01-clean.py`, show the order
+- `data/clean/` and `output/` have the files that your scripts create. Add them to `.gitignore`
+- `README.md` explains the project to other people, and to you in six months
 
 :::{style="margin-top: 15px;"}
-[Delete everything except `data/raw/` and `scripts/`. Can you rebuild the project?]{.alert}
+[Try this test]{.alert}: delete `data/clean/` and `output/`, and run your scripts again. Do you get the same files back?
 :::
 :::
 :::
@@ -331,15 +207,15 @@ my-project/
 
 ## Every project needs a README
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="45%"}
-- GitHub shows a `README.md` on [every repository page]{.alert}
-- It answers [what is this]{.alert}, [how do I rebuild it]{.alert} and [in what order]{.alert}
-- List each data source and its download date, so stale data is easy to spot
-- List the rebuild commands in run order, ready to paste
-- Note the language and package versions (more in a minute)
-- Ten lines are enough. Start early and keep it current
+- GitHub shows your `README.md` on the [main page of the repository]{.alert}
+- It should say [what the project is about]{.alert}, and [how to run it]{.alert}
+- List your data sources, and the date you downloaded each file. Online data can change
+- Write the commands in the order that people should run them
+- Include the versions of Python and of the packages. We will soon see how to find them
+- Ten lines are enough. Update the file when the project changes
 :::
 
 :::{.column width="55%"}
@@ -348,9 +224,9 @@ my-project/
 
 Analysis of rainfall and maize yields, 2000-2024.
 
-## Data
-- data/raw/rainfall.csv: INMET, downloaded 12 Sep 2026
-- data/raw/yields.csv: IBGE, downloaded 12 Sep 2026
+## Data (with download dates)
+- data/raw/rainfall.csv: INMET, 8 Feb 2027
+- data/raw/yields.csv: IBGE, 8 Feb 2027
 
 ## How to rebuild
 Run the scripts in order:
@@ -368,106 +244,72 @@ Python 3.13, pandas 3.0, matplotlib 3.10
 
 ## The most famous spreadsheet error in economics
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="55%"}
-- [Reinhart and Rogoff (2010)](https://www.aeaweb.org/articles?id=10.1257/aer.100.2.573), "Growth in a Time of Debt": above [90% debt-to-GDP]{.alert}, growth turns negative
-- After 2008, it became the standard citation for [austerity]{.alert}
-- In 2013, graduate student Thomas Herndon could not reproduce it and asked for the spreadsheet
-- One formula [averaged rows 30 to 44, not 30 to 49]{.alert}, dropping five countries
-- With two other fixes (excluded data, odd weighting), growth above 90% was [+2.2%, not -0.1%](https://doi.org/10.1093/cje/bet075)
-- The analysis sat in a [private spreadsheet]{.alert}, so three years of policy debate passed before anyone noticed
-- A public script and dataset would have caught it in an afternoon
+- [Reinhart and Rogoff (2010)](https://www.aeaweb.org/articles?id=10.1257/aer.100.2.573) wrote that economies shrink when public debt is above [90% of GDP]{.alert}
+- Many politicians used the paper to defend cuts in public spending
+- In 2013, a graduate student, Thomas Herndon, could not reproduce the results. He asked the authors for their spreadsheet
+- One formula [stopped five rows too early]{.alert}, so five countries were not in the average
+- With this and two other corrections, average growth was [2.2%, not -0.1%](https://doi.org/10.1093/cje/bet075)
+- The spreadsheet was not public, so it took three years to find the error
 :::
 
 :::{.column width="45%"}
 :::{style="text-align: center; margin-top: 30px;"}
-[![](figures/reinhart-rogoff-error.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/reinhart-rogoff-error.png"}
+[![](figures/reinhart-rogoff-rows.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/reinhart-rogoff-rows.svg"}
 :::
 :::
 :::
 :::
 
-## The absolute path problem
+## Use relative paths
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="52%"}
-A top reason code fails on another machine:
+This code only works on Bob's computer:
 
 :::{style="font-size: 18px;"}
 ```{.python filename="analysis.py"}
-import pandas as pd
-
-df = pd.read_csv("/Users/bob/Desktop/project/data/raw/rainfall.csv")
+df = pd.read_csv("/Users/bob/project/data/raw/rainfall.csv")
 ```
 :::
 
-Anyone else who runs it gets:
+Other people see this error:
 
 :::{style="font-size: 22px;"}
 ```{verbatim}
 FileNotFoundError: [Errno 2] No such file
 or directory:
-'/Users/bob/Desktop/project/data/raw/rainfall.csv'
+'/Users/bob/project/data/raw/rainfall.csv'
 ```
 :::
-:::
 
-:::{.column width="48%"}
-- An [absolute path]{.alert} starts at `/` and names one spot on one machine
-- Only Bob has `/Users/bob`, so the script fails everywhere else
-- A [relative path]{.alert} starts from the [working directory]{.alert}, like `pwd` in the shell
-- A program inherits it from where you launch it, so "it works for me" proves little
-- Hardcoded paths were a top cause of failure in the [Trisovic study](https://www.nature.com/articles/s41597-022-01143-6)
-:::
-:::
-:::
+This code works for everyone who has the project:
 
-## Relative paths fix it
-
-:::{style="margin-top: 30px; font-size: 21px;"}
-:::{.columns}
-:::{.column width="52%"}
-Write paths [relative to the project folder]{.alert}:
-
+:::{style="font-size: 22px;"}
 ```{.python filename="analysis.py"}
-import pandas as pd
-
 df = pd.read_csv("data/raw/rainfall.csv")
 ```
-
-Or build them with `pathlib`:
-
-```{.python filename="analysis.py"}
-from pathlib import Path
-
-raw = Path("data") / "raw" / "rainfall.csv"
-df = pd.read_csv(raw)
-
-print(raw.exists())  # True
-print(raw.parent)    # data/raw
-```
+:::
 :::
 
 :::{.column width="48%"}
-- [`pathlib`]{.alert} joins parts with `/` and uses the right separator on macOS, Linux and Windows
-- A `Path` is more than text: it can answer questions about the file, like `raw.exists()` (is it there?) and `raw.parent` (which folder is it in?)
-- Read more in the [`pathlib` documentation](https://docs.python.org/3/library/pathlib.html)
-- Quarto runs each document from [the folder holding the `.qmd` file]{.alert}
-- [`os.chdir()`]{.alert} moves the working directory for the whole session, so every later relative path silently points elsewhere
-- Run `os.chdir("data")` twice in a notebook and the second run fails
-- Prefer paths built from the project root, and never move around
+- An [absolute path]{.alert} starts at `/`, and only works on one computer. Nobody else has the folder `/Users/bob`
+- A [relative path]{.alert} starts from the folder where you run the code. In the terminal, `pwd` shows you this folder
+- Run your scripts from the [main folder of the project]{.alert}
+- Quarto is different. It runs the code from the folder where the `.qmd` file is
 :::
 :::
 :::
 
 ## Randomness needs a seed
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 :::{.columns}
 :::{.column width="50%"}
-Without a seed, every run gives new numbers:
+Without a seed, you get new numbers every time:
 
 ```{python}
 #| echo: true
@@ -477,10 +319,11 @@ print(np.random.normal(size=3).round(3))
 print(np.random.normal(size=3).round(3))
 ```
 
-With a seed, everyone gets the same sequence:
+With a seed, will the two lines be the same?
 
 ```{python}
 #| echo: true
+#| output-location: fragment
 np.random.seed(350)
 print(np.random.normal(size=3).round(3))
 
@@ -490,32 +333,29 @@ print(np.random.normal(size=3).round(3))
 :::
 
 :::{.column width="50%"}
-- `np.random` is not truly random. It is a [pseudorandom generator]{.alert}: a formula that walks a fixed sequence
-- The [seed]{.alert} sets the starting point, which fixes the whole sequence
-- Newer code uses a generator object:
+- NumPy uses a formula to create "random" numbers. The [seed]{.alert} tells the formula where to start
+- With the same seed, you get [the same numbers every time]{.alert}
+- You can use any whole number as the seed. I used 350, like our course 😄
+- Newer code often uses a different command. The idea is the same, but the numbers are different:
 
 ```{.python}
 rng = np.random.default_rng(350)
 rng.normal(size=3)
 ```
 
-- Python's `random` has its own generator. scikit-learn needs `random_state=`
-- Randomness hides in sampling, train-test splits and model starting weights
-- [Seed every random draw]{.alert}
+- [Set a seed]{.alert} every time your code uses random numbers, for example to take a sample
 :::
 :::
 :::
 
 ## Record your environment
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
-- Packages change: new arguments, flipped defaults, removed methods
-- Code from 2024 may give different numbers in 2026, or not run. This is [version drift]{.alert}
-- Record your versions so others can match them
-
-At minimum, note them in your README:
+- Packages change over time. A function may work in a different way, or disappear
+- Code from 2024 may not run in 2027, or may give different results
+- Write the [versions you used]{.alert} in your README:
 
 ```{python}
 #| echo: true
@@ -528,7 +368,7 @@ print("pandas:", pandas.__version__)
 :::
 
 :::{.column width="50%"}
-`pip` lists every package. `python -m` uses the Python you actually run:
+To see all your packages, run this command in the terminal:
 
 ```{.bash filename="Terminal"}
 python -m pip list
@@ -544,56 +384,51 @@ pandas          3.0.2
 ```
 
 :::{style="margin-top: 30px;"}
-A version list helps diagnose failures. [Module 08 adds tools that prevent them]{.alert}: virtual environments, `uv` and containers
+In Lectures 24 and 25, we will use [`uv` and Docker]{.alert} to install the same versions on any computer
 :::
 :::
 :::
 :::
 
-# Literate programming {background-color="#1B3A6B"}
+## Quick questions: reproducibility {#sec-questions-01}
+
+:::{style="margin-top: 70px; font-size: 26px;"}
+1. Another team collects new data and finds the same result as your study. Is your study reproducible, replicable, or both?
+
+2. You run the code of a famous paper with its original data, and you get exactly the same numbers. Can the result still be wrong?
+
+3. This script sets the seed once. Are the two printed lines the same? What if you run the whole script again tomorrow?
+
+:::{style="margin: 18px 0px;"}
+```{.python}
+np.random.seed(350)
+print(np.random.normal(size=3))
+print(np.random.normal(size=3))
+```
+:::
+
+[[Answers]{.button}](#sec-answers-01)
+:::
+
+# Literate programming and Quarto {background-color="#1B3A6B"}
 
 ## Literate programming
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
-:::{.column width="50%"}
-- Now a tool for the biggest habit: [text, code and results in one file]{.alert}
-- [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth) coined [literate programming]{.alert} in 1984: write for humans first, machines second
-- Two operations split the file:
-  - [Weaving]{.alert}: the readable document (HTML, PDF)
-  - [Tangling]{.alert}: the executable code
-- Explaining your steps catches bad logic early
-- Numbers come from the code, so [they cannot go stale]{.alert}
+:::{.column width="60%"}
+- In [literate programming](https://en.wikipedia.org/wiki/Literate_programming), text, code and results are in the same file
+- [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth) created the term in 1984. He wanted programs that people could read like a book
+- If your data change, you render the file again and the numbers and plots are updated
+- You already know one example: [Jupyter notebooks](https://jupyter.org/)
+- In this course, we will use [Quarto](https://quarto.org/). It works with Python, R and other languages
+- You write one text file, and Quarto can turn it into a web page, a PDF, a Word document or slides
+- I used Quarto to make these slides and the course website 🤓
 :::
 
-:::{.column width="50%"}
+:::{.column width="40%"}
 :::{style="text-align: center;"}
-[![](figures/book.jpg){width="60%"}](#){data-modal-type="image" data-modal-url="figures/book.jpg"}
-:::
-:::
-:::
-:::
-
-## From LaTeX to Quarto
-
-:::{style="margin-top: 30px; font-size: 21px;"}
-:::{.columns}
-:::{.column width="55%"}
-- [LaTeX](https://www.latex-project.org/) came first: beautiful output, verbose syntax, steep learning curve (I've been there 😅)
-- [Markdown](https://en.wikipedia.org/wiki/Markdown) kept the ideas with a simpler syntax: `**bold**`, `- list`, `[link](url)`
-- [R Markdown](https://rmarkdown.rstudio.com/) added R chunks, and [Jupyter](https://jupyter.org/) did the same for Python
-- Both struggle with [mixed languages or output formats]{.alert}
-- [Quarto](https://quarto.org/) (2022, Posit) rebuilt R Markdown for [any language]{.alert}: Python, R, Julia, Observable JS
-- One `.qmd` renders to HTML, PDF, Word, slides, websites, books and dashboards
-- [Pandoc](https://pandoc.org/) does the final conversion
-- These slides, the course website and every course PDF use Quarto
-:::
-
-:::{.column width="45%"}
-:::{style="text-align: center;"}
-[![](figures/latex.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/latex.png"}
-
-<span style="font-size: 18px;">Part of a [LaTeX template](https://github.com/danilofreire/quarto-templates/blob/main/article/article-template.latex). You can find more here: <https://github.com/danilofreire/quarto-templates></span>
+[![](figures/book.jpg){width="75%"}](#){data-modal-type="image" data-modal-url="figures/book.jpg"}
 :::
 :::
 :::
@@ -601,11 +436,11 @@ A version list helps diagnose failures. [Module 08 adds tools that prevent them]
 
 ## What Quarto can produce
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="60%"}
 ::: {layout-ncol="2"}
-[![](figures/report.png){width="55%"}](#){data-modal-type="image" data-modal-url="figures/report.png"}
+[![](figures/report.png){width="50%"}](#){data-modal-type="image" data-modal-url="figures/report.png"}
 
 [![](figures/dashboard.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/dashboard.png"}
 
@@ -616,61 +451,38 @@ A version list helps diagnose failures. [Module 08 adds tools that prevent them]
 :::
 
 :::{.column width="40%"}
-- Clockwise from top left: a company report, an [interactive dashboard](https://jjallaire.github.io/gapminder-dashboard/), a website, and a book
-- All four are plain text, so they [work well with Git]{.alert}
-- Only the `format:` line changes
-- Click any image to zoom in
+- These four examples were made with Quarto: a company report, an [interactive dashboard](https://jjallaire.github.io/gapminder-dashboard/), a website and a book
+- The source files are plain text, so they [work well with Git]{.alert}
+- To change the format of a document, you change the `format:` line
+- Websites and books also need a file called `_quarto.yml`. We will see it next class
+- Click on an image to see it larger
 :::
 :::
 :::
 
 ## How does Quarto work?
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
-:::{.column width="50%"}
-```{mermaid}
-%%| fig-width: 10
-%%| fig-height: 9
-%%{
-  init: {
-    "theme": "dark",
-    "themeCSS": ".label foreignObject, .cluster-label foreignObject { font-size: 90%; overflow: visible; }"
-  }
-}%%
-flowchart LR
-  A1[qmd] --> C{"knitr<br>(R)"}
-  A1[qmd] --> B{"Jupyter<br>(Python)"}
-  A2[ipynb] --> B{"Jupyter<br>(Python)"}
-  B --> D[md]
-  C --> D[md]
-  D --> E{Pandoc}
-  E --> F[pdf]
-  E --> G[docx]
-  E --> H[html]
-  E --> I[...]
-
-  subgraph engine [Engine]
-  B
-  C
-  end
-```
+:::{.column width="48%"}
+[![](figures/how-quarto-works.svg){width="100%"}](#){data-modal-type="image" data-modal-url="figures/how-quarto-works.svg"}
 :::
 
-:::{.column width="50%"}
-- Quarto reads `.qmd` files and Jupyter notebooks (`.ipynb`). A [YAML cell](https://quarto.org/docs/tools/jupyter-lab.html) on top is optional
-- Pipeline: `.qmd` → engine (Jupyter or knitr) → `.md` → [Pandoc](https://pandoc.org/) → output
-- Pandoc turns Markdown into HTML, PDF, Word and [dozens of other formats](https://pandoc.org/MANUAL.html)
-- Quarto calls Pandoc for you, with the options from your YAML header
+:::{.column width="52%"}
+- Quarto reads `.qmd` files and Jupyter notebooks (`.ipynb`)
+- Quarto does not run the code itself. It sends the code to an [engine]{.alert}: Jupyter for Python, or knitr for R. We will use Jupyter
+- The engine runs [all the code from top to bottom]{.alert}, in a new session, and saves the results in a Markdown file (`.md`)
+- Then [Pandoc](https://pandoc.org/) converts that file to HTML, PDF, Word or [another format](https://pandoc.org/MANUAL.html)
+- If your document renders, you know that all the code works in the right order. In a notebook, you can run the cells in any order and miss an error
 :::
 :::
 :::
 
-# Getting Quarto running 🛠️ {background-color="#1B3A6B"}
+# Getting Quarto running {background-color="#1B3A6B"}
 
 ## Installing Quarto
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 40px; font-size: 23px;"}
 - Download the installer from the [Quarto website](https://quarto.org/docs/download/), or use a package manager
 - On macOS, with [Homebrew](https://formulae.brew.sh/cask/quarto#default):
 
@@ -678,35 +490,37 @@ flowchart LR
 brew install --cask quarto
 ```
 
-- On Windows, install Quarto [inside WSL](https://quarto.org/docs/download/), next to your shell and Git:
+- Is your macOS version 13 or older? Install [Quarto 1.9.38](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.9.38). The current version [needs macOS 14](https://github.com/quarto-dev/quarto-cli/blob/main/news/changelog-1.12.md)
+
+- On Windows, install Quarto [inside WSL](https://quarto.org/docs/download/), where you also have Git:
 
 ```{.bash filename="WSL terminal"}
 wget https://quarto.org/download/latest/quarto-linux-amd64.deb
 sudo apt install ./quarto-linux-amd64.deb
 ```
 
-- PDFs also need LaTeX. Install the lightweight [TinyTeX](https://yihui.org/tinytex/):
+- To create PDFs, you also need LaTeX. [TinyTeX](https://yihui.org/tinytex/) is a small version of it:
 
 ```{.bash filename="Terminal"}
 quarto install tinytex
 ```
 :::
 
-## Did it work? Run `quarto check`
+## Check your installation: `quarto check` {#sec-check}
 
-:::{style="margin-top: 30px; font-size: 22px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 ```{.bash filename="Terminal"}
 quarto check
 ```
 
 ```{verbatim}
-Quarto 1.10.18
+Quarto 1.11.10
 [✓] Checking environment information...
 [✓] Checking versions of quarto binary dependencies...
-      Pandoc version 3.10: OK
+      Pandoc version 3.10.0: OK
       Dart Sass version 1.101.0: OK
 [✓] Checking Quarto installation......OK
-      Version: 1.10.18
+      Version: 1.11.10
 [✓] Checking tools....................OK
       TinyTeX: v2026.04
 [✓] Checking LaTeX....................OK
@@ -716,36 +530,13 @@ Quarto 1.10.18
       Jupyter: 5.9.1
 ```
 
-Run this first when something breaks. Your versions may differ from mine
-:::
-
-## Write in whatever editor you like
-
-:::{style="margin-top: 30px; font-size: 24px;"}
-:::{.columns}
-:::{.column width="50%"}
-- A `.qmd` file is [plain text]{.alert}: VS Code, RStudio, Jupyter Lab, Neovim, even Notepad work
-- We use [VS Code with the Quarto extension](https://marketplace.visualstudio.com/items?itemName=quarto.quarto): highlighting, completion, a render button and live preview
-- Install it from the [Extensions marketplace]{.alert}
-- Its [visual editor](https://quarto.org/docs/visual-editor/vscode/) renders Markdown as you type. Try both modes
-:::
-
-:::{.column width="50%"}
-:::{style="text-align: center; margin-top: -20px;"}
-[![](figures/quarto-vscode.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/quarto-vscode.png"}
-
-:::{style="font-size: 16px;"}
-[Quarto extension for VS Code](https://marketplace.visualstudio.com/items?itemName=quarto.quarto)
-:::
-:::
-:::
-:::
+This is part of the output, and your version numbers may be different. If Quarto stops working, run this command first
 :::
 
 ## Rendering from the terminal
 
-:::{style="margin-top: 30px; font-size: 24px;"}
-`quarto --help` lists every command. These do most of the work:
+:::{style="margin-top: 40px; font-size: 24px;"}
+These are the commands you will use most. To see all of them, run `quarto --help`:
 
 :::{style="font-size: 0.75em;"}
 ```{.bash filename="Terminal"}
@@ -770,9 +561,27 @@ quarto preview report.qmd
 :::
 
 :::{style="margin-top: 30px;"}
-- [`render`]{.alert} builds the document once, when you are done
-- [`preview`]{.alert} keeps a live version open while you write
-- Output lands next to the source (`report.qmd` → `report.html`), unless a project sets `output-dir`
+- Use [`preview`]{.alert} while you write, and [`render`]{.alert} when you finish
+- Quarto saves the new file in the same folder: `report.qmd` creates `report.html`
+:::
+:::
+
+## Quarto in VS Code
+
+:::{style="margin-top: 40px; font-size: 24px;"}
+:::{.columns}
+:::{.column width="52%"}
+- The [Quarto extension](https://marketplace.visualstudio.com/items?itemName=quarto.quarto) helps you write and render `.qmd` files in VS Code
+- To install it, open the [Extensions]{.alert} tab, search for "Quarto" and click on Install
+- On Windows, first run `code .` in the WSL terminal to open your folder, then install the extension
+- To see your document next to the code, click on [Preview]{.alert} at the top right, or press `Ctrl+Shift+K` (`Cmd+Shift+K` on a Mac)
+- The extension also suggests YAML options while you type
+- `.qmd` files are plain text, so you can use another editor if you prefer
+:::
+
+:::{.column width="48%"}
+[![](figures/quarto-vscode.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/quarto-vscode.png"}
+:::
 :::
 :::
 
@@ -780,9 +589,9 @@ quarto preview report.qmd
 
 ## Anatomy of a Quarto document
 
-:::{style="margin-top: 30px; font-size: 24px;"}
-- A Quarto document has a [YAML header]{.alert}, [code chunks]{.alert} and [Markdown text]{.alert}
-- We look at each in turn. Markdown in depth comes next lecture
+:::{style="margin-top: 40px; font-size: 24px;"}
+- A Quarto document has three parts: a [YAML header]{.alert}, [code chunks]{.alert} and [Markdown text]{.alert}
+- Today we will see the first two. We will learn more about Markdown in the next lecture
 
 ::: {layout-ncol="3"}
 [![](figures/yaml.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/yaml.png"}
@@ -795,14 +604,14 @@ quarto preview report.qmd
 
 ## The YAML header
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 23px;"}
 :::{.columns}
 :::{.column width="50%"}
 ``` yaml
 ---
 title: "Rainfall report"
 author: "Your name"
-date: 2026-10-06
+date: 2027-02-15
 format:
   html:
     toc: true
@@ -815,20 +624,20 @@ jupyter: python3
 :::
 
 :::{.column width="50%"}
-- [YAML](https://en.wikipedia.org/wiki/YAML) stands for "YAML Ain't Markup Language" (a recursive joke). It holds the document's [metadata]{.alert} and settings
-- It sits at the top, between two `---` lines
-- `key: value` pairs, where [indentation creates nesting]{.alert}. Use spaces: tabs are illegal for indentation
-- `format: html` is the short form. Indent under it to add options
-- `execute:` sets defaults for [every chunk]{.alert}
-- Quote values that contain a colon: `title: "Quarto: a first look"`
-- `_quarto.yml`, GitHub Actions and Docker Compose use the same syntax
+- The [YAML](https://en.wikipedia.org/wiki/YAML) header has the title, the author and the [settings]{.alert} of your document. It goes at the top of the file, between two `---` lines
+- Each line has a name and a value, with a space after the colon
+- [Indentation]{.alert} shows what belongs together. Here, `toc` belongs to `html`. Use spaces, because YAML does not accept tabs
+- `toc: true` adds a table of contents, and `code-fold: true` hides the code until the reader clicks on it
+- `execute:` has the options for all the chunks
+- `jupyter: python3` tells Quarto to run your code with Python
+- If a title has a colon, use quotes: `title: "Quarto: a first look"`
 :::
 :::
 :::
 
 ## Code chunks
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="50%"}
 ```` markdown
@@ -847,36 +656,37 @@ plt.show()
 :::
 
 :::{.column width="50%"}
-- [Three backticks]{.alert} and `{python}` open a chunk, and [three backticks]{.alert} close it
-- On render, the chunk [runs]{.alert} and its output goes into the document
-- `#|` lines are [chunk options]{.alert}, in YAML syntax
-- Here they label the figure and hide the code and warnings
-- [More here](https://quarto.org/docs/computations/execution-options.html)
+- A [code chunk]{.alert} starts with three backticks and `{python}`, and ends with three backticks
+- You can use other languages too. For example, write `{r}` for R or `{julia}` for Julia
+- When you render the file, Quarto runs the code and puts the results in the document
+- Lines that start with `#|` are [chunk options]{.alert}. They go at the top of the chunk
+- Here, `label` gives the plot a name, `echo: false` hides the code, and `warning: false` hides the warnings
+- You can see all the options in the [Quarto documentation](https://quarto.org/docs/computations/execution-options.html)
 :::
 :::
 :::
 
-## The chunk options you will use most
+## Common chunk options
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="55%"}
 :::{style="text-align: center;"}
 | Option | Effect |
 |:-------|:-------|
-| `echo: false` | hide the code, keep the output |
+| `echo: false` | hide the code, show the results |
 | `eval: false` | show the code, do not run it |
 | `include: false` | run the code, show nothing |
 | `warning: false` | hide warnings |
-| `label: fig-rain` | name the chunk for cross-references |
+| `label: fig-rain` | give the chunk a name |
 | `fig-cap: "..."` | put a caption under the figure |
-| `layout-ncol: 2` | arrange the outputs in columns |
+| `layout-ncol: 2` | show two plots side by side |
 :::
 :::
 
 :::{.column width="45%"}
-- `#|` options apply to [one chunk]{.alert}
-- [Document-wide]{.alert} defaults go in the YAML header:
+- To change one chunk, write the option inside it, after `#|`
+- To change [all the chunks]{.alert}, write the option in the YAML header:
 
 ```yaml
 execute:
@@ -884,20 +694,18 @@ execute:
   warning: false
 ```
 
-- Chunk options override these, so you can hide all code but show one chunk
-- Cross-references need a [prefixed label]{.alert}: `fig-` (figures), `tbl-` (tables), `eq-` (equations), `sec-` (sections), `lst-` (code listings)
-- `@fig-rain` then prints "Figure 1", numbered for you
-- Full list in the [Quarto documentation](https://quarto.org/docs/computations/execution-options.html)
+- If the two are different, Quarto uses the option in the chunk
+- To mention a plot or a table in your text, start its label with `fig-` or `tbl-`. We will practise this next class
 :::
 :::
 :::
 
-## Chunk options in action
+## Chunk options: an example {#sec-options}
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="46%"}
-`layout-ncol: 2` puts two plots side by side, and `echo: false` hides the code:
+`echo: false` hides the code, and `layout-ncol: 2` puts the two plots side by side:
 
 ```` markdown
 ```{{python}}
@@ -905,16 +713,18 @@ execute:
 #| layout-ncol: 2
 
 plt.bar(rain["month"], rain["mm"])
+plt.ylabel("Rainfall (mm)")
 plt.show()
 
 plt.plot(rain["month"], rain["mm"])
+plt.ylabel("Rainfall (mm)")
 plt.show()
 ```
 ````
 :::
 
 :::{.column width="54%"}
-What the reader sees:
+The reader sees only the plots:
 
 ```{python}
 #| echo: false
@@ -941,49 +751,280 @@ plt.tight_layout()
 plt.show()
 ```
 
-Both figures come from the code at render time. [Change the data and they update]{.alert}
+If the data change, render the file again and [the plots will change too]{.alert}
+
+[[A complete document to try at home: Appendix 03]{.button}](#sec-appendix-03)
 :::
 :::
 :::
 
-## Engines: what actually runs your code
+## Quick questions: Quarto {#sec-questions-02}
 
-:::{style="margin-top: 30px; font-size: 23px;"}
+:::{style="margin-top: 70px; font-size: 28px;"}
+1. Your report has ten chunks. Your manager wants to see the plots, but not the code. What do you write, and where?
+
+2. The first chunk creates `rain` and has `eval: false`. The second chunk makes a plot with `rain`. What happens when you render the file?
+
+<br>
+
+[[Answers]{.button}](#sec-answers-02)
+:::
+
+## Try it yourself! {#sec-exercise-01}
+
+:::{style="margin-top: 40px; font-size: 21px;"}
 :::{.columns}
-:::{.column width="55%"}
-- Quarto runs no code itself. It hands chunks to an [engine]{.alert}
-- [Jupyter]{.alert} runs Python and any language with a Jupyter kernel. [knitr]{.alert} runs R
-- [This course uses Jupyter]{.alert}. These slides render with `jupyter: python3`
-- Each render starts [one fresh session]{.alert} and runs the chunks top to bottom
-- Chunks share state like notebook cells: a variable from chunk one exists in chunk ten
-- So every render is a [restart-and-run-all]{.alert} test
-- A document that renders has just run its analysis from scratch
-:::
+:::{.column width="52%"}
+Create your first Quarto document:
 
-:::{.column width="45%"}
+1. Create a file called `weather.qmd`
+2. Start with this YAML header:
+
 ```yaml
 ---
-title: "My report"
+title: "Rainfall report"
+author: "Your name"
 format: html
 jupyter: python3
 ---
 ```
 
-:::{style="margin-top: 30px;"}
-Quarto can usually detect the engine. Declaring it tells readers what to install.
-
-To use R, write `{r}` chunks and Quarto picks knitr
-:::
-:::
-:::
+3. Add a heading with `##` and a short paragraph
+4. Add a chunk that creates the table on the right and shows it
+5. Add a [second]{.alert} chunk with a bar chart, and hide its code
+6. Render the file and open `weather.html`
 :::
 
-## A minimal Python document
+:::{.column width="48%"}
+Use these data for your table:
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+```{.python}
+import pandas as pd
+
+rain = pd.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr"],
+    "mm": [241, 215, 180, 96]
+})
+```
+
+:::{style="margin-top: 15px;"}
+If you need help, look at the slide "Common chunk options". If Quarto does not work, run `quarto check`
+:::
+
+[[Answer: Appendix 01]{.button}](#sec-appendix-01)
+:::
+:::
+:::
+
+## Summary {#sec-summary}
+
+:::{style="margin-top: 40px; font-size: 26px;"}
+- Many studies are hard to reproduce. When researchers ran 9,078 `R` files, [74% failed]{.alert} the first time
+- A study is [reproducible]{.alert} if the same data and code give the same results. It is [replicable]{.alert} if a new study, with new data, finds the same thing
+- Other people need your [code, data, environment and documentation]{.alert} to reproduce your results
+- Do not change the raw data by hand. Use relative paths, set a seed, and write your package versions in the README
+- In [literate programming]{.alert}, text, code and results are in the same file
+- [Quarto]{.alert} runs the code in a `.qmd` file and creates a web page, a PDF, a Word document or slides
+
+[[Videos and guides: Appendix 04]{.button}](#sec-appendix-04)
+:::
+
+## Next class
+
+:::{style="margin-top: 40px; font-size: 25px;"}
 :::{.columns}
 :::{.column width="50%"}
-::: {style="font-size: 0.8em;"}
+- We will learn more about [Markdown]{.alert}, create PDFs and add citations
+- We will use `freeze` to save the results, so Quarto does not run all the code again
+- We will also make slides and a [website]{.alert}, and publish them on GitHub
+- With [parameterised reports]{.alert}, one file can create a different report for each country
+- Please make sure that Quarto works on your computer. If something doesn't work, let me know 🤓
+:::
+
+:::{.column width="50%"}
+:::{style="text-align: center; margin-top: 30px;"}
+[![This website was made with Quarto](figures/website.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/website.png"}
+:::
+:::
+:::
+:::
+
+# Thank you very much! 😊 {background-color="#1B3A6B"}
+
+# Appendix {background-color="#1B3A6B"}
+
+## Answers: reproducibility {#sec-answers-01}
+
+:::{style="margin-top: 70px; font-size: 24px;"}
+1. It is replicable, because a new study with new data found the same result. We do not know if it is reproducible, because nobody ran your code with your data
+
+2. Yes. If the code has an error, everyone who runs it gets the same wrong numbers. If you run the spreadsheet of Reinhart and Rogoff again, the five countries are still missing
+
+3. The two lines are different, because the second one continues from where the first one stopped. If you run the whole script again, you get the same two lines as before:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+[ 1.697 -0.533 -0.311]
+[ 0.567 -0.359  0.094]
+```
+:::
+
+[[Back to the questions]{.button}](#sec-questions-01)
+:::
+
+## Answers: Quarto {#sec-answers-02}
+
+:::{style="margin-top: 70px; font-size: 24px;"}
+1. Write `echo: false` in the YAML header, under `execute:`. It works for all ten chunks, so you do not have to write it ten times:
+
+:::{style="margin: 18px 0px;"}
+```yaml
+execute:
+  echo: false
+```
+:::
+
+2. Quarto shows an error and does not create the document. With `eval: false`, the first chunk does not run, so `rain` does not exist when the second chunk needs it:
+
+:::{style="margin: 18px 0px;"}
+```{verbatim}
+NameError: name 'rain' is not defined
+```
+:::
+
+[[Back to the questions]{.button}](#sec-questions-02)
+:::
+
+## Appendix 01: Solution to the exercise {#sec-appendix-01}
+
+:::{style="margin-top: 40px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="58%"}
+The first part of `weather.qmd`:
+
+````{verbatim}
+---
+title: "Rainfall report"
+author: "Your name"
+format: html
+jupyter: python3
+---
+
+## Rainfall in the first four months
+
+Rainfall decreased every month from January to April.
+In April, it was less than half of the January value.
+
+```{{python}}
+import pandas as pd
+
+rain = pd.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr"],
+    "mm": [241, 215, 180, 96]
+})
+
+rain
+```
+````
+:::
+
+:::{.column width="42%"}
+- Tasks 1 to 3: the file, the YAML header, a heading and a paragraph
+- Task 4: the first chunk creates the table. The last line, `rain`, shows it
+- This chunk has no `echo: false`, so readers see the code and the table
+
+[[Back to the main text]{.button}](#sec-exercise-01)
+:::
+:::
+:::
+
+## Appendix 01: Solution to the exercise (continued)
+
+:::{style="margin-top: 40px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="55%"}
+The second chunk, at the end of the same file:
+
+````{verbatim}
+```{{python}}
+#| echo: false
+
+import matplotlib.pyplot as plt
+
+plt.bar(rain["month"], rain["mm"], color="#1B3A6B")
+plt.ylabel("Rainfall (mm)")
+plt.show()
+```
+````
+
+Then render the file:
+
+```{.bash filename="Terminal"}
+quarto render weather.qmd
+```
+
+- Task 5: `#| echo: false` hides the code and shows the chart
+- Task 6: open `weather.html` in your browser
+:::
+
+:::{.column width="45%"}
+Your second chunk creates this chart:
+
+```{python}
+#| echo: false
+#| fig-align: center
+
+fig, ax = plt.subplots(figsize=(5, 3.2))
+ax.bar(rain["month"], rain["mm"], color="#1B3A6B")
+ax.set_ylabel("Rainfall (mm)")
+ax.spines[["top", "right"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+```
+
+[[Back to the main text]{.button}](#sec-exercise-01)
+:::
+:::
+:::
+
+## Appendix 02: Update your copy of the course {#sec-appendix-02}
+
+:::{style="margin-top: 40px; font-size: 25px;"}
+:::{.columns}
+:::{.column width="55%"}
+- If you have a [fork]{.alert} of the course repository, it does not update by itself
+- Please [sync it often!]{.alert} 🤓
+- On GitHub: open your fork, click [Sync fork]{.alert}, then [Update branch]{.alert}
+- Then, in your terminal, inside your local copy: `git pull`
+- If you cloned the course repository directly, `git pull` is enough
+- Keep your own work in a separate folder, so you do not have conflicts when you update
+:::
+
+:::{.column width="45%"}
+You can also do this in the terminal, with the `gh` CLI:
+
+```bash
+# Update your fork on GitHub
+gh repo sync your-username/datasci350
+
+# Update the copy on your laptop
+cd datasci350
+git pull
+```
+:::
+:::
+
+[[Back to the main text]{.button}](#sec-recap)
+:::
+
+## Appendix 03: A complete Quarto document {#sec-appendix-03}
+
+<style>.reveal .full-code pre code { max-height: 520px !important; }</style>
+
+:::{style="margin-top: 40px; font-size: 22px;"}
+:::{.columns}
+:::{.column width="50%"}
+::: {.full-code style="font-size: 0.78em;"}
 ````{verbatim}
 ---
 title: "Palmer Penguins Demo"
@@ -1001,21 +1042,14 @@ more about Quarto see <https://quarto.org>.
 
 ```{{python}}
 #| echo: false
-
 import seaborn as sns
 from palmerpenguins import load_penguins
-sns.set_style('whitegrid')
-
-penguins = load_penguins()
-
-g = sns.lmplot(x="flipper_length_mm",
-               y="body_mass_g",
-               hue="species",
-               height=7,
-               data=penguins,
-               palette=['#FF8C00','#159090','#A034F0'])
-g.set_xlabels('Flipper Length')
-g.set_ylabels('Body Mass')
+sns.set_style("whitegrid")
+g = sns.lmplot(data=load_penguins(),
+               x="flipper_length_mm", y="body_mass_g",
+               hue="species", height=7,
+               palette=["#FF8C00", "#159090", "#A034F0"])
+g.set_axis_labels("Flipper Length", "Body Mass")
 ```
 
 The chunk in @sec-introduction plots body mass
@@ -1025,203 +1059,55 @@ against flipper length.
 :::
 
 :::{.column width="45%"}
-- Under forty lines, with everything from today's lecture
-- The [YAML header]{.alert} sets the title, format and engine
-- `code-fold: true` hides code behind a toggle, but `echo: false` removes this chunk's code
-- The prose is [Markdown]{.alert}. `{#sec-introduction}` labels a heading and `@sec-introduction` cites it
-- One [chunk]{.alert} loads penguin data and draws a figure (needs `pip install palmerpenguins`)
+- The [YAML header]{.alert} has the title, the format and the engine
+- `code-fold: true` hides the code until the reader clicks on it, but `echo: false` removes it from the page
+- The text is in [Markdown]{.alert}. `{#sec-introduction}` gives the heading a name, and `@sec-introduction` creates a link to it
+- The [chunk]{.alert} makes a plot with data about penguins. To run it, install two packages: `pip install palmerpenguins seaborn`
 - The next slide shows the result
 :::
 :::
+
+[[Back to the main text]{.button}](#sec-options)
 :::
 
-## The rendered page
+## Appendix 03: The rendered page
 
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 24px;"}
 :::{.columns}
 :::{.column width="55%"}
 :::{style="text-align: center;"}
-[![](figures/jupyter-plot-full.png){width="85%"}](#){data-modal-type="image" data-modal-url="figures/jupyter-plot-full.png"}
+[![](figures/jupyter-plot-full.png){width="70%"}](#){data-modal-type="image" data-modal-url="figures/jupyter-plot-full.png"}
 :::
 :::
 
 :::{.column width="45%"}
 :::{style="margin-top: 30px;"}
-- Title from the YAML, heading and prose from the Markdown, figure from the chunk
-- `echo: false` wins over `code-fold: true`: only the figure shows
-- `@sec-introduction` became a [link]{.alert} reading "Section 1", which jumps to the heading
-- Change the data and render again: [the figure and numbers follow]{.alert}
-- The page can only show figures its own code produced
-:::
-:::
-:::
-:::
-
-## Try it yourself! {#sec-exercise-01}
-
-:::{style="margin-top: 30px; font-size: 21px;"}
-:::{.columns}
-:::{.column width="52%"}
-Create a Quarto document from scratch and render it to HTML.
-
-1. Make a new file called `weather.qmd`
-2. Start it with this YAML header:
-
-```yaml
----
-title: "Rainfall report"
-author: "Your name"
-format: html
-jupyter: python3
----
-```
-
-3. Add a `##` heading and a short paragraph
-4. Add a chunk that builds the table below and prints it
-5. Add a [second]{.alert} chunk that draws a bar chart, with its code hidden
-6. Render the file and open the result
-:::
-
-:::{.column width="48%"}
-Use this data so everyone gets the same answer:
-
-```{.python}
-import pandas as pd
-
-rain = pd.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr"],
-    "mm": [241, 215, 180, 96]
-})
-```
-
-:::{style="margin-top: 15px;"}
-Stuck? See the chunk options slide. `quarto check` diagnoses a broken installation
-:::
-
-[[Answer: Appendix 01]{.button}](#sec-appendix-01)
+- The title comes from the YAML header, the text from the Markdown, and the plot from the chunk
+- The reader sees only the plot, because the chunk has `echo: false`
+- `@sec-introduction` is now a [link]{.alert} called "Section 1". Click on it to go to the heading
+- If the data change, render the file again and [the plot will change too]{.alert}
+- The code is in the `.qmd` file, so other people can check how you made the plot
 :::
 :::
 :::
 
-# Summary {background-color="#1B3A6B"}
-
-## Summary
-
-:::{style="margin-top: 30px; font-size: 26px;"}
-- The reproducibility crisis is real. Most computational results fail because [the code does not run]{.alert}
-- The ladder: re-runnable → reproducible → reusable → replicable. This course gets you to step two
-- [Code, data, environment and documentation]{.alert} must all be shared
-- Habits: untouched raw data, cleaning in code, relative paths, seeds, recorded versions, a README
-- [Literate programming]{.alert} keeps text, code and results in one file
-- [Quarto]{.alert} is our tool: one plain-text `.qmd`, one `render` command, many formats
+[[Back to the main text]{.button}](#sec-options)
 :::
 
-## Next class
+## Appendix 04: Additional materials {#sec-appendix-04}
 
-:::{style="margin-top: 30px; font-size: 25px;"}
-:::{.columns}
-:::{.column width="50%"}
-- Quarto [in practice]{.alert}: Markdown, PDFs and automatic citations
-- `freeze`: rendering [without re-running everything]{.alert}
-- Slides (like these) and [websites]{.alert}, published from GitHub
-- [Parameterised reports]{.alert}: one file, one report per country
-- Please bring a working Quarto installation. If something doesn't work, let me know 🤓
-:::
-
-:::{.column width="50%"}
-:::{style="text-align: center; margin-top: 30px;"}
-[![Next class: websites like this one, built with Quarto](figures/website.png){width="100%"}](#){data-modal-type="image" data-modal-url="figures/website.png"}
-:::
-:::
-:::
-:::
-
-## Additional materials
-
-:::{style="margin-top: 30px; font-size: 24px;"}
+:::{style="margin-top: 40px; font-size: 22px;"}
 - [Quarto documentation](https://quarto.org/docs/guide/)
 - [Quarto gallery](https://quarto.org/docs/gallery/), full example documents with their source code
-- [Awesome Quarto](https://github.com/mcanouil/awesome-quarto#readme), a curated list of examples and extensions
+- [Awesome Quarto](https://github.com/mcanouil/awesome-quarto#readme), a list of examples and extensions
+- [My Quarto templates](https://github.com/danilofreire/quarto-templates), including one for articles that uses LaTeX
 - [Introduction to Quarto (video)](https://youtu.be/_f3latmOhew?si=18Gdq9HVK-j_G0eM)
 - [Quarto for academics (video)](https://youtu.be/EbAAmrB0luA?si=7sgRwILesUKHPbiG)
 - [Beautiful reports and presentations with Quarto (video - worth watching)](https://www.youtube.com/live/hbf7Ai3jnxY?si=3LDtD38oFj8NCu21)
-- [The Turing Way](https://book.the-turing-way.org/), a community handbook on reproducible data science
-- [Sandve et al. (2013), "Ten Simple Rules for Reproducible Computational Research"](https://doi.org/10.1371/journal.pcbi.1003285), still true a decade later
+- [The Turing Way](https://book.the-turing-way.org/), a free online book about reproducible data science
+- [Sandve et al. (2013), "Ten Simple Rules for Reproducible Computational Research"](https://doi.org/10.1371/journal.pcbi.1003285), still useful today
 - [Markowetz (2015), "Five selfish reasons to work reproducibly"](https://doi.org/10.1186/s13059-015-0850-7)
-- ["The student who caught out the profs" (BBC)](https://www.bbc.com/news/magazine-22223190), the Reinhart and Rogoff story
-:::
+- ["The student who caught out the profs" (BBC)](https://www.bbc.com/news/magazine-22223190), about the Reinhart and Rogoff error
 
-# And that's all for today! 🥳 {background-color="#1B3A6B"}
-
-# Thank you very much and see you soon! 😊 🙏🏼 {background-color="#1B3A6B"}
-
-## Appendix 01: Solution to the exercise {#sec-appendix-01}
-
-:::{style="margin-top: 30px; font-size: 18px;"}
-:::{.columns}
-:::{.column width="55%"}
-The complete `weather.qmd`:
-
-````{verbatim}
----
-title: "Rainfall report"
-author: "Your name"
-format: html
-jupyter: python3
----
-
-## Rainfall in the first four months
-
-Rainfall fell steadily from January to April, with April
-receiving less than half of January's total.
-
-```{{python}}
-import pandas as pd
-
-rain = pd.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr"],
-    "mm": [241, 215, 180, 96]
-})
-
-rain
-```
-
-```{{python}}
-#| echo: false
-
-import matplotlib.pyplot as plt
-
-plt.bar(rain["month"], rain["mm"], color="#1B3A6B")
-plt.ylabel("Rainfall (mm)")
-plt.show()
-```
-````
-
-Then render it:
-
-```{.bash filename="Terminal"}
-quarto render weather.qmd
-```
-:::
-
-:::{.column width="45%"}
-`#| echo: false` hides the code and keeps the output, as task 5 asked.
-
-The chart your second chunk produces:
-
-```{python}
-#| echo: false
-#| fig-align: center
-
-fig, ax = plt.subplots(figsize=(5, 3.2))
-ax.bar(rain["month"], rain["mm"], color="#1B3A6B")
-ax.set_ylabel("Rainfall (mm)")
-ax.spines[["top", "right"]].set_visible(False)
-plt.tight_layout()
-plt.show()
-```
-
-[[Back to the main text]{.button}](#sec-exercise-01)
-:::
-:::
+[[Back to the main text]{.button}](#sec-summary)
 :::

@@ -2930,35 +2930,35 @@
     "href": "lectures/lecture-10/10-quarto.html#recap-of-our-last-lectures",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Recap of our last lectures",
-    "text": "Recap of our last lectures\nBefore the quiz, we covered\n\n\n\n\nThe command line: navigation, file management, text tools, pipes, and scripts\nGit: repositories, staging, commits, branches, and merges\nGitHub: remotes, forks, pull requests, issues, and the gh CLI\nLast class you put all of it to work in quiz 01\nCongratulations, that was the hardest setup work of the course 🎉\n\n\n\n\n\n\nI hope the image doesn’t bring back bad memories! :)"
+    "text": "Recap of our last lectures\nBefore the quiz, we covered\n\n\n\n\nThe command line: navigation, file management, text tools, pipes, and scripts\nGit: repositories, staging, commits, branches, and merges\nGitHub: remotes, forks, pull requests, issues, and the gh CLI\nLast class you used all of it in Quiz 01\nCongratulations, that was the hardest setup work of the course 🎉\n\n\n\n\n\n\nI hope the branches don’t bring back bad memories! :)"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#todays-lecture",
     "href": "lectures/lecture-10/10-quarto.html#todays-lecture",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Today’s lecture",
-    "text": "Today’s lecture\n\n\n\nA new module starts today: can anyone check your work?\n\nThe reproducibility crisis: why published research often fails when re-run\nHabits that prevent it: project structure, raw data, paths, seeds, environments\nLiterate programming: text, code and results in one file\nQuarto: installing it and writing your first document\nNext class: PDFs, citations, websites and parameterised reports\n\n\n\n\nhttps://quarto.org/"
+    "text": "Today’s lecture\n\n\n\nToday we start a new part of the course, about reproducible research. We will see:\n\nWhy it is often hard to get the same results as a published study\nHow to organise a project so that other people can run your code\nHow to keep text, code and results in the same file, which is called literate programming\nHow to install Quarto and write your first document\n\n\n\n\nhttps://quarto.org/"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-reproducibility-crisis",
     "href": "lectures/lecture-10/10-quarto.html#the-reproducibility-crisis",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The reproducibility crisis",
-    "text": "The reproducibility crisis\n\n\n\n\nReproducibility: someone using your data and code gets your results\nA low bar, yet many published findings fail it\nThe reproducibility crisis hit psychology, medicine and economics hardest. No empirical field escaped\nCauses: small samples, p-hacking, selective reporting, unshared code\nThis course focuses on code and data. Most computational results fail for a mundane reason\n\n\n\n\nAmy Cuddy’s “power posing”: 78 million TED views, but its hormone effects failed to replicate"
+    "text": "The reproducibility crisis\n\n\n\n\nA study is reproducible if the same data and code give the same results\nIt is replicable if a new study, with new data, finds the same thing\nMany published studies fail one of these tests. This is called the reproducibility crisis\nIn 2015, over 270 researchers repeated 100 psychology studies. 97% of the original studies had significant results, but only 36% of the new ones did\nSmall samples are one cause. Another is that studies with no significant result are often not published\nIn this course, we will work on code and data\n\n\n\n\nAmy Cuddy’s “power posing”: 78 million TED views, but its hormone effects did not replicate"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#how-bad-is-it-two-famous-papers",
     "href": "lectures/lecture-10/10-quarto.html#how-bad-is-it-two-famous-papers",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "How bad is it? Two famous papers",
-    "text": "How bad is it? Two famous papers\n\n\n\nMedicine\n\n\n\n\nIoannidis (2005), one of the most cited papers in medicine\nFor most study designs, a positive finding is more likely false than true\nCauses: small samples, flexible analyses, financial interests, many teams chasing one question\n\n\nPsychology\n\n\n\n\nOpen Science Collaboration (2015): 270 researchers re-ran 100 psychology experiments\nReplications: 36% significant, 39% rated as replicated\nJournals responded with pre-registration, open data and registered reports"
+    "text": "How bad is it? Two famous papers\n\n\n\nMedicine\n\n\n\n\nIoannidis (2005), one of the most cited papers in medicine\nFor most study designs, a positive finding is more likely false than true\nCauses: small samples, flexible analyses, financial interests, many teams chasing one question\n\n\nPsychology\n\n\n\n\nOpen Science Collaboration (2015): 270 researchers repeated 100 psychology studies with new data\nReplications: 36% significant, 39% rated as replicated\nJournals responded with pre-registration, open data and registered reports"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#we-all-write-code-so-we-are-fine-right",
     "href": "lectures/lecture-10/10-quarto.html#we-all-write-code-so-we-are-fine-right",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "We all write code, so we are fine, right?",
-    "text": "We all write code, so we are fine, right?\n\n\n\n\n\nhttps://www.nature.com/articles/s41597-022-01143-6\n\n\n\n\nTrisovic et al. (2022) re-ran 9,078 R files from 2,109 replication packages on Harvard Dataverse\n74% failed on the first run. 56% still failed after automated fixes\nCommon causes: missing packages, hardcoded paths, changed functions, missing data\nAuthors chose to deposit these files with their papers\nImagine the code they did not publish 😅"
+    "text": "We all write code, so we are fine, right?\n\n\n\n\n\nhttps://www.nature.com/articles/s41597-022-01143-6\n\n\n\n\nTrisovic et al. (2022) ran 9,078 R files that researchers had shared with their papers\n74% of the files failed the first time. After some automatic corrections, 56% still failed\nCommon causes were missing packages, missing data and paths that only work on one computer\nThese are the files that people chose to share. Imagine the others 😅\nReproducible work also helps you. If your data change, you can run everything again and update your results"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#five-selfish-reasons-to-work-reproducibly",
@@ -2972,7 +2972,7 @@
     "href": "lectures/lecture-10/10-quarto.html#the-reproducibility-ladder",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The reproducibility ladder",
-    "text": "The reproducibility ladder\n\n\n\n\nThese words mean different things:\n\n\nRe-runnable: the code runs again on your machine, today\nReproducible: same code and data give the same results, on any machine\nReusable: others can apply your work to new questions\nReplicable: new, independent data give the same finding\nEach step is harder than the one below it\nReplicability needs data you may never get, so it is mostly outside your control\n\n\nReproducibility is fully in your control, so this course grades you on it\n\n\n\n\nEasier\n│\n│\n▼\nHarder\n\n\nRe-runnable\nReproducible\nReusable\nReplicable\n\n\n\nIn one large study, most deposited R files did not clear the first step"
+    "text": "The reproducibility ladder\n\n\n\nThese words mean different things:\n\nRe-runnable: your code runs again on your computer\nReproducible: other people run your code with the same data, and get the same results\nReusable: other people can use your code to answer a different question\nReplicable: a new study, with new data, finds the same thing\n\n\nYou cannot control if a study is replicable, but you can make your work reproducible. Your final project must be reproducible too"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-four-ingredients",
@@ -2986,28 +2986,28 @@
     "href": "lectures/lecture-10/10-quarto.html#project-structure",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Project structure",
-    "text": "Project structure\n\n\n\n\nOne folder per project, with the same layout every time\nWe use it for the rest of the course, and the final project requires it\n\nmy-project/\n├── data/\n│   ├── raw/          # never edited by hand\n│   └── clean/        # built by scripts\n├── scripts/          # the code, in run order\n├── output/           # figures and tables\n└── README.md         # what and how\n\n\ndata/raw/ holds your inputs. Everything else can be rebuilt from it\ndata/raw/ is read-only: download once, never edit\nNumbered scripts (01-clean.py, 02-analyse.py) show the run order\ndata/clean/ and output/ are disposable: the scripts rebuild them\nPut them in .gitignore and commit only sources\nREADME.md explains the project to the next person, usually you in six months\n\n\nDelete everything except data/raw/ and scripts/. Can you rebuild the project?"
+    "text": "Project structure\n\n\n\n\nKeep each project in its own folder, and use the same layout every time\nYour final project also needs data/raw/ and scripts/\n\nmy-project/\n├── data/\n│   ├── raw/          # original files\n│   └── clean/        # clean files\n├── scripts/          # your code\n├── output/           # figures and tables\n└── README.md         # how to run it\n\n\ndata/raw/ has the original files. Do not edit them\nscripts/ has your code. Numbers in the file names, such as 01-clean.py, show the order\ndata/clean/ and output/ have the files that your scripts create. Add them to .gitignore\nREADME.md explains the project to other people, and to you in six months\n\n\nTry this test: delete data/clean/ and output/, and run your scripts again. Do you get the same files back?"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#every-project-needs-a-readme",
     "href": "lectures/lecture-10/10-quarto.html#every-project-needs-a-readme",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Every project needs a README",
-    "text": "Every project needs a README\n\n\n\n\nGitHub shows a README.md on every repository page\nIt answers what is this, how do I rebuild it and in what order\nList each data source and its download date, so stale data is easy to spot\nList the rebuild commands in run order, ready to paste\nNote the language and package versions (more in a minute)\nTen lines are enough. Start early and keep it current\n\n\n# Rainfall and crop yields in Brazil\n\nAnalysis of rainfall and maize yields, 2000-2024.\n\n## Data\n- data/raw/rainfall.csv: INMET, downloaded 12 Sep 2026\n- data/raw/yields.csv: IBGE, downloaded 12 Sep 2026\n\n## How to rebuild\nRun the scripts in order:\n\n    python scripts/01-clean.py\n    python scripts/02-analyse.py\n    quarto render report.qmd\n\n## Environment\nPython 3.13, pandas 3.0, matplotlib 3.10"
+    "text": "Every project needs a README\n\n\n\n\nGitHub shows your README.md on the main page of the repository\nIt should say what the project is about, and how to run it\nList your data sources, and the date you downloaded each file. Online data can change\nWrite the commands in the order that people should run them\nInclude the versions of Python and of the packages. We will soon see how to find them\nTen lines are enough. Update the file when the project changes\n\n\n# Rainfall and crop yields in Brazil\n\nAnalysis of rainfall and maize yields, 2000-2024.\n\n## Data (with download dates)\n- data/raw/rainfall.csv: INMET, 8 Feb 2027\n- data/raw/yields.csv: IBGE, 8 Feb 2027\n\n## How to rebuild\nRun the scripts in order:\n\n    python scripts/01-clean.py\n    python scripts/02-analyse.py\n    quarto render report.qmd\n\n## Environment\nPython 3.13, pandas 3.0, matplotlib 3.10"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-most-famous-spreadsheet-error-in-economics",
     "href": "lectures/lecture-10/10-quarto.html#the-most-famous-spreadsheet-error-in-economics",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The most famous spreadsheet error in economics",
-    "text": "The most famous spreadsheet error in economics\n\n\n\n\nReinhart and Rogoff (2010), “Growth in a Time of Debt”: above 90% debt-to-GDP, growth turns negative\nAfter 2008, it became the standard citation for austerity\nIn 2013, graduate student Thomas Herndon could not reproduce it and asked for the spreadsheet\nOne formula averaged rows 30 to 44, not 30 to 49, dropping five countries\nWith two other fixes (excluded data, odd weighting), growth above 90% was +2.2%, not -0.1%\nThe analysis sat in a private spreadsheet, so three years of policy debate passed before anyone noticed\nA public script and dataset would have caught it in an afternoon"
+    "text": "The most famous spreadsheet error in economics\n\n\n\n\nReinhart and Rogoff (2010) wrote that economies shrink when public debt is above 90% of GDP\nMany politicians used the paper to defend cuts in public spending\nIn 2013, a graduate student, Thomas Herndon, could not reproduce the results. He asked the authors for their spreadsheet\nOne formula stopped five rows too early, so five countries were not in the average\nWith this and two other corrections, average growth was 2.2%, not -0.1%\nThe spreadsheet was not public, so it took three years to find the error"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-absolute-path-problem",
     "href": "lectures/lecture-10/10-quarto.html#the-absolute-path-problem",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The absolute path problem",
-    "text": "The absolute path problem\n\n\n\nA top reason code fails on another machine:\n\n\n\nanalysis.py\n\nimport pandas as pd\n\ndf = pd.read_csv(\"/Users/bob/Desktop/project/data/raw/rainfall.csv\")\n\n\nAnyone else who runs it gets:\n\nFileNotFoundError: [Errno 2] No such file\nor directory:\n'/Users/bob/Desktop/project/data/raw/rainfall.csv'\n\n\n\nAn absolute path starts at / and names one spot on one machine\nOnly Bob has /Users/bob, so the script fails everywhere else\nA relative path starts from the working directory, like pwd in the shell\nA program inherits it from where you launch it, so “it works for me” proves little\nHardcoded paths were a top cause of failure in the Trisovic study"
+    "text": "The absolute path problem\n\n\n\nA top reason code fails on another machine:\n\n\n\nanalysis.py\n\nimport pandas as pd\n\ndf = pd.read_csv(\"/Users/bob/project/data/raw/rainfall.csv\")\n\n\nAnyone else who runs it gets:\n\nFileNotFoundError: [Errno 2] No such file\nor directory:\n'/Users/bob/project/data/raw/rainfall.csv'\n\n\n\nAn absolute path starts at / and names one spot on one machine\nOnly Bob has /Users/bob, so the script fails everywhere else\nA relative path starts from the working directory, like pwd in the shell\nA program inherits it from where you launch it, so “it works for me” proves little\nHardcoded paths were a top cause of failure in the Trisovic study"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#relative-paths-fix-it",
@@ -3021,49 +3021,49 @@
     "href": "lectures/lecture-10/10-quarto.html#randomness-needs-a-seed",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Randomness needs a seed",
-    "text": "Randomness needs a seed\n\n\n\nWithout a seed, every run gives new numbers:\n\nimport numpy as np\n\nprint(np.random.normal(size=3).round(3))\nprint(np.random.normal(size=3).round(3))\n\n[ 1.58  -0.215  0.891]\n[-1.156 -0.567 -0.523]\n\n\nWith a seed, everyone gets the same sequence:\n\nnp.random.seed(350)\nprint(np.random.normal(size=3).round(3))\n\nnp.random.seed(350)\nprint(np.random.normal(size=3).round(3))\n\n[ 1.697 -0.533 -0.311]\n[ 1.697 -0.533 -0.311]\n\n\n\n\nnp.random is not truly random. It is a pseudorandom generator: a formula that walks a fixed sequence\nThe seed sets the starting point, which fixes the whole sequence\nNewer code uses a generator object:\n\nrng = np.random.default_rng(350)\nrng.normal(size=3)\n\nPython’s random has its own generator. scikit-learn needs random_state=\nRandomness hides in sampling, train-test splits and model starting weights\nSeed every random draw"
+    "text": "Randomness needs a seed\n\n\n\nWithout a seed, you get new numbers every time:\n\nimport numpy as np\n\nprint(np.random.normal(size=3).round(3))\nprint(np.random.normal(size=3).round(3))\n\n[-0.35  -0.599  1.465]\n[-0.867  0.469  0.385]\n\n\nWith a seed, will the two lines be the same?\n\nnp.random.seed(350)\nprint(np.random.normal(size=3).round(3))\n\nnp.random.seed(350)\nprint(np.random.normal(size=3).round(3))\n\n\n\n[ 1.697 -0.533 -0.311]\n[ 1.697 -0.533 -0.311]\n\n\n\n\nNumPy uses a formula to create “random” numbers. The seed tells the formula where to start\nWith the same seed, you get the same numbers every time\nYou can use any whole number as the seed. I used 350, like our course 😄\nNewer code often uses a different command. The idea is the same, but the numbers are different:\n\nrng = np.random.default_rng(350)\nrng.normal(size=3)\n\nSet a seed every time your code uses random numbers, for example to take a sample"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#record-your-environment",
     "href": "lectures/lecture-10/10-quarto.html#record-your-environment",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Record your environment",
-    "text": "Record your environment\n\n\n\n\nPackages change: new arguments, flipped defaults, removed methods\nCode from 2024 may give different numbers in 2026, or not run. This is version drift\nRecord your versions so others can match them\n\nAt minimum, note them in your README:\n\nimport sys, numpy, pandas\n\nprint(\"python:\", sys.version.split()[0])\nprint(\"numpy :\", numpy.__version__)\nprint(\"pandas:\", pandas.__version__)\n\npython: 3.13.13\nnumpy : 2.4.3\npandas: 3.0.2\n\n\n\npip lists every package. python -m uses the Python you actually run:\n\n\nTerminal\n\npython -m pip list\n\nPackage         Version\n--------------- -------\njupyter_client  8.6.3\nmatplotlib      3.10.8\nnumpy           2.4.3\npandas          3.0.2\n\nA version list helps diagnose failures. Module 08 adds tools that prevent them: virtual environments, uv and containers"
+    "text": "Record your environment\n\n\n\n\nPackages change over time. A function may work in a different way, or disappear\nCode from 2024 may not run in 2027, or may give different results\nWrite the versions you used in your README:\n\n\nimport sys, numpy, pandas\n\nprint(\"python:\", sys.version.split()[0])\nprint(\"numpy :\", numpy.__version__)\nprint(\"pandas:\", pandas.__version__)\n\npython: 3.13.13\nnumpy : 2.4.3\npandas: 3.0.2\n\n\n\nTo see all your packages, run this command in the terminal:\n\n\nTerminal\n\npython -m pip list\n\nPackage         Version\n--------------- -------\njupyter_client  8.6.3\nmatplotlib      3.10.8\nnumpy           2.4.3\npandas          3.0.2\n\nIn Lectures 24 and 25, we will use uv and Docker to install the same versions on any computer"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#literate-programming-1",
     "href": "lectures/lecture-10/10-quarto.html#literate-programming-1",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Literate programming",
-    "text": "Literate programming\n\n\n\n\nNow a tool for the biggest habit: text, code and results in one file\nDonald Knuth coined literate programming in 1984: write for humans first, machines second\nTwo operations split the file:\n\nWeaving: the readable document (HTML, PDF)\nTangling: the executable code\n\nExplaining your steps catches bad logic early\nNumbers come from the code, so they cannot go stale"
+    "text": "Literate programming\n\n\n\n\nIn literate programming, text, code and results are in the same file\nDonald Knuth created the term in 1984. He wanted programs that people could read like a book\nIf your data change, you render the file again and the numbers and plots are updated\nYou already know one example: Jupyter notebooks\nIn this course, we will use Quarto. It works with Python, R and other languages\nYou write one text file, and Quarto can turn it into a web page, a PDF, a Word document or slides\nI used Quarto to make these slides and the course website 🤓"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#from-latex-to-quarto",
     "href": "lectures/lecture-10/10-quarto.html#from-latex-to-quarto",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "From LaTeX to Quarto",
-    "text": "From LaTeX to Quarto\n\n\n\n\nLaTeX came first: beautiful output, verbose syntax, steep learning curve (I’ve been there 😅)\nMarkdown kept the ideas with a simpler syntax: **bold**, - list, [link](url)\nR Markdown added R chunks, and Jupyter did the same for Python\nBoth struggle with mixed languages or output formats\nQuarto (2022, Posit) rebuilt R Markdown for any language: Python, R, Julia, Observable JS\nOne .qmd renders to HTML, PDF, Word, slides, websites, books and dashboards\nPandoc does the final conversion\nThese slides, the course website and every course PDF use Quarto\n\n\n\n\nPart of a LaTeX template. You can find more here: https://github.com/danilofreire/quarto-templates"
+    "text": "From LaTeX to Quarto\n\n\n\n\nLaTeX came first: beautiful output, verbose syntax, steep learning curve (I’ve been there 😅)\nMarkdown kept the ideas with a simpler syntax: **bold**, - list, [link](url)\nR Markdown added R chunks, and Jupyter did the same for Python\nBut R Markdown needs R, even when all your code is in Python\nQuarto (2022, Posit) rebuilt R Markdown for any language: Python, R, Julia, Observable JS\nOne .qmd renders to HTML, PDF, Word, slides, websites, books and dashboards\nPandoc does the final conversion\nThese slides, the course website and every course PDF use Quarto\n\n\n\n\nPart of a LaTeX template. You can find more here: https://github.com/danilofreire/quarto-templates"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#what-quarto-can-produce",
     "href": "lectures/lecture-10/10-quarto.html#what-quarto-can-produce",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What Quarto can produce",
-    "text": "What Quarto can produce\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nClockwise from top left: a company report, an interactive dashboard, a website, and a book\nAll four are plain text, so they work well with Git\nOnly the format: line changes\nClick any image to zoom in"
+    "text": "What Quarto can produce\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThese four examples were made with Quarto: a company report, an interactive dashboard, a website and a book\nThe source files are plain text, so they work well with Git\nTo change the format of a document, you change the format: line\nWebsites and books also need a file called _quarto.yml. We will see it next class\nClick on an image to see it larger"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#how-does-quarto-work",
     "href": "lectures/lecture-10/10-quarto.html#how-does-quarto-work",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "How does Quarto work?",
-    "text": "How does Quarto work?\n\n\n\n\n\n\n\n\n%%{\n  init: {\n    \"theme\": \"dark\",\n    \"themeCSS\": \".label foreignObject, .cluster-label foreignObject { font-size: 90%; overflow: visible; }\"\n  }\n}%%\nflowchart LR\n  A1[qmd] --&gt; C{\"knitr&lt;br&gt;(R)\"}\n  A1[qmd] --&gt; B{\"Jupyter&lt;br&gt;(Python)\"}\n  A2[ipynb] --&gt; B{\"Jupyter&lt;br&gt;(Python)\"}\n  B --&gt; D[md]\n  C --&gt; D[md]\n  D --&gt; E{Pandoc}\n  E --&gt; F[pdf]\n  E --&gt; G[docx]\n  E --&gt; H[html]\n  E --&gt; I[...]\n\n  subgraph engine [Engine]\n  B\n  C\n  end\n\n\n\n\n\n\n\n\nQuarto reads .qmd files and Jupyter notebooks (.ipynb). A YAML cell on top is optional\nPipeline: .qmd → engine (Jupyter or knitr) → .md → Pandoc → output\nPandoc turns Markdown into HTML, PDF, Word and dozens of other formats\nQuarto calls Pandoc for you, with the options from your YAML header"
+    "text": "How does Quarto work?\n\n\n\n\n\n\nQuarto reads .qmd files and Jupyter notebooks (.ipynb)\nQuarto does not run the code itself. It sends the code to an engine: Jupyter for Python, or knitr for R. We will use Jupyter\nThe engine runs all the code from top to bottom, in a new session, and saves the results in a Markdown file (.md)\nThen Pandoc converts that file to HTML, PDF, Word or another format\nIf your document renders, you know that all the code works in the right order. In a notebook, you can run the cells in any order and miss an error"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#installing-quarto",
     "href": "lectures/lecture-10/10-quarto.html#installing-quarto",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Installing Quarto",
-    "text": "Installing Quarto\n\n\nDownload the installer from the Quarto website, or use a package manager\nOn macOS, with Homebrew:\n\n\n\nTerminal\n\nbrew install --cask quarto\n\n\nOn Windows, install Quarto inside WSL, next to your shell and Git:\n\n\n\nWSL terminal\n\nwget https://quarto.org/download/latest/quarto-linux-amd64.deb\nsudo apt install ./quarto-linux-amd64.deb\n\n\nPDFs also need LaTeX. Install the lightweight TinyTeX:\n\n\n\nTerminal\n\nquarto install tinytex"
+    "text": "Installing Quarto\n\n\nDownload the installer from the Quarto website, or use a package manager\nOn macOS, with Homebrew:\n\n\n\nTerminal\n\nbrew install --cask quarto\n\n\nIs your macOS version 13 or older? Install Quarto 1.9.38. The current version needs macOS 14\nOn Windows, install Quarto inside WSL, where you also have Git:\n\n\n\nWSL terminal\n\nwget https://quarto.org/download/latest/quarto-linux-amd64.deb\nsudo apt install ./quarto-linux-amd64.deb\n\n\nTo create PDFs, you also need LaTeX. TinyTeX is a small version of it:\n\n\n\nTerminal\n\nquarto install tinytex"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#did-it-work-ask-quarto-itself",
@@ -3091,21 +3091,21 @@
     "href": "lectures/lecture-10/10-quarto.html#anatomy-of-a-quarto-document",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Anatomy of a Quarto document",
-    "text": "Anatomy of a Quarto document\n\n\nA Quarto document has a YAML header, code chunks and Markdown text\nWe look at each in turn. Markdown in depth comes next lecture"
+    "text": "Anatomy of a Quarto document\n\n\nA Quarto document has three parts: a YAML header, code chunks and Markdown text\nToday we will see the first two. We will learn more about Markdown in the next lecture"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-yaml-header",
     "href": "lectures/lecture-10/10-quarto.html#the-yaml-header",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The YAML header",
-    "text": "The YAML header\n\n\n\n---\ntitle: \"Rainfall report\"\nauthor: \"Your name\"\ndate: 2026-10-06\nformat:\n  html:\n    toc: true\n    code-fold: true\nexecute:\n  warning: false\njupyter: python3\n---\n\n\nYAML stands for “YAML Ain’t Markup Language” (a recursive joke). It holds the document’s metadata and settings\nIt sits at the top, between two --- lines\nkey: value pairs, where indentation creates nesting. Use spaces: tabs are illegal for indentation\nformat: html is the short form. Indent under it to add options\nexecute: sets defaults for every chunk\nQuote values that contain a colon: title: \"Quarto: a first look\"\n_quarto.yml, GitHub Actions and Docker Compose use the same syntax"
+    "text": "The YAML header\n\n\n\n---\ntitle: \"Rainfall report\"\nauthor: \"Your name\"\ndate: 2027-02-15\nformat:\n  html:\n    toc: true\n    code-fold: true\nexecute:\n  warning: false\njupyter: python3\n---\n\n\nThe YAML header has the title, the author and the settings of your document. It goes at the top of the file, between two --- lines\nEach line has a name and a value, with a space after the colon\nIndentation shows what belongs together. Here, toc belongs to html. Use spaces, because YAML does not accept tabs\ntoc: true adds a table of contents, and code-fold: true hides the code until the reader clicks on it\nexecute: has the options for all the chunks\njupyter: python3 tells Quarto to run your code with Python\nIf a title has a colon, use quotes: title: \"Quarto: a first look\""
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#code-chunks",
     "href": "lectures/lecture-10/10-quarto.html#code-chunks",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Code chunks",
-    "text": "Code chunks\n\n\n\n```{python}\n#| label: fig-rainfall\n#| echo: false\n#| warning: false\n\nimport matplotlib.pyplot as plt\n\nplt.bar(rain[\"month\"], rain[\"mm\"])\nplt.ylabel(\"Rainfall (mm)\")\nplt.show()\n```\n\n\nThree backticks and {python} open a chunk, and three backticks close it\nOn render, the chunk runs and its output goes into the document\n#| lines are chunk options, in YAML syntax\nHere they label the figure and hide the code and warnings\nMore here"
+    "text": "Code chunks\n\n\n\n```{python}\n#| label: fig-rainfall\n#| echo: false\n#| warning: false\n\nimport matplotlib.pyplot as plt\n\nplt.bar(rain[\"month\"], rain[\"mm\"])\nplt.ylabel(\"Rainfall (mm)\")\nplt.show()\n```\n\n\nA code chunk starts with three backticks and {python}, and ends with three backticks\nYou can use other languages too. For example, write {r} for R or {julia} for Julia\nWhen you render the file, Quarto runs the code and puts the results in the document\nLines that start with #| are chunk options. They go at the top of the chunk\nHere, label gives the plot a name, echo: false hides the code, and warning: false hides the warnings\nYou can see all the options in the Quarto documentation"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-chunk-options-you-will-use-most",
@@ -3133,35 +3133,35 @@
     "href": "lectures/lecture-10/10-quarto.html#a-minimal-python-document",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "A minimal Python document",
-    "text": "A minimal Python document\n\n\n\n\n---\ntitle: \"Palmer Penguins Demo\"\nformat:\n  html:\n    code-fold: true\njupyter: python3\n---\n\n## Meet Quarto {#sec-introduction}\n\nQuarto enables you to weave together content and\nexecutable code into a finished document. To learn\nmore about Quarto see &lt;https://quarto.org&gt;.\n\n```{python}\n#| echo: false\n\nimport seaborn as sns\nfrom palmerpenguins import load_penguins\nsns.set_style('whitegrid')\n\npenguins = load_penguins()\n\ng = sns.lmplot(x=\"flipper_length_mm\",\n               y=\"body_mass_g\",\n               hue=\"species\",\n               height=7,\n               data=penguins,\n               palette=['#FF8C00','#159090','#A034F0'])\ng.set_xlabels('Flipper Length')\ng.set_ylabels('Body Mass')\n```\n\nThe chunk in @sec-introduction plots body mass\nagainst flipper length.\n\n\n\nUnder forty lines, with everything from today’s lecture\nThe YAML header sets the title, format and engine\ncode-fold: true hides code behind a toggle, but echo: false removes this chunk’s code\nThe prose is Markdown. {#sec-introduction} labels a heading and @sec-introduction cites it\nOne chunk loads penguin data and draws a figure (needs pip install palmerpenguins)\nThe next slide shows the result"
+    "text": "A minimal Python document\n\n\n\n\n\n---\ntitle: \"Palmer Penguins Demo\"\nformat:\n  html:\n    code-fold: true\njupyter: python3\n---\n\n## Meet Quarto {#sec-introduction}\n\nQuarto enables you to weave together content and\nexecutable code into a finished document. To learn\nmore about Quarto see &lt;https://quarto.org&gt;.\n\n```{python}\n#| echo: false\nimport seaborn as sns\nfrom palmerpenguins import load_penguins\nsns.set_style(\"whitegrid\")\ng = sns.lmplot(data=load_penguins(),\n               x=\"flipper_length_mm\", y=\"body_mass_g\",\n               hue=\"species\", height=7,\n               palette=[\"#FF8C00\", \"#159090\", \"#A034F0\"])\ng.set_axis_labels(\"Flipper Length\", \"Body Mass\")\n```\n\nThe chunk in @sec-introduction plots body mass\nagainst flipper length.\n\n\n\nAbout thirty lines, with a header, text and a chunk\nThe YAML header sets the title, format and engine\ncode-fold: true hides code behind a toggle, but echo: false removes this chunk’s code\nThe prose is Markdown. {#sec-introduction} labels a heading and @sec-introduction cites it\nOne chunk loads penguin data and draws a figure (needs pip install palmerpenguins)\nThe next slide shows the result"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#the-rendered-page",
     "href": "lectures/lecture-10/10-quarto.html#the-rendered-page",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "The rendered page",
-    "text": "The rendered page\n\n\n\n\n\n\n\n\n\nTitle from the YAML, heading and prose from the Markdown, figure from the chunk\necho: false wins over code-fold: true: only the figure shows\n@sec-introduction became a link reading “Section 1”, which jumps to the heading\nChange the data and render again: the figure and numbers follow\nThe page can only show figures its own code produced"
+    "text": "The rendered page\n\n\n\n\n\n\n\n\n\nTitle from the YAML, heading and prose from the Markdown, figure from the chunk\necho: false wins over code-fold: true: only the figure shows\n@sec-introduction became a link reading “Section 1”, which jumps to the heading\nChange the data and render again: the figure changes too\nThe code is in the file, so anyone can check how the figure was made"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#sec-exercise-01",
     "href": "lectures/lecture-10/10-quarto.html#sec-exercise-01",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Try it yourself!",
-    "text": "Try it yourself!\n\n\n\nCreate a Quarto document from scratch and render it to HTML.\n\nMake a new file called weather.qmd\nStart it with this YAML header:\n\n---\ntitle: \"Rainfall report\"\nauthor: \"Your name\"\nformat: html\njupyter: python3\n---\n\nAdd a ## heading and a short paragraph\nAdd a chunk that builds the table below and prints it\nAdd a second chunk that draws a bar chart, with its code hidden\nRender the file and open the result\n\n\nUse this data so everyone gets the same answer:\nimport pandas as pd\n\nrain = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"mm\": [241, 215, 180, 96]\n})\n\nStuck? See the chunk options slide. quarto check diagnoses a broken installation\n\nAnswer: Appendix 01"
+    "text": "Try it yourself!\n\n\n\nCreate your first Quarto document:\n\nCreate a file called weather.qmd\nStart with this YAML header:\n\n---\ntitle: \"Rainfall report\"\nauthor: \"Your name\"\nformat: html\njupyter: python3\n---\n\nAdd a heading with ## and a short paragraph\nAdd a chunk that creates the table on the right and shows it\nAdd a second chunk with a bar chart, and hide its code\nRender the file and open weather.html\n\n\nUse these data for your table:\nimport pandas as pd\n\nrain = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"mm\": [241, 215, 180, 96]\n})\n\nIf you need help, look at the slide “Common chunk options”. If Quarto does not work, run quarto check\n\nAnswer: Appendix 01"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#summary",
     "href": "lectures/lecture-10/10-quarto.html#summary",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Summary",
-    "text": "Summary\n\n\nThe reproducibility crisis is real. Most computational results fail because the code does not run\nThe ladder: re-runnable → reproducible → reusable → replicable. This course gets you to step two\nCode, data, environment and documentation travel together\nHabits: untouched raw data, cleaning in code, relative paths, seeds, recorded versions, a README\nLiterate programming keeps text, code and results in one file\nQuarto is our tool: one plain-text .qmd, one render command, many formats"
+    "text": "Summary\n\n\nThe reproducibility crisis is real. In one study, 74% of the R files failed on the first run\nThe ladder: re-runnable → reproducible → reusable → replicable. This course gets you to step two\nCode, data, environment and documentation must all be shared\nHabits: untouched raw data, cleaning in code, relative paths, seeds, recorded versions, a README\nLiterate programming keeps text, code and results in one file\nQuarto is our tool: one plain-text .qmd, one render command, many formats"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#next-class",
     "href": "lectures/lecture-10/10-quarto.html#next-class",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Next class",
-    "text": "Next class\n\n\n\n\nQuarto in practice: Markdown, PDFs and automatic citations\nfreeze: rendering without re-running everything\nSlides (like these) and websites, published from GitHub\nParameterised reports: one file, one report per country\nPlease bring a working Quarto installation. If something doesn’t work, let me know 🤓\n\n\n\n\n\n\nNext class: websites like this one, built with Quarto"
+    "text": "Next class\n\n\n\n\nWe will learn more about Markdown, create PDFs and add citations\nWe will use freeze to save the results, so Quarto does not run all the code again\nWe will also make slides and a website, and publish them on GitHub\nWith parameterised reports, one file can create a different report for each country\nPlease make sure that Quarto works on your computer. If something doesn’t work, let me know 🤓\n\n\n\n\n\n\nThis website was made with Quarto"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#additional-materials",
@@ -3175,7 +3175,7 @@
     "href": "lectures/lecture-10/10-quarto.html#sec-appendix-01",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Appendix 01: Solution to the exercise",
-    "text": "Appendix 01: Solution to the exercise\n\n\n\nThe complete weather.qmd:\n---\ntitle: \"Rainfall report\"\nauthor: \"Your name\"\nformat: html\njupyter: python3\n---\n\n## Rainfall in the first four months\n\nRainfall fell steadily from January to April, with April\nreceiving less than half of January's total.\n\n```{python}\nimport pandas as pd\n\nrain = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"mm\": [241, 215, 180, 96]\n})\n\nrain\n```\n\n```{python}\n#| echo: false\n\nimport matplotlib.pyplot as plt\n\nplt.bar(rain[\"month\"], rain[\"mm\"], color=\"#1B3A6B\")\nplt.ylabel(\"Rainfall (mm)\")\nplt.show()\n```\nThen render it:\n\n\nTerminal\n\nquarto render weather.qmd\n\n\n#| echo: false hides the code and keeps the output, as task 5 asked.\nThe chart your second chunk produces:\n\n\n\n\n\n\n\n\n\nBack to the main text"
+    "text": "Appendix 01: Solution to the exercise\n\n\n\nThe first part of weather.qmd:\n---\ntitle: \"Rainfall report\"\nauthor: \"Your name\"\nformat: html\njupyter: python3\n---\n\n## Rainfall in the first four months\n\nRainfall decreased every month from January to April.\nIn April, it was less than half of the January value.\n\n```{python}\nimport pandas as pd\n\nrain = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"],\n    \"mm\": [241, 215, 180, 96]\n})\n\nrain\n```\n\n\nTasks 1 to 3: the file, the YAML header, a heading and a paragraph\nTask 4: the first chunk creates the table. The last line, rain, shows it\nThis chunk has no echo: false, so readers see the code and the table\n\nBack to the main text"
   },
   {
     "objectID": "lectures/lecture-11/11-more-quarto.html#recap-of-our-last-lecture",
@@ -6927,21 +6927,21 @@
     "href": "lectures/lecture-10/10-quarto.html#tweets-of-the-day",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Tweets of the day",
-    "text": "Tweets of the day\n\n\n\n\nhttps://x.com/v0xium/status/2101526107128529120\n\n\nhttps://x.com/mitchellh/status/2100249348345057389"
+    "text": "Tweets of the day\n\n\n\n\nSource: voxium (2026)\n\n\nSource: Hashimoto (2026)"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#what-a-reproducible-project-needs",
     "href": "lectures/lecture-10/10-quarto.html#what-a-reproducible-project-needs",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "What a reproducible project needs",
-    "text": "What a reproducible project needs\n\nA result is reproducible only if others can get all four of these:\n\n\n\nCode: every step from raw data to final number, runnable\nData: the raw inputs, or a script that fetches them\n\n\n\nEnvironment: the language and package versions\nDocumentation: what the project does and the run order\n\n\n\nLeave one out and it fails:\n\nNo data: readers cannot check your code\nNo environment: it runs today and breaks next year\nNo documentation: nobody knows which script runs first"
+    "text": "What a reproducible project needs\n\nOther people need four things to reproduce your results:\n\n\n\nCode: all the steps, from the raw data to the final results\nData: the raw files, or a script that downloads them\n\n\n\nEnvironment: the versions of Python and of the packages\nDocumentation: what the project does, and which script to run first\n\n\n\nWhat happens if one of them is missing?\n\n\nWithout the data, nobody can check your code\nWithout the versions, your code may stop working in the future\nWithout the documentation, nobody knows where to start"
   },
   {
     "objectID": "lectures/lecture-10/10-quarto.html#rendering-from-the-terminal",
     "href": "lectures/lecture-10/10-quarto.html#rendering-from-the-terminal",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Rendering from the terminal",
-    "text": "Rendering from the terminal\n\nquarto --help lists every command. These do most of the work:\n\n\n\nTerminal\n\n## Render a file to its default format\nquarto render report.qmd\n\n## Render to a specific format\nquarto render report.qmd --to pdf\nquarto render report.qmd --to html\nquarto render report.qmd --to docx\n\n## Render to slides\nquarto render report.qmd --to revealjs\n\n## Convert a Jupyter notebook to .qmd (and back)\nquarto convert notebook.ipynb\nquarto convert report.qmd\n\n## Render, open in the browser, and re-render on every save\nquarto preview report.qmd\n\n\n\n\nrender builds the document once, when you are done\npreview keeps a live version open while you write\nOutput lands next to the source (report.qmd → report.html), unless a project sets output-dir"
+    "text": "Rendering from the terminal\n\nThese are the commands you will use most. To see all of them, run quarto --help:\n\n\n\nTerminal\n\n## Render a file to its default format\nquarto render report.qmd\n\n## Render to a specific format\nquarto render report.qmd --to pdf\nquarto render report.qmd --to html\nquarto render report.qmd --to docx\n\n## Render to slides\nquarto render report.qmd --to revealjs\n\n## Convert a Jupyter notebook to .qmd (and back)\nquarto convert notebook.ipynb\nquarto convert report.qmd\n\n## Render, open in the browser, and re-render on every save\nquarto preview report.qmd\n\n\n\n\nUse preview while you write, and render when you finish\nQuarto saves the new file in the same folder: report.qmd creates report.html"
   },
   {
     "objectID": "lectures/lecture-11/11-more-quarto.html#summary",
@@ -7277,7 +7277,7 @@
     "href": "lectures/lecture-10/10-quarto.html#did-it-work-run-quarto-check",
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Did it work? Run quarto check",
-    "text": "Did it work? Run quarto check\n\n\n\nTerminal\n\nquarto check\n\nQuarto 1.10.18\n[✓] Checking environment information...\n[✓] Checking versions of quarto binary dependencies...\n      Pandoc version 3.10: OK\n      Dart Sass version 1.101.0: OK\n[✓] Checking Quarto installation......OK\n      Version: 1.10.18\n[✓] Checking tools....................OK\n      TinyTeX: v2026.04\n[✓] Checking LaTeX....................OK\n[✓] Checking basic markdown render....OK\n[✓] Checking Python 3 installation....OK\n      Version: 3.13.13\n      Jupyter: 5.9.1\nRun this first when something breaks. Your versions may differ from mine"
+    "text": "Did it work? Run quarto check\n\n\n\nTerminal\n\nquarto check\n\nQuarto 1.11.10\n[✓] Checking environment information...\n[✓] Checking versions of quarto binary dependencies...\n      Pandoc version 3.10.0: OK\n      Dart Sass version 1.101.0: OK\n[✓] Checking Quarto installation......OK\n      Version: 1.11.10\n[✓] Checking tools....................OK\n      TinyTeX: v2026.04\n[✓] Checking LaTeX....................OK\n[✓] Checking basic markdown render....OK\n[✓] Checking Python 3 installation....OK\n      Version: 3.13.13\n      Jupyter: 5.9.1\nRun this first when something breaks. Your versions may differ from mine"
   },
   {
     "objectID": "lectures/lecture-11/11-more-quarto.html#markdown-syntax",
@@ -10339,6 +10339,13 @@
     "text": "Mock quiz: answer 7\n\n\nTwo. Add tea replaces Add tae\n--amend does not edit the old commit. It creates a new one, and each commit has its own hash\n\n\nBack to the question"
   },
   {
+    "objectID": "lectures/lecture-10/10-quarto.html#appendix-01-solution-to-the-exercise-continued",
+    "href": "lectures/lecture-10/10-quarto.html#appendix-01-solution-to-the-exercise-continued",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 01: Solution to the exercise (continued)",
+    "text": "Appendix 01: Solution to the exercise (continued)\n\n\n\nThe second chunk, at the end of the same file:\n```{python}\n#| echo: false\n\nimport matplotlib.pyplot as plt\n\nplt.bar(rain[\"month\"], rain[\"mm\"], color=\"#1B3A6B\")\nplt.ylabel(\"Rainfall (mm)\")\nplt.show()\n```\nThen render the file:\n\n\nTerminal\n\nquarto render weather.qmd\n\n\nTask 5: #| echo: false hides the code and shows the chart\nTask 6: open weather.html in your browser\n\n\nYour second chunk creates this chart:\n\n\n\n\n\n\n\n\n\nBack to the main text"
+  },
+  {
     "objectID": "lectures/lecture-06/06-more-git-github.html#sec-questions-01",
     "href": "lectures/lecture-06/06-more-git-github.html#sec-questions-01",
     "title": "DATASCI 350 - Data Science Computing",
@@ -10512,5 +10519,131 @@
     "title": "DATASCI 350 - Data Science Computing",
     "section": "Books, tutorials, and tools",
     "text": "Books, tutorials, and tools\n\nIf you want to learn more, I recommend:\n\nThe Unix Shell (Software Carpentry)\nThe Unix Workbench (Sean Kross)\nData Science at the Command Line (Jeroen Janssens)\nEffective Shell (Dave Kerr)\nUsing AWK and R to parse 25tb (Nick Strayer)\n./jq\nawk\nneovim\n\nBack to the list"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-recap",
+    "href": "lectures/lecture-10/10-quarto.html#sec-recap",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Recap of our last lectures",
+    "text": "Recap of our last lectures\nBefore the quiz, we covered\n\n\n\n\nThe command line: navigation, file management, text tools, pipes, and scripts\nGit: repositories, staging, commits, branches, and merges\nGitHub: remotes, forks, pull requests, issues, and the gh CLI\nLast class, you had Quiz 01 on these topics\nCongratulations on finishing the first part of the course! 🎉\n\nKeep your fork of the course up to date: Appendix 02\n\n\n\n\n\nI hope the branches don’t bring back bad memories! :)"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-check",
+    "href": "lectures/lecture-10/10-quarto.html#sec-check",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Check your installation: quarto check",
+    "text": "Check your installation: quarto check\n\n\n\nTerminal\n\nquarto check\n\nQuarto 1.11.10\n[✓] Checking environment information...\n[✓] Checking versions of quarto binary dependencies...\n      Pandoc version 3.10.0: OK\n      Dart Sass version 1.101.0: OK\n[✓] Checking Quarto installation......OK\n      Version: 1.11.10\n[✓] Checking tools....................OK\n      TinyTeX: v2026.04\n[✓] Checking LaTeX....................OK\n[✓] Checking basic markdown render....OK\n[✓] Checking Python 3 installation....OK\n      Version: 3.13.13\n      Jupyter: 5.9.1\nThis is part of the output, and your version numbers may be different. If Quarto stops working, run this command first"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-options",
+    "href": "lectures/lecture-10/10-quarto.html#sec-options",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Chunk options: an example",
+    "text": "Chunk options: an example\n\n\n\necho: false hides the code, and layout-ncol: 2 puts the two plots side by side:\n```{python}\n#| echo: false\n#| layout-ncol: 2\n\nplt.bar(rain[\"month\"], rain[\"mm\"])\nplt.ylabel(\"Rainfall (mm)\")\nplt.show()\n\nplt.plot(rain[\"month\"], rain[\"mm\"])\nplt.ylabel(\"Rainfall (mm)\")\nplt.show()\n```\n\nThe reader sees only the plots:\n\n\n\n\n\n\n\n\n\n\nIf the data change, render the file again and the plots will change too\nA complete document to try at home: Appendix 03"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-summary",
+    "href": "lectures/lecture-10/10-quarto.html#sec-summary",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Summary",
+    "text": "Summary\n\n\nMany studies are hard to reproduce. When researchers ran 9,078 R files, 74% failed the first time\nA study is reproducible if the same data and code give the same results. It is replicable if a new study, with new data, finds the same thing\nOther people need your code, data, environment and documentation to reproduce your results\nDo not change the raw data by hand. Use relative paths, set a seed, and write your package versions in the README\nIn literate programming, text, code and results are in the same file\nQuarto runs the code in a .qmd file and creates a web page, a PDF, a Word document or slides\n\nVideos and guides: Appendix 04"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-appendix-02",
+    "href": "lectures/lecture-10/10-quarto.html#sec-appendix-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 02: Update your copy of the course",
+    "text": "Appendix 02: Update your copy of the course\n\n\n\n\nIf you have a fork of the course repository, it does not update by itself\nPlease sync it often! 🤓\nOn GitHub: open your fork, click Sync fork, then Update branch\nThen, in your terminal, inside your local copy: git pull\nIf you cloned the course repository directly, git pull is enough\nKeep your own work in a separate folder, so you do not have conflicts when you update\n\n\nYou can also do this in the terminal, with the gh CLI:\n# Update your fork on GitHub\ngh repo sync your-username/datasci350\n\n# Update the copy on your laptop\ncd datasci350\ngit pull\n\nBack to the main text"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-appendix-03",
+    "href": "lectures/lecture-10/10-quarto.html#sec-appendix-03",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 03: A complete Quarto document",
+    "text": "Appendix 03: A complete Quarto document\n\n\n\n\n\n---\ntitle: \"Palmer Penguins Demo\"\nformat:\n  html:\n    code-fold: true\njupyter: python3\n---\n\n## Meet Quarto {#sec-introduction}\n\nQuarto enables you to weave together content and\nexecutable code into a finished document. To learn\nmore about Quarto see &lt;https://quarto.org&gt;.\n\n```{python}\n#| echo: false\nimport seaborn as sns\nfrom palmerpenguins import load_penguins\nsns.set_style(\"whitegrid\")\ng = sns.lmplot(data=load_penguins(),\n               x=\"flipper_length_mm\", y=\"body_mass_g\",\n               hue=\"species\", height=7,\n               palette=[\"#FF8C00\", \"#159090\", \"#A034F0\"])\ng.set_axis_labels(\"Flipper Length\", \"Body Mass\")\n```\n\nThe chunk in @sec-introduction plots body mass\nagainst flipper length.\n\n\n\nThe YAML header has the title, the format and the engine\ncode-fold: true hides the code until the reader clicks on it, but echo: false removes it from the page\nThe text is in Markdown. {#sec-introduction} gives the heading a name, and @sec-introduction creates a link to it\nThe chunk makes a plot with data about penguins. To run it, install two packages: pip install palmerpenguins seaborn\nThe next slide shows the result\n\n\nBack to the main text"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-appendix-04",
+    "href": "lectures/lecture-10/10-quarto.html#sec-appendix-04",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 04: Additional materials",
+    "text": "Appendix 04: Additional materials\n\n\nQuarto documentation\nQuarto gallery, full example documents with their source code\nAwesome Quarto, a list of examples and extensions\nMy Quarto templates, including one for articles that uses LaTeX\nIntroduction to Quarto (video)\nQuarto for academics (video)\nBeautiful reports and presentations with Quarto (video - worth watching)\nThe Turing Way, a free online book about reproducible data science\nSandve et al. (2013), “Ten Simple Rules for Reproducible Computational Research”, still useful today\nMarkowetz (2015), “Five selfish reasons to work reproducibly”\n“The student who caught out the profs” (BBC), about the Reinhart and Rogoff error\n\nBack to the main text"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#appendix-04-the-rendered-page",
+    "href": "lectures/lecture-10/10-quarto.html#appendix-04-the-rendered-page",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 04: The rendered page",
+    "text": "Appendix 04: The rendered page\n\n\n\n\n\n\n\n\n\nTitle from the YAML, heading and prose from the Markdown, figure from the chunk\necho: false wins over code-fold: true: only the figure shows\n@sec-introduction became a link reading “Section 1”, which jumps to the heading\nChange the data and render again: the figure changes too\nThe code is in the file, so anyone can check how the figure was made\n\n\n\nBack to the main text"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-appendix-05",
+    "href": "lectures/lecture-10/10-quarto.html#sec-appendix-05",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 05: Additional materials",
+    "text": "Appendix 05: Additional materials\n\n\nQuarto documentation\nQuarto gallery, full example documents with their source code\nAwesome Quarto, a curated list of examples and extensions\nMy Quarto templates, including one for articles that uses LaTeX\nIntroduction to Quarto (video)\nQuarto for academics (video)\nBeautiful reports and presentations with Quarto (video - worth watching)\nThe Turing Way, a community handbook on reproducible data science\nSandve et al. (2013), “Ten Simple Rules for Reproducible Computational Research”, still true a decade later\nMarkowetz (2015), “Five selfish reasons to work reproducibly”\n“The student who caught out the profs” (BBC), the Reinhart and Rogoff story\n\nBack to the main text"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#use-relative-paths",
+    "href": "lectures/lecture-10/10-quarto.html#use-relative-paths",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Use relative paths",
+    "text": "Use relative paths\n\n\n\nThis code only works on Bob’s computer:\n\n\n\nanalysis.py\n\ndf = pd.read_csv(\"/Users/bob/project/data/raw/rainfall.csv\")\n\n\nOther people see this error:\n\nFileNotFoundError: [Errno 2] No such file\nor directory:\n'/Users/bob/project/data/raw/rainfall.csv'\n\nThis code works for everyone who has the project:\n\n\n\nanalysis.py\n\ndf = pd.read_csv(\"data/raw/rainfall.csv\")\n\n\n\n\nAn absolute path starts at /, and only works on one computer. Nobody else has the folder /Users/bob\nA relative path starts from the folder where you run the code. In the terminal, pwd shows you this folder\nRun your scripts from the main folder of the project\nQuarto is different. It runs the code from the folder where the .qmd file is"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#literate-programming",
+    "href": "lectures/lecture-10/10-quarto.html#literate-programming",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Literate programming",
+    "text": "Literate programming\n\n\n\n\nIn literate programming, text, code and results are in the same file\nDonald Knuth created the term in 1984. He wanted programs that people could read like a book\nIf your data change, you render the file again and the numbers and plots are updated\nYou already know one example: Jupyter notebooks\nIn this course, we will use Quarto. It works with Python, R and other languages\nYou write one text file, and Quarto can turn it into a web page, a PDF, a Word document or slides\nI used Quarto to make these slides and the course website 🤓"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#quarto-in-vs-code",
+    "href": "lectures/lecture-10/10-quarto.html#quarto-in-vs-code",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quarto in VS Code",
+    "text": "Quarto in VS Code\n\n\n\n\nThe Quarto extension helps you write and render .qmd files in VS Code\nTo install it, open the Extensions tab, search for “Quarto” and click on Install\nOn Windows, first run code . in the WSL terminal to open your folder, then install the extension\nTo see your document next to the code, click on Preview at the top right, or press Ctrl+Shift+K (Cmd+Shift+K on a Mac)\nThe extension also suggests YAML options while you type\n.qmd files are plain text, so you can use another editor if you prefer"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#appendix-03-the-rendered-page",
+    "href": "lectures/lecture-10/10-quarto.html#appendix-03-the-rendered-page",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Appendix 03: The rendered page",
+    "text": "Appendix 03: The rendered page\n\n\n\n\n\n\n\n\n\nThe title comes from the YAML header, the text from the Markdown, and the plot from the chunk\nThe reader sees only the plot, because the chunk has echo: false\n@sec-introduction is now a link called “Section 1”. Click on it to go to the heading\nIf the data change, render the file again and the plot will change too\nThe code is in the .qmd file, so other people can check how you made the plot\n\n\n\nBack to the main text"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-questions-01",
+    "href": "lectures/lecture-10/10-quarto.html#sec-questions-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: reproducibility",
+    "text": "Quick questions: reproducibility\n\n\nAnother team collects new data and finds the same result as your study. Is your study reproducible, replicable, or both?\nYou run the code of a famous paper with its original data, and you get exactly the same numbers. Can the result still be wrong?\nThis script sets the seed once. Are the two printed lines the same? What if you run the whole script again tomorrow?\n\n\nnp.random.seed(350)\nprint(np.random.normal(size=3))\nprint(np.random.normal(size=3))\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-questions-02",
+    "href": "lectures/lecture-10/10-quarto.html#sec-questions-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Quick questions: Quarto",
+    "text": "Quick questions: Quarto\n\n\nYour report has ten chunks. Your manager wants to see the plots, but not the code. What do you write, and where?\nThe first chunk creates rain and has eval: false. The second chunk makes a plot with rain. What happens when you render the file?\n\n\nAnswers"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-answers-01",
+    "href": "lectures/lecture-10/10-quarto.html#sec-answers-01",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: reproducibility",
+    "text": "Answers: reproducibility\n\n\nIt is replicable, because a new study with new data found the same result. We do not know if it is reproducible, because nobody ran your code with your data\nYes. If the code has an error, everyone who runs it gets the same wrong numbers. If you run the spreadsheet of Reinhart and Rogoff again, the five countries are still missing\nThe two lines are different, because the second one continues from where the first one stopped. If you run the whole script again, you get the same two lines as before:\n\n\n[ 1.697 -0.533 -0.311]\n[ 0.567 -0.359  0.094]\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#sec-answers-02",
+    "href": "lectures/lecture-10/10-quarto.html#sec-answers-02",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Answers: Quarto",
+    "text": "Answers: Quarto\n\n\nWrite echo: false in the YAML header, under execute:. It works for all ten chunks, so you do not have to write it ten times:\n\n\nexecute:\n  echo: false\n\n\nQuarto shows an error and does not create the document. With eval: false, the first chunk does not run, so rain does not exist when the second chunk needs it:\n\n\nNameError: name 'rain' is not defined\n\nBack to the questions"
+  },
+  {
+    "objectID": "lectures/lecture-10/10-quarto.html#common-chunk-options",
+    "href": "lectures/lecture-10/10-quarto.html#common-chunk-options",
+    "title": "DATASCI 350 - Data Science Computing",
+    "section": "Common chunk options",
+    "text": "Common chunk options\n\n\n\n\n\n\n\nOption\nEffect\n\n\n\n\necho: false\nhide the code, show the results\n\n\neval: false\nshow the code, do not run it\n\n\ninclude: false\nrun the code, show nothing\n\n\nwarning: false\nhide warnings\n\n\nlabel: fig-rain\ngive the chunk a name\n\n\nfig-cap: \"...\"\nput a caption under the figure\n\n\nlayout-ncol: 2\nshow two plots side by side\n\n\n\n\n\n\nTo change one chunk, write the option inside it, after #|\nTo change all the chunks, write the option in the YAML header:\n\nexecute:\n  echo: false\n  warning: false\n\nIf the two are different, Quarto uses the option in the chunk\nTo mention a plot or a table in your text, start its label with fig- or tbl-. We will practise this next class"
   }
 ]

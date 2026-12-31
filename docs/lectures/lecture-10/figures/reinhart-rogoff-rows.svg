@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" role="img" aria-label="The formula used rows 30 to 44 of the spreadsheet. Rows 45 to 49, with Denmark, Canada, Belgium, Austria and Australia, were not in the average">
+<text x="10" y="30" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" font-weight="bold">=AVERAGE(L30:L44)</text>
+<rect x="10" y="52" width="60" height="34" fill="#EEEEEE"/><text x="40" y="76" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">30</text>
+<rect x="76" y="52" width="230" height="34" fill="#4F6F9C"/>
+<rect x="10" y="90" width="60" height="34" fill="#EEEEEE"/><text x="40" y="114" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">31</text>
+<rect x="76" y="90" width="230" height="34" fill="#4F6F9C"/>
+<rect x="10" y="128" width="60" height="34" fill="#EEEEEE"/><text x="40" y="152" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">32</text>
+<rect x="76" y="128" width="230" height="34" fill="#4F6F9C"/>
+<rect x="10" y="166" width="60" height="34" fill="#EEEEEE"/><text x="40" y="190" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">...</text>
+<rect x="76" y="166" width="230" height="34" fill="#4F6F9C"/>
+<rect x="10" y="204" width="60" height="34" fill="#EEEEEE"/><text x="40" y="228" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">43</text>
+<rect x="76" y="204" width="230" height="34" fill="#4F6F9C"/>
+<rect x="10" y="242" width="60" height="34" fill="#EEEEEE"/><text x="40" y="266" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">44</text>
+<rect x="76" y="242" width="230" height="34" fill="#4F6F9C"/>
+<rect x="10" y="294" width="60" height="34" fill="#EEEEEE"/><text x="40" y="318" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">45</text>
+<rect x="76" y="294" width="230" height="34" fill="#F2C9C5"/>
+<rect x="10" y="332" width="60" height="34" fill="#EEEEEE"/><text x="40" y="356" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">46</text>
+<rect x="76" y="332" width="230" height="34" fill="#F2C9C5"/>
+<rect x="10" y="370" width="60" height="34" fill="#EEEEEE"/><text x="40" y="394" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">47</text>
+<rect x="76" y="370" width="230" height="34" fill="#F2C9C5"/>
+<rect x="10" y="408" width="60" height="34" fill="#EEEEEE"/><text x="40" y="432" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">48</text>
+<rect x="76" y="408" width="230" height="34" fill="#F2C9C5"/>
+<rect x="10" y="446" width="60" height="34" fill="#EEEEEE"/><text x="40" y="470" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="20" fill="#444444" text-anchor="middle">49</text>
+<rect x="76" y="446" width="230" height="34" fill="#F2C9C5"/>
+<path d="M318 52 H332 V276 H318 M332 164.0 H346" fill="none" stroke="#1B3A6B" stroke-width="3"/>
+<path d="M318 294 H332 V480 H318 M332 387.0 H346" fill="none" stroke="#B3261E" stroke-width="3"/>
+<text x="356" y="156.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="23" fill="#1B3A6B" font-weight="bold">15 countries</text>
+<text x="356" y="185.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#1B3A6B" font-weight="normal">in the average</text>
+<text x="356" y="337.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="23" fill="#B3261E" font-weight="bold">5 countries left out</text>
+<text x="356" y="366.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#B3261E" font-weight="normal">Denmark, Canada,</text>
+<text x="356" y="395.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#B3261E" font-weight="normal">Belgium, Austria</text>
+<text x="356" y="424.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#B3261E" font-weight="normal">and Australia</text>
+</svg>

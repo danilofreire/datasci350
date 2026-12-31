@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="560" viewBox="0 0 540 560" role="img" aria-label="Quarto sends .qmd files to Jupyter or knitr, and .ipynb files to Jupyter. The engine creates a Markdown file, and Pandoc converts it to HTML, PDF, Word and other formats">
+<defs><marker id="qa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#345686"/></marker></defs>
+<rect x="20" y="105" width="500" height="118" rx="10" fill="#F1F4F8" stroke="#4F6F9C" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="270" y="170" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1B3A6B" text-anchor="middle">Engine</text>
+<rect x="65" y="8" width="140" height="50" rx="8" fill="#C3CFDE"/>
+<text x="135.0" y="41.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" text-anchor="middle">.ipynb</text>
+<rect x="335" y="8" width="140" height="50" rx="8" fill="#C3CFDE"/>
+<text x="405.0" y="41.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" text-anchor="middle">.qmd</text>
+<rect x="50" y="128" width="170" height="74" rx="8" fill="#4F6F9C"/>
+<text x="135.0" y="162.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" text-anchor="middle">Jupyter</text><text x="135.0" y="187.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle">Python</text>
+<rect x="320" y="128" width="170" height="74" rx="8" fill="#4F6F9C"/>
+<text x="405.0" y="162.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" text-anchor="middle">knitr</text><text x="405.0" y="187.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle">R</text>
+<path d="M135 58 L135 124" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<path d="M405 58 L405 124" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<path d="M345 58 L208 124" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<rect x="170" y="272" width="200" height="50" rx="8" fill="#C3CFDE"/>
+<text x="270.0" y="305.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#1B3A6B" text-anchor="middle">.md (Markdown)</text>
+<path d="M135 202 L222 268" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<path d="M405 202 L318 268" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<rect x="190" y="372" width="160" height="54" rx="8" fill="#1B3A6B"/>
+<text x="270.0" y="407.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#FFFFFF" text-anchor="middle">Pandoc</text>
+<path d="M270 322 L270 368" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<rect x="20" y="498" width="110" height="50" rx="8" fill="#C3CFDE"/>
+<text x="75.0" y="531.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" text-anchor="middle">HTML</text>
+<path d="M215.39999999999998 426 L75 494" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<rect x="150" y="498" width="110" height="50" rx="8" fill="#C3CFDE"/>
+<text x="205.0" y="531.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" text-anchor="middle">PDF</text>
+<path d="M251.8 426 L205 494" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<rect x="280" y="498" width="110" height="50" rx="8" fill="#C3CFDE"/>
+<text x="335.0" y="531.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" text-anchor="middle">Word</text>
+<path d="M288.2 426 L335 494" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+<rect x="410" y="498" width="110" height="50" rx="8" fill="#C3CFDE"/>
+<text x="465.0" y="531.0" font-family="Noto Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#1B3A6B" text-anchor="middle">Others</text>
+<path d="M324.6 426 L465 494" stroke="#345686" stroke-width="2.5" fill="none" marker-end="url(#qa)"/>
+</svg>
